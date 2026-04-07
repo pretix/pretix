@@ -49,10 +49,7 @@ export default defineConfig({
 			input: {
 				'webcheckin/main': path.resolve(import.meta.dirname, 'src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/main.ts'),
 				'checkinrules/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/js/ui/checkinrules/index.ts'),
-<<<<<<< HEAD
 				'questionnaires/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/js/ui/questionnaires/index.ts'),
-=======
->>>>>>> e3ce54d5 (Replace deprecated __dirname with import.meta.dirname)
 				...Object.fromEntries(SHARED_DEPS.map(dep => [`_vendor/${dep}`, `virtual:vendor/${dep}`])),
 				...pretixPluginEntries,
 			},
