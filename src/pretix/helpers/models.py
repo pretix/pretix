@@ -22,6 +22,7 @@
 import collections
 import copy
 from decimal import Decimal
+import typing
 
 from django.core.files import File
 from django.db import models
@@ -33,6 +34,7 @@ from django.db.models.fields.related_descriptors import (
 
 from pretix.settings import DEBUG
 
+T = typing.TypeVar('T', bound=models.Model)
 
 class Thumbnail(models.Model):
     source = models.CharField(max_length=255)
@@ -54,6 +56,13 @@ def modelcopy(obj: models.Model, **kwargs):
             setattr(n, f.name, copy.deepcopy(val))
     return n
 
+def modelclone(obj: T, **kwargs) -> T:
+    new = copy.copy(obj)
+    new.pk = None
+    new._state.adding = True
+    for k,v in kwargs.items():
+        setattr(new, k, v)
+    return new
 
 def copy_objects(qs, to, translate=(), child_relations=(), obj_map=None):
     # Validate arguments
