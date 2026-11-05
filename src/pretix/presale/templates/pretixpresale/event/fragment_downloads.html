@@ -78,7 +78,6 @@
         {% elif tickets_with_download|length == 1 %}
             <div>
                 {% include "pretixpresale/event/fragment_item_downloads.html" with line=tickets_with_download.0 position_page=position_page button_size="lg" download_text="long_text" %}
-
             </div>
             <p class="help-block">
                 {% blocktrans trimmed %}
