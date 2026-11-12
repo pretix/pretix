@@ -50,6 +50,7 @@ export default defineConfig({
 				'webcheckin/main': path.resolve(import.meta.dirname, 'src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/main.ts'),
 				'checkinrules/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/js/ui/checkinrules/index.ts'),
 				'questionnaires/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/js/ui/questionnaires/index.ts'),
+				'wallet/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/wallet/main.ts'),
 				...Object.fromEntries(SHARED_DEPS.map(dep => [`_vendor/${dep}`, `virtual:vendor/${dep}`])),
 				...pretixPluginEntries,
 			},

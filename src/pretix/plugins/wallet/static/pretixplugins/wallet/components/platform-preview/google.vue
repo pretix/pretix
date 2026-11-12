@@ -2,16 +2,10 @@
 import { computed } from "vue";
 import { dateTimeFormat } from "../../helpers";
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
+import { dateTimeFormat } from "/src/pretix/static/pretixcontrol/wallet/helpers";
+import type { PreviewProps } from "src/pretix/static/pretixcontrol/wallet/index.d.ts";
 
-const props = defineProps<{
-	data: any;
-	fieldgroups: Record<string, FieldGroupConfig>;
-	fieldgroup_contents: Record<
-		string,
-		{ label?: LocalizableString; content: LocalizableString }
-	>;
-	settings: Record<string, SettingValue>;
-}>();
+const props = defineProps<PreviewProps>();
 
 function isActive(fieldgroup: string) {
 	return props.fieldgroups[fieldgroup]?.active;

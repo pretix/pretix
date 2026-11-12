@@ -1,5 +1,5 @@
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
-import { createStore } from "./lib/store";
+import { createStore } from "/src/pretix/static/pretixpresale/widget/src/lib/store.ts";
 import { toRaw, type InjectionKey } from "vue";
 
 export type WidgetStore = ReturnType<typeof createWalletStore>;
