@@ -8,8 +8,6 @@ import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
 
 const store = inject(StoreKey)!;
 
-const gettext = (window as any).gettext;
-const ngettext = (window as any).ngettext;
 const interpolate = (window as any).interpolate;
 
 const props = defineProps<{
