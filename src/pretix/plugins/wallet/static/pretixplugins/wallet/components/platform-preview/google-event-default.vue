@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { dateTimeFormat } from "/src/pretix/static/pretixcontrol/wallet/helpers";
+import { dateTimeFormat } from "@/pretix/static/pretixcontrol/wallet/helpers";
 import Google from "./google.vue";
+<<<<<<< HEAD
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
+=======
+import { i18nstring_localize } from "@/pretix/static/pretixbase/js/i18nstring.ts";
+>>>>>>> da97a909 (fix i18n imports)
 import type { PreviewProps } from "src/pretix/static/pretixcontrol/wallet/index.d.ts";
 
 const gettext = (window as any).gettext;
