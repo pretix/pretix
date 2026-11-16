@@ -23,9 +23,9 @@
     {% comment %} TODO(wallet): move views to core {% endcomment %}
     <form
         action="{% spaceless %}{% if position_page %}
-            {% eventurl event "plugins:wallet:presale_event.order.position.wallet.get" secret=position_page.web_secret order=order.code platform=b.identifier pid=line.pk position=position_page.positionid %}
+            {% eventurl event "presale:event.order.position.wallet.get" secret=position_page.web_secret order=order.code platform=b.identifier pid=line.pk position=position_page.positionid %}
         {% else %}
-            {% eventurl event "plugins:wallet:presale_event.order.wallet.get" secret=order.secret order=order.code platform=b.identifier position=line.pk %}
+            {% eventurl event "presale:event.order.wallet.get" secret=order.secret order=order.code platform=b.identifier position=line.pk %}
         {% endif %}{% endspaceless %}"
             method="post" data-asynctask data-asynctask-download class="download-btn-form">
         {% csrf_token %}
