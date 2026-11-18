@@ -14,6 +14,10 @@ different formats. This page shows you how to use these exporters through the AP
    requirements of individual exporters is **not considered a stable API**. Specific exporters and their input parameters
    may change at any time without warning.
 
+.. note::
+
+   Exports are currently not available with device API tokens.
+
 Listing available exporters
 ---------------------------
 
