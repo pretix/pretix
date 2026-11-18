@@ -3167,11 +3167,11 @@ class OrderChangeManager:
                 raise OrderError(error_messages['race_condition'])
 
             original_total = self.order.total
+            self._create_locks()
             if self.order.status in (Order.STATUS_PENDING, Order.STATUS_PAID):
                 if check_quotas:
                     self._check_quotas()
                 self._check_seats()
-            self._create_locks()
             self._check_complete_cancel()
             self._check_and_lock_memberships()
             try:
