@@ -33,6 +33,7 @@ from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from django_scopes import scope, scopes_disabled
 from requests import RequestException
+from urllib3.exceptions import HTTPError
 
 from pretix.api.models import (
     WebHook, WebHookCall, WebHookCallRetry, WebHookEventListener,
@@ -640,7 +641,7 @@ def send_webhook(self, logentry_id: int, action_type: str, webhook_id: int, retr
                     )
                     return 'retry-via-db'
             return 'ok'
-        except RequestException as e:
+        except (RequestException, HTTPError) as e:
             WebHookCall.objects.create(
                 webhook=webhook,
                 action_type=logentry.action_type,
