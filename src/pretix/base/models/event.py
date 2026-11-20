@@ -1599,6 +1599,10 @@ class Event(EventMixin, LoggedModel):
             qs = qs.filter(Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=sales_channel))
         return qs
 
+    @cached_property
+    def cached_default_wallet_layout(self):
+        return self.wallet_layouts.filter(default=True).first()
+
 
 class SubEvent(EventMixin, LoggedModel):
     """
