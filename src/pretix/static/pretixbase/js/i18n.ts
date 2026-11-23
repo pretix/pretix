@@ -1,6 +1,6 @@
 export type LocalizableString = null | string | Record<string, string>
 
-export function localize_string (s: LocalizableString, locale?: string): string {
+export function localize_string (s: LocalizableString, locale?: string): string | null {
 	if (typeof s === 'string') {
 		return s
 	}
@@ -8,7 +8,7 @@ export function localize_string (s: LocalizableString, locale?: string): string 
 		return null
 	}
 	if (!locale) {
-		locale = document.body.attributes['data-pretixlocale'].value
+		locale = document.body.attributes['data-pretixlocale']!.value
 	}
 
 	const closest_locale = find_closest_locale(s, locale)
@@ -21,6 +21,7 @@ export function localize_string (s: LocalizableString, locale?: string): string 
 			return s[k]
 		}
 	}
+	return null
 }
 
 export function find_closest_locale (s: Record<string, string>, locale: string): string | null {

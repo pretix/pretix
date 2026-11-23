@@ -52,7 +52,7 @@ const computedErrors = computed(() => {
 	if (props.required) {
 		const hasEntries = Object.values(modelValue.value).some(v => !!v)
 		if (!hasEntries) {
-			errors.push(gettext("This field is required"))
+			errors.push(gettext('This field is required'))
 		}
 	}
 	return errors
