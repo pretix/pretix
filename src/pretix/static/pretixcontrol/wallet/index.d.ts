@@ -14,7 +14,7 @@ type Style = {
 }
 
 type Placeholder = {
-	label: string;
+	label: LocalizableString;
 	sample: string;
 	required_context: string[];
 }

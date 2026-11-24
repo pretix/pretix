@@ -113,6 +113,7 @@ class WalletPlatform:
 class LayoutContext(TypedDict):
     placeholders: dict[str, dict]
     placeholder_renderer: WalletPlaceholderRenderer
+    locales: list[str]
 
 
 class FieldGroupType(enum.Enum):
@@ -147,7 +148,6 @@ class FieldGroup:
 
     def asdict(
         self,
-        locales: list[str],
         context: LayoutContext,
         remaining_fields: list["FieldGroup"],
     ):
@@ -299,14 +299,13 @@ class PlaceholderFieldGroup(FieldGroup):
 
     def asdict(
         self,
-        locales: list[str],
         context: LayoutContext,
         remaining_fields: list[FieldGroup],
     ):
         return {
-            **super().asdict(locales, context, remaining_fields),
+            **super().asdict(context, remaining_fields),
             "content_type": self.content_type.value,
-            "default_entries": [x.asdict(locales) for x in self.default_entries],
+            "default_entries": [x.asdict(context['locales']) for x in self.default_entries],
             "display": self.display.value,
             "min_entries": self.min_entries,
             "max_entries": self.max_entries,
@@ -496,13 +495,13 @@ class PassStyle:
         context = LayoutContext(
             placeholders=self.placeholders,
             placeholder_renderer=get_wallet_placeholder_renderer(),
+            locales=self.event.settings.locales
         )
         return {
             "identifier": self.identifier,
             "name": self.name,
             "fieldgroups": [
                 x.asdict(
-                    self.event.settings.locales,
                     context,
                     remaining_fields=self.fieldgroups[i:],
                 )
@@ -517,6 +516,7 @@ class PassStyle:
         context = LayoutContext(
             placeholders=self.placeholders,
             placeholder_renderer=get_wallet_placeholder_renderer(),
+            locales=self.event.settings.locales
         )
         schema = {
             "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -604,6 +604,9 @@ class PassStyle:
         return res
 
     def _render_placeholder_fieldgroup_entries(self, group, context):
+        if not self.layout:
+            raise ValueError("`layout` needs to be set")
+
         group_fields = []
         if group.identifier not in self.layout["fieldgroups"]:
             return group_fields

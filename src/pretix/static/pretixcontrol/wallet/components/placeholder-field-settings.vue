@@ -32,7 +32,7 @@ const overflowOptions = computed((): Array<[string | null, string]> => {
 })
 
 function addEntry () {
-	fieldConfig.value.entries.push({ type: 'placeholder', label: '', content: null })
+	fieldConfig.value.entries.push({ type: 'placeholder', label: '' })
 }
 
 watchEffect(() => {
@@ -55,7 +55,7 @@ const placeholderChoices = computed(() => {
 		.filter(([_, { required_context }]) =>
 			new Set(required_context).isSubsetOf(availableContext),
 		)
-		.map(([k, v]): [string, string] => [k, localize_string(v.label)])
+		.map(([k, v]): [string, string] => [k, localize_string(v.label)!])
 	choices.push(['other', gettext('Other…')])
 	return choices
 })
@@ -75,12 +75,12 @@ const overflowText = computed(() => {
 const placeholders = computed(() => {
 	return fieldConfig.value.entries.map((entry) => {
 		const placeholder
-			= entry.type === 'placeholder'
+			= entry.type === 'placeholder' && entry.content
 				? store.placeholders[props.fieldgroup.content_type][entry.content]
 				: null
 		const placeholders = {}
 		let base
-		if (localize_string(entry.label)) {
+		if (entry.label && localize_string(entry.label)) {
 			base = entry.label
 		} else if (placeholder) {
 			base = placeholder.label
