@@ -15,9 +15,8 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from i18nfield.strings import LazyI18nString
 
 from pretix.base.models import CachedFile
-from pretix.plugins.wallet.platforms.apple import (
-    AppleWalletEventTicket, SignedZipFile, StringResource,
-)
+from pretix.plugins.apple_wallet.platform import SignedZipFile, StringResource
+from pretix.plugins.apple_wallet.styles import AppleWalletEventTicket
 
 
 @pytest.fixture
@@ -70,6 +69,7 @@ def pkpass_context():
         "certificate": cert_pem,
         "key": key_pem,
         "password": key_pw,
+        "pass_type": "pass.test.test",
     }
 
 
@@ -91,12 +91,18 @@ def apple_env(env, pkpass_context):
     event.settings.wallet_apple_certificate = get_file(pkpass_context["certificate"])
     event.settings.wallet_apple_key = get_file(pkpass_context["key"])
     event.settings.wallet_apple_key_password = pkpass_context["password"]
+    event.settings.wallet_apple_pass_type_id = pkpass_context["pass_type"]
     return event, user, organizer
 
 
 def test_signed_zip(pkpass_context):
-    pkpass = SignedZipFile(**pkpass_context)
-    generated_pass = pkpass.finish()
+    pkpass = SignedZipFile(
+        ca_certificate=pkpass_context["ca_certificate"],
+        certificate=pkpass_context["certificate"],
+        key=pkpass_context["key"],
+        password=pkpass_context["password"],
+    )
+    generated_pass, _manifest = pkpass.finish()
 
     with zipfile.ZipFile(io.BytesIO(generated_pass), "r") as zip_file:
         assert set(zip_file.namelist()) == {"manifest.json", "signature"}
@@ -109,9 +115,14 @@ def test_signed_zip(pkpass_context):
 
         assert signature
 
-    pkpass = SignedZipFile(**pkpass_context)
+    pkpass = SignedZipFile(
+        ca_certificate=pkpass_context["ca_certificate"],
+        certificate=pkpass_context["certificate"],
+        key=pkpass_context["key"],
+        password=pkpass_context["password"],
+    )
     pkpass.add_file("test", b"test content")
-    generated_pass = pkpass.finish()
+    generated_pass, _manifest = pkpass.finish()
 
     with zipfile.ZipFile(io.BytesIO(generated_pass), "r") as zip_file:
         assert set(zip_file.namelist()) == {"test", "manifest.json", "signature"}
@@ -124,9 +135,14 @@ def test_signed_zip(pkpass_context):
 
         assert signature
 
-    pkpass = SignedZipFile(**pkpass_context)
+    pkpass = SignedZipFile(
+        ca_certificate=pkpass_context["ca_certificate"],
+        certificate=pkpass_context["certificate"],
+        key=pkpass_context["key"],
+        password=pkpass_context["password"],
+    )
     pkpass.add_file("test/test", "test content")
-    generated_pass = pkpass.finish()
+    generated_pass, _manifest = pkpass.finish()
 
     with zipfile.ZipFile(io.BytesIO(generated_pass), "r") as zip_file:
         assert set(zip_file.namelist()) == {"test/test", "manifest.json", "signature"}
@@ -194,7 +210,11 @@ def get_value(strings, key):
 
 
 BASIC_SAMPLE_LAYOUT = {
-    "settings": {"bg_color": "#ff0000", "fg_color": "#00ff00", "label_color": "#0000ff"},
+    "settings": {
+        "bg_color": "#ff0000",
+        "fg_color": "#00ff00",
+        "label_color": "#0000ff",
+    },
     "fieldgroups": {
         "primary": {
             "entries": [
@@ -206,7 +226,7 @@ BASIC_SAMPLE_LAYOUT = {
                 },
             ]
         },
-    }
+    },
 }
 
 
@@ -221,7 +241,15 @@ def test_generate_pass_json(apple_env, order):
     op = order.positions.first()
     fields = style.get_pass_fields(op)
     strings = StringResource(locales=["de", "en"])
-    result = style.generate_pass_json(fields, op, strings)
+    result = style.generate_pass_json(
+        fields,
+        op,
+        strings,
+        "TEST_PASS_TYPE",
+        "TEST_TEAM_ID",
+        "SERIAL_1234",
+        "AUTH_TOKEN",
+    )
 
     required_fields = [
         "description",
@@ -263,7 +291,15 @@ def test_generate_pass_json_string_collision(apple_env, order):
     op = order.positions.first()
     fields = style.get_pass_fields(op)
     strings = StringResource(locales=["de", "en"])
-    result = style.generate_pass_json(fields, op, strings)
+    result = style.generate_pass_json(
+        fields,
+        op,
+        strings,
+        "TEST_PASS_TYPE",
+        "TEST_TEAM_ID",
+        "SERIAL_1234",
+        "AUTH_TOKEN",
+    )
 
     assert "description" in strings.entries
     assert len(result["eventTicket"]["primaryFields"])
@@ -327,9 +363,8 @@ def generate_and_get_pass(event, op, layout, expected_files=None, file_settings=
     style = AppleWalletEventTicket(event, layout, file_settings=file_settings)
     style.validate()
 
-    name, content_type, data = style.generate(op)
-    assert content_type == "application/vnd.apple.pkpass"
-    with zipfile.ZipFile(io.BytesIO(data), "r") as f:
+    pass_obj = style.generate(op)
+    with zipfile.ZipFile(pass_obj.content.file, "r") as f:
         assert not f.testzip()
         for name in expected_files or [
             "icon.png",
@@ -385,8 +420,17 @@ def test_generate_pass_background_image_hack(apple_env, order):
 
     c = CachedFile.objects.create(type="image/png", filename="test.png")
     # TODO(wallet): update static path
-    c.file.save("test.png", ContentFile(open(finders.find("pretixplugins/wallet/icon.png"), "rb").read()))
-    pass_strings, pass_data = generate_and_get_pass(event, op, BASIC_SAMPLE_LAYOUT, file_settings={"background": c.file}, expected_files=["background.png"])
+    c.file.save(
+        "test.png",
+        ContentFile(open(finders.find("pretixbase/img/pretix-icon.png"), "rb").read()),
+    )
+    pass_strings, pass_data = generate_and_get_pass(
+        event,
+        op,
+        BASIC_SAMPLE_LAYOUT,
+        file_settings={"background": c.file},
+        expected_files=["background.png"],
+    )
 
     def get_value(key):
         return pass_strings.get("en", next(iter(pass_strings.values())) or {}).get(

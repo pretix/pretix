@@ -1,13 +1,9 @@
-import datetime
-from decimal import Decimal
-
 import jsonschema
 import pytest
 from django.utils.translation import gettext as _
 from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
 
-from pretix.base.models import InvoiceAddress, Order
 from pretix.base.wallet import PassStyle, WalletPlatform
 from pretix.base.wallet.placeholders.base import (
     FunctionalContextTransformation, get_available_context,
@@ -16,6 +12,14 @@ from pretix.base.wallet.placeholders.base import (
 from pretix.base.wallet.style.fieldgroups import (
     FieldGroup, FieldGroupDisplay, ImageFieldGroup, TextFieldGroup,
 )
+
+
+@pytest.fixture
+def wallet_env(env):
+    event, user, organizer = env
+    event.plugins = "pretix.plugins.wallet"
+    event.save()
+    return event, user, organizer
 
 
 class WalletTestPlatform(WalletPlatform):
@@ -90,8 +94,10 @@ def layout_context():
     }
 
 
-def test_schema_generation_minimal():
-    style = MinimalTestStyle(None, None)
+@pytest.mark.django_db
+def test_schema_generation_minimal(env):
+    event, *_ = env
+    style = MinimalTestStyle(event, None)
     schema = style.layout_schema()
     assert isinstance(schema, dict)
     assert "properties" in schema
@@ -101,8 +107,10 @@ def test_schema_generation_minimal():
     jsonschema.validate({"fieldgroups": {}}, schema)
 
 
-def test_schema_ticket_generation(layout_context):
-    style = TicketTestStyle(None, None)
+@pytest.mark.django_db
+def test_schema_ticket_generation(env):
+    event, *_ = env
+    style = TicketTestStyle(event, None)
     schema = style.layout_schema()
     assert isinstance(schema, dict)
     assert "properties" in schema
@@ -414,39 +422,6 @@ def test_placeholder_transformation_graph():
 @scopes_disabled()
 def item(env):
     return env[0].items.create(name="Budget Ticket", default_price=23)
-
-
-@pytest.fixture
-@scopes_disabled()
-def order(env, item):
-    event, _, _ = env
-    o = Order.objects.create(
-        code="FOO",
-        event=event,
-        email="dummy@dummy.test",
-        status=Order.STATUS_PENDING,
-        secret="k24fiuwvu8kxz3y1",
-        sales_channel=event.organizer.sales_channels.get(identifier="web"),
-        datetime=datetime.datetime(2017, 12, 1, 10, 0, 0, tzinfo=datetime.timezone.utc),
-        expires=datetime.datetime(2017, 12, 10, 10, 0, 0, tzinfo=datetime.timezone.utc),
-        total=23,
-        locale="en",
-    )
-    o.positions.create(
-        order=o,
-        item=item,
-        variation=None,
-        price=Decimal("23"),
-        attendee_email="peter@example.org",
-        attendee_name_parts={"given_name": "Peter", "family_name": "Miller"},
-        secret="z3fsn8jyufm5kpk768q69gkbyr5f4h6w",
-        pseudonymization_id="ABCDEFGHKL",
-    )
-    InvoiceAddress.objects.create(
-        order=o,
-        name_parts={"given_name": "Peter", "family_name": "Miller"},
-    )
-    return o
 
 
 @pytest.mark.django_db
