@@ -1,6 +1,6 @@
 from pretix.base.models import Order, OrderPosition
 from pretix.base.services.tasks import ProfiledTask
-from pretix.base.wallet.platforms import get_platform
+from pretix.base.wallet import get_platform
 from pretix.celery_app import app
 
 

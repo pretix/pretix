@@ -10,12 +10,11 @@ from pretix.base.i18n import (
     FormattingLocalizableString, GettextLocalizableString,
 )
 from pretix.base.models import OrderPosition
-from pretix.base.wallet.platforms import pass_style_registry
-from pretix.base.wallet.platforms.base import (
-    FieldGroup, FieldGroupDisplay, PassStyle, PlaceholderFieldEntry,
-    TextFieldGroup,
+from pretix.base.wallet import PassStyle, pass_style_registry
+from pretix.base.wallet.style.fieldgroups import (
+    FieldGroup, FieldGroupDisplay, PlaceholderFieldEntry, TextFieldGroup,
 )
-from pretix.base.wallet.platforms.settings import (
+from pretix.base.wallet.style.settings import (
     ColorSettingsField, FloatSettingsField, ImageSettingsField, convert_to_png,
 )
 from pretix.helpers import OF_SELF
@@ -37,7 +36,9 @@ class AppleWalletStyle(PassStyle):
                 identifier="logo",
                 label=_("Logo"),
                 help_text=_("Will be displayed on the top left corner of the pass"),
-                default=self.event.settings.get('logo_image', as_type=File, binary_file=True)
+                default=self.event.settings.get(
+                    "logo_image", as_type=File, binary_file=True
+                )
                 or "pretixbase/img/pretix-logo.png",
             ),
             ImageSettingsField(

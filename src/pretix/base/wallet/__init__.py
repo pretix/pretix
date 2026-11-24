@@ -2,9 +2,8 @@ from typing import Iterable
 
 from pretix.base.models import Event
 
-from .base import (
-    PassStyle, PassStyleRegistry, WalletPlatform, WalletPlatformRegistry,
-)
+from .platform import WalletPlatform, WalletPlatformRegistry
+from .style import PassStyle, PassStyleRegistry
 
 wallet_platform_registry = WalletPlatformRegistry()
 pass_style_registry = PassStyleRegistry()

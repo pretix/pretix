@@ -21,11 +21,11 @@ from pretix.base.models.wallet import WalletLayout
 from pretix.base.services import tickets
 from pretix.base.services.tickets import get_preview_position
 from pretix.base.views.tasks import AsyncAction
+from pretix.base.wallet import (
+    get_available_platforms, get_platform, pass_style_registry,
+)
 from pretix.base.wallet.placeholders import (
     get_wallet_placeholder_renderer, get_wallet_placeholders,
-)
-from pretix.base.wallet.platforms import (
-    get_available_platforms, get_platform, pass_style_registry,
 )
 from pretix.base.wallet.tasks import get_pass
 from pretix.control.forms.event import WalletLayoutCreateForm

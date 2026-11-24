@@ -22,7 +22,7 @@ const {
 	inline?: boolean;
 	min?: number;
 	max?: number;
-	defaultVal?: string;
+	defaultVal?: string | number;
 }>()
 const modelValue = defineModel<string | null>()
 const id = useId()

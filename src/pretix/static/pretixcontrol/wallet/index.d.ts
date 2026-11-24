@@ -77,7 +77,7 @@ type Setting = {
 	type: 'text' | 'image' | 'color' | 'float' | 'bool';
 	required: boolean;
 	help_text: string;
-	default: string;
+	default: string | number | boolean;
 }
 type SettingValue = string | number | boolean | WalletFile | { url: string }
 
@@ -117,8 +117,9 @@ type ServerWalletLayout = {
 	name: string;
 	platform_layouts: ServerPlatformLayout[];
 }
+
 type ServerSideFile = { url: string; name: string }
-type ClientSideFile = { file: File; identifier?: string; url: string }
+type ClientSideFile = ServerSideFile & { file: File; identifier?: string; }
 type RemovedFile = { file: null }
 type WalletFile = ServerSideFile | ClientSideFile | RemovedFile
 

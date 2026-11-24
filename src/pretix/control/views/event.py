@@ -85,7 +85,7 @@ from pretix.base.services import tickets
 from pretix.base.services.invoices import build_preview_invoice_pdf
 from pretix.base.signals import get_defining_app, register_ticket_outputs
 from pretix.base.templatetags.rich_text import markdown_compile_email
-from pretix.base.wallet.platforms import get_available_platforms
+from pretix.base.wallet import get_available_platforms
 from pretix.control.forms.event import (
     CancelSettingsForm, CommentForm, ConfirmTextFormset, EventDeleteForm,
     EventFooterLinkFormset, EventMetaValueForm, EventSettingsForm,

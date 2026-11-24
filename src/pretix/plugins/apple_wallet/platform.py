@@ -16,9 +16,7 @@ from django.utils.translation import gettext as _
 
 from pretix.base.i18n import MaybeTranslatedString
 from pretix.base.models.orders import Order
-from pretix.base.wallet.platforms import (
-    WalletPlatform, wallet_platform_registry,
-)
+from pretix.base.wallet import WalletPlatform, wallet_platform_registry
 from pretix.multidomain.urlreverse import eventreverse_absolute
 
 from .models import CombinedAppleWalletPass

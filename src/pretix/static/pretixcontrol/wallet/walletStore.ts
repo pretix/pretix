@@ -280,7 +280,7 @@ export function createWalletStore (config: {
 					if (val && 'url' in val && val.url) {
 						return val
 					} else if (setting.default) {
-						return { url: setting.default }
+						return { url: setting.default as string }
 					}
 				}
 			},

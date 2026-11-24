@@ -6,12 +6,12 @@ from pretix.base.i18n import (
     FormattingLocalizableString, GettextLocalizableString, LazyLocalizable,
 )
 from pretix.base.models import OrderPosition
-from pretix.base.wallet.platforms import pass_style_registry
-from pretix.base.wallet.platforms.base import (
-    FieldGroup, FieldGroupDisplay, PassStyle, PlaceholderFieldEntry,
-    PredefinedFieldGroup, TextFieldGroup,
+from pretix.base.wallet import PassStyle, pass_style_registry
+from pretix.base.wallet.style.fieldgroups import (
+    FieldGroup, FieldGroupDisplay, PlaceholderFieldEntry, PredefinedFieldGroup,
+    TextFieldGroup,
 )
-from pretix.base.wallet.platforms.settings import (
+from pretix.base.wallet.style.settings import (
     BooleanSettingsField, ColorSettingsField, FloatSettingsField,
     ImageSettingsField,
 )

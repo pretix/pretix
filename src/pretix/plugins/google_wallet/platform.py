@@ -13,7 +13,7 @@ from django.utils.translation import gettext as _
 from pretix.base.models import Event, OrderPosition
 from pretix.base.models.orders import Order
 from pretix.base.settings import GlobalSettingsObject
-from pretix.base.wallet.platforms import (
+from pretix.base.wallet import (
     PassStyle, WalletPlatform, wallet_platform_registry,
 )
 

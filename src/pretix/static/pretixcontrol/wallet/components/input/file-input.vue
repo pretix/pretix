@@ -3,7 +3,11 @@ import { computed, ref, useId } from 'vue'
 
 const gettext = (window as any).gettext
 
-const selectedFile = defineModel<{ name: string; url: string; }>()
+const emit = defineEmits<{
+	(e: 'change', file: File | null): void
+}>()
+
+const selectedFile = defineModel<WalletFile | null>()
 
 const props = defineProps<{
 	label?: LocalizableString;
@@ -14,8 +18,9 @@ const props = defineProps<{
 const id = useId()
 
 function onChange (e) {
-	selectedFile.value = (e.target as HTMLInputElement).files[0] || null
+	emit('change', (e.target as HTMLInputElement).files?.[0] || null)
 }
+
 const inputRef = ref<HTMLInputElement>()
 
 function clearFile () {
@@ -27,7 +32,7 @@ function onDrop (e) {
 }
 
 const hasFile = computed(() => {
-	return !!selectedFile.value?.name
+	return !!(selectedFile.value && 'name' in selectedFile.value && selectedFile.value.name)
 })
 </script>
 
@@ -43,7 +48,7 @@ const hasFile = computed(() => {
 			a(:href="selectedFile.url" data-lightbox="input") {{ selectedFile.name }}
 
 		.btn-group
-			button.btn.btn-default(type="button" @click="inputRef.click()") Select file
+			button.btn.btn-default(type="button" @click="inputRef?.click()") Select file
 			button.btn.btn-danger(v-if="hasFile" type="button" @click="clearFile")
 				i.fa.fa-trash
 				span.sr-only {{ gettext("Clear") }}

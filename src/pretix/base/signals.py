@@ -581,6 +581,34 @@ class PluginAwareRegistry(Registry):
 EventPluginRegistry = PluginAwareRegistry  # for backwards compatibility
 
 
+class PluginAwareClassRegistry[T](PluginAwareRegistry):
+    base_class: type[T]
+
+    def register(self, *objs):
+        for obj in objs:
+            if not issubclass(obj, self.base_class):
+                raise TypeError(f"Entries must be derived from {self.base_class}")
+
+        return super().register(*objs)
+
+    def filter(
+        self, *, active_in=None, **kwargs
+    ) -> Iterable[tuple[type[T], dict[str, Any]]]:
+        result = super().filter(**kwargs)
+        if active_in is not None:
+            result = (
+                (entry, meta)
+                for entry, meta in result
+                if is_app_active(active_in, meta["plugin"])
+            )
+        return result
+
+    def get(
+        self, active_in=None, **kwargs
+    ) -> tuple[type[T], dict[str, Any]] | tuple[None, None]:
+        return super().get(active_in=active_in, **kwargs)
+
+
 event_live_issues = EventPluginSignal()
 """
 This signal is sent out to determine whether an event can be taken live. If you want to

@@ -1,5 +1,5 @@
 import tempfile
-from typing import Any, Callable, Literal, Protocol, runtime_checkable
+from typing import Any, Callable, Literal, Protocol, TypeVar, runtime_checkable
 
 from django.conf import settings
 from django.contrib.staticfiles import finders
@@ -12,6 +12,9 @@ from django.utils.translation import gettext as _
 
 SettingType = Literal["image", "text", "float", "color", "bool"]
 JsonSerializable = int | bool | float | str | None
+
+T = TypeVar("T")
+I = TypeVar("I")
 
 
 class SettingsField[T, I = T]:
@@ -43,7 +46,7 @@ class SettingsField[T, I = T]:
 
     def clean(self, value: I | None) -> T | None:
         if value:
-            return value
+            return value  # type: ignore
 
         if self.default:
             return self.default
@@ -212,7 +215,7 @@ class ImageSettingsField(SettingsField[SettingsFile, FieldFile]):
 
         if isinstance(self.default, str):
             return SettingsFile(
-                static(self.default), File(None, finders.find(self.default))
+                static(self.default), File(None, finders.find(self.default))  # type: ignore
             )
 
 
@@ -227,7 +230,7 @@ def convert_to_png(file: SettingsFile, max_size=None):
     file.file.seek(0)
     try:
         with (
-            Image.open(file.file, formats=settings.PILLOW_FORMATS_IMAGE) as im,
+            Image.open(file.file, formats=settings.PILLOW_FORMATS_IMAGE) as im,  # type: ignore
             tempfile.NamedTemporaryFile("rb", suffix=".png") as tmpfile,
         ):
             im = ImageOps.exif_transpose(im)

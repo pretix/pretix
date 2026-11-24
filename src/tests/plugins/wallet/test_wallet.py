@@ -8,18 +8,17 @@ from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
 
 from pretix.base.models import InvoiceAddress, Order
-from pretix.plugins.wallet.placeholders.base import (
+from pretix.base.wallet.placeholders.base import (
     FunctionalContextTransformation,
     get_available_context,
     get_transformed_context,
 )
-from pretix.base.wallet.platforms.base import (
+from pretix.base.wallet import PassStyle, WalletPlatform
+from pretix.base.wallet.style.fieldgroups import (
     FieldGroup,
     FieldGroupDisplay,
     ImageFieldGroup,
-    PassStyle,
     TextFieldGroup,
-    WalletPlatform,
 )
 
 

@@ -44,7 +44,7 @@ from pretix.base.settings import PERSON_NAME_SCHEMES
 from pretix.base.signals import (
     invalidate_ticket_cache, register_ticket_outputs,
 )
-from pretix.base.wallet.platforms import get_available_platforms
+from pretix.base.wallet import get_available_platforms
 from pretix.celery_app import app
 from pretix.helpers.database import rolledback_transaction
 

@@ -6,7 +6,7 @@ import { StoreKey } from '../walletStore'
 import Checkbox from './input/checkbox.vue'
 
 defineProps<{
-	field?: Setting;
+	field: Setting;
 }>()
 const store = inject(StoreKey)!
 </script>
@@ -21,7 +21,7 @@ const store = inject(StoreKey)!
 			:max="field.max" :defaultVal="field.default" @update:modelValue="(v) => store.setSetting(field.identifier, v)")
 		FileInput(
 			v-if="field.type == 'image'" :label="field.label" :required="field.required"
-			:helpText="field.help_text" :modelValue="store.settings[field.identifier]"
+			:helpText="field.help_text" :modelValue="store.layout?.file_settings[field.identifier]"
 			:default="field.default" @update:modelValue="(v) => store.setSetting(field.identifier, v)")
 		.form-group.row(v-if="field.type == 'bool'")
 			div.col-md-3

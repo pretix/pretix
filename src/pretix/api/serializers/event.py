@@ -78,9 +78,7 @@ from pretix.base.settings import (
     LazyI18nStringList, validate_event_settings,
 )
 from pretix.base.signals import api_event_settings_fields
-from pretix.base.wallet.platforms import (
-    get_available_platforms, pass_style_registry,
-)
+from pretix.base.wallet import get_available_platforms, pass_style_registry
 from pretix.multidomain.urlreverse import eventreverse_absolute
 
 logger = logging.getLogger(__name__)
