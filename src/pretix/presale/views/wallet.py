@@ -11,13 +11,13 @@ from django.views.generic import View
 from pretix.base.models import OrderPosition
 from pretix.base.services.orders import OrderError
 from pretix.base.views.tasks import AsyncAction
+from pretix.base.wallet import get_platform
+from pretix.base.wallet.tasks import get_pass
 from pretix.multidomain.urlreverse import eventreverse
 from pretix.presale.views import EventViewMixin
 from pretix.presale.views.order import (
     OrderDetailMixin, OrderPositionDetailMixin,
 )
-from pretix.base.wallet import get_platform
-from pretix.base.wallet.tasks import get_pass
 
 
 class OrderDownloadMixin:
