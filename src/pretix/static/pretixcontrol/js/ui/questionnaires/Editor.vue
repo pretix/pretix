@@ -2,11 +2,12 @@
 import QuestionnaireElement from './QuestionnaireElement.vue';
 import * as api from './api';
 import {Datafield, Questionnaire} from './model';
-import {i18n_any, sort, numericComp, groupBy, SYSTEM_DATAFIELDS, fromJsonScript} from './helper';
+import {SYSTEM_DATAFIELDS, fromJsonScript} from './helper';
 import { gettext } from './gettextstub';
 import {computed, inject, nextTick, onMounted, onUnmounted, ref} from 'vue';
 import { SlickList, SlickItem } from 'vue-slicksort';
 import { ProgressBar } from "./ProgressBar";
+import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
 import DjangoDialog from "./DjangoDialog.vue";
 import NativeDialog from "./NativeDialog.vue";
 import QuestionnaireEditForm from "./QuestionnaireEditForm.vue";
@@ -206,7 +207,7 @@ const preview_mode = ref(false)
 			<h2 class="panel-title">
 				<button class="btn btn-default" @click="preview_mode = false"><span class="fa fa-chevron-left"></span> {{ gettext('Back') }}</button>
 				{{ gettext('Preview of questionnaires for product:') }}
-				<em>{{ selected_product_details?.internal_name || i18n_any(selected_product_details?.name) }}</em>
+				<em>{{ selected_product_details?.internal_name || localize_string(selected_product_details?.name) }}</em>
 			</h2>
 		</div>
 		<div class="panel-heading" v-else>
@@ -214,9 +215,9 @@ const preview_mode = ref(false)
 				{{ gettext('Questionnaires for product:') }}
 				<select v-model="selected_product" class="form-control">
 					<option value="">(all)</option>
-					<optgroup v-for="[category, items] in grouped_items" :label="category.internal_name || i18n_any(category.name)">
+					<optgroup v-for="[category, items] in grouped_items" :label="category.internal_name || localize_string(category.name)">
 						<option v-for="item in items" :value="item.id">
-							{{ item.internal_name || i18n_any(item.name) }}
+							{{ item.internal_name || localize_string(item.name) }}
 						</option>
 					</optgroup>
 				</select>
