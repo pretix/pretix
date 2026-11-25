@@ -6,7 +6,6 @@ from functools import cached_property
 from django.conf import settings
 from django.db import transaction
 from django.utils.crypto import salted_hmac
-from django.utils.functional import classproperty
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
@@ -69,6 +68,7 @@ def dedup(objects: list[BaseGoogleWalletObject]):
 class GooglePlatform(WalletPlatform):
     identifier = "google"
     name = _("Google Wallet")
+    default_style = "event"
 
     def render_download_button(self) -> tuple[dict[str, str] | None, str]:
         confirmation_text = _(
@@ -87,10 +87,6 @@ class GooglePlatform(WalletPlatform):
                 _("Add to {wallet}").format(wallet=self.name),
             ),
         )
-
-    @classproperty
-    def default_style(self):
-        return "event"
 
     @cached_property
     def comms(self):

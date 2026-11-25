@@ -12,9 +12,12 @@ pass_style_registry = PassStyleRegistry()
 def get_available_platforms(
     event: Event, show_disabled: bool = False
 ) -> Iterable[WalletPlatform]:
+    if not show_disabled and not event.settings.ticket_wallet_enabled:
+        return []
+
     for p, _ in wallet_platform_registry.filter(active_in=event):
         platform = p(event)
-        if platform.is_available() and (show_disabled or platform.is_enabled()):
+        if platform.is_available():
             yield platform
 
 

@@ -20,5 +20,6 @@ Contents:
    cookieconsent
    auth
    datasync
+   wallet
    general
    quality

@@ -11,7 +11,6 @@ import cryptography.hazmat.primitives.serialization.pkcs7
 import cryptography.x509
 from django.core.files.base import ContentFile
 from django.utils.encoding import force_bytes
-from django.utils.functional import classproperty
 from django.utils.translation import gettext as _
 
 from pretix.base.i18n import MaybeTranslatedString
@@ -28,6 +27,7 @@ logger = logging.getLogger("pretix.plugins.wallet.apple")
 class ApplePlatform(WalletPlatform):
     identifier = "apple"
     name = _("Apple Wallet")
+    default_style = "event_1"
 
     def generate(self, position, layout=None) -> str:
         if not layout:
@@ -42,6 +42,7 @@ class ApplePlatform(WalletPlatform):
 
         layout.generate(position)
 
+        # TODO(wallet): !! Do not leak order secret here !!
         return eventreverse_absolute(
             self.event,
             "plugins:apple_wallet:download",
@@ -107,10 +108,6 @@ class ApplePlatform(WalletPlatform):
                 return False
         return super().is_available()
 
-    @classproperty
-    def default_style(cls):  # noqa: N805
-        return "event_1"
-
 
 class StringResource:
     entries: dict[str, MaybeTranslatedString]
@@ -151,7 +148,7 @@ class SignedZipFile:
         ca_certificate: str | bytes,
         certificate: str | bytes,
         key: str | bytes,
-        password,
+        password: str | None,
     ):
         self.ca_certificate = cryptography.x509.load_pem_x509_certificate(
             force_bytes(ca_certificate)

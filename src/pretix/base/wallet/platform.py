@@ -1,6 +1,5 @@
 from typing import TYPE_CHECKING
 
-from django.utils.functional import classproperty
 from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
@@ -8,7 +7,6 @@ from pretix.base.models import OrderPosition
 from pretix.base.models.event import Event
 from pretix.base.models.orders import Order
 from pretix.base.models.wallet import WalletLayout, WalletPlatformLayout
-from pretix.base.settings import SettingsSandbox
 from pretix.base.signals import PluginAwareClassRegistry
 
 if TYPE_CHECKING:
@@ -16,43 +14,63 @@ if TYPE_CHECKING:
 
 
 class WalletPlatform:
-    identifier: str
-    name: str
+    """
+    This is the base class for all wallet platforms.
+    """
 
-    # TODO: register urls here?
+    identifier: str
+    """
+    A short and unique identifier for this platform.
+    This should only contain lowercase letters.
+    """
+
+    name: str
+    """
+    The human readable name of this platform.
+    This should be short and self-explanatory, e.g. "Apple Wallet".
+    """
+
+    default_style: None | str = None
+    """
+    The identifier of the default style that should be set if a new layout is created (or ``None``).
+    """
+
     def __init__(self, event):
         self.event = event
-        self.wallet_settings = SettingsSandbox("ticketoutput", "wallet", event)
-
-    def is_enabled(self):
-        if not self.wallet_settings.get("_enabled", as_type=bool):
-            return False
-        return True
 
     def is_available(self) -> bool:
+        """
+        Returns whether the platform is available for this event.
+
+        If the platform needs configuration set in order to work, this is the place to check.
+        """
         return True
 
-    def is_available_for_position(self, op: OrderPosition):
+    def is_available_for_position(self, op: OrderPosition) -> bool:
+        """
+        Returns whether a pass can be generated for the position ``op``.
+        By default checks that tickets can be generated for this position and that a layout exists.
+        """
         return op.generate_ticket and bool(self.get_layout(op))
-
-    @classproperty
-    def default_style(cls) -> None | str:  # noqa: N805
-        return None
 
     def render_download_button(self) -> tuple[dict[str, str] | None, str]:
         """
         Render the download button that should be shown.
 
-        returns: A tuple of (attr, content).
-            attr: the html attributes that should be added to the button element as a dict[str, str] or None
-            content: the content of the button
+        :return: A tuple of (attr, content).
+
+            | **attr:** a dictionary of html attributes and their values that should be added to the button element or ``None``
+            | **content:** the content of the button
         """
         return None, format_html(
             '<span class="fa fa-download"></span> {}',
             _("Add to {wallet}").format(wallet=self.name),
         )
 
-    def get_layout(self, op) -> WalletPlatformLayout | None:
+    def get_layout(self, op: OrderPosition) -> WalletPlatformLayout | None:
+        """
+        Return the `WalletPlatformLayout` to use for ``op`` (if one exists).
+        """
         if hasattr(op.item, "walletlayout"):
             wallet_layout = op.item.walletlayout.layout
         else:
@@ -69,6 +87,8 @@ class WalletPlatform:
 
         .. note:: You should cache the generated files where possible and only regenerate
                   if the pass content has changed.
+
+        :return: The url to download the pass.
         """
         op_layout = self.get_layout(position)
         if not op_layout:
