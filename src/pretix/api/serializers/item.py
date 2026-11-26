@@ -68,7 +68,6 @@ from pretix.base.models import (
 from pretix.base.models.items import Questionnaire, QuestionnaireRow
 from pretix.base.settings import (
     PERSON_NAME_SALUTATIONS, PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS,
-    LazyI18nStringList,
 )
 from pretix.base.templatetags.rich_text import rich_text
 from pretix.helpers.i18n import i18n_all_from_gettext
@@ -1081,9 +1080,16 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
                     and any(c['system_datafield'] for c in full_data['rows'])):
                 raise ValidationError('System data fields are only supported on order positions.')
 
+            country_dependent_system_fields = ['zipcode', 'state', 'street', 'city']
             system_fields = set(c['system_datafield'] for c in full_data['rows'])
-            if ('@zipcode' in system_fields or '@state' in system_fields or '@street' in system_fields or '@city' in system_fields) and '@country' not in system_fields:
-                raise ValidationError('The system data fields "street", "zip code", "city", and "state" can only be used in combination with the "country" field.')
+            if any(x in system_fields for x in country_dependent_system_fields) and '@country' not in system_fields:
+                raise ValidationError(
+                    'The system data fields "street", "zip code", "city", and "state" can only be used in combination with the "country" field.'
+                )
+
+            required_system_fields = set(c['system_datafield'] for c in full_data['rows'] if c['required'])
+            if any(x in system_fields for x in country_dependent_system_fields) and '@country' not in required_system_fields:
+                raise ValidationError('To use the system data fields "street", "zip code", "city", or "state", the country field must be required.')
 
         return data
 

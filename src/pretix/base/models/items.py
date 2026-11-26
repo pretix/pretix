@@ -2173,6 +2173,7 @@ class QuestionnaireRow(LoggedModel):
        SystemDatafield.STATE.value: Question.TYPE_STRING,
        SystemDatafield.COUNTRY.value: Question.TYPE_COUNTRYCODE,
     }
+    SYSTEM_DATAFIELD_ADDRESS = [SystemDatafield.STREET, SystemDatafield.ZIPCODE, SystemDatafield.CITY, SystemDatafield.STATE, SystemDatafield.COUNTRY]
 
     questionnaire = models.ForeignKey(
         Questionnaire,

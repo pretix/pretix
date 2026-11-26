@@ -1029,7 +1029,7 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
         questionnaires = pos.item.relevant_questionnaires_position_purchase if only_user_visible else pos.item.relevant_questionnaires
         event = kwargs.pop('event')
         self.all_optional = kwargs.pop('all_optional', False)
-        self.attendee_addresses_required = event.settings.attendee_addresses_required and not self.all_optional
+        self.attendee_address_validation = {}
 
         super().__init__(*args, **kwargs)
 
@@ -1043,6 +1043,8 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
                     self.fields[qrow.form_field_name] = self.build_user_question_field(request, event, pos.answerlist, qrow, df)
                 elif qrow.system_datafield:
                     self.fields[qrow.form_field_name] = self.build_system_question_field(request, event, pos, qrow)
+                    if qrow.system_datafield in QuestionnaireRow.SYSTEM_DATAFIELD_ADDRESS:
+                        self.attendee_address_validation[qrow.form_field_name] = {"required": qrow.required and not self.all_optional}
                 else:
                     self.fields[qrow.form_field_name] = self.build_text_block(request, event, qrow)
 
@@ -1217,6 +1219,7 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
                     'autocomplete': 'address-level1',
                 }),
             )
+            field._show_required = qc.required and not self.all_optional
             field.widget.is_required = True
             return field
 
@@ -1228,11 +1231,7 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
         d = super().clean()
 
         if self.address_validation:
-            self.cleaned_data = d = validate_address(d, all_optional=not self.attendee_addresses_required)
-
-        if d.get('street') and d.get('country') and str(d['country']) in COUNTRIES_WITH_STATE_IN_ADDRESS:
-            if not d.get('state'):
-                self.add_error('state', _('This field is required.'))
+            self.cleaned_data = d = validate_address(d, validated_fields=self.attendee_address_validation)
 
         self.check_user_questions(d)
 

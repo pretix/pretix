@@ -20,6 +20,7 @@
 # <https://www.gnu.org/licenses/>.
 #
 from collections import defaultdict
+from typing import TypedDict
 
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
@@ -84,36 +85,65 @@ COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED = {
 }
 
 
-def validate_address(address: dict, all_optional=False):
+def get_fields_for_country(country: str):
+    country_required_fields = set()
+
+    if country in COUNTRIES_WITH_STATE_IN_ADDRESS:
+        country_required_fields.add("state")
+    if country in COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED:
+        country_required_fields.update(['street', 'zipcode', 'city'])
+
+    return country_required_fields
+
+
+def validate_zipcode(country: str, zipcode: str):
+    for klass in _validator_classes[country]:
+        validator = klass()
+        try:
+            zipcode = validator.validate_zipcode(zipcode)
+        except ValidationError as e:
+            raise ValidationError({'zipcode': list(e)})
+    return zipcode
+
+
+class AddressFieldValidationRule(TypedDict):
+    required: bool
+
+
+def validate_address(address: dict, all_optional=False, *, validated_fields: dict[str, AddressFieldValidationRule] | None = None):
     """
-    :param address: A dictionary with at least the entries ``street``, ``zipcode``, ``city``, ``country``,
-                    ``state``
+    :param address: A dictionary with at least the entry ``country``
+    :param all_optional: Do not require any fields besides country
+    :param required: Fields that should be validated (if available for the country) and validation rules for them (currently only `required`)
     :return: The dictionary, possibly with changes
     """
-    if not address.get('street') and not address.get('zipcode') and not address.get('city'):
+    if all_optional and validated_fields is not None:
+        raise ValueError("Cannot set both `all_optional` and `requirements`")
+
+    if validated_fields is None and not address.get('street') and not address.get('zipcode') and not address.get('city'):
+        # Legacy behaviour:
         # Consider the actual address part to be empty, no further validation necessary, if the
         # address should be required, it's the callers job to validate that at least one of these
         # fields is filled
         return address
 
+    if all_optional:
+        validated_fields = {"street": {"required": False}, "zipcode": {"required": False}, "city": {"required": False}, "state": {"required": False}}
+    elif validated_fields is None:
+        validated_fields = {"street": {"required": True}, "zipcode": {"required": True}, "city": {"required": True}, "state": {"required": True}}
+
     if not address.get('country'):
         raise ValidationError({'country': [_('This field is required.')]})
 
-    if str(address['country']) in COUNTRIES_WITH_STATE_IN_ADDRESS and not address.get('state') and not all_optional:
-        raise ValidationError({'state': [_('This field is required.')]})
+    available_fields = get_fields_for_country(address['country'])
+    validated_fields = {k: v for k, v in validated_fields.items() if k in available_fields}
 
-    if str(address['country']) in COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED and not all_optional:
-        for f in ('street', 'zipcode', 'city'):
-            if not address.get(f):
-                raise ValidationError({f: [_('This field is required.')]})
+    missing_keys = {f for f, c in validated_fields.items() if c['required'] and not address.get(f)}
+    if missing_keys:
+        raise ValidationError({f: [_('This field is required.')] for f in missing_keys})
 
-    for klass in _validator_classes[str(address['country'])]:
-        validator = klass()
-        try:
-            if address.get('zipcode'):
-                address['zipcode'] = validator.validate_zipcode(address['zipcode'])
-        except ValidationError as e:
-            raise ValidationError({'zipcode': list(e)})
+    if "zipcode" in validated_fields and address.get('zipcode'):
+        address['zipcode'] = validate_zipcode(str(address['country']), address['zipcode'])
 
     return address
 
