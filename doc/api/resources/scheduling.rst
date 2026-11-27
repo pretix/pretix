@@ -216,16 +216,16 @@ Resource type endpoints
             "canceled_email_template": {
               "en": "To whom it may concern…"
             },
-            "confirmation_pending_email_subject": {
-              "en": "Pending subject"
-            },
-            "confirmation_pending_email_template": {
-              "en": "To whom it may concern…"
-            },
             "confirmation_email_subject": {
               "en": "Confirmation subject"
             },
             "confirmation_email_template": {
+              "en": "To whom it may concern…"
+            },
+            "confirmation_pending_email_subject": {
+              "en": "Pending subject"
+            },
+            "confirmation_pending_email_template": {
               "en": "To whom it may concern…"
             },
             "subevent_moved_email_subject": {
@@ -272,16 +272,16 @@ Resource type endpoints
         "canceled_email_template": {
           "en": "To whom it may concern…"
         },
-        "confirmation_pending_email_subject": {
-          "en": "Pending subject"
-        },
-        "confirmation_pending_email_template": {
-          "en": "To whom it may concern…"
-        },
         "confirmation_email_subject": {
           "en": "Confirmation subject"
         },
         "confirmation_email_template": {
+          "en": "To whom it may concern…"
+        },
+        "confirmation_pending_email_subject": {
+          "en": "Pending subject"
+        },
+        "confirmation_pending_email_template": {
           "en": "To whom it may concern…"
         },
         "subevent_moved_email_subject": {
@@ -317,16 +317,16 @@ Resource type endpoints
         "canceled_email_template": {
           "en": "To whom it may concern…"
         },
-        "confirmation_pending_email_subject": {
-          "en": "Pending subject"
-        },
-        "confirmation_pending_email_template": {
-          "en": "To whom it may concern…"
-        },
         "confirmation_email_subject": {
           "en": "Confirmation subject"
         },
         "confirmation_email_template": {
+          "en": "To whom it may concern…"
+        },
+        "confirmation_pending_email_subject": {
+          "en": "Pending subject"
+        },
+        "confirmation_pending_email_template": {
           "en": "To whom it may concern…"
         },
         "subevent_moved_email_subject": {
@@ -380,16 +380,16 @@ Resource type endpoints
         "canceled_email_template": {
           "en": "To whom it may concern…"
         },
-        "confirmation_pending_email_subject": {
-          "en": "Pending subject"
-        },
-        "confirmation_pending_email_template": {
-          "en": "To whom it may concern…"
-        },
         "confirmation_email_subject": {
           "en": "Confirmation subject"
         },
         "confirmation_email_template": {
+          "en": "To whom it may concern…"
+        },
+        "confirmation_pending_email_subject": {
+          "en": "Pending subject"
+        },
+        "confirmation_pending_email_template": {
           "en": "To whom it may concern…"
         },
         "subevent_moved_email_subject": {
@@ -453,16 +453,16 @@ Resource type endpoints
         "canceled_email_template": {
           "en": "To whom it may concern…"
         },
-        "confirmation_pending_email_subject": {
-          "en": "Pending subject"
-        },
-        "confirmation_pending_email_template": {
-          "en": "To whom it may concern…"
-        },
         "confirmation_email_subject": {
           "en": "Confirmation subject"
         },
         "confirmation_email_template": {
+          "en": "To whom it may concern…"
+        },
+        "confirmation_pending_email_subject": {
+          "en": "Pending subject"
+        },
+        "confirmation_pending_email_template": {
           "en": "To whom it may concern…"
         },
         "subevent_moved_email_subject": {
