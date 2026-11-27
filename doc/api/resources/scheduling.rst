@@ -99,7 +99,7 @@ The manager invite resource contains the following public fields:
 Field                                 Type                       Description
 ===================================== ========================== =======================================================
 id                                    integer                    Internal ID in pretix
-email                                 string                     The invitee's email address, must not be an existing user's email address
+email                                 string                     The invitee's email address.  Existing user email addresses will cause a 303 with the Location header set to the appropriate endpoint to use.
 ===================================== ========================== =======================================================
 
 Manager resource
