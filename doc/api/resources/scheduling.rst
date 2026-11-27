@@ -671,7 +671,9 @@ Property endpoints
 
 .. http:delete:: /api/v1/organizers/(organizer)/resourcetypes/(resource_type)/properties/(id)/
 
-   Delete a property. Only possible if a requirement is not being satisfied by one of its values.
+   Delete a property.
+   Its values will also be deleted, and removed from any resources using them.
+   This action is not allowed when any requirement uses any of a property's values.
 
    **Example request**:
 
