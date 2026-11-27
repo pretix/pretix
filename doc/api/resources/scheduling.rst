@@ -76,12 +76,12 @@ Field                                 Type                                   Des
 ===================================== ====================================== =======================================================
 id                                    integer                                Internal ID in pretix
 type                                  integer                                Internal ID for resource type in pretix (read-only after creation)
-property_values                       list of ``{id, property, value}`` objects  Property values assigned to the resource.  When writing there are 3 shorthands which can be used: ``{"property": 2, "value": "My value"}``, ``{"id": 2, "property": 2}``, and ``{"id": 2}``.
+property_values                       list of ``{id, property, value}``      Property values assigned to the resource.  When writing there are 3 shorthands which can be used: ``{"property": 2, "value": "My value"}``, ``{"id": 2, "property": 2}``, and ``{"id": 2}``.
 name                                  string                                 Resource name
 locale                                string                                 The locale used for communication with this resource
 active                                boolean                                Deleted resources will have this set to false
-phone                                 string                                 The resource's phone number (or ``null``)
-address                               string                                 The resource's address
+phone                                 string                                 The resource's phone number (or ``null``). Ignored and left out of responses when ``type.is_human`` is ``false``
+address                               string                                 The resource's address. Ignored and left out of responses when ``type.is_human`` is ``false``
 notification_email                    string                                 The email address to send planning change emails to.  Ignored and left out of responses when ``type.is_human`` is ``true``
 confirmation_required                 boolean                                Does this resource require confirmation when a planning is created for it.
 can_invoice                           boolean                                Can this resource invoice the organizer?
