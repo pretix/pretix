@@ -1192,7 +1192,7 @@ Invite endpoints
 .. http:post:: /api/v1/organizers/(organizer)/resources/(resource)/invites/
 
    Create an invite to manage a resource.
-   If the resource has ``type.is_human`` set then an existing manager **or** invite will be removed by by this operation.
+   If the resource has ``type.is_human`` set then an existing manager **or** invite will be removed by this operation.
 
    **Example request**:
 
@@ -1373,7 +1373,7 @@ Manager endpoints
 .. http:post:: /api/v1/organizers/(organizer)/resources/(resource)/managers/
 
    Set the manager for this resource.
-   If the resource has ``type.is_human`` set then an existing manager **or** invite will be removed by by this operation.
+   If the resource has ``type.is_human`` set then an existing manager **or** invite will be removed by this operation.
 
    **Example request**:
 
