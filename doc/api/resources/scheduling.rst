@@ -9,7 +9,7 @@ A resource's availability is defined by rules, which repeat on certain weekdays 
 A planning books a resource for a date to fill one of its requirements.
 Resource can have one or more managers, depending on their type, who is invited by email.
 
-The plugin exposes a REST API, that requires the usual :ref:`rest-auth`.
+The plugin exposes a REST API that requires the usual :ref:`rest-auth`.
 
 Type resource
 -------------
