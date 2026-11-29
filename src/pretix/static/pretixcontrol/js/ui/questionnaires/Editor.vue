@@ -104,66 +104,6 @@ const selected_product_details = computed(() => selected_product.value ? all_ite
 const preview_mode = ref(false)
 </script>
 
-<style>
-.hidden-questionnaire { opacity: 0.3; }
-
-.questionnaires-list {
-	padding: 20px 190px 20px 0;
-	background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
-}
-.question-edit-buttons { float:right; }
-.question-edit-buttons div { position: absolute; margin-left: 10px; min-width: 100px;  }
-.question-edit-buttons button {  }
-.form-group { margin-bottom: 30px }
-
-.questionnaires-editor.product-selected .questionnaire-panel .questionnaire-panel-heading {}
-
-.questionnaires-editor:not(.preview-mode) .questionnaire-panel .questionnaire-panel-heading .editor-row { border-top: 1px solid rgb(175 175 175 / 0.3); 	 }
-.questionnaires-editor:not(.preview-mode) .questionnaire-panel[open] .questionnaire-panel-heading .editor-row { border-bottom: 1px solid rgb(216 216 216 / 0.3);  }
-
-.questionnaires-editor.preview-mode .questionnaire-panel .questionnaire-panel-heading { color: #888; margin-top: 5px; border-top: 1px dashed rgb(175 175 175 / 0.3); border-bottom: 1px dashed rgb(216 216 216 / 0.3); font-style: italic; padding: 0; }
-
-.questionnaires-editor .editor-row:not(:hover):not(:focus-within) .btn.btn-default,
-.questionnaires-editor .editor-action-row:not(:hover):not(:focus-within) .btn.btn-default{ box-shadow: 0 0 0 0 #eeeeee; background: transparent; color: #555; }
-
-.filter-row { background: #f8e6ff; border: 1px solid #e3cbed; padding: 10px; }
-
-.debuginfo { font-size: 70%; background: rgba(200, 200, 200, 0.5); }
-.dependency-info { position: absolute;  }
-.dependency-info > span {  }
-
-.category-header { margin: 8px 0 -5px 0; font-weight: bold; color: #737373; }
-
-.editor-row { display: flex; width: calc(100% + 190px); background: transparent; }
-.editor-row:hover { background: rgba(255,233,244,0.3); }
-.editor-preview-area { flex: 1; padding-left: 10px; padding-right: 40px; }
-.editor-action-area { width: 160px; padding-left: 20px; }
-.questionnaire-panel-heading .editor-preview-area { padding-block: 11px; }
-.questionnaire-panel-heading .editor-action-area { padding-block: 5px; }
-.questionnaire-panel-body .editor-preview-area, .questionnaire-panel-body .editor-action-area { padding-block: 10px; }
-.preview-mode .editor-preview-area { padding-right: 50px; }
-
-.questionnaires-editor.questionnaires-editor .form-group { margin-bottom: 0px; }
-
-.questionnaire-panel .questionnaire-panel-heading .editor-preview-area::before {
-    margin-top: -.5em;
-    content: "";
-    width: 1em;
-    height: 1em;
-    font: normal normal normal 14px/1 FontAwesome;
-    display: inline-block;
-    text-align: center;
-    transform: rotate(-90deg);
-    transition: transform 150ms ease-in 0s;
-}
-.questionnaire-panel[open] .questionnaire-panel-heading .editor-preview-area::before {
-    transform: rotate(0deg);
-}
-
-.editor-action-row { padding-top: 10px; width: calc(100% + 190px); padding-right: 170px }
-.questionnaires-list > .editor-action-row { border-top: 1px solid rgb(175 175 175 / 0.3); padding-top: 25px; padding-bottom: 10px }
-
-</style>
 <template>
 	<div class="questionnaires-editor" v-if="!preview_mode">
 		<div class="filter-row">

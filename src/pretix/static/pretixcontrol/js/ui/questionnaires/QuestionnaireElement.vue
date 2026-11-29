@@ -116,34 +116,6 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
 
 </script>
 
-<style>
-.sales-channel-icons > * { margin-left: 4px; opacity: 0.8; }
-.list-group-item.exists, .list-group-item.exists:hover { color: #666; text-decoration: line-through; background: #fcfcfc; cursor: default; }
-details > summary.list-group-item { color: #666; padding: 5px 15px 5px 28px; }
-details .list-group-item { padding-left: 28px }
-details > summary.list-group-item:hover { color: #555; text-decoration: none; background-color: #f5f5f5; }
-details > summary.list-group-item::before {
-    position: absolute;
-    top: 50%;
-    left: 10px;
-    margin-top: -.5em;
-    content: "";
-    width: 1em;
-    height: 1em;
-    font: normal normal normal 14px/1 FontAwesome;
-    display: inline-block;
-    text-align: center;
-    transform: rotate(-90deg);
-    transition: transform 150ms ease-in 0s;
-}
-details[open] > summary.list-group-item::before {
-    transform: rotate(0deg);
-}
-details[open] > summary.list-group-item {
-    color: black;
-}
-</style>
-
 <template>
 
   <details class="questionnaire-panel" :open="preview_mode"
