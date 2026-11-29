@@ -200,8 +200,6 @@ class CartTest(CartTestMixin, TestCase):
             self.assertEqual(a.question, q)
 
     def test_widget_data_ignored_unknown_or_unasked(self):
-        self.event.settings.attendee_names_asked = False
-        self.event.settings.attendee_emails_asked = False
         with scopes_disabled():
             q = self.event.questions.create(internal_name='What is your shoe size?', type=Question.TYPE_NUMBER)
             qaire = self.event.questionnaires.create(type=Questionnaire.QuestionnaireType.POSITION_PURCHASE, internal_name='Questions')

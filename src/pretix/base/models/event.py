@@ -740,9 +740,9 @@ class Event(EventMixin, LoggedModel):
         self.settings.mail_send_order_approved_attendee = True
         self.settings.mail_send_order_approved_free_attendee = True
         self.settings.mail_send_download_reminder_attendee = True
-        self.get_default_questionnaire()
+        self.get_or_create_default_questionnaire()
 
-    def get_default_questionnaire(self):
+    def get_or_create_default_questionnaire(self):
         from . import Questionnaire, QuestionnaireRow
         questionnaire, created = self.questionnaires.get_or_create(compat_personalization=True, defaults={
             'position': 0, 'internal_name': str(_('Attendee data')),

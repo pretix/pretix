@@ -55,8 +55,9 @@ from pretix.api.serializers.checkin import (
 )
 from pretix.api.serializers.item import POSCompatQuestionSerializer
 from pretix.api.serializers.order import (
-    OptionalAnswerSerializer, CheckinListOrderPositionSerializer, CheckinSerializer,
-    FailedCheckinSerializer, MixedAnswerListSerializer, NewOptionalAnswerSerializer,
+    CheckinListOrderPositionSerializer, CheckinSerializer,
+    FailedCheckinSerializer, MixedAnswerListSerializer,
+    NewOptionalAnswerSerializer, OptionalAnswerSerializer,
 )
 from pretix.api.views import RichOrderingFilter
 from pretix.api.views.order import OrderPositionFilter

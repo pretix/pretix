@@ -46,6 +46,7 @@ from pretix.base.forms.widgets import (
     SplitDateTimePickerWidget, TimePickerWidget,
 )
 from pretix.base.models import CheckinList, Item, Order, SubEvent
+from pretix.base.models.items import QuestionnaireRow
 from pretix.control.forms import CachedFileField, SplitDateTimeField
 from pretix.control.forms.widgets import Select2, Select2Multiple
 from pretix.plugins.sendmail.models import Rule
@@ -220,7 +221,7 @@ class OrderMailForm(BaseMailForm):
         recp_choices = [
             ('orders', _('Everyone who placed an order'))
         ]
-        if event.settings.attendee_emails_asked:
+        if QuestionnaireRow.objects.filter(questionnaire__event=event, system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_EMAIL).exists():
             recp_choices += [
                 ('attendees', _('Every attendee (falling back to the order contact when no attendee email address is '
                                 'given)')),

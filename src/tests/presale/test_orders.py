@@ -79,11 +79,11 @@ class BaseOrdersTest(TestCase):
         self.quota_tickets = Quota.objects.create(event=self.event, name='Tickets', size=5)
         self.ticket = self.event.items.create(name='Early-bird ticket', category=self.category, default_price=23,
                                               admission=True)
-        self.event.get_default_questionnaire().items.add(self.ticket)
+        questionnaire = self.event.get_or_create_default_questionnaire()
+        questionnaire.items.add(self.ticket)
         self.quota_tickets.items.add(self.ticket)
-        self.question = Question.objects.create(internal_name='Foo', type=Question.TYPE_STRING, event=self.event,
-                                                required=False)
-        self.ticket.questions.add(self.question)
+        self.question = Question.objects.create(internal_name='Foo', type=Question.TYPE_STRING, event=self.event)
+        questionnaire.rows.create(label='Foo', required=False, user_datafield=self.question)
 
         self.order = Order.objects.create(
             status=Order.STATUS_PENDING,
@@ -262,8 +262,8 @@ class OrdersTest(BaseOrdersTest):
             assert self.order.status == Order.STATUS_CANCELED
 
     def test_orders_modify_attendee_optional(self):
-        self.event.settings.set('attendee_names_asked', True)
-        self.event.settings.set('attendee_names_required', False)
+        qaire = self.event.get_or_create_default_questionnaire()
+        qaire.rows.filter(system_datafield="@attendee_name_parts").update(required=False)
 
         response = self.client.get(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret))
@@ -285,8 +285,8 @@ class OrdersTest(BaseOrdersTest):
         assert self.ticket_pos.attendee_name in (None, '')
 
     def test_orders_modify_attendee_required(self):
-        self.event.settings.set('attendee_names_asked', True)
-        self.event.settings.set('attendee_names_required', True)
+        qaire = self.event.get_or_create_default_questionnaire()
+        qaire.rows.filter(system_datafield="@attendee_name_parts").update(required=True)
 
         response = self.client.get(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret))
@@ -316,8 +316,8 @@ class OrdersTest(BaseOrdersTest):
         assert self.ticket_pos.attendee_name == 'Peter'
 
     def test_orders_questions_optional(self):
-        self.event.settings.set('attendee_names_asked', False)
-        self.event.settings.set('attendee_names_required', False)
+        qaire = self.event.get_or_create_default_questionnaire()
+        qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
 
         response = self.client.get(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret))
@@ -339,10 +339,9 @@ class OrdersTest(BaseOrdersTest):
             assert not self.ticket_pos.answers.filter(question=self.question).exists()
 
     def test_orders_questions_required(self):
-        self.event.settings.set('attendee_names_asked', False)
-        self.event.settings.set('attendee_names_required', False)
-        self.question.required = True
-        self.question.save()
+        qaire = self.event.get_or_create_default_questionnaire()
+        qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
+        qaire.rows.filter(user_datafield=self.question).update(required=True)
 
         response = self.client.get('/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code,
                                                                   self.order.secret))
@@ -475,8 +474,6 @@ class OrdersTest(BaseOrdersTest):
 
     def test_orders_attendee_modify_attendee_optional(self):
         self.event.settings.set('allow_modifications', 'attendee')
-        self.event.settings.set('attendee_names_asked', True)
-        self.event.settings.set('attendee_names_required', False)
 
         response = self.client.get(
             '/%s/%s/ticket/%s/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code,
@@ -1763,7 +1760,9 @@ class OrdersTest(BaseOrdersTest):
     def test_answer_download_token(self):
         with scopes_disabled():
             q = self.event.questions.create(internal_name="Foo", type="F")
-            q.items.add(self.ticket)
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.items.add(self.ticket)
+            qaire.rows.create(label="Foo", user_datafield=q)
             a = self.ticket_pos.answers.create(question=q, answer="file")
             val = SimpleUploadedFile("testfile.txt", b"file_content")
             a.file.save("testfile.txt", val)

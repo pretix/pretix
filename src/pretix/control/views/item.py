@@ -98,11 +98,11 @@ from pretix.helpers.models import modelcopy
 from ...helpers import GroupConcat
 from ...helpers.compat import CompatDeleteView
 from ...helpers.i18n import i18n_all_from_gettext
+from ...presale.views import prefetch_relevant_questionnaires
 from . import (
     ChartContainingView, CreateView, PaginationMixin, TellParentFormMixin,
     UpdateView,
 )
-from ...presale.views import prefetch_relevant_questionnaires
 
 
 def has_truthy_attr(cls, attr):

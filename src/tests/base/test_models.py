@@ -91,7 +91,7 @@ class BaseQuotaTestCase(TestCase):
             date_from=now(), plugins='tests.testdummy'
         )
         self.quota = Quota.objects.create(name="Test", size=2, event=self.event)
-        self.attendee_data_questionnaire = self.event.get_default_questionnaire()
+        self.attendee_data_questionnaire = self.event.get_or_create_default_questionnaire()
         self.item1 = Item.objects.create(event=self.event, name="Ticket", default_price=23, admission=True)
         self.attendee_data_questionnaire.items.add(self.item1)
         self.item2 = Item.objects.create(event=self.event, name="T-Shirt", default_price=23)
@@ -1305,14 +1305,12 @@ class OrderTestCase(BaseQuotaTestCase):
     @classscope(attr='o')
     def test_can_modify_answers(self):
         self.event.settings.set('invoice_address_asked', False)
-        # self.event.settings.set('attendee_names_asked', True) - already true
         assert self.order.can_modify_answers
         assert not self.op1.can_modify_answers
 
         self.event.settings.set('allow_modifications', 'attendee')
         assert self.op1.can_modify_answers
 
-        # self.event.settings.set('attendee_names_asked', False)
         self.attendee_data_questionnaire.items.clear()
 
         assert not self.order.can_modify_answers

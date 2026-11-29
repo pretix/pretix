@@ -26,9 +26,10 @@ from decimal import Decimal
 from django.core.files import File
 from django.db import models
 from django.db.models.fields import DecimalField
-from django.db.models.fields.related_descriptors import ForeignKeyDeferredAttribute, ForwardManyToOneDescriptor, \
-    ManyToManyDescriptor, \
-    ReverseManyToOneDescriptor
+from django.db.models.fields.related_descriptors import (
+    ForeignKeyDeferredAttribute, ForwardManyToOneDescriptor,
+    ManyToManyDescriptor, ReverseManyToOneDescriptor,
+)
 
 from pretix.settings import DEBUG
 

@@ -46,7 +46,9 @@ from rest_framework.serializers import ListSerializer
 from pretix.api.auth.utils import get_session_key_for_api_request
 from pretix.api.serializers import CompatDecimalField, CompatibleJSONField
 from pretix.api.serializers.event import SubEventSerializer
-from pretix.api.serializers.fields import PrimaryKeyScopedRelatedField, SlugScopedRelatedField
+from pretix.api.serializers.fields import (
+    PrimaryKeyScopedRelatedField, SlugScopedRelatedField,
+)
 from pretix.api.serializers.forms import form_field_to_serializer_field
 from pretix.api.serializers.i18n import I18nAwareModelSerializer
 from pretix.api.serializers.item import (

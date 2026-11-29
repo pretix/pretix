@@ -31,7 +31,8 @@ from django_scopes import scope
 
 from pretix.base.models import (
     CachedCombinedTicket, CachedTicket, Event, InvoiceAddress, Order,
-    OrderPayment, OrderPosition, Organizer, OutgoingMail, QuestionAnswer, Questionnaire,
+    OrderPayment, OrderPosition, Organizer, OutgoingMail, QuestionAnswer,
+    Questionnaire,
 )
 from pretix.base.services.invoices import generate_invoice, invoice_pdf_task
 from pretix.base.services.tickets import generate
@@ -72,7 +73,7 @@ def order(event, item):
         sales_channel=event.organizer.sales_channels.get(identifier="web"),
         total=14, locale='en'
     )
-    event.settings.set('attendee_names_asked', True)
+    event.get_or_create_default_questionnaire()
     event.settings.set('locales', ['en', 'de'])
     OrderPosition.objects.create(
         order=o,

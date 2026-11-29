@@ -39,7 +39,7 @@ from itertools import zip_longest
 import rest_framework
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import transaction, models
+from django.db import models, transaction
 from django.db.models import QuerySet
 from django.utils.functional import cached_property, lazy
 from django.utils.translation import gettext_lazy as _
@@ -54,9 +54,10 @@ from pretix.api.serializers import (
     CompatDecimalField, SalesChannelMigrationMixin,
 )
 from pretix.api.serializers.event import MetaDataField
-from pretix.api.serializers.fields import PrimaryKeyScopedRelatedField, \
-    UploadedFileField, \
-    WritableSerializerMethodField
+from pretix.api.serializers.fields import (
+    PrimaryKeyScopedRelatedField, UploadedFileField,
+    WritableSerializerMethodField,
+)
 from pretix.api.serializers.i18n import I18nAwareModelSerializer
 from pretix.base.forms.questions import REQUIRED_NAME_PARTS
 from pretix.base.models import (
@@ -66,7 +67,8 @@ from pretix.base.models import (
 )
 from pretix.base.models.items import Questionnaire, QuestionnaireRow
 from pretix.base.settings import (
-    PERSON_NAME_SALUTATIONS, PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS, LazyI18nStringList,
+    PERSON_NAME_SALUTATIONS, PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS,
+    LazyI18nStringList,
 )
 from pretix.base.templatetags.rich_text import rich_text
 from pretix.helpers.i18n import i18n_all_from_gettext

@@ -28,7 +28,10 @@ from openpyxl.utils import get_column_letter
 
 from ...helpers.safe_openpyxl import SafeCell
 from ..exporter import ListExporter
-from ..models import ItemMetaValue, ItemVariation, ItemVariationMetaValue, Questionnaire, QuestionnaireRow
+from ..models import (
+    ItemMetaValue, ItemVariation, ItemVariationMetaValue, Questionnaire,
+    QuestionnaireRow,
+)
 from ..signals import register_data_exporters
 
 

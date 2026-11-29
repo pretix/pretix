@@ -108,12 +108,12 @@ def test_full_clone_same_organizer():
                                        dependency_question=question1)
     question2.options.create(answer="Foobar", identifier='IDENT')
 
-    questionnaire1 = event.get_default_questionnaire()
+    questionnaire1 = event.get_or_create_default_questionnaire()
     questionnaire1.items.add(item1)
     questionnaire2 = event.questionnaires.create(type=Questionnaire.QuestionnaireType.POSITION_PURCHASE, internal_name='My Questions')
     questionnaire2.items.add(item2)
     qrow_2_1 = questionnaire2.rows.create(user_datafield=question1, label={"en": "Do you want a cup of coffee?"})
-    qrow_2_2 = questionnaire2.rows.create(user_datafield=question2, label={"en": "Coffee size"}, dependency_question=qrow_2_1, dependency_values=['IDENT'])
+    questionnaire2.rows.create(user_datafield=question2, label={"en": "Coffee size"}, dependency_question=qrow_2_1, dependency_values=['IDENT'])
 
     event.seat_category_mappings.create(
         layout_category='Stalls', product=item1

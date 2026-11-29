@@ -31,12 +31,12 @@ from django.utils.timezone import now
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
-
-from pretix.api.serializers.order import AnswerSerializer
 from tests.const import SAMPLE_PNG
 
+from pretix.api.serializers.order import AnswerSerializer
 from pretix.base.models import (
-    InvoiceAddress, Order, OrderPosition, Question, QuestionnaireRow, SeatingPlan,
+    InvoiceAddress, Order, OrderPosition, Question, QuestionnaireRow,
+    SeatingPlan,
 )
 from pretix.base.models.orders import OrderFee
 from pretix.base.services.invoices import generate_invoice

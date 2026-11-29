@@ -37,7 +37,7 @@ from typing import Mapping
 
 import django_filters
 from django.db import transaction
-from django.db.models import Q, Prefetch
+from django.db.models import Prefetch, Q
 from django.db.models.expressions import Exists, OuterRef
 from django.shortcuts import get_object_or_404
 from django.utils.functional import cached_property
@@ -54,7 +54,8 @@ from pretix.api.serializers.item import (
     CompatQuestionSerializer, DatafieldSerializer, ItemAddOnSerializer,
     ItemBundleSerializer, ItemCategorySerializer, ItemProgramTimeSerializer,
     ItemSerializer, ItemVariationSerializer, POSCompatQuestionSerializer,
-    QuestionFormSerializer, QuestionnaireSerializer, QuestionOptionSerializer, QuotaSerializer,
+    QuestionFormSerializer, QuestionnaireSerializer, QuestionOptionSerializer,
+    QuotaSerializer,
 )
 from pretix.api.views import ConditionalListView
 from pretix.base.models import (

@@ -37,7 +37,8 @@ from tests.const import SAMPLE_PNG
 
 from pretix.api.serializers.item import DatafieldSerializer
 from pretix.base.models import (
-    Checkin, CheckinList, InvoiceAddress, Order, OrderPosition, Question, QuestionnaireRow,
+    Checkin, CheckinList, InvoiceAddress, Order, OrderPosition, Question,
+    QuestionnaireRow,
 )
 
 

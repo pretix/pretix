@@ -62,7 +62,7 @@ def env():
     ticket = Item.objects.create(event=event, name='Early-bird ticket',
                                  category=None, default_price=23,
                                  admission=True)
-    event.get_default_questionnaire().items.add(ticket)
+    event.get_or_create_default_questionnaire().items.add(ticket)
     event.settings.set('locales', ['en', 'de'])
     return event, user, ticket
 

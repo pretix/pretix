@@ -41,7 +41,6 @@ from rest_framework.fields import SerializerMethodField
 from pretix.api.auth.utils import get_session_key_for_api_request
 
 
-
 def remove_duplicates_from_list(data):
     return list(OrderedDict.fromkeys(data))
 

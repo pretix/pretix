@@ -16,7 +16,6 @@ import pretix.base.models.fields
 from pretix.base.i18n import language
 from pretix.helpers.iter import sort_groupby, sort_groupby_exp
 
-
 logger = logging.getLogger(__name__)
 
 FakeQuestion = namedtuple(

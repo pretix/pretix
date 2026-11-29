@@ -80,10 +80,10 @@ class BaseOrdersTest(TestCase):
                                           category=self.category, default_price=23,
                                           admission=True)
         self.quota_tickets.items.add(self.ticket)
-        self.event.settings.set('attendee_names_asked', True)
-        self.question = Question.objects.create(internal_name='Foo', type=Question.TYPE_STRING, event=self.event,
-                                                required=False)
-        self.ticket.questions.add(self.question)
+        self.question = Question.objects.create(internal_name='Foo', type=Question.TYPE_STRING, event=self.event)
+        qaire = self.event.get_or_create_default_questionnaire()
+        qaire.items.add(self.ticket)
+        qaire.rows.create(label='Foo', required=False, user_datafield=self.question)
 
         self.order = Order.objects.create(
             status=Order.STATUS_PENDING,
