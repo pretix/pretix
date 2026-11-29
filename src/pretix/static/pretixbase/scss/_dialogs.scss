@@ -62,6 +62,9 @@ dialog.modal-card .modal-card-content {
 }
 .modal-card-confirm-spread {
   justify-content: space-between;
+  & > *:only-child {
+    margin-left: auto; // start from the right if there is only one button
+  }
 }
 
 dialog::backdrop {
