@@ -288,6 +288,6 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
 				</p>
     </NativeDialog>
 
-		<DjangoDialog ref="dlgNewDatafield" @confirm="onNewDatafieldCreated" max-width="60em"></DjangoDialog>
+		<DjangoDialog ref="dlgNewDatafield" @confirm="onNewDatafieldCreated" max-width="992px"></DjangoDialog>
   </Teleport>
 </template>

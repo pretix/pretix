@@ -182,6 +182,6 @@ const editor = ref();
 				</p>
     </NativeDialog>
 
-		<DjangoDialog ref="dlgEditDatafield" @confirm="emit('invalidate:datafields')" max-width="60em"></DjangoDialog>
+		<DjangoDialog ref="dlgEditDatafield" @confirm="emit('invalidate:datafields')" max-width="992px"></DjangoDialog>
   </Teleport>
 </template>
