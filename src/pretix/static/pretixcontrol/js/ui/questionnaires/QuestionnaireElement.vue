@@ -203,15 +203,20 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
                   :title="gettext('Edit questionnaire')">
 			<QuestionnaireEditForm :questionnaire="questionnaire" :grouped_items="grouped_items"/>
 
-			<button @click="dlgEditor.close(); emit('update')" class="btn btn-primary pull-right"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
-			<button @click="deleteQuestionnaire" class="btn btn-default">{{ gettext('Delete') }}</button>
+			<p class="modal-card-confirm modal-card-confirm-spread">
+				<button @click="dlgEditor.close(); emit('update')" class="btn btn-primary btn-lg"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+				<button @click="deleteQuestionnaire" class="btn btn-danger btn-lg"><span class="fa fa-trash"></span> {{ gettext('Delete') }}</button>
+			</p>
     </NativeDialog>
 
     <NativeDialog ref="dlgAddExisting" class="modal-card questionnaire-add-field-modal"
                   :title="gettext('Add existing data field')">
 
         <h4>{{ gettext('System fields') }}</h4>
-				<div class="list-group">
+				<p class="text-muted" v-if="!datafields.some((f) => f.identifier.startsWith('@'))">
+					<em>{{ gettext('No fields available.') }}</em>
+				</p>
+				<div class="list-group" v-else>
           <template v-for="field in datafields">
 					  <a v-if="field.identifier.startsWith('@') && !addressFieldIdentifiers.has(field.identifier)"
                href="javascript:" @click="addExistingDatafield(field)"
@@ -233,7 +238,10 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
 				</div>
 
         <h4>{{ gettext('User-defined data fields') }}</h4>
-				<div class="list-group">
+				<p class="text-muted" v-if="!datafields.some((f) => !f.identifier.startsWith('@'))">
+					<em>{{ gettext('No fields available.') }}</em>
+				</p>
+				<div class="list-group" v-else>
           <template v-for="field in datafields">
 					  <a v-if="!field.identifier.startsWith('@')"
                href="javascript:" @click="addExistingDatafield(field)"
@@ -241,7 +249,9 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
           </template>
         </div>
 
-        <button @click="dlgAddExisting.close()" class="btn btn-default pull-right">{{ gettext('Cancel') }}</button>
+				<p class="text-right">
+        	<button @click="dlgAddExisting.close()" class="btn btn-default btn-lg">{{ gettext('Cancel') }}</button>
+				</p>
     </NativeDialog>
 
     <NativeDialog ref="dlgAddTextblock" class="modal-card"
@@ -264,9 +274,10 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
           </div>
         </div>
 
-        <button @click="addTextblock()" class="btn btn-primary pull-right"><span class="fa fa-check"></span> {{ gettext('OK') }}</button>
-        <button @click="dlgAddTextblock.close()" class="btn btn-default">{{ gettext('Cancel') }}</button>
-
+				<p class="modal-card-confirm modal-card-confirm-spread">
+					<button @click="addTextblock()" class="btn btn-primary btn-lg"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+					<button @click="dlgAddTextblock.close()" class="btn btn-default btn-lg">{{ gettext('Cancel') }}</button>
+				</p>
     </NativeDialog>
 
 		<DjangoDialog ref="dlgNewDatafield" @confirm="onNewDatafieldCreated" max-width="60em"></DjangoDialog>

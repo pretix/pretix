@@ -42,6 +42,9 @@ dialog.modal-card .modal-card-content {
 .modal-card-content>*:first-child {
   margin-top: 0;
 }
+.modal-card-content > h2:first-child {
+  margin-bottom: 20px;
+}
 
 .modal-card-confirm {
   margin-top: 2em;
@@ -49,6 +52,13 @@ dialog.modal-card .modal-card-content {
   justify-content: flex-end;
   gap: 1em;
   align-items: center;
+  // Move primary buttons to the right, but keep it first in sourcecode to be the HTML default action
+  .btn-primary {
+    order: 100;
+  }
+  .btn-danger {
+    order: 50;
+  }
 }
 .modal-card-confirm-spread {
   justify-content: space-between;

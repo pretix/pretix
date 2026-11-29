@@ -176,8 +176,10 @@ const editor = ref();
           </div>
         </div>
 
-        <button @click="editor.close(); emit('update')" class="btn btn-primary pull-right"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
-        <button @click="emit('removeSelf')" class="btn btn-default">{{ gettext('Remove from questionnaire') }}</button>
+				<p class="modal-card-confirm modal-card-confirm-spread">
+					<button @click="editor.close(); emit('update')" class="btn btn-primary btn-lg"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+					<button @click="emit('removeSelf')" class="btn btn-default btn-lg">{{ gettext('Remove from questionnaire') }}</button>
+				</p>
     </NativeDialog>
 
 		<DjangoDialog ref="dlgEditDatafield" @confirm="emit('invalidate:datafields')" max-width="60em"></DjangoDialog>
