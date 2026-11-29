@@ -69,8 +69,8 @@ from pretix.api.serializers.item import (
 from pretix.base.forms import I18nFormSet
 from pretix.base.models import (
     CartPosition, Item, ItemCategory, ItemProgramTime, ItemVariation, LogEntry,
-    OrderPosition, Question, QuestionAnswer, QuestionnaireRow, QuestionOption,
-    Quota, SeatCategoryMapping, Voucher,
+    Order, OrderPosition, Question, QuestionAnswer, QuestionnaireRow,
+    QuestionOption, Quota, SeatCategoryMapping, Voucher,
 )
 from pretix.base.models.event import SubEvent
 from pretix.base.models.items import (
@@ -563,20 +563,40 @@ class QuestionView(EventPermissionRequiredMixin, ChartContainingView, DetailView
 
     @cached_property
     def filter_form(self):
-        return QuestionAnswerFilterForm(event=self.request.event, data=self.request.GET)
+        return QuestionAnswerFilterForm(
+            event=self.request.event,
+            data=self.request.GET,
+            container_type=self.object.container_type,
+        )
 
     def get_answer_statistics(self):
-        opqs = OrderPosition.objects.filter(
-            order__event=self.request.event,
-        )
-        if self.filter_form.is_valid():
-            opqs = self.filter_form.filter_qs(opqs)
+        if self.object.container_type == Question.ContainerType.ORDER:
+            oqs = Order.objects.filter(
+                event=self.request.event,
+            )
+            if self.filter_form.is_valid():
+                oqs = self.filter_form.filter_qs(oqs)
+            qs = QuestionAnswer.objects.filter(
+                question=self.object, order__isnull=False,
+            )
+            qs = qs.filter(order__in=oqs)
+            op_cnt = oqs.count()
+        else:
+            opqs = OrderPosition.objects.filter(
+                order__event=self.request.event,
+            )
+            if self.filter_form.is_valid():
+                opqs = self.filter_form.filter_qs(opqs)
+            qs = QuestionAnswer.objects.filter(
+                question=self.object, orderposition__isnull=False,
+            )
+            qs = qs.filter(orderposition__in=opqs)
 
-        qs = QuestionAnswer.objects.filter(
-            question=self.object, orderposition__isnull=False,
-        )
-        qs = qs.filter(orderposition__in=opqs)
-        op_cnt = 0  # TODO opqs.filter(item__in=self.object.items.all()).count()
+            op_cnt = opqs.filter(
+                item__in=Questionnaire.items.through.objects.filter(
+                    questionnaire__rows__user_datafield=self.object,
+                ).values_list('item_id', flat=True).order_by().distinct()
+            ).count()
 
         if self.object.type == Question.TYPE_FILE:
             qs = [
@@ -621,7 +641,7 @@ class QuestionView(EventPermissionRequiredMixin, ChartContainingView, DetailView
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data()
-        # TODO(questionnaires) ctx['items'] = self.object.items.exists()
+        ctx['questionnaires'] = QuestionnaireRow.objects.filter(user_datafield=self.object).exists()
         ctx['has_subevents'] = self.request.event.has_subevents
         stats = self.get_answer_statistics()
         ctx['stats'], ctx['total'] = stats

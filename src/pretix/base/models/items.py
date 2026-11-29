@@ -1614,13 +1614,11 @@ class Question(LoggedModel):  # TODO(questionnaires)  -  rename to Datafield ?
 
     :param event: The event this question belongs to
     :type event: Event
-    :param question: The question text. This will be displayed next to the input field.
-    :type question: str
+    :param internal_name: The internal name
+    :type internal_name: str
+    :param container_type: O for orders, P for positions
+    :type container_type: str
     :param type: One of the above types
-    :param required: Whether answering this question is required for submitting an order including
-                     items associated with this question.
-    :type required: bool
-    :param items: TO BE REMOVED
     :param ask_during_checkin: Whether to ask this question during check-in instead of during check-out.
     :type ask_during_checkin: bool
     :param show_during_checkin: Whether to show the answer to this question during check-in.
@@ -1629,10 +1627,6 @@ class Question(LoggedModel):  # TODO(questionnaires)  -  rename to Datafield ?
     :type hidden: bool
     :param identifier: An arbitrary, internal identifier
     :type identifier: str
-    :param dependency_question: This question will only show up if the referenced question is set to `dependency_value`.
-    :type dependency_question: Question
-    :param dependency_values: The values that `dependency_question` needs to be set to for this question to be applicable.
-    :type dependency_values: list[str]
     """
     class ContainerType(models.TextChoices):
         ORDER = "O", _("Order")
