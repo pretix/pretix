@@ -114,7 +114,7 @@ const editor = ref();
         </div>
         <div class="form-group" v-if="df">
           <label class="col-md-3 control-label">
-            Data field
+            {{ gettext('Data field') }}
           </label>
           <div class="col-md-9">
             <div class="form-control-static">
@@ -127,8 +127,9 @@ const editor = ref();
               <div class="text-muted"><small>{{ gettext('Internal reference') }}: <code>{{ df.identifier }}</code> &middot; {{ gettext('Question type') }}: {{ QUESTION_TYPE_LABEL_FROM_VALUE[df.type] }}
               </small></div>
               <div v-if="!question.datafield.startsWith('@')">
-                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEditDatafield.open(getDatafieldEditUrl(df.id))"><span class="fa fa-wrench"></span> Manage data field details</a>
-                <a class="btn btn-sm btn-default" :href="getDatafieldViewUrl(df.id)" target="_blank"><span class="fa fa-external-link"></span> View answers</a>
+                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEditDatafield.open(getDatafieldEditUrl(df.id))"><span class="fa fa-wrench"></span> {{ gettext('Manage data field details') }}</a>
+								{{ ' ' }}
+                <a class="btn btn-sm btn-default" :href="getDatafieldViewUrl(df.id)" target="_blank"><span class="fa fa-external-link"></span> {{ gettext('View answers') }}</a>
               </div>
 						</div>
           </div>
