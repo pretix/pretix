@@ -2,7 +2,7 @@
 import QuestionnaireElement from './QuestionnaireElement.vue';
 import * as api from './api';
 import {Datafield, Questionnaire} from './model';
-import {i18n_any, sort, numericComp, groupBy, SYSTEM_DATAFIELDS} from './helper';
+import {i18n_any, sort, numericComp, groupBy, SYSTEM_DATAFIELDS, fromJsonScript} from './helper';
 import { gettext } from './gettextstub';
 import {computed, inject, nextTick, onMounted, onUnmounted, ref} from 'vue';
 import { SlickList, SlickItem } from 'vue-slicksort';
@@ -116,6 +116,20 @@ const preview_mode = ref(false)
 			<h2 class="panel-title">
 				{{ gettext('Order questionnaires') }}
 			</h2>
+		</div>
+		<div class="panel-body settings-reference">
+			{{ gettext('Email and phone number') }}
+			<a :href="fromJsonScript('settings_url') + '#tab-0-2-open'" class="btn btn-default btn-xs" target="_blank">
+				<span class="fa fa-wrench"></span>
+				{{ gettext('Configure') }}
+			</a>
+		</div>
+		<div class="panel-body settings-reference">
+			{{ gettext('Name and invoice address') }}
+			<a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'" class="btn btn-default btn-xs" target="_blank">
+				<span class="fa fa-wrench"></span>
+				{{ gettext('Configure') }}
+			</a>
 		</div>
 		<div class="questionnaires-list panel-body">
 			<SlickList axis="y" v-model:list="order_questionnaires" useDragHandle helperClass="drag-helper" appendTo="#orderQuestionnaireListParent" id="orderQuestionnaireListParent" @update:list="saveData()">

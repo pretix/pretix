@@ -56,6 +56,12 @@
     {% url "control:event.items.questions.add" organizer=request.event.organizer.slug event=request.event.slug as datafield_create_url %}
     {{ datafield_create_url|json_script:"datafield_create_url" }}
 
+    {% url "control:event.settings" organizer=request.event.organizer.slug event=request.event.slug as settings_url %}
+    {{ settings_url|json_script:"settings_url" }}
+
+    {% url "control:event.settings.invoice" organizer=request.event.organizer.slug event=request.event.slug as invoicing_settings_url %}
+    {{ invoicing_settings_url|json_script:"invoicing_settings_url" }}
+
     <div id="questionnaires-editor">
         <!-- Vue app mount point -->
         <div class="questionnaires-big-load-indicator text-center"><i class="fa fa-cog big-rotating-icon"></i></div>

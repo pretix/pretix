@@ -105,7 +105,7 @@ from pretix.presale.views.widget import (
 
 from ...base.i18n import language
 from ...base.models.items import (
-    Item, ItemCategory, ItemMetaProperty, Question, Questionnaire, QuestionnaireRow, Quota,
+    Item, ItemCategory, ItemMetaProperty, Question, QuestionnaireRow, Quota,
 )
 from ...base.permissions import AnyPermissionOf
 from ...base.plugins import (
@@ -1668,7 +1668,7 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
             category.log_action('pretix.event.category.added', data={'name': gettext('Tickets')},
                                 user=self.request.user)
 
-        questionnaire = self.request.event.get_default_questionnaire()
+        questionnaire = self.request.event.get_or_create_default_questionnaire()
         questionnaire.rows.filter(system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS).update(
             required=form.cleaned_data['attendee_names_required']
         )
