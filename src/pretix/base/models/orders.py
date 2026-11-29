@@ -83,7 +83,8 @@ from pretix.base.email import get_email_context
 from pretix.base.i18n import language
 from pretix.base.models import Customer, Questionnaire, User
 from pretix.base.reldate import RelativeDateWrapper
-from pretix.base.settings import PERSON_NAME_SCHEMES, ROUNDING_MODES
+from pretix.base.settings import PERSON_NAME_SCHEMES, ROUNDING_MODES, COUNTRIES_WITH_STATE_IN_ADDRESS
+from pretix.base.addressvalidation import COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED
 from pretix.base.signals import allow_ticket_download, order_gracefully_delete
 from pretix.base.timemachine import time_machine_now
 
@@ -132,21 +133,35 @@ class QuestionnaireRenderer:
         self.system_answers = system_answers
         self.answerlist = answerlist
 
-    def _row_is_visible(self, parentid, qvals):
-        # TODO(questionnaires): country-dependent address logic
+    def _row_is_visible(self, qrow, parentid, qvals):
+        if (qrow.system_datafield == QuestionnaireRow.SystemDatafield.STATE and
+                self.get_system_answer(QuestionnaireRow.SystemDatafield.COUNTRY) not in COUNTRIES_WITH_STATE_IN_ADDRESS):
+            return False
         if parentid is None:
             return True
         if parentid not in self.row_cache:
             return False
         parentrow = self.row_cache[parentid]
-        if not self._row_is_visible(parentrow.dependency_question_id, parentrow.dependency_values):
+        if not self._row_is_visible(parentrow, parentrow.dependency_question_id, parentrow.dependency_values):
             return False
         answer_values = self.get_dependency_answer_values(parentrow)
         return answer_values and any(qval in answer_values for qval in qvals)
 
     def row_is_required(self, qrow):
-        # TODO(questionnaires): country-dependent address logic
-        return qrow.required and self._row_is_visible(qrow.dependency_question_id, qrow.dependency_values)
+        if not qrow.required:
+            return False
+
+        if (qrow.system_datafield == QuestionnaireRow.SystemDatafield.STATE and
+                self.get_system_answer(QuestionnaireRow.SystemDatafield.COUNTRY) not in COUNTRIES_WITH_STATE_IN_ADDRESS):
+            return False
+
+        if (qrow.system_datafield in (QuestionnaireRow.SystemDatafield.STREET,
+                                      QuestionnaireRow.SystemDatafield.ZIPCODE,
+                                      QuestionnaireRow.SystemDatafield.CITY) and
+                self.get_system_answer(QuestionnaireRow.SystemDatafield.COUNTRY) not in COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED):
+            return False
+
+        return self._row_is_visible(qrow, qrow.dependency_question_id, qrow.dependency_values)
 
     @cached_property
     def answer_cache(self):
@@ -188,7 +203,7 @@ class QuestionnaireRenderer:
                 # TODO(questionnaires) - replace with `qrow.answer = self.get_answer_object(qrow)` ?
             except KeyError:
                 pass
-            if self._row_is_visible(qrow.dependency_question_id, qrow.dependency_values):
+            if self._row_is_visible(qrow, qrow.dependency_question_id, qrow.dependency_values):
                 question_data.append(qrow)
         return question_data
 
