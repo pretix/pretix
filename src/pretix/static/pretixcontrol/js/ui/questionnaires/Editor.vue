@@ -117,19 +117,27 @@ const preview_mode = ref(false)
 				{{ gettext('Order questionnaires') }}
 			</h2>
 		</div>
-		<div class="panel-body settings-reference">
-			{{ gettext('Email and phone number') }}
-			<a :href="fromJsonScript('settings_url') + '#tab-0-2-open'" class="btn btn-default btn-xs" target="_blank">
-				<span class="fa fa-wrench"></span>
-				{{ gettext('Configure') }}
-			</a>
-		</div>
-		<div class="panel-body settings-reference">
-			{{ gettext('Name and invoice address') }}
-			<a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'" class="btn btn-default btn-xs" target="_blank">
-				<span class="fa fa-wrench"></span>
-				{{ gettext('Configure') }}
-			</a>
+		<div class="questionnaires-list settings-reference-list panel-body">
+			<div class="settings-reference editor-row">
+				<div class="editor-preview-area">
+					{{ gettext('Email and phone number') }}
+				</div>
+				<div class="editor-action-area">
+					<a :href="fromJsonScript('settings_url') + '#tab-0-2-open'" class="btn btn-default" target="_blank">
+						<span class="fa fa-wrench"></span>
+					</a>
+				</div>
+			</div>
+			<div class="settings-reference editor-row">
+				<div class="editor-preview-area">
+					{{ gettext('Name and invoice address') }}
+				</div>
+				<div class="editor-action-area">
+					<a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'" class="btn btn-default" target="_blank">
+						<span class="fa fa-wrench"></span>
+					</a>
+				</div>
+			</div>
 		</div>
 		<div class="questionnaires-list panel-body">
 			<SlickList axis="y" v-model:list="order_questionnaires" useDragHandle helperClass="drag-helper" appendTo="#orderQuestionnaireListParent" id="orderQuestionnaireListParent" @update:list="saveData()">

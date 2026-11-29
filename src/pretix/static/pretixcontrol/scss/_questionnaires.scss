@@ -15,17 +15,56 @@
     }
   }
 
-  .settings-reference {
-      border-top: 1px solid $panel-default-border;
-      padding-block: 10px;
-  }
-
   .questionnaires-list {
     padding: 0 190px 20px 0;
     background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
 
+    &.settings-reference-list {
+      padding: 0 190px 0 0;
+
+      .settings-reference {
+        border-top: 1px solid $panel-default-border;
+      }
+    }
+
     .form-group {
-      margin-bottom: 0
+      margin-bottom: 0;
+
+      // "required" labels as they are shown in pretix.presale:
+      .label-required {
+        color: $text-muted;
+        display: inline;
+        font-weight: normal;
+        font-style: normal;
+        font-size: 85%;
+      }
+
+      .has-error .label-required {
+        color: inherit;
+      }
+
+      .label-required {
+        &:before {
+          content: " (";
+        }
+
+        &:after {
+          content: ")";
+        }
+      }
+
+      @media (min-width: $screen-md-min) {
+        &:not(:has(.checkbox)), &:has(.checkbox + .checkbox) {
+          .label-required {
+            display: block;
+          }
+
+          .label-required:before,
+          .label-required:after {
+            content: "";
+          }
+        }
+      }
     }
 
     .hidden-questionnaire {
@@ -60,7 +99,7 @@
       }
     }
 
-    .questionnaire-panel-heading .editor-row {
+    .questionnaire-panel-heading .editor-row, .settings-reference {
       .editor-preview-area {
         padding-block: 11px;
       }

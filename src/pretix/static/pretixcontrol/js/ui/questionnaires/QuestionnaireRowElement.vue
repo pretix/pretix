@@ -54,6 +54,7 @@ const editor = ref();
 					<div class="col-md-3 control-label label-empty" v-if="df.type === QUESTION_TYPE.BOOLEAN"></div>
 					<label class="col-md-3 control-label" :for="id" v-else>
 						{{ i18n_any(question.label) }}
+						<i class="label-required" v-if="question.required">{{ gettext('required') }}</i>
 					</label>
 					<div class="col-md-9">
 						<input :id="id" type="text" v-if="df.type === QUESTION_TYPE.STRING || df.type === QUESTION_TYPE.PHONENUMBER" class="form-control">
