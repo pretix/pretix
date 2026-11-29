@@ -65,6 +65,10 @@
       }
     }
 
+    .questionnaire-panel .questionnaire-panel-body .alert {
+     margin: 10px 15px 10px 30px
+    }
+
     .questionnaire-panel .questionnaire-panel-heading .editor-preview-area::before {
       margin-top: -.5em;
       @extend .fa;

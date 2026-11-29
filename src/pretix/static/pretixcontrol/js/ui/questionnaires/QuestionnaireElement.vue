@@ -121,6 +121,15 @@ const anyAddressFieldAsked = computed(() => addressFieldIdentifiers.intersection
 const allAddressFieldsAsked = computed(() => addressFieldIdentifiers.isSubsetOf(askedDatafields.value))
 const allAddressFields = computed(() => props.datafields.filter(df => addressFieldIdentifiers.has(df.identifier)))
 
+const flatten_error = (err_json) => {
+	if (typeof err_json === 'string') {
+		return [err_json]
+	} else if (Array.isArray(err_json)) {
+		return err_json.map(e => flatten_error(e)).flat(Infinity)
+	} else if (typeof err_json === 'object') {
+		return Object.values(err_json).map(e => flatten_error(e)).flat(Infinity)
+	}
+}
 </script>
 
 <template>
@@ -170,12 +179,9 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
     </summary>
     <div class="questionnaire-panel-body" v-if="!isHidden">
 			<div class="alert alert-warning" v-if="questionnaire._err_mes">
-        <dl v-if="questionnaire._err_mes.api_error">
-          <template v-for="(messages, key) in questionnaire._err_mes.api_error">
-            <dt>{{ key }}</dt>
-            <dd><ul><li v-for="message in messages">{{ message }}</li></ul></dd>
-          </template>
-        </dl>
+        <ul v-if="questionnaire._err_mes.api_error">
+					<li v-for="message in flatten_error(questionnaire._err_mes.api_error)">{{ message }}</li>
+        </ul>
         <p v-else>{{ questionnaire._err_mes }}</p>
       </div>
       <div class="form-horizontal" :id="`questionListParent${props.questionnaire.id}`">

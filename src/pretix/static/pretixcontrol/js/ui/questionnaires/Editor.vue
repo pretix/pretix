@@ -74,7 +74,7 @@ async function saveData () {
 	for (const questionnaire of order_questionnaires.value) {
 		const new_position = i++
 		if (questionnaire.position != new_position) {
-			questionnaire.position = new_position;
+			questionnaire.position = new_position
 			promises.push(saveQuestionnaire(questionnaire))
 		}
 	}
@@ -82,7 +82,7 @@ async function saveData () {
 	for (const questionnaire of position_questionnaires.value) {
 		const new_position = i++
 		if (questionnaire.position != new_position) {
-			questionnaire.position = new_position;
+			questionnaire.position = new_position
 			promises.push(saveQuestionnaire(questionnaire))
 		}
 	}
