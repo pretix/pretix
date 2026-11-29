@@ -18,7 +18,11 @@ function messageEvent(e: MessageEvent) {
 	console.log('messageEvent', e.origin, e.source, e.data)
 	if (!dlgDjangoDialog.value.visible) return
 	if (e.origin === location.origin && e.data.type === 'pretix:dialog-loaded') {
-		frameHeight.value = Math.min(window.innerHeight - 120, e.data.contentHeight|0)
+		frameHeight.value = Math.min(window.innerHeight - 120, e.data.contentHeight || 0)
+		frameLoading.value = false
+	}
+	if (e.origin === location.origin && e.data.type === 'pretix:dialog-resize') {
+		frameHeight.value = Math.min(window.innerHeight - 120, e.data.contentHeight || 0)
 		frameLoading.value = false
 	}
 	if (e.origin === location.origin && e.data.type === 'pretix:notify-parent') {

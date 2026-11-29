@@ -1189,7 +1189,18 @@ function setup_dialog_frame_events() {
 	function notify_dialog_loaded() {
 		window.parent.postMessage({
 			type: 'pretix:dialog-loaded',
-			contentHeight: $('#page-wrapper > .container-fluid').outerHeight() + 20,
+			contentHeight: $('#page-wrapper > .container-fluid').outerHeight(),
+			title: document.title,
+		}, location.origin)
+		const resizeObserver = new ResizeObserver((entries) => {
+			setTimeout(notify_dialog_resize, 50)
+		});
+		resizeObserver.observe(document.querySelector("#page-wrapper > .container-fluid"))
+	}
+	function notify_dialog_resize() {
+		window.parent.postMessage({
+			type: 'pretix:dialog-resize',
+			contentHeight: $('#page-wrapper > .container-fluid').outerHeight(),
 			title: document.title,
 		}, location.origin)
 	}
