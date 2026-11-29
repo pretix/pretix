@@ -21,35 +21,35 @@
         {% bootstrap_form_errors form %}
         {% bootstrap_field form.internal_name layout="control" %}
         {% bootstrap_field form.type layout="control" %}
-        <div id="valid-number" class="panel panel-default">
+        <div id="valid-number" class="panel panel-default panel-in-form">
             <div class="panel-heading"><h4 class="panel-title">{% trans "Validation" %}</h4></div>
             <div class="panel-body">
                 {% bootstrap_field form.valid_number_min layout="control" %}
                 {% bootstrap_field form.valid_number_max layout="control" %}
             </div>
         </div>
-        <div id="valid-date" class="panel panel-default">
+        <div id="valid-date" class="panel panel-default panel-in-form">
             <div class="panel-heading"><h4 class="panel-title">{% trans "Validation" %}</h4></div>
             <div class="panel-body">
                 {% bootstrap_field form.valid_date_min layout="control" %}
                 {% bootstrap_field form.valid_date_max layout="control" %}
             </div>
         </div>
-        <div id="valid-datetime" class="panel panel-default">
+        <div id="valid-datetime" class="panel panel-default panel-in-form">
             <div class="panel-heading"><h4 class="panel-title">{% trans "Validation" %}</h4></div>
             <div class="panel-body">
                 {% bootstrap_field form.valid_datetime_min layout="control" %}
                 {% bootstrap_field form.valid_datetime_max layout="control" %}
             </div>
         </div>
-        <div id="valid-string" class="panel panel-default">
+        <div id="valid-string" class="panel panel-default panel-in-form">
             <div class="panel-heading"><h4 class="panel-title">{% trans "Validation" %}</h4></div>
             <div class="panel-body">
                 {% bootstrap_field form.valid_string_length_min layout="control" %}
                 {% bootstrap_field form.valid_string_length_max layout="control" %}
             </div>
         </div>
-        <div id="valid-file" class="panel panel-default">
+        <div id="valid-file" class="panel panel-default panel-in-form">
             <div class="panel-heading"><h4 class="panel-title">{% trans "Validation" %}</h4></div>
             <div class="panel-body">
                 {% bootstrap_field form.valid_file_portrait layout="control" %}
@@ -76,11 +76,11 @@
                                 </div>
                                 <div class="row question-option-row">
                                     <div class="col-xs-10">
-                                <span class="text-muted">
-                                    {% blocktrans trimmed with id=form.instance.identifier %}
-                                        Answer option {{ id }}
-                                    {% endblocktrans %}
-                                </span>
+                                        <span class="text-muted">
+                                            {% blocktrans trimmed with id=form.instance.identifier %}
+                                                Answer option {{ id }}
+                                            {% endblocktrans %}
+                                        </span>
                                         {% bootstrap_form_errors form %}
                                         {% bootstrap_field form.answer layout='inline' form_group_class="" %}
                                     </div>

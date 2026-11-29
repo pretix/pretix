@@ -911,6 +911,22 @@ details {
   }
 }
 
+@media (min-width: $screen-md-min) {
+  .form-horizontal .panel-in-form {
+    // Small optical adjustment for the situation of form-horizontal>panel>form-horizontal so that fields inside
+    // and outside the panel align to the same horizontal position
+    .form-group {
+      & > :first-child {
+        padding-right: 23px;
+      }
+
+      & > :last-child {
+        padding-left: 7px;
+      }
+    }
+  }
+}
+
 .select2-container [aria-multiselectable] .select2-results__option > span > strike:first-child::before,
 .select2-container [aria-multiselectable] .select2-results__option > span > span:first-child::before {
   content: "";
