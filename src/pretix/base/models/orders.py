@@ -219,7 +219,7 @@ class QuestionnaireRenderer:
 
 class AnswerableMixin:
 
-    def set_answers(self, answers_data, ignore_duplicates=False, close_files=False, delete_missing=True, answercache=None):
+    def set_answers(self, answers_data: List[Dict], ignore_duplicates=False, close_files=False, delete_missing=True, answercache=None):
         questions_seen = set()
         if answercache is None:
             answercache = {
@@ -2916,7 +2916,6 @@ class OrderPosition(AbstractPosition):
                 if cp.has_checkin:
                     return False
 
-        ask_names = self.event.settings.get('attendee_names_asked', as_type=bool)
         for cp in positions:
             if cp.pk == self.pk or cp.addon_to_id == self.pk:
                 if cp.item.questionnaires.all():  # TODO(questionnaires) : filter to only QuestionnaireType.POSITION_PURCHASE
