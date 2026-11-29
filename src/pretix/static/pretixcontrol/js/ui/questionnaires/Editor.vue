@@ -105,11 +105,13 @@ const preview_mode = ref(false)
 </script>
 
 <template>
-	<div class="questionnaires-editor" v-if="!preview_mode">
-		<div class="filter-row">
-			Order questionnaires
+	<div class="questionnaires-editor panel panel-default" v-if="!preview_mode">
+		<div class="panel-heading">
+			<h2 class="panel-title">
+				{{ gettext('Order questionnaires') }}
+			</h2>
 		</div>
-		<div class="questionnaires-list">
+		<div class="questionnaires-list panel-body">
 			<SlickList axis="y" v-model:list="order_questionnaires" useDragHandle helperClass="drag-helper" appendTo="#orderQuestionnaireListParent" id="orderQuestionnaireListParent" @update:list="saveData()">
 				<SlickItem v-for="(questionnaire, index) in order_questionnaires" :key="questionnaire.id || questionnaire._new_id" :index="index">
 					<QuestionnaireElement
@@ -133,46 +135,43 @@ const preview_mode = ref(false)
 		</div>
 	</div>
 
-	<div :class="`questionnaires-editor ${selected_product ? 'product-selected':''} ${preview_mode ? 'preview-mode':''}`">
-		<div class="filter-row" v-if="preview_mode">
-			<button class="btn btn-default" @click="preview_mode = false"><span class="fa fa-chevron-left"></span> {{ gettext('Back') }}</button>
-			Preview of questionnaires for product <em>{{ selected_product_details?.internal_name || i18n_any(selected_product_details?.name) }}</em>
+	<div :class="`questionnaires-editor panel panel-default ${selected_product ? 'product-selected':''} ${preview_mode ? 'preview-mode':''}`">
+		<div class="panel-heading" v-if="preview_mode">
+			<h2 class="panel-title">
+				<button class="btn btn-default" @click="preview_mode = false"><span class="fa fa-chevron-left"></span> {{ gettext('Back') }}</button>
+				{{ gettext('Preview of questionnaires for product:') }}
+				<em>{{ selected_product_details?.internal_name || i18n_any(selected_product_details?.name) }}</em>
+			</h2>
 		</div>
-		<div class="filter-row" v-else>
-			Questionnaires for product:
-			<select v-model="selected_product">
-				<option value="">(all)</option>
-				<optgroup v-for="[category, items] in grouped_items" :label="category.internal_name || i18n_any(category.name)">
-					<option v-for="item in items" :value="item.id">
-						{{ item.internal_name || i18n_any(item.name) }}
-					</option>
-				</optgroup>
-			</select>
-			&nbsp;
-			<button class="btn btn-default" @click="preview_mode = true" :disabled="!selected_product"> {{ gettext('Preview') }}</button>
-		</div>
-
-		<div class="questionnaires-list" v-if="preview_mode && selected_product">
-			<details class="panel panel-default details-open" open>
-				<summary class="panel-heading">
-					<h4 class="panel-title">
-						<strong>{{ selected_product_details?.internal_name || i18n_any(selected_product_details?.name) }}</strong>
-					</h4>
-				</summary>
-
-				<QuestionnaireElement v-for="(questionnaire, index) in position_questionnaires.filter(q => q.items.indexOf(selected_product as any) !== -1)"
-					:questionnaire="questionnaire"
-					:datafields="position_datafields"
-					:grouped_items="grouped_items"
-					:selected_product="selected_product"
-					:preview_mode="true"
-					@update="saveQuestionnaire(questionnaire)"
-					@invalidate:datafields="refreshDatafieldList()"
-					@invalidate:questionnaires="refreshQuestionnaireList()"/>
-			</details>
+		<div class="panel-heading" v-else>
+			<h2 class="panel-title">
+				{{ gettext('Questionnaires for product:') }}
+				<select v-model="selected_product" class="form-control">
+					<option value="">(all)</option>
+					<optgroup v-for="[category, items] in grouped_items" :label="category.internal_name || i18n_any(category.name)">
+						<option v-for="item in items" :value="item.id">
+							{{ item.internal_name || i18n_any(item.name) }}
+						</option>
+					</optgroup>
+				</select>
+				&nbsp;
+				<button class="btn btn-default" @click="preview_mode = true" :disabled="!selected_product"> {{ gettext('Preview') }}</button>
+			</h2>
 		</div>
 
-		<div class="questionnaires-list" v-else>
+		<div class="questionnaires-list panel-body" v-if="preview_mode && selected_product">
+			<QuestionnaireElement v-for="(questionnaire, index) in position_questionnaires.filter(q => q.items.indexOf(selected_product as any) !== -1)"
+				:questionnaire="questionnaire"
+				:datafields="position_datafields"
+				:grouped_items="grouped_items"
+				:selected_product="selected_product"
+				:preview_mode="true"
+				@update="saveQuestionnaire(questionnaire)"
+				@invalidate:datafields="refreshDatafieldList()"
+				@invalidate:questionnaires="refreshQuestionnaireList()"/>
+		</div>
+
+		<div class="questionnaires-list panel-body" v-else>
 			<SlickList axis="y" v-model:list="position_questionnaires" useDragHandle appendTo="#questionnaireListParent" id="questionnaireListParent" @update:list="saveData()">
 				<SlickItem v-for="(questionnaire, index) in position_questionnaires" :key="questionnaire.id || questionnaire._new_id" :index="index">
 					<QuestionnaireElement

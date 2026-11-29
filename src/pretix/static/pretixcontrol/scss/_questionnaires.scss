@@ -1,83 +1,191 @@
-.hidden-questionnaire { opacity: 0.3; }
-
-.questionnaires-list {
-	padding: 20px 190px 20px 0;
-	background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
-}
-.question-edit-buttons { float:right; }
-.question-edit-buttons div { position: absolute; margin-left: 10px; min-width: 100px;  }
-.question-edit-buttons button {  }
-.form-group { margin-bottom: 30px }
-
-.questionnaires-editor.product-selected .questionnaire-panel .questionnaire-panel-heading {}
-
-.questionnaires-editor:not(.preview-mode) .questionnaire-panel .questionnaire-panel-heading .editor-row { border-top: 1px solid rgb(175 175 175 / 0.3); 	 }
-.questionnaires-editor:not(.preview-mode) .questionnaire-panel[open] .questionnaire-panel-heading .editor-row { border-bottom: 1px solid rgb(216 216 216 / 0.3);  }
-
-.questionnaires-editor.preview-mode .questionnaire-panel .questionnaire-panel-heading { color: #888; margin-top: 5px; border-top: 1px dashed rgb(175 175 175 / 0.3); border-bottom: 1px dashed rgb(216 216 216 / 0.3); font-style: italic; padding: 0; }
-
-.questionnaires-editor .editor-row:not(:hover):not(:focus-within) .btn.btn-default,
-.questionnaires-editor .editor-action-row:not(:hover):not(:focus-within) .btn.btn-default{ box-shadow: 0 0 0 0 #eeeeee; background: transparent; color: #555; }
-
-.filter-row { background: #f8e6ff; border: 1px solid #e3cbed; padding: 10px; }
-
-.debuginfo { font-size: 70%; background: rgba(200, 200, 200, 0.5); }
-.dependency-info { position: absolute;  }
-.dependency-info > span {  }
-
-.category-header { margin: 8px 0 -5px 0; font-weight: bold; color: #737373; }
-
-.editor-row { display: flex; width: calc(100% + 190px); background: transparent; }
-.editor-row:hover { background: rgba(255,233,244,0.3); }
-.editor-preview-area { flex: 1; padding-left: 10px; padding-right: 40px; }
-.editor-action-area { width: 160px; padding-left: 20px; }
-.questionnaire-panel-heading .editor-preview-area { padding-block: 11px; }
-.questionnaire-panel-heading .editor-action-area { padding-block: 5px; }
-.questionnaire-panel-body .editor-preview-area, .questionnaire-panel-body .editor-action-area { padding-block: 10px; }
-.preview-mode .editor-preview-area { padding-right: 50px; }
-
-.questionnaires-editor.questionnaires-editor .form-group { margin-bottom: 0px; }
-
-.questionnaire-panel .questionnaire-panel-heading .editor-preview-area::before {
-    margin-top: -.5em;
-    content: "";
-    width: 1em;
-    height: 1em;
-    font: normal normal normal 14px/1 FontAwesome;
-    display: inline-block;
-    text-align: center;
-    transform: rotate(-90deg);
-    transition: transform 150ms ease-in 0s;
-}
-.questionnaire-panel[open] .questionnaire-panel-heading .editor-preview-area::before {
-    transform: rotate(0deg);
+.questionnaires-big-load-indicator {
+  text-align: center;
+  padding-bottom: 100px;
 }
 
-.editor-action-row { padding-top: 10px; width: calc(100% + 190px); padding-right: 170px }
-.questionnaires-list > .editor-action-row { border-top: 1px solid rgb(175 175 175 / 0.3); padding-top: 25px; padding-bottom: 10px }
+.questionnaires-editor {
+  .panel-title {
+    &:has(.form-control) {
+      line-height: 1.42857;
+    }
 
-.sales-channel-icons > * { margin-left: 4px; opacity: 0.8; }
-.list-group-item.exists, .list-group-item.exists:hover { color: #666; text-decoration: line-through; background: #fcfcfc; cursor: default; }
-details > summary.list-group-item { color: #666; padding: 5px 15px 5px 28px; }
-details .list-group-item { padding-left: 28px }
-details > summary.list-group-item:hover { color: #555; text-decoration: none; background-color: #f5f5f5; }
-details > summary.list-group-item::before {
+    .form-control {
+      width: auto;
+      display: inline;
+    }
+  }
+
+  .questionnaires-list {
+    padding: 0 190px 20px 0;
+    background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
+
+    .form-group {
+      margin-bottom: 0
+    }
+
+    .hidden-questionnaire {
+      opacity: 0.3;
+    }
+
+    .editor-row {
+      display: flex;
+      width: calc(100% + 190px);
+      background: transparent;
+
+      &:hover {
+        background: rgba(233, 233, 233, 0.3);
+      }
+
+      .sales-channel-icons > * {
+        margin-left: 4px;
+        opacity: 0.8;
+      }
+
+      .editor-preview-area {
+        flex: 1;
+        padding-left: 10px;
+        padding-right: 40px;
+        padding-block: 10px;
+      }
+
+      .editor-action-area {
+        width: 160px;
+        padding-left: 20px;
+        padding-block: 10px;
+      }
+    }
+
+    .questionnaire-panel-heading .editor-row {
+      .editor-preview-area {
+        padding-block: 11px;
+      }
+
+      .editor-action-area {
+        padding-block: 5px;
+      }
+    }
+
+    .questionnaire-panel .questionnaire-panel-heading .editor-preview-area::before {
+      margin-top: -.5em;
+      @extend .fa;
+      @extend .fa-fw;
+      content: $fa-var-angle-down;
+      display: inline-block;
+      transform: rotate(-90deg);
+      transition: transform 150ms ease-in 0s;
+    }
+
+    .questionnaire-panel[open] .questionnaire-panel-heading .editor-preview-area::before {
+      transform: rotate(0deg);
+    }
+
+
+    .editor-action-row {
+      padding: 15px 170px 15px 0;
+      width: calc(100% + 190px);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    & > .editor-action-row {
+      border-top: 1px solid $panel-default-border;
+      padding: 15px 170px 0 0;
+    }
+  }
+
+  &:not(.preview-mode) .questionnaire-panel {
+    .questionnaire-panel-heading .editor-row {
+      border-top: 1px solid $panel-default-border;
+    }
+  }
+
+  &.preview-mode {
+    .questionnaire-panel .questionnaire-panel-heading {
+      color: $text-muted;
+      font-style: italic;
+      border-top: 1px dashed $panel-default-border;
+      border-bottom: 1px dashed $panel-default-border;
+      padding: 0;
+      margin-top: 5px;
+    }
+
+    .editor-preview-area {
+      padding-right: 50px;
+    }
+  }
+
+  // Make buttons in unfocused aready less prominent
+  .editor-row:not(:hover):not(:focus-within) .btn.btn-default,
+  .editor-action-row:not(:hover):not(:focus-within) .btn.btn-default {
+    box-shadow: 0 0 0 0 #fff;
+    background: transparent;
+    color: $text-muted;
+  }
+
+  .debuginfo {
+    font-size: 70%;
+    background: rgba(200, 200, 200, 0.5);
+  }
+
+  .dependency-info {
     position: absolute;
-    top: 50%;
-    left: 10px;
-    margin-top: -.5em;
-    content: "";
-    width: 1em;
-    height: 1em;
-    font: normal normal normal 14px/1 FontAwesome;
-    display: inline-block;
-    text-align: center;
-    transform: rotate(-90deg);
-    transition: transform 150ms ease-in 0s;
+  }
 }
-details[open] > summary.list-group-item::before {
-    transform: rotate(0deg);
+
+.questionnaire-edit-modal {
+  .item-category-header {
+    margin: 8px 0 -5px 0;
+    font-weight: bold;
+    color: $text-muted;
+  }
 }
-details[open] > summary.list-group-item {
-    color: black;
+
+.questionnaire-add-field-modal {
+  .list-group-item.exists, .list-group-item.exists:hover {
+    color: $text-muted;
+    text-decoration: line-through;
+    background: $gray-lighter;
+    cursor: default;
+  }
+
+  details {
+    // Grouped fields, e.g. address
+    & > summary.list-group-item {
+      color: $text-muted;
+      padding: 5px 15px 5px 28px;
+    }
+
+    & .list-group-item {
+      padding-left: 28px
+    }
+
+    & > summary.list-group-item:hover {
+      color: $text-muted;
+      text-decoration: none;
+      background-color: #f5f5f5;
+    }
+
+    & > summary.list-group-item::before {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      margin-top: -.5em;
+      @extend .fa;
+      @extend .fa-fw;
+      content: $fa-var-angle-down;
+      display: inline-block;
+      transform: rotate(-90deg);
+      transition: transform 150ms ease-in 0s;
+    }
+
+    &[open] > summary.list-group-item::before {
+      transform: rotate(0deg);
+    }
+
+    &[open] > summary.list-group-item {
+      color: black;
+    }
+  }
 }

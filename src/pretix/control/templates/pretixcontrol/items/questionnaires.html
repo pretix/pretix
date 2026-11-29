@@ -24,18 +24,19 @@
     </p>
     <p>
         {% blocktrans trimmed %}
-            Each questionnaire can be assigned to one or more products for which its questions are asked. It can appear
-            either during the checkout process, in the ticket details for each attendee individually, or at the check-in
-            at the venue.
+            Each questionnaire can be assigned to one or more products for which its questions are asked, or be asked
+            once for each order. It can appear either during the checkout process, in the ticket details for each
+            attendee individually, or at the check-in at the venue.
         {% endblocktrans %}
     </p>
     <p>
         {% blocktrans trimmed %}
-            The answer to each question is stored either in a system-provided attendee data field (such as name, email,
+            The answer to each question is stored either in a system-provided data field (such as name, email,
             or postal address), or in a user-defined data field attached to the order or the attendee.
         {% endblocktrans %}
         {% blocktrans trimmed %}
-            User-defined data fields can be created from the questionnaire editor below, and managed using the button to the right.
+            User-defined data fields can be created from the questionnaire editor below, and managed using the
+            button to the right.
         {% endblocktrans %}
     </p>
     <br>
@@ -59,6 +60,13 @@
         <!-- Vue app mount point -->
         <center><div class="big-load-indicator"><i class="fa fa-cog big-rotating-icon"></i></div></center>
     </div>
+
+    <p class="help-block text-center">
+        {% comment %}Don't make people search for the save button they are used to.{% endcomment %}
+        {% blocktrans trimmed %}
+            Changes you make are saved instantly.
+        {% endblocktrans %}
+    </p>
 
     {% vite_hmr %}
     {% vite_asset "src/pretix/static/pretixcontrol/js/ui/questionnaires/index.ts" %}

@@ -33,25 +33,7 @@ loadEnvironmentData()
 		<Editor/>
 
 		<template #fallback>
-			<div class="big-load-indicator"><i class="fa fa-cog big-rotating-icon"></i></div>
+			<div class="questionnaires-big-load-indicator"><i class="fa fa-cog big-rotating-icon"></i></div>
 		</template>
 	</Suspense>
 </template>
-<style>
-.big-load-indicator { text-align: center; padding-bottom: 100px }
-
-.progressBar { position: fixed; top: 0; left: 0; right: 0; z-index:1000000; pointer-events: none; }
-.progressBar.local { position: absolute;  }
-.progressBar .progressBar_progress { height: 5px; background: #0091EA; border-bottom: #026099; }
-.progressBar .progressBar_progress.indeterminate {
-    width: 30%; animation: slide 5s forwards;
-}
-@keyframes slide {
-    0% { width: 20%; }
-    30% { width: 50%; }
-    100% { width: 60%; }
-}
-
-.drag-handle { cursor: grab }
-body:has(.drag-helper) { cursor: grabbing }
-</style>

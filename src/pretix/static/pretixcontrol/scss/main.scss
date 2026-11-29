@@ -15,6 +15,7 @@
 @import "_dashboard.scss";
 @import "_mail_preview.scss";
 @import "_questionnaires.scss";
+@import "_globalprogress.scss";
 @import "../../pretixbase/scss/webfont.scss";
 @import "../../fileupload/jquery.fileupload.scss";
 @import "../../leaflet/leaflet.scss";
@@ -818,6 +819,12 @@ tbody[data-dnd-url] {
 }
 .sortable-sorting tbody:not(.sortable-dragarea) {
     opacity: .4;
+}
+.drag-handle {
+    cursor: grab;
+}
+body:has(.drag-helper) {
+    cursor: grabbing;
 }
 .font-normal {
     font-style: normal;

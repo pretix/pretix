@@ -90,6 +90,12 @@ dialog::backdrop {
 .modal-card.no-padding, .modal-card.no-padding .modal-card-content { padding: 0; }
 .modal-card.no-scroll { overflow: hidden; }
 
+.modal-django-dialog {
+    iframe {
+        width: 100%;
+        border: 0;
+    }
+}
 
 /* Legacy dialogs (still used for #ajaxerr and #popupmodal) */
 body.has-modal-dialog .container, body.has-modal-dialog #wrapper {

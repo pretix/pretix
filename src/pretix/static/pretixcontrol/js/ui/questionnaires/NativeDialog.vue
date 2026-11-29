@@ -51,8 +51,3 @@ const id = useId();
     </form>
   </dialog>
 </template>
-
-<style>
-.modal-card.no-padding, .modal-card.no-padding .modal-card-content { padding: 0; }
-.modal-card.no-scroll { overflow: hidden; }
-</style>

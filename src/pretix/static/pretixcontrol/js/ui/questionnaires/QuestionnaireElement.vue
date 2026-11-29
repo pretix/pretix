@@ -121,7 +121,7 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
   <details class="questionnaire-panel" :open="preview_mode"
     :class="{ 'hidden-questionnaire': isHidden }">
     <summary class="questionnaire-panel-heading">
-			<div class=" editor-row">
+			<div class="editor-row">
 				<div class="editor-preview-area">
 					<input type="checkbox" @change="e => {setListState(props.questionnaire.items, (e.target as HTMLInputElement).checked, selected_product); emit('update')}" v-if="selected_product && !preview_mode" :checked="!isHidden">
 					{{ props.questionnaire.internal_name }}
@@ -199,7 +199,7 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
   </details>
 
   <Teleport to="body">
-    <NativeDialog ref="dlgEditor" class="modal-card"
+    <NativeDialog ref="dlgEditor" class="modal-card questionnaire-edit-modal"
                   :title="gettext('Edit questionnaire')">
 			<QuestionnaireEditForm :questionnaire="questionnaire" :grouped_items="grouped_items"/>
 
@@ -207,7 +207,7 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
 			<button @click="deleteQuestionnaire" class="btn btn-default">{{ gettext('Delete') }}</button>
     </NativeDialog>
 
-    <NativeDialog ref="dlgAddExisting" class="modal-card"
+    <NativeDialog ref="dlgAddExisting" class="modal-card questionnaire-add-field-modal"
                   :title="gettext('Add existing data field')">
 
         <h4>{{ gettext('System fields') }}</h4>

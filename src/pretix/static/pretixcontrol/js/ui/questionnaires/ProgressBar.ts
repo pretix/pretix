@@ -5,7 +5,7 @@ export class ProgressBar {
 
     private static createContainer() {
         const el = document.createElement('div')
-        el.className = 'progressBar'
+        el.className = 'global-progress-bar'
         document.body.appendChild(el)
         return el
     }
@@ -13,7 +13,7 @@ export class ProgressBar {
     static show(message?: string, max?: number) {
         if (!max) return ProgressBar.showIndeterminate();
         const bar = document.createElement('div')
-        bar.className = 'progressBar_progress'
+        bar.className = 'global-progress-bar-progress'
         ProgressBar.container.appendChild(bar);
         return {
             disposed: false,
@@ -33,7 +33,7 @@ export class ProgressBar {
     static showIndeterminate() {
         if ((ProgressBar.indeterminateCtr++) === 0) {
             const bar = ProgressBar.indeterminateBar = document.createElement('div')
-            bar.className = 'progressBar_progress indeterminate'
+            bar.className = 'global-progress-bar-progress indeterminate'
             ProgressBar.container.appendChild(bar);
         }
         return {

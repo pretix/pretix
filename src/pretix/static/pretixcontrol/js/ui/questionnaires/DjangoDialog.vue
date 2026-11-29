@@ -48,15 +48,10 @@ defineExpose({
 </script>
 
 <template>
-    <NativeDialog ref="dlgDjangoDialog" class="modal-card" :no-padding="true" :no-scroll="true" :max-width="maxWidth">
+    <NativeDialog ref="dlgDjangoDialog" class="modal-card modal-django-dialog" :no-padding="true" :no-scroll="true" :max-width="maxWidth">
 			<div :style="{'height': frameHeight + 'px'}">
-        <div class="frame-load-indicator" v-if="frameLoading"><i class="fa fa-cog big-rotating-icon"></i></div>
+        <div class="text-center" v-if="frameLoading"><i class="fa fa-cog big-rotating-icon"></i></div>
 				<iframe :src="url" v-if="dlgDjangoDialog.visible" :height="frameHeight" :style="{'opacity': frameLoading ? '0' : '1'}"></iframe>
 			</div>
     </NativeDialog>
 </template>
-
-<style scoped>
-.frame-load-indicator { text-align: center; }
-iframe { width: 100%; border: 0;  }
-</style>

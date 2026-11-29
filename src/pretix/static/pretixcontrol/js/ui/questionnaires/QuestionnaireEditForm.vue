@@ -64,7 +64,7 @@ const props = defineProps<{
 		</label>
 		<div class="col-md-9">
 			<div v-for="[category, items] in grouped_items">
-				<div class="category-header">{{ category.internal_name || i18n_any(category.name) }}</div>
+				<div class="item-category-header">{{ category.internal_name || i18n_any(category.name) }}</div>
 				<div class="checkbox" v-for="item in items">
 					<label :for="id + '_' + item.id">
 						<input :id="id + '_' + item.id" type="checkbox" :checked="questionnaire.items.indexOf(item.id) !== -1" @change="e => setListState(questionnaire.items, (e.target as HTMLInputElement).checked, item.id)"> {{ item.internal_name || i18n_any(item.name) }}
