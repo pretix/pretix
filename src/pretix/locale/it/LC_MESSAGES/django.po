@@ -28267,7 +28267,7 @@ msgstr ""
 #, fuzzy
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups and already contain checkins. You can therefore not change their "
+"setups and already contain check-ins. You can therefore not change their "
 "check-in lists in bulk."
 msgstr ""
 "Hai selezionato una serie di date con configurazioni diverse per l'elenco di "

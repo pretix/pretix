@@ -24605,7 +24605,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups and already contain checkins. You can therefore not change their "
+"setups and already contain check-ins. You can therefore not change their "
 "check-in lists in bulk."
 msgstr ""
 
