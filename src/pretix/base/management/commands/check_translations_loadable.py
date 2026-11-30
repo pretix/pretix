@@ -19,6 +19,9 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
+import sys
+import traceback
+
 from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.utils import translation
@@ -32,6 +35,18 @@ class Command(BaseCommand):
         # We often experience crashes because somewhere in some plugin an invalid .po file hides, e.g. with an invalid
         # plural form. This can sometimes only become visible in a combination of language and country, so we test all
         # combinations.
+
+        def excepthook(type, value, tb):
+            traceback.print_exception(type, value, tb)
+
+            while tb.tb_next:
+                if "mofile" in tb.tb_frame.f_locals:
+                    print("Error found in file", tb.tb_frame.f_locals["mofile"])
+                    break
+
+                tb = tb.tb_next
+
+        sys.excepthook = excepthook
         country_codes = [cc for cc, cntry in Countries()]
         for lang, name in settings.LANGUAGES:
             if '-' not in lang:
