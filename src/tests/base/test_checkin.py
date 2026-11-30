@@ -1189,7 +1189,7 @@ def test_position_queries(django_assert_max_num_queries, position, clist):
     with django_assert_max_num_queries(12) as captured:
         perform_checkin(position, clist, {})
     if 'sqlite' not in settings.DATABASES['default']['ENGINE']:
-        assert any('FOR UPDATE' in s['sql'] for s in captured)
+        assert any('FOR NO KEY UPDATE' in s['sql'] for s in captured)
 
 
 @pytest.mark.django_db(transaction=True)
