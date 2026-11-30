@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 10:48+0000\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
 "PO-Revision-Date: 2026-10-02 05:00+0000\n"
 "Last-Translator: Nate Horst <nate@agcthailand.org>\n"
 "Language-Team: Thai <https://translate.pretix.eu/projects/pretix/pretix/th/"
@@ -3013,10 +3013,6 @@ msgid "Street"
 msgstr "ถนน / ที่อยู่"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "จังหวัด"
-
-#: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date between {min} and {max}."
 msgstr "กรุณาระบุวันที่ระหว่าง {min} และ {max}"
@@ -3518,6 +3514,10 @@ msgid "Event date: {date_range}"
 msgstr "วันที่จัดกิจกรรม: {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr "Peppol participant ID นี้ไม่ได้ลงทะเบียนอยู่ในเครือข่าย Peppol"
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr "รหัสผู้เข้าร่วม Peppol ต้องเริ่มต้นด้วย prefix และตามด้วยเครื่องหมาย \":\""
@@ -3539,10 +3539,6 @@ msgid ""
 msgstr ""
 "รหัส Peppol participant ID ไม่ถูกต้องตามรูปแบบของ prefix 1%(number)s "
 "หากรหัสดังกล่าวถูกต้อง กรุณาติดต่อเรา"
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
-msgstr "Peppol participant ID นี้ไม่ได้ลงทะเบียนอยู่ในเครือข่าย Peppol"
 
 #: pretix/base/invoicing/peppol.py
 msgid "Peppol participant ID"
@@ -4296,8 +4292,10 @@ msgstr "ระบบขัดข้อง จำเป็นต้องได�
 msgid "Internal identifier"
 msgstr "ตัวระบุภายใน"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "ตัวระบุนี้ถูกใช้ไปแล้วสำหรับคำถามอื่น"
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -5100,9 +5098,14 @@ msgstr ""
 "คุณจะสามารถสลับสินค้าที่มีราคาสูงกว่าขึ้นมาแทนที่สินค้าที่ราคาถูกกว่าได้"
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "ในการซื้อสินค้านี้ ผู้ใช้จำเป็นต้องมีเวาเชอร์ที่ใช้กับสินค้านี้ได้ ไม่ว่าจะใช้โดยตรงหรือผ่านทางโควตา"
 
@@ -5473,7 +5476,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "จำนวนขั้นต่ำต้องมีค่าเท่ากับหรือมากกว่าศูนย์"
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "จำนวนสูงสุดต้องมีค่าเท่ากับหรือมากกว่าศูนย์"
 
 #: pretix/base/models/items.py
@@ -5516,7 +5521,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "รูปแบบสินค้าที่เลือกไม่ได้เป็นของสินค้านี้"
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "จำนวนต้องมีค่าเท่ากับหรือมากกว่าศูนย์"
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5649,6 +5656,10 @@ msgid ""
 msgstr ""
 "หากเลือกตัวเลือกนี้ ไฟล์ต้องเป็นรูปภาพที่มีอัตราส่วนภาพ 3:4 "
 "ซึ่งมักใช้สำหรับภาพถ่ายที่พิมพ์บนบัตรคล้องคอ (Badge)"
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "ตัวระบุนี้ถูกใช้ไปแล้วสำหรับคำถามอื่น"
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -7893,6 +7904,12 @@ msgstr "ผังที่นั่ง"
 msgid "Outgoing emails"
 msgstr "อีเมลขาออก"
 
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
+
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
 msgid "Features"
@@ -9283,9 +9300,19 @@ msgid "Compute taxes based on net total"
 msgstr "คำนวณภาษีจากยอดรวมสุทธิ (Net Total)"
 
 #: pretix/base/settings.py
+#, fuzzy
+#| msgid "Compute taxes based on net total"
+msgid "Compute taxes based on gross total"
+msgstr "คำนวณภาษีจากยอดรวมสุทธิ (Net Total)"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid ""
+#| "For business customers, compute taxes based on net total. For "
+#| "individuals, use line-based rounding"
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 "สำหรับลูกค้าองค์กร/ธุรกิจ ให้คำนวณภาษีจากยอดรวมสุทธิ สำหรับบุคคลธรรมดา "
 "ให้ใช้การปัดเศษแยกตามรายการ"
@@ -9293,6 +9320,14 @@ msgstr ""
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
 msgstr "คำนวณภาษีจากยอดรวมสุทธิโดยคงราคาขายรวมภาษี (Gross Prices) ให้คงที่"
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
+msgstr ""
+"สำหรับลูกค้าองค์กร/ธุรกิจ ให้คำนวณภาษีจากยอดรวมสุทธิ สำหรับบุคคลธรรมดา "
+"ให้ใช้การปัดเศษแยกตามรายการ"
 
 #: pretix/base/settings.py
 msgid "Allow usage of restricted plugins"
@@ -13591,22 +13626,36 @@ msgid "Prices shown to customer"
 msgstr "ราคาที่แสดงแก่ลูกค้า"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended when e-invoicing is not required. Each product will be sold "
+#| "with the advertised net and gross price. However, in orders of more than "
+#| "one product, the total tax amount can differ from when it would be "
+#| "computed from the order total."
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 "แนะนำเมื่อไม่จำเป็นต้องใช้ใบแจ้งหนี้อิเล็กทรอนิกส์ (e-invoicing) "
 "สินค้าแต่ละรายการจะถูกขายด้วยราคาสุทธิและราคารวมภาษีตามที่โฆษณาไว้ อย่างไรก็ตาม "
 "ในคำสั่งซื้อที่มีสินค้ามากกว่าหนึ่งรายการ ยอดรวมภาษีอาจแตกต่างจากการคำนวณจากยอดรวมของคำสั่งซื้อ"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 "แนะนำสำหรับใบแจ้งหนี้อิเล็กทรอนิกส์ (e-invoicing) เมื่อคุณขายให้แก่ลูกค้าองค์กร/"
 "ธุรกิจเป็นหลักและแสดงราคาแบบไม่รวมภาษี "
@@ -13614,11 +13663,39 @@ msgstr ""
 "ในขณะที่ราคาสุทธิจะยังคงเดิมตามที่ตั้งค่าไว้ ซึ่งอาจทำให้ยอดชำระจริงแตกต่างไปจากเดิม"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
+msgstr ""
+"แนะนำสำหรับใบแจ้งหนี้อิเล็กทรอนิกส์ (e-invoicing) เมื่อคุณขายให้แก่ลูกค้าองค์กร/"
+"ธุรกิจเป็นหลักและแสดงราคาแบบไม่รวมภาษี "
+"ราคารวมภาษีของสินค้าบางรายการอาจถูกปรับเปลี่ยนเพื่อให้การปัดเศษถูกต้อง "
+"ในขณะที่ราคาสุทธิจะยังคงเดิมตามที่ตั้งค่าไว้ ซึ่งอาจทำให้ยอดชำระจริงแตกต่างไปจากเดิม"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Same as above, but only applied to business customers. Line-based "
+#| "rounding will be used for consumers. Recommended when e-invoicing is only "
+#| "used for business customers and consumers do not receive invoices. This "
+#| "can cause the payment amount to change when the invoice address is "
+#| "changed."
+msgid ""
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
 msgstr ""
 "เหมือนกับข้อความข้างต้น แต่บังคับใช้เฉพาะกับลูกค้าองค์กร/ธุรกิจเท่านั้น "
 "การปัดเศษแยกตามรายการจะถูกใช้สำหรับผู้บริโภคทั่วไป "
@@ -13626,12 +13703,24 @@ msgstr ""
 "กรณีนี้อาจทำให้ยอดชำระเงินเปลี่ยนแปลงเมื่อมีการแก้ไขที่อยู่สำหรับออกใบแจ้งหนี้"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "แนะนำ"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to consumers. The "
+#| "gross or net price of some products may be changed automatically to "
+#| "ensure correct rounding of the order total. The system attempts to keep "
+#| "gross prices as configured whenever possible. Gross prices may still "
+#| "change if they are impossible to derive from a rounded net price."
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 "แนะนำสำหรับใบแจ้งหนี้อิเล็กทรอนิกส์ (e-invoicing) เมื่อคุณขายให้แก่ผู้บริโภคทั่วไปเป็นหลัก "
 "ราคารวมภาษีหรือราคาสุทธิของสินค้าบางรายการอาจถูกปรับเปลี่ยนโดยอัตโนมัติเพื่อให้การปัดเศษของยอดรวมคำสั่งซื้อถูกต้อง "
@@ -15760,7 +15849,7 @@ msgstr "มีบัญชีที่มีรหัสลูกค้า (Cust
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr "เบอร์โทรศัพท์"
 
@@ -25014,6 +25103,14 @@ msgid "Medium %(id)s"
 msgstr "สื่อ %(id)s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+#, fuzzy
+#| msgctxt "reusable_medium"
+#| msgid "Claim token"
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr "โทเคนสำหรับรับสิทธิ์ (Claim token)"
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "ประวัติสื่อ"
@@ -25484,6 +25581,12 @@ msgid "Start editing"
 msgstr "เริ่มการแก้ไข"
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Layout name"
 msgstr "ชื่อรูปแบบจัดวาง (Layout)"
 
@@ -25929,12 +26032,38 @@ msgstr ""
 "strong>"
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different check-in list "
+#| "setups. You can therefore not change their check-in lists in bulk."
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
 msgstr ""
 "คุณเลือกกลุ่มวันที่ซึ่งมีการตั้งค่ารายการเช็คอินแตกต่างกัน "
 "ดังนั้นคุณจึงไม่สามารถเปลี่ยนรายการเช็คอินแบบกลุ่มได้"
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different quota setups."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr "คุณเลือกกลุ่มวันที่ซึ่งมีการตั้งค่าโควตาแตกต่างกันในขณะนี้"
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "Using this option will <strong>delete all current quotas</strong> from "
+#| "<strong>all selected dates</strong>."
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
+msgstr ""
+"การใช้ตัวเลือกนี้จะ<strong>ลบโควตาปัจจุบันทั้งหมด</strong>ออกจาก<strong>ทุกวันที่ที่เลือก</"
+"strong>"
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Delete existing quotas"
@@ -28435,6 +28564,13 @@ msgid "All events (that I have access to)"
 msgstr "อีเวนต์ทั้งหมด (ที่ฉันมีสิทธิ์เข้าถึง)"
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
 msgstr "ลบประตูทางเข้า (Gate) ที่เลือกเรียบร้อยแล้ว"
 
@@ -30645,6 +30781,12 @@ msgid "Split event series by date"
 msgstr "แยกอีเวนต์แบบซีรีส์ตามวันที่"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "เปิดใช้งานคำสั่งซื้ออีกครั้งแล้ว"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr "รายงานนี้รวมคำสั่งซื้อในโหมดทดสอบซึ่งอาจถูกลบในภายหลัง!"
 
@@ -31742,6 +31884,10 @@ msgid "Wero"
 msgstr ""
 
 #: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 msgid "Destination"
 msgstr "ปลายทาง"
 
@@ -32073,6 +32219,24 @@ msgstr ""
 "ช่องทางการชำระเงินนี้เปิดให้ใช้งานสำหรับผู้ใช้ระบบธนาคารออนไลน์ในยุโรปที่สถาบันการเงินรองรับ "
 "WERO ผ่านทางแอปธนาคารหลักหรือแอป WERO wallet โปรดเตรียมแอปของคุณให้พร้อม"
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "WERO via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "WERO ผ่าน Stripe"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid ""
+#| "This payment method is available to users of the Swiss app TWINT. Please "
+#| "have your app ready."
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"ช่องทางการชำระเงินนี้เปิดให้ใช้งานสำหรับผู้ใช้แอป TWINT ในประเทศสวิตเซอร์แลนด์ "
+"โปรดเตรียมแอปของคุณให้พร้อม"
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "เรียกเก็บเงินสำเร็จ"
@@ -32378,21 +32542,6 @@ msgstr ""
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "บัญชี Stripe ของคุณถูกยกเลิกการเชื่อมต่อแล้ว"
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"ขออภัย เกิดข้อผิดพลาดในขั้นตอนการชำระเงิน โปรดตรวจสอบลิงก์ในอีเมลของคุณเพื่อทำรายการต่อ"
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"เราพบปัญหาในการอนุมัติการชำระเงินผ่านบัตรของคุณ โปรดลองใหม่อีกครั้ง "
-"และติดต่อเราหากปัญหานี้ยังคงเกิดขึ้น"
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -35563,6 +35712,22 @@ msgstr "สิทธิ์ในการเขียนข้อมูล"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "โคโซโว"
+
+#~ msgid "State"
+#~ msgstr "จังหวัด"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "ขออภัย เกิดข้อผิดพลาดในขั้นตอนการชำระเงิน โปรดตรวจสอบลิงก์ในอีเมลของคุณเพื่อทำรายการต่อ"
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "เราพบปัญหาในการอนุมัติการชำระเงินผ่านบัตรของคุณ โปรดลองใหม่อีกครั้ง "
+#~ "และติดต่อเราหากปัญหานี้ยังคงเกิดขึ้น"
 
 #~ msgid "SSO provider:"
 #~ msgstr "ผู้ให้บริการ SSO:"
