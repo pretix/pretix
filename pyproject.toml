@@ -39,7 +39,7 @@ dependencies = [
   "dnspython==2.9.*",
   "Django[argon2]==5.2.*,>=5.2.17",
   "django-bootstrap3==26.3",
-  "django-compressor==4.6.0",
+  "django-compressor==4.7.0",
   "django-countries==9.1.*",
   "django-filter==26.2",
   "django-formset-js-improved==0.5.0.5",
