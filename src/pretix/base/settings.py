@@ -2955,7 +2955,7 @@ Your {event} team"""))  # noqa: W291
         'type': LazyI18nString,
         'default': LazyI18nString.from_gettext(gettext_noop("""Hello,
 
-please find attached a new invoice for order {code} for {event}. This order has been placed by {order_email}.
+please find attached a new invoice for order {code} for {event}. This order has been placed by: {order_email}
 
 Best regards,  
 
