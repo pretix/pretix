@@ -3,11 +3,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 10:48+0000\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
 "PO-Revision-Date: 2026-11-27 09:36+0000\n"
 "Last-Translator: CVZ-es <damien.bremont@casadevelazquez.org>\n"
-"Language-Team: French <https://translate.pretix.eu/projects/pretix/pretix/"
-"fr/>\n"
+"Language-Team: French <https://translate.pretix.eu/projects/pretix/pretix/fr/"
+">\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -3097,10 +3097,6 @@ msgid "Street"
 msgstr "Rue"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "État"
-
-#: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date between {min} and {max}."
 msgstr "Veuillez saisir une date comprise entre {min} et {max}."
@@ -3623,6 +3619,12 @@ msgid "Event date: {date_range}"
 msgstr "Plage de dates de l'événement : {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr ""
+"L'identifiant Peppol du participant n'est pas enregistré sur le réseau "
+"Peppol."
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3648,12 +3650,6 @@ msgstr ""
 "L'identifiant Peppol ne correspond pas aux règles de validation pour le "
 "préfixe %(number)s. Veuillez nous contacter si vous êtes certain que cet "
 "identifiant est correct."
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
-msgstr ""
-"L'identifiant Peppol du participant n'est pas enregistré sur le réseau "
-"Peppol."
 
 #: pretix/base/invoicing/peppol.py
 msgid "Peppol participant ID"
@@ -4444,8 +4440,10 @@ msgstr "Erreur système, intervention manuelle requise"
 msgid "Internal identifier"
 msgstr "Identificateur interne"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "Cet identificateur est déjà utilisé pour une autre question."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -5325,9 +5323,14 @@ msgstr ""
 "du produit référencé sont réservés, mais pas encore vendus."
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "Pour acheter ce produit, l'utilisateur a besoin d'un bon de réduction qui "
 "s'applique à ce produit soit directement, soit via un quota."
@@ -5756,7 +5759,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "Le compte minimum doit être égal ou supérieur à zéro."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "Le nombre maximal doit être égal ou supérieur à zéro."
 
 #: pretix/base/models/items.py
@@ -5800,7 +5805,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "Cette variante n'appartient pas à ce produit."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "Le nombre doit être égal ou supérieur à zéro."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5940,6 +5947,10 @@ msgstr ""
 "Si cette case est cochée, les fichiers doivent être des images avec un ratio "
 "hauteur/largeur de 3:4. Ceci est couramment utilisé pour les photos "
 "imprimées sur des badges."
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "Cet identificateur est déjà utilisé pour une autre question."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -8326,6 +8337,12 @@ msgstr "Plans de salle"
 msgid "Outgoing emails"
 msgstr "E-mails sortants"
 
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
+
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
 msgid "Features"
@@ -9879,9 +9896,19 @@ msgid "Compute taxes based on net total"
 msgstr "Calculer les taxes sur la base du total net"
 
 #: pretix/base/settings.py
+#, fuzzy
+#| msgid "Compute taxes based on net total"
+msgid "Compute taxes based on gross total"
+msgstr "Calculer les taxes sur la base du total net"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid ""
+#| "For business customers, compute taxes based on net total. For "
+#| "individuals, use line-based rounding"
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 "Pour les clients professionnels, calculez les taxes sur la base du montant "
 "net total. Pour les particuliers, utilisez l'arrondi par ligne"
@@ -9890,6 +9917,14 @@ msgstr ""
 msgid "Compute taxes based on net total with stable gross prices"
 msgstr ""
 "Calculer les taxes sur la base du total net avec des prix bruts stables"
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
+msgstr ""
+"Pour les clients professionnels, calculez les taxes sur la base du montant "
+"net total. Pour les particuliers, utilisez l'arrondi par ligne"
 
 #: pretix/base/settings.py
 msgid "Allow usage of restricted plugins"
@@ -14554,11 +14589,17 @@ msgid "Prices shown to customer"
 msgstr "Prix indiqués aux clients"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended when e-invoicing is not required. Each product will be sold "
+#| "with the advertised net and gross price. However, in orders of more than "
+#| "one product, the total tax amount can differ from when it would be "
+#| "computed from the order total."
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 "Recommandé lorsque la facturation électronique n'est pas requise. Chaque "
 "produit sera vendu au prix net et brut annoncé. Cependant, dans le cas de "
@@ -14567,11 +14608,19 @@ msgstr ""
 "commande."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 "Recommandé pour la facturation électronique lorsque vous vendez "
 "principalement à des clients professionnels et affichez les prix hors taxes "
@@ -14581,11 +14630,41 @@ msgstr ""
 "du paiement et le montant indiqué."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
+msgstr ""
+"Recommandé pour la facturation électronique lorsque vous vendez "
+"principalement à des clients professionnels et affichez les prix hors taxes "
+"à vos clients. Le prix brut de certains produits peut être modifié afin "
+"d'assurer un arrondi correct, tandis que les prix nets resteront tels qu'ils "
+"ont été configurés. Cela peut entraîner une différence entre le montant réel "
+"du paiement et le montant indiqué."
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Same as above, but only applied to business customers. Line-based "
+#| "rounding will be used for consumers. Recommended when e-invoicing is only "
+#| "used for business customers and consumers do not receive invoices. This "
+#| "can cause the payment amount to change when the invoice address is "
+#| "changed."
+msgid ""
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
 msgstr ""
 "Identique à ce qui précède, mais s'applique uniquement aux clients "
 "professionnels. L'arrondi par ligne sera utilisé pour les consommateurs. "
@@ -14595,12 +14674,24 @@ msgstr ""
 "lorsque l'adresse de facturation est modifiée."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "Recommandé"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to consumers. The "
+#| "gross or net price of some products may be changed automatically to "
+#| "ensure correct rounding of the order total. The system attempts to keep "
+#| "gross prices as configured whenever possible. Gross prices may still "
+#| "change if they are impossible to derive from a rounded net price."
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 "Recommandé pour la facturation électronique lorsque vous vendez "
 "principalement à des consommateurs. Le prix brut ou net de certains produits "
@@ -16843,7 +16934,7 @@ msgstr "Un compte avec cet ID client est déjà enregistré."
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr "Téléphone"
 
@@ -26569,6 +26660,14 @@ msgid "Medium %(id)s"
 msgstr "Support %(id)s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+#, fuzzy
+#| msgctxt "reusable_medium"
+#| msgid "Claim token"
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr "Réclamer un jeton"
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "Histoire du support"
@@ -26615,9 +26714,9 @@ msgid ""
 "href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
 "a>."
 msgstr ""
-"Pour plus d'informations, consultez notre documentation sur <a href=\"%(url)"
-"s\">L'utilisation de Pretix en tant que fournisseur SSO avec des clients SSO "
-"externes</a>."
+"Pour plus d'informations, consultez notre documentation sur <a "
+"href=\"%(url)s\">L'utilisation de Pretix en tant que fournisseur SSO avec "
+"des clients SSO externes</a>."
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -26670,8 +26769,9 @@ msgid ""
 "For more information, refer to our documentation on <a href=\"%(url)s\" "
 "target=\"_blank\">Using pretix as an SSO client</a>."
 msgstr ""
-"Pour plus d'informations, consultez notre documentation sur <a href=\"%(url)"
-"s\" target=\"_blank\">L'utilisation de pretix en tant que client SSO</a>."
+"Pour plus d'informations, consultez notre documentation sur <a "
+"href=\"%(url)s\" target=\"_blank\">L'utilisation de pretix en tant que "
+"client SSO</a>."
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 msgctxt "sso"
@@ -27068,6 +27168,12 @@ msgstr "Chargement…"
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Start editing"
 msgstr "Démarrer l'édition"
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Layout name"
@@ -27546,13 +27652,41 @@ msgstr ""
 "<strong>toutes les dates sélectionnées</strong>."
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different check-in list "
+#| "setups. You can therefore not change their check-in lists in bulk."
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain checkins. You can therefore not change their "
+"check-in lists in bulk."
 msgstr ""
 "Vous avez sélectionné un ensemble de dates qui ont actuellement différentes "
 "configurations de liste d’archivage. Vous ne pouvez donc pas modifier leurs "
 "listes d’enregistrement en masse."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different quota setups."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr ""
+"Vous avez sélectionné un ensemble de dates qui ont actuellement des "
+"configurations de quotas différentes."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "Using this option will <strong>delete all current quotas</strong> from "
+#| "<strong>all selected dates</strong>."
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
+msgstr ""
+"Cette option permet de <strong>supprimer tous les quotas actuels</strong> de "
+"<strong>toutes les dates sélectionnées</strong>."
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Delete existing quotas"
@@ -30237,6 +30371,13 @@ msgid "All events (that I have access to)"
 msgstr "Tous les événements (auxquels j’ai accès)"
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
 msgstr "La porte sélectionnée a été supprimée."
 
@@ -32606,6 +32747,12 @@ msgid "Split event series by date"
 msgstr "Diviser les séries d’événements par date"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "Commande réactivée"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr ""
 "Le rapport comprend des commandes de test qui peuvent être supprimées "
@@ -33778,6 +33925,10 @@ msgid "Wero"
 msgstr "Wero"
 
 #: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 msgid "Destination"
 msgstr "Destination"
 
@@ -34127,6 +34278,24 @@ msgstr ""
 "charge WERO via leurs applications bancaires natives ou via l'application "
 "WERO Wallet. Veuillez vous munir de votre application."
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "WERO via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "WERO via Stripe"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid ""
+#| "This payment method is available to users of the Swiss app TWINT. Please "
+#| "have your app ready."
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"Ce moyen de paiement est disponible pour les utilisateurs de l'application "
+"suisse TWINT. Veuillez préparer votre application."
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "Paiement accepté."
@@ -34450,22 +34619,6 @@ msgstr ""
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "Votre compte Stripe a été déconnecté."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"Désolé, une erreur s'est produite lors du traitement du paiement. SVP "
-"vérifiez le lien dans vos courriels pour continuer."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"Nous avons eu des difficultés à autoriser le paiement par carte. Veuillez "
-"réessayer et nous contacter si ce problème persiste."
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -37903,6 +38056,23 @@ msgstr "Accès en écriture"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "State"
+#~ msgstr "État"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "Désolé, une erreur s'est produite lors du traitement du paiement. SVP "
+#~ "vérifiez le lien dans vos courriels pour continuer."
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "Nous avons eu des difficultés à autoriser le paiement par carte. Veuillez "
+#~ "réessayer et nous contacter si ce problème persiste."
 
 #~ msgid "SSO provider:"
 #~ msgstr "Fournisseur SSO :"
