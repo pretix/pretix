@@ -100,7 +100,7 @@ from ...testutils.middleware import debugflags_var
 from ._transactions import (
     _fail, _transactions_mark_order_clean, _transactions_mark_order_dirty,
 )
-from .base import LockModel, LoggedModel
+from .base import LoggedModel
 from .event import Event, SubEvent
 from .items import (
     Item, ItemVariation, Question, QuestionnaireRow, QuestionOption, Quota,
@@ -328,7 +328,7 @@ class OrderQuerySet(models.QuerySet):
         return order
 
 
-class Order(OrderLevelAnswerableMixin, LockModel, LoggedModel):
+class Order(OrderLevelAnswerableMixin, LoggedModel):
     """
     An order is created when a user clicks 'buy' on his cart. It holds
     several OrderPositions and is connected to a user. It has an
@@ -1541,25 +1541,6 @@ class QuestionAnswer(models.Model):
         return ""
 
     @property
-    def frontend_file_url(self):
-        from pretix.multidomain.urlreverse import eventreverse
-
-        if self.file:
-            if self.associated_order:
-                url = eventreverse(self.associated_order.event, 'presale:event.order.download.answer', kwargs={
-                    'order': self.associated_order.code,
-                    'secret': self.associated_order.secret,
-                    'answer': self.pk,
-                })
-            else:
-                url = eventreverse(self.event, 'presale:event.cart.download.answer', kwargs={
-                    'answer': self.pk,
-                })
-
-            return url
-        return ""
-
-    @property
     def is_image(self):
         return any(self.file.name.lower().endswith(e) for e in settings.FILE_UPLOAD_EXTENSIONS_QUESTION_IMAGE)
 
@@ -2637,7 +2618,7 @@ class OrderFee(RoundingCorrectionMixin, models.Model):
             self.fee_type, self.value
         )
 
-    def _calculate_tax(self, tax_rule=None, invoice_address=None, event=None):
+    def _calculate_tax(self, tax_rule=None, invoice_address=None, event=None, override_tax_rate=None, override_tax_code=None):
         if tax_rule:
             self.tax_rule = tax_rule
 
@@ -2656,7 +2637,8 @@ class OrderFee(RoundingCorrectionMixin, models.Model):
             self.tax_rule = event.cached_default_tax_rule
 
         if self.tax_rule:
-            tax = self.tax_rule.tax(self.value, base_price_is='gross', invoice_address=ia, force_fixed_gross_price=True)
+            tax = self.tax_rule.tax(self.value, base_price_is='gross', invoice_address=ia, force_fixed_gross_price=True,
+                                    override_tax_rate=override_tax_rate, override_tax_code=override_tax_code)
             self.tax_rate = tax.rate
             self.tax_code = tax.code
             self.tax_value = tax.tax
@@ -3018,14 +3000,15 @@ class OrderPosition(AbstractPosition):
             self.item.id, self.variation.id if self.variation else 0, self.order_id
         )
 
-    def _calculate_tax(self, tax_rule=None, invoice_address=None):
+    def _calculate_tax(self, tax_rule=None, invoice_address=None, override_tax_rate=None, override_tax_code=None):
         self.tax_rule = tax_rule or self.item.tax_rule
         try:
             ia = invoice_address or self.order.invoice_address
         except InvoiceAddress.DoesNotExist:
             ia = None
         if self.tax_rule:
-            tax = self.tax_rule.tax(self.price, invoice_address=ia, base_price_is='gross', force_fixed_gross_price=True)
+            tax = self.tax_rule.tax(self.price, invoice_address=ia, base_price_is='gross', force_fixed_gross_price=True,
+                                    override_tax_rate=override_tax_rate, override_tax_code=override_tax_code)
             self.tax_rate = tax.rate
             self.tax_code = tax.code
             self.tax_value = tax.tax
@@ -3563,11 +3546,12 @@ class CartPosition(AbstractPosition):
             bundled_sum=sum([b.price_after_voucher for b in bundled_positions]),
             is_bundled=self.is_bundled,
         )
-        if line_price.gross != self.line_price_gross or line_price.rate != self.tax_rate:
+
+        if line_price.gross != self.line_price_gross or line_price.rate != self.tax_rate or line_price.code != self.tax_code:
             self.line_price_gross = line_price.gross
             self.tax_rate = line_price.rate
             self.tax_code = line_price.code
-            self.save(update_fields=['line_price_gross', 'tax_rate'])
+            self.save(update_fields=['line_price_gross', 'tax_rate', 'tax_code'])
 
     @property
     def discount_percentage(self):

@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
-"PO-Revision-Date: 2025-10-04 10:10+0000\n"
-"Last-Translator: Sebastian Bożek <sebastian@log-mar.pl>\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"PO-Revision-Date: 2026-11-15 23:00+0000\n"
+"Last-Translator: Ikuisuus <kkujala@paivola.fi>\n"
 "Language-Team: Finnish <https://translate.pretix.eu/projects/pretix/pretix/"
 "fi/>\n"
 "Language: fi\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13.3\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -57,7 +57,7 @@ msgstr "tšekki"
 
 #: pretix/_base_settings.py
 msgid "Croatian"
-msgstr "Kroatia"
+msgstr "kroatia"
 
 #: pretix/_base_settings.py
 msgid "Danish"
@@ -89,11 +89,11 @@ msgstr "kreikka"
 
 #: pretix/_base_settings.py
 msgid "Hebrew"
-msgstr ""
+msgstr "Heprea"
 
 #: pretix/_base_settings.py
 msgid "Hungarian"
-msgstr ""
+msgstr "Unkari"
 
 #: pretix/_base_settings.py
 msgid "Indonesian"
@@ -149,11 +149,11 @@ msgstr "espanja"
 
 #: pretix/_base_settings.py
 msgid "Spanish (Latin America)"
-msgstr ""
+msgstr "Espanja (Etelä-Afrikka)"
 
 #: pretix/_base_settings.py
 msgid "Thai"
-msgstr ""
+msgstr "Thai"
 
 #: pretix/_base_settings.py
 msgid "Turkish"
@@ -200,11 +200,12 @@ msgid "Allowed Post Logout URIs list, space separated"
 msgstr "Uloskirjautumisjälkeiset sallitut URI:t, eroteltuna välilyönneillä"
 
 #: pretix/api/models.py pretix/base/models/customers.py
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
 msgstr "Asiakas-ID"
 
-#: pretix/api/models.py
+#: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
 msgstr "Asiakkaan \"secret\""
 
@@ -296,22 +297,16 @@ msgid "The bundled item must not have bundles on its own."
 msgstr "Niputettavalla tuotteella ei saa olla nippuja."
 
 #: pretix/api/serializers/item.py
-#, fuzzy
-#| msgid "The payment is too late to be accepted."
 msgid "The program start must not be empty."
-msgstr "Maksu on liian myöhässä hyväksyttäväksi."
+msgstr "Ohjelman alku ei voi olla tyhjä."
 
 #: pretix/api/serializers/item.py
-#, fuzzy
-#| msgid "The payment is too late to be accepted."
 msgid "The program end must not be empty."
-msgstr "Maksu on liian myöhässä hyväksyttäväksi."
+msgstr "Ohjelman loppu ei saa olla tyhjä."
 
 #: pretix/api/serializers/item.py pretix/base/models/items.py
-#, fuzzy
-#| msgid "The maximum count needs to be greater than the minimum count."
 msgid "The program end must not be before the program start."
-msgstr "Enimmäismäärän on oltava suurempi kuin vähimmäismäärä."
+msgstr "Ohjelma ei voi päättyä ennen kuin se alkaa."
 
 #: pretix/api/serializers/item.py pretix/base/models/items.py
 #, fuzzy
@@ -619,6 +614,8 @@ msgid ""
 "This includes related events like creation, deletion, opening or closing of "
 "quotas. No webhook is sent for changes to the resulting availability."
 msgstr ""
+"Tämä sisältää toiminnot kuten luonti, poisto, kiintiöiden avaamiset tai "
+"sulkemiset. Aiheutuneista muutoksista ei lähetetä Webhook pyyntöä."
 
 #: pretix/api/webhooks.py
 msgid "Shop taken live"
@@ -669,6 +666,8 @@ msgid ""
 "Only includes explicit changes to the voucher, not e.g. an increase of the "
 "number of redemptions."
 msgstr ""
+"Sisältää vain varsinaiset muutokset kuponkiin, ei esimerkiksi lisäyksiä "
+"lunastuskertoihin."
 
 #: pretix/api/webhooks.py
 #, fuzzy
@@ -849,6 +848,7 @@ msgid ""
 "Field \"{field_name}\" does not exist. Please check your {provider_name} "
 "settings."
 msgstr ""
+"Kenttä {field_name} ei ole olemassa. Tarkista {provider_name} asetukset."
 
 #: pretix/base/datasync/datasync.py
 #, python-brace-format
@@ -856,6 +856,8 @@ msgid ""
 "Field \"{field_name}\" requires {required_input}, but only got "
 "{available_inputs}. Please check your {provider_name} settings."
 msgstr ""
+"Kenttä {field_name} vaatii {required_input}, mutta sai vain "
+"{available_inputs}. Tarkista {provider_name} asetukset."
 
 #: pretix/base/datasync/datasync.py
 #, python-brace-format
@@ -863,6 +865,8 @@ msgid ""
 "Please update value mapping for field \"{field_name}\" - option \"{val}\" "
 "not assigned"
 msgstr ""
+"Päivitä arvot kenttään {field_name} - vaihtoehdon {val} arvoa ei ole "
+"määritetty"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy
@@ -893,7 +897,7 @@ msgstr "Tuotetiedot"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
-msgstr ""
+msgstr "Tilauksen yksityiskohdat"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
 #: pretix/control/forms/filter.py
@@ -1303,7 +1307,7 @@ msgstr "Asiakkaat"
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
 #: pretix/presale/views/customer.py
 msgid "Memberships"
-msgstr ""
+msgstr "Jäsenyydet"
 
 #: pretix/base/exporters/customers.py pretix/base/models/customers.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
@@ -2224,6 +2228,10 @@ msgid ""
 "contain at least one position of this product. The order totals etc. still "
 "include all products contained in the order."
 msgstr ""
+"Mikäli mitään ei valita, kaikki tuotteet sisällytetään. Tilaukset "
+"sisältyvät, mikäli niissä on edes yksi valittu tuote. Tilauksen kokonaisarvo "
+"ja muut vastaavat. yhä sisältävät kaikki tuotteet, jotka sisältyivät tähän "
+"tilaukseen."
 
 #: pretix/base/exporters/orderlist.py pretix/base/exporters/waitinglist.py
 #: pretix/control/forms/event.py pretix/control/forms/organizer.py
@@ -3095,7 +3103,7 @@ msgstr "Sähköpostiosoite"
 #: pretix/base/forms/auth.py pretix/control/forms/orders.py
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 msgid "Confirmation code"
-msgstr ""
+msgstr "Varmistuskoodi"
 
 #: pretix/base/forms/questions.py
 #, fuzzy
@@ -3115,11 +3123,12 @@ msgid ""
 "The field \"%(label)s\" may not contain special characters such as "
 "\"%(chars)s\"."
 msgstr ""
+"Kenttä \"%(label)s\" ei saisi sisältää erikoismerkkejä kuten \"%(chars)s\"."
 
 #: pretix/base/forms/questions.py
 #, python-format
 msgid "The field \"%(label)s\" may not contain an URL (%(url)s)."
-msgstr ""
+msgstr "Kenttä \"%(label)s\" ei saisi sisältää URL-osoitetta %(url)s."
 
 #: pretix/base/forms/questions.py
 msgctxt "phonenumber"
@@ -3161,10 +3170,6 @@ msgid "Street"
 msgstr "Katu"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "Osavaltio/Maakunta"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3185,7 +3190,7 @@ msgstr "Syötä lyhyempi nimi."
 #: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date and time between {min} and {max}."
-msgstr ""
+msgstr "Syötä päivämäärä ja aika väliltä {min} ja {max}."
 
 #: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
@@ -3408,7 +3413,7 @@ msgstr "Sähköpostiosoite vahvistettu"
 
 #: pretix/base/invoicing/email.py
 msgid "PDF via email"
-msgstr ""
+msgstr "PDF sähköpostilla"
 
 #: pretix/base/invoicing/national.py
 msgctxt "italian_invoice"
@@ -3694,6 +3699,10 @@ msgid "Event date: {date_range}"
 msgstr "Tapahtuman päivämäärä: {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr ""
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3710,10 +3719,6 @@ msgstr ""
 msgid ""
 "The Peppol participant ID does not match the validation rules for the prefix "
 "%(number)s. Please reach out to us if you are sure this ID is correct."
-msgstr ""
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
 msgstr ""
 
 #: pretix/base/invoicing/peppol.py
@@ -3850,7 +3855,7 @@ msgstr "Löytyi useita vastaavia päivämääriä."
 
 #: pretix/base/modelimport_orders.py
 msgid "Grouping"
-msgstr ""
+msgstr "Ryhmittely"
 
 #: pretix/base/modelimport_orders.py
 msgid ""
@@ -3869,6 +3874,9 @@ msgid ""
 "The date can be specified through its full name, full date and time, or "
 "internal ID, provided only one date in the system matches the input."
 msgstr ""
+"Päivään voi viitata sen koko nimellä, täydellä päivämääräällä ja ajalla tai "
+"sisäisellä ID:llä, kunhan vain yksi päivämäärä järjestelmässä vastaa "
+"syötteeseen."
 
 #: pretix/base/modelimport_orders.py pretix/presale/views/waiting.py
 msgctxt "subevent"
@@ -3879,6 +3887,8 @@ msgstr "Sinun täytyy valita päivämäärä."
 msgid ""
 "The product can be specified by its internal ID, full name or internal name."
 msgstr ""
+"Tuotteen voi tunnistaa sen sisäisellä ID:llä, koko nimellä tai sisäisellä "
+"nimellä."
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
 msgid "No matching product was found."
@@ -3896,7 +3906,7 @@ msgstr "Tuotevariaatio"
 
 #: pretix/base/modelimport_orders.py
 msgid "The variation can be specified by its internal ID or full name."
-msgstr ""
+msgstr "Variaatioon voi viitata sen sisäisellä ID:llä tai koko nimellä."
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
 msgid "No matching variation was found."
@@ -3922,7 +3932,7 @@ msgstr "Syötä kelvollinen maatunnus."
 
 #: pretix/base/modelimport_orders.py
 msgid "The state can be specified by its short form or full name."
-msgstr ""
+msgstr "Tilaan voi viitata sen lyhyellä muodolla tai koko nimellä."
 
 #: pretix/base/modelimport_orders.py
 msgid "States are not supported for this country."
@@ -3968,7 +3978,7 @@ msgstr "Syötä kelvollinen kielikoodi."
 msgid ""
 "The sales channel can be specified by it's internal identifier or its full "
 "name."
-msgstr ""
+msgstr "Myyntikanavaan voi viitata sen sisäisellä ID:llä tai koko nimellä."
 
 #: pretix/base/modelimport_orders.py
 msgid "Please enter a valid sales channel."
@@ -3976,7 +3986,7 @@ msgstr "Syötä kelvollinen myyntikanava."
 
 #: pretix/base/modelimport_orders.py
 msgid "The seat needs to be specified by its internal ID."
-msgstr ""
+msgstr "Paikkaan täytyy viitata sen sisäisellä ID:llä."
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
 msgid "Multiple matching seats were found."
@@ -4480,6 +4490,7 @@ msgstr "Erota useat arvot välilyönneillä"
 #: pretix/base/models/datasync.py
 msgid "Temporary error, auto-retry limit exceeded"
 msgstr ""
+"Väliaikainen virhe, automattisten uudelleen yritysten limiitti on ylitetty"
 
 #: pretix/base/models/datasync.py
 #, fuzzy
@@ -4493,14 +4504,16 @@ msgstr ""
 
 #: pretix/base/models/datasync.py
 msgid "System error, needs manual intervention"
-msgstr ""
+msgstr "Systeemivirhe, vattii manuaalista  korjaamista"
 
 #: pretix/base/models/devices.py pretix/base/models/items.py
 msgid "Internal identifier"
 msgstr "Sisäinen tunnistaja"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "Tätä tunnistetta käytetään jo toisessa kysymyksessä."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -4758,13 +4771,15 @@ msgstr "Valinnainen. Tuotteita ei myydä ennen tätä."
 
 #: pretix/base/models/event.py
 msgid "This event is remote or partially remote."
-msgstr ""
+msgstr "Tämä tapahtuma järjestetään joko osittain tai kokonaan etänä."
 
 #: pretix/base/models/event.py
 msgid ""
 "This will be used to let users know if the event is in a different timezone, "
 "and to let us calculate the local time of a user."
 msgstr ""
+"Tätä käytetään kertoakseen käyttäjille jos tapahtuma on eri aikavyöhykkeellä "
+"ja mahdollistetaan käyttäjän paikallisen ajankohdan laskeminen."
 
 #: pretix/base/models/event.py pretix/base/models/organizer.py
 #: pretix/control/navigation.py
@@ -5060,7 +5075,7 @@ msgstr "Puuttuva summa"
 
 #: pretix/base/models/invoices.py
 msgid "currently being transmitted"
-msgstr ""
+msgstr "Siirretään parasta aikaa"
 
 #: pretix/base/models/invoices.py
 #, fuzzy
@@ -5083,7 +5098,7 @@ msgstr "tuntematon"
 
 #: pretix/base/models/invoices.py
 msgid "not transmitted due to test mode"
-msgstr ""
+msgstr "ei välitetty testimoodin vuoksi"
 
 #: pretix/base/models/invoices.py
 #, python-format
@@ -5397,9 +5412,14 @@ msgstr ""
 "niitä ei ole vielä myyty."
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "Ostaakseen tämän tuotteen käyttäjä tarvitsee kupongin, joka koskee tätä "
 "tuotetta joko suoraan tai kiintiön kautta."
@@ -5808,7 +5828,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "Vähimmäismäärän on oltava yhtä suuri tai suurempi kuin nolla."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "Enimmäismäärän on oltava yhtä suuri tai suurempi kuin nolla."
 
 #: pretix/base/models/items.py
@@ -5852,7 +5874,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "Valittu variaatio ei kuulu tähän tuotteeseen."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "Luvun on oltava nolla tai suurempi kuin nolla."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5988,6 +6012,10 @@ msgid ""
 msgstr ""
 "Jos valitaan, tiedostojen on oltava kuvia, joiden kuvasuhde on 3:4. Tätä "
 "käytetään yleisesti kulkukortteihin painettaviin valokuviin."
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "Tätä tunnistetta käytetään jo toisessa kysymyksessä."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -7723,6 +7751,18 @@ msgid "This gift card was used in the meantime. Please try again."
 msgstr "Tämä lahjakortti käytettiin sillä välin. Yritä uudelleen."
 
 #: pretix/base/payment.py
+#, fuzzy
+#| msgid "Gift card code"
+msgid "Gift card not found."
+msgstr "Lahjakortin koodi"
+
+#: pretix/base/payment.py
+#, fuzzy
+#| msgid "Only test gift cards can be used in test mode."
+msgid "Only test gift card can be used in test mode and vice versa."
+msgstr "Testitilassa voidaan käyttää vain testilahjakortteja."
+
+#: pretix/base/payment.py
 msgid ""
 "This payment provider exists for historical purposes only and is no longer "
 "usable."
@@ -8327,6 +8367,8 @@ msgid ""
 "Includes the ability to give someone (including oneself) additional "
 "permissions."
 msgstr ""
+"Sisältää mahdollisuuden antaa jollekulle (itsesi mukaanlukien) lisää "
+"oikeuksia."
 
 #: pretix/base/permissions.py pretix/control/navigation.py
 msgid "Devices"
@@ -8337,6 +8379,8 @@ msgid ""
 "Includes the ability to give access to events and data oneself does not have "
 "access to."
 msgstr ""
+"Sisältää mahdollisuuden antaa oikeuksia tapahtumiin ja dataan henkilöllä ei "
+"ole vielä oikeuksia."
 
 #: pretix/base/permissions.py
 #, fuzzy
@@ -8347,6 +8391,12 @@ msgstr "Istumajärjestys"
 #: pretix/base/permissions.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mails.html
 msgid "Outgoing emails"
+msgstr "Lähtevät viestit"
+
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
 msgstr ""
 
 #: pretix/base/plugins.py
@@ -8356,19 +8406,19 @@ msgstr "Ominaisuudet"
 
 #: pretix/base/plugins.py
 msgid "Integrations"
-msgstr ""
+msgstr "Integraatiot"
 
 #: pretix/base/plugins.py
 msgid "Customizations"
-msgstr ""
+msgstr "Kustomoinnit"
 
 #: pretix/base/plugins.py
 msgid "Output and export formats"
-msgstr ""
+msgstr "Ulostulon ja vientien formaatit"
 
 #: pretix/base/plugins.py
 msgid "API features"
-msgstr ""
+msgstr "API ominaisuudet"
 
 #: pretix/base/reldate.py
 msgid "Event start"
@@ -8430,6 +8480,7 @@ msgstr "Ei asetettu"
 #, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr ""
+"Suhteellista päivämäärää ei voida ilmaista muodossa \"Ennen\" \"{}\" varten"
 
 #: pretix/base/reldate.py
 #, python-brace-format
@@ -8465,7 +8516,7 @@ msgstr "Tapahtuma peruttu"
 
 #: pretix/base/services/cancelevent.py
 msgid "Confirm event cancellation and bulk refund"
-msgstr ""
+msgstr "Vahvista tapahtuman peruminen ja rahojen palauttaminen massana"
 
 #: pretix/base/services/cart.py pretix/base/services/modelimport.py
 #: pretix/base/services/orders.py
@@ -8499,6 +8550,8 @@ msgid ""
 "Some products can no longer be purchased and have been removed from your "
 "cart for the following reason: %s"
 msgstr ""
+"Joitain tuotteista ei voida enää ostaa ja ne on poistettu ostoskoristasi "
+"seuraavasta syystä: %s"
 
 #: pretix/base/services/cart.py
 msgid ""
@@ -9379,7 +9432,7 @@ msgstr "Kuponkia ei voi luoda ilman koodia."
 #, python-brace-format
 msgid ""
 "Voucher codes must be unique. Code \"{code}\" already exists in this import."
-msgstr ""
+msgstr "Kuponkikoodien täytyy olla uniikkeja. Koodi \"{code}\" on jo olemassa."
 
 #: pretix/base/services/modelimport.py
 #, python-brace-format
@@ -9388,13 +9441,19 @@ msgid ""
 msgid_plural ""
 "Voucher codes must be unique. Import contains existing voucher codes {code}."
 msgstr[0] ""
+"Kuponkikoodien tulee olla uniikkeja. Tuoduissa tiedoissa on mukana olemassa "
+"oleva kuponkikoodi {code}."
 msgstr[1] ""
+"Kuponkikoodien tulee olla uniikkeja. Tuoduissa tiedoissa on mukana olemassa "
+"olevia kuponkikoodeja {code}."
 
 #: pretix/base/services/modelimport.py
 msgid ""
 "Vouchers could not be imported, probably due to a voucher code already being "
 "in use."
 msgstr ""
+"Kuponkeja ei voitu tuoda, todennäköisesti koska kupongin koodi on jo "
+"käytössä."
 
 #: pretix/base/services/orders.py
 msgid ""
@@ -9873,10 +9932,32 @@ msgstr "Kuponki on lähetetty {recipient}."
 
 #: pretix/base/settings.py
 msgid "Compute taxes for every line individually"
-msgstr ""
+msgstr "Laske verot jokaiselle riville yksittäin"
 
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total"
+msgstr "Laske verot kokonaissumman perusteella"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid "Compute taxes based on net total"
+msgid "Compute taxes based on gross total"
+msgstr "Laske verot kokonaissumman perusteella"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid ""
+#| "For business customers, compute taxes based on net total. For "
+#| "individuals, use line-based rounding"
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"compute taxes based on gross total."
+msgstr ""
+"Lasket verot nettosumman pohjalta yritysasiakkaille. Käytä rivipohjaista "
+"pyöristystä yksityishenkilöille"
+
+#: pretix/base/settings.py
+msgid "Compute taxes based on net total with stable gross prices"
 msgstr ""
 
 #: pretix/base/settings.py
@@ -9884,10 +9965,8 @@ msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
 "use line-based rounding"
 msgstr ""
-
-#: pretix/base/settings.py
-msgid "Compute taxes based on net total with stable gross prices"
-msgstr ""
+"Lasket verot nettosumman pohjalta yritysasiakkaille. Käytä rivipohjaista "
+"pyöristystä yksityishenkilöille"
 
 #: pretix/base/settings.py
 msgid "Allow usage of restricted plugins"
@@ -9919,7 +9998,7 @@ msgstr ""
 
 #: pretix/base/settings.py
 msgid "Require login to access order confirmation pages"
-msgstr ""
+msgstr "Vaadi kirjautumista tilausvahvistus sivuille pääsyyn"
 
 #: pretix/base/settings.py
 msgid ""
@@ -9928,6 +10007,10 @@ msgid ""
 "placing an order, the restriction only becomes active after the customer "
 "account is activated."
 msgstr ""
+"Jos tämä on päällä, käyttäjien, jotka olivat kirjautuneena ostoksen aikana, "
+"täytyy kirjautua sisään myös päästäkseen käsiksi tilausvahvistukseensa. Jos "
+"käyttäjätili on luotu tilauksen yhteydessä, rajoite astuu voimaan vasta kun "
+"käyttäjätili on aktivoitu."
 
 #: pretix/base/settings.py
 msgid "Match orders based on email address"
@@ -10129,7 +10212,7 @@ msgstr "Vaaditaan puhelinnumero tilausta kohden"
 
 #: pretix/base/settings.py
 msgid "Rounding of taxes"
-msgstr ""
+msgstr "Verojen pyöristys"
 
 #: pretix/base/settings.py
 msgid ""
@@ -10137,6 +10220,10 @@ msgid ""
 "for tax reporting, you need to make sure to account for possible rounding "
 "differences if your external system rounds differently than pretix."
 msgstr ""
+"Huomaa, että jos siirrät myyntidataa Pretixistä ulkoiseen järjestelmään "
+"verojen ilmoittamista varten, on hyvä varmistaa mahdollisten pyöristys "
+"erojen käsittely mikäli ulkoinen järjestelmäsi pyöristää eri tavalla kuin "
+"Pretix."
 
 #: pretix/base/settings.py
 msgid "Ask for invoice address"
@@ -10280,6 +10367,9 @@ msgid ""
 "ID in all countries. VAT ID will be required for all business addresses in "
 "the selected countries."
 msgstr ""
+"Veronumero on vapaaehtoinen oletusarvoisesti, koska kaikkilla yrityksillä ei "
+"ole veronumeroa kaikissa maissa. Veronumero vaaditaan kaikilta yritys "
+"osoitteilta valituissa maissa."
 
 #: pretix/base/settings.py
 msgid "Invoice address explanation"
@@ -10435,12 +10525,12 @@ msgstr ""
 
 #: pretix/base/settings.py
 msgid "No dates match your criteria."
-msgstr ""
+msgstr "Yksikään päivämäärä ei vastaa kriteereitäsi."
 
 #: pretix/base/settings.py
 msgctxt "subevents"
 msgid "Text for empty date results"
-msgstr ""
+msgstr "Teksti tyhjille päivämäärätuloksille"
 
 #: pretix/base/settings.py
 msgctxt "subevents"
@@ -10451,6 +10541,11 @@ msgid ""
 "touch with you to arrange further dates. We do not recommend more than one "
 "or two sentences."
 msgstr ""
+"Tämä teksti näytetään jos kalenteri tai päivämäärälista on tyhjä. "
+"Esimerkiksi jos kuukausi ei vastaa päivämäärää tai käyttäjän valitsema "
+"filtteriin vastaamia tuloksia ei löydy.  Voit käyttää tätä mainostamaan "
+"tapoja ottaa yhteyttä teihin tulevien päivämäärien sopimiseksi. Emme "
+"suosittele enempää kuin yhtä tai kahta lausetta."
 
 #: pretix/base/settings.py
 msgid "Guidance text"
@@ -10635,6 +10730,9 @@ msgid ""
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
 msgstr ""
+"Jos maksun viivästäminen on sallittu myyntikanavassa, asiakkaat voivat "
+"asettaa tilauksen valitsematta maksutapaa. Tämä on kätevää kun tilaukset "
+"eivät ole saman henkilön tekemiä, joka maksaa tilauksen."
 
 #: pretix/base/settings.py
 msgid "Show start date"
@@ -10718,10 +10816,13 @@ msgid ""
 "Automatic based on ticket-specific validity, membership validity, event "
 "series date, or event date"
 msgstr ""
+"Automaattinen perustuen lippukohtaiseen voimassaoloon, jäsenyyden voimassa "
+"oloon, tapahtumasarjan päivämäärään tai tapahtuman päivämäärään"
 
 #: pretix/base/settings.py
 msgid "Automatic, but prefer invoice date over event date"
 msgstr ""
+"Automaattinen, mutta suosi laskun päivämäärää tapahtuman päivämäärän sijaan"
 
 #: pretix/base/settings.py
 #, fuzzy
@@ -10742,6 +10843,8 @@ msgid ""
 "This controls what dates are shown on the invoice, but is especially "
 "important for electronic invoicing."
 msgstr ""
+"Tämä kontrolloi mitkä päivämäärät näytetään laskulla ja on erityisen tärkeä "
+"sähköisessä laskutuksessa."
 
 #: pretix/base/settings.py
 msgid "Automatically cancel and reissue invoice on address changes"
@@ -10920,6 +11023,12 @@ msgid ""
 "page. Note that pretix still is a system built around events and the date "
 "may still show up in other places."
 msgstr ""
+"Jätä tämä laatikko valitsematta vain jos myyt jotain millä ei ole erillistä "
+"päivää, kuten lahjakortti tai lippu, jonka voi käyttää koska tahansa. "
+"Järjestelmä lakkaa näyttämästä tapahtuma päivää joissain paikoissa kuten "
+"tapahtuman aloitussivulla. Huomaathan että Pretix on silti järjestelmä, joka "
+"on rakennettu tapahtumien ympärille ja päivämäärä saatetaan silti näyttää "
+"muissa paikoissa."
 
 #: pretix/base/settings.py
 msgid "Show event end date"
@@ -12452,7 +12561,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -13215,7 +13324,7 @@ msgstr "Sinun on vaadittava laskuosoitteet yritysten nimille."
 #: pretix/base/settings.py
 #, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
-msgstr ""
+msgstr "Veronumeroa ei tueta \"{}\" varten."
 
 #: pretix/base/settings.py
 msgid "The last payment date cannot be before the end of presale."
@@ -13474,7 +13583,7 @@ msgstr ""
 
 #: pretix/base/templates/pretixbase/email/cancel_confirm.txt
 msgid "You requested to cancel an event that involves a large bulk refund:"
-msgstr ""
+msgstr "Pyyntösi perua tapahtuma, joka sisältää suuren massapalautuksen:"
 
 #: pretix/base/templates/pretixbase/email/cancel_confirm.txt
 #, fuzzy
@@ -13484,7 +13593,7 @@ msgstr "Hyvitettävä summa"
 
 #: pretix/base/templates/pretixbase/email/cancel_confirm.txt
 msgid "To confirm, paste the following code into the cancellation form:"
-msgstr ""
+msgstr "Vahvistaaksesi kopioi seuraava koodi peruutus lomakkeelle:"
 
 #: pretix/base/templates/pretixbase/email/cancel_confirm.txt
 #, python-format
@@ -13492,6 +13601,7 @@ msgid ""
 "Don't share this code with anyone. The %(instance)s team will never ask you "
 "for it."
 msgstr ""
+"Älä jaa tätä koodia kenellekää. %(instance)s tiimi ei koskaan kysy sitä."
 
 #: pretix/base/templates/pretixbase/email/cancel_confirm.txt
 #: pretix/base/templates/pretixbase/email/export_failed.txt
@@ -13500,6 +13610,8 @@ msgid ""
 "Thanks,  \n"
 "The %(instance)s Team"
 msgstr ""
+"Kiitos,  \n"
+"%(instance)s tiimi"
 
 #: pretix/base/templates/pretixbase/email/email_footer.html
 #, python-format
@@ -13545,10 +13657,8 @@ msgstr "Vaihda asetuksia"
 
 #: pretix/base/templates/pretixbase/email/notification.html
 #: pretix/base/templates/pretixbase/email/notification.txt
-#, fuzzy
-#| msgid "Click here disable all notifications immediately."
 msgid "Disable all notifications"
-msgstr "Klikkaa tästä poista kaikki ilmoitukset käytöstä välittömästi."
+msgstr "Poista kaikki ilmoitukset käytöstä"
 
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid ""
@@ -13598,7 +13708,7 @@ msgstr "Saat tämän sähköpostiviestin, koska olet tehnyt {event}tilauksen."
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_orders.html
 msgid "Details"
-msgstr ""
+msgstr "Yksityiskohdat"
 
 #: pretix/base/templates/pretixbase/email/order_details.html
 #: pretix/presale/templates/pretixpresale/event/base.html
@@ -14458,35 +14568,51 @@ msgstr "Asiakkaan valitsema päivämäärä"
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
+msgstr ""
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "Suositeltu"
+
+#: pretix/control/forms/event.py
+msgid ""
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 
 #: pretix/control/forms/event.py
@@ -16501,13 +16627,16 @@ msgstr "Tälle asiakasnumerolle on jo rekisteröity tili."
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr ""
 
 #: pretix/control/forms/organizer.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Base URL"
 msgctxt "sso_oidc"
-msgid "Base URL"
+msgid "Base URL / issuer"
 msgstr "Perus-URL"
 
 #: pretix/control/forms/organizer.py
@@ -16573,9 +16702,22 @@ msgid ""
 "endpoint. Enter as: {example}"
 msgstr ""
 
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Base URL"
+msgid "Base URL / issuer"
+msgstr "Perus-URL"
+
 #: pretix/control/forms/organizer.py
 msgid "Invalidate old client secret and generate a new one"
 msgstr ""
+
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "You will be refunded"
+msgid "(will be generated)"
+msgstr "Sinulle maksetaan takaisin"
 
 #: pretix/control/forms/organizer.py
 msgid "Organizer short name"
@@ -17778,7 +17920,7 @@ msgstr "SSO-palveluntarjoajaa on muutettu."
 msgid "The SSO provider has been deleted."
 msgstr "SSO-palveluntarjoaja on poistettu."
 
-#: pretix/control/logdisplay.py
+#: pretix/control/logdisplay.py pretix/control/views/organizer.py
 msgid "The SSO client has been created."
 msgstr "SSO-asiakas on luotu."
 
@@ -25288,6 +25430,11 @@ msgstr "Media #%(id)s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgctxt "reusable_media"
+msgid "Claim token"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "Media historia"
 
@@ -25314,8 +25461,32 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
-msgid "Create a new SSO client"
+#, fuzzy
+#| msgid "Create a new SSO client"
+msgid "Create credentials for a new SSO client"
 msgstr "Luo uusi SSO-asiakas"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+msgid ""
+"After submitting this form, client credentials for your SSO client will be "
+"generated."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a "
+"href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
+"a>."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+msgid ""
+"\n"
+"    \t\"Login with pretix\" in external systems\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -25337,18 +25508,37 @@ msgid "This SSO provider cannot be deleted since it has already been used."
 msgstr "Tätä SSO-palveluntarjoajaa ei voi poistaa, koska sitä on jo käytetty."
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
-msgid "SSO provider:"
-msgstr "SSO-palveluntarjoaja:"
+#, fuzzy
+#| msgid "Delete SSO provider:"
+msgid "External SSO provider:"
+msgstr "Poista SSO-palveluntarjoaja:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
-msgid "Create a new SSO provider"
+#, fuzzy
+#| msgid "Create a new SSO provider"
+msgid "Connect to an external SSO provider"
 msgstr "Luo uusi SSO-palveluntarjoaja"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a href=\"%(url)s\" "
+"target=\"_blank\">Using pretix as an SSO client</a>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 msgctxt "sso"
 msgid "Redirection URL"
 msgstr "URL uudelleenohjaus"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+msgid ""
+"\n"
+"    \tConnect to an external login provider\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 msgid ""
@@ -25684,6 +25874,12 @@ msgstr "Lataa…"
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Start editing"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
@@ -26096,7 +26292,22 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid "You cannot select a product that belongs to a different event."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr "Et voi valita tuotetta, joka kuuluu eri tapahtumaan."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
@@ -28493,6 +28704,13 @@ msgid "All events (that I have access to)"
 msgstr ""
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
 msgstr "Valittu portti on poistettu."
 
@@ -28521,17 +28739,8 @@ msgid "The provider has been created."
 msgstr "Palveluntarjoaja on luotu."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
-"The SSO client has been created. Please note down the following client "
-"secret, it will never be shown again: {secret}"
-msgstr ""
-
-#: pretix/control/views/organizer.py
-#, python-brace-format
-msgid ""
-"Your changes have been saved. Please note down the following client secret, "
-"it will never be shown again: {secret}"
+"Please note down the following client secret, it will never be shown again."
 msgstr ""
 
 #: pretix/control/views/organizer.py
@@ -30774,6 +30983,12 @@ msgid "Split event series by date"
 msgstr "Jaa tapahtumasarja päivämäärän mukaan"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "Tilaus uudelleenaktivoitu"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr "Raportti sisältää testitilaukset, jotka voidaan poistaa myöhemmin!"
 
@@ -31011,6 +31226,16 @@ msgstr "Lähetä osoitteeseen"
 msgctxt "sendmail_form"
 msgid "Restrict to products"
 msgstr "Rajoita tuotteisiin"
+
+#: pretix/plugins/sendmail/forms.py
+msgctxt "sendmail_form"
+msgid ""
+"There may be multiple mails sent out to the same mail address if one order "
+"contains multiple attendee products for it, if you restrict to products "
+"while also restricting mails to attendees only. This is intended, as every "
+"one of those get linked to their own separate order page restricted to only "
+"that product."
+msgstr ""
 
 #: pretix/plugins/sendmail/forms.py
 msgid "Filter check-in status"
@@ -31909,6 +32134,14 @@ msgid "MobilePay"
 msgstr "MobilePay"
 
 #: pretix/plugins/stripe/payment.py
+msgid "Wero"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 msgid "Destination"
 msgstr "Kohde"
 
@@ -32253,6 +32486,24 @@ msgid ""
 "or through the WERO wallet app. Please have you app ready."
 msgstr ""
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "EPS via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "EPS Stripen kautta"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid ""
+#| "This payment method is available to users of the Swiss app TWINT. Please "
+#| "have your app ready."
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"Tämä maksutapa on sveitsiläisen TWINT-sovelluksen käyttäjien käytettävissä. "
+"Pidä sovelluksesi valmiina."
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "Maksu onnistui."
@@ -32577,22 +32828,6 @@ msgstr ""
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "Stripe-tilisi yhteys on katkaistu."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"Maksuprosessissa tapahtui virhe. Tarkista sähköpostissasi oleva linkki "
-"jatkaaksesi."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"Meillä oli ongelmia korttimaksun hyväksymisessä. Yritä uudelleen ja ota "
-"meihin yhteyttä, jos ongelma jatkuu."
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -35968,6 +36203,26 @@ msgstr "Kirjoita käyttöoikeudet"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "State"
+#~ msgstr "Osavaltio/Maakunta"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "Maksuprosessissa tapahtui virhe. Tarkista sähköpostissasi oleva linkki "
+#~ "jatkaaksesi."
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "Meillä oli ongelmia korttimaksun hyväksymisessä. Yritä uudelleen ja ota "
+#~ "meihin yhteyttä, jos ongelma jatkuu."
+
+#~ msgid "SSO provider:"
+#~ msgstr "SSO-palveluntarjoaja:"
 
 #~ msgid ""
 #~ "This option currently only affects the calendar of this event series, not "

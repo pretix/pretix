@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
 "PO-Revision-Date: 2025-06-11 02:00+0000\n"
 "Last-Translator: Michael Dao <garudong89@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.pretix.eu/projects/pretix/"
@@ -198,11 +198,12 @@ msgid "Allowed Post Logout URIs list, space separated"
 msgstr "Danh sách URI Đăng xuất được cho phép, phân tách bằng dấu cách"
 
 #: pretix/api/models.py pretix/base/models/customers.py
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
 msgstr "ID người dùng"
 
-#: pretix/api/models.py
+#: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
 msgstr "Bí mật của người dùng"
 
@@ -3145,10 +3146,6 @@ msgid "Street"
 msgstr "Đường phố"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "Nhà nước"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3676,6 +3673,10 @@ msgid "Event date: {date_range}"
 msgstr "Sự kiện Ngày: {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr ""
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3692,10 +3693,6 @@ msgstr ""
 msgid ""
 "The Peppol participant ID does not match the validation rules for the prefix "
 "%(number)s. Please reach out to us if you are sure this ID is correct."
-msgstr ""
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
 msgstr ""
 
 #: pretix/base/invoicing/peppol.py
@@ -4471,8 +4468,10 @@ msgstr ""
 msgid "Internal identifier"
 msgstr "Định danh nội bộ"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "Mã định danh này đã được sử dụng cho một câu hỏi khác."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -5329,9 +5328,14 @@ msgstr ""
 "phẩm đó được bán hết."
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "Để mua sản phẩm này, người dùng cần một chứng từ áp dụng cho sản phẩm này "
 "trực tiếp hoặc qua hạn ngạch."
@@ -5717,7 +5721,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "Số lượng tối thiểu cần phải bằng hoặc lớn hơn 0."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "Số lượng tối đa cần phải bằng hoặc lớn hơn 0."
 
 #: pretix/base/models/items.py
@@ -5759,7 +5765,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "Biến thể được chọn không thuộc về mục này."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "Số lượng cần phải bằng hoặc lớn hơn 0."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5897,6 +5905,10 @@ msgid ""
 "commonly used for photos printed on badges."
 msgstr ""
 "Nếu được kiểm tra, các tệp phải là hình ảnh có tỷ lệ khung hình là 3: 4."
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "Mã định danh này đã được sử dụng cho một câu hỏi khác."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -7560,6 +7572,18 @@ msgstr "Thẻ quà tặng này đã được sử dụng trong lúc này."
 
 #: pretix/base/payment.py
 #, fuzzy
+#| msgid "Gift card code"
+msgid "Gift card not found."
+msgstr "Mã thẻ quà tặng"
+
+#: pretix/base/payment.py
+#, fuzzy
+#| msgid "Only test gift cards can be used in test mode."
+msgid "Only test gift card can be used in test mode and vice versa."
+msgstr "Chỉ có thể sử dụng thẻ quà tặng thử nghiệm ở chế độ thử nghiệm."
+
+#: pretix/base/payment.py
+#, fuzzy
 #| msgid ""
 #| "This payment provider does not exist or the respective plugin is disabled."
 msgid ""
@@ -8192,6 +8216,12 @@ msgstr "Kế hoạch chỗ ngồi"
 #| msgid "Send out emails"
 msgid "Outgoing emails"
 msgstr "Gửi email ra"
+
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
 
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
@@ -9625,13 +9655,23 @@ msgid "Compute taxes based on net total"
 msgstr ""
 
 #: pretix/base/settings.py
+msgid "Compute taxes based on gross total"
+msgstr ""
+
+#: pretix/base/settings.py
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
 msgstr ""
 
 #: pretix/base/settings.py
@@ -11834,7 +11874,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -13667,35 +13707,51 @@ msgstr "Ngày được khách hàng chọn"
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
+msgstr ""
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "Khuyến nghị"
+
+#: pretix/control/forms/event.py
+msgid ""
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 
 #: pretix/control/forms/event.py
@@ -15842,7 +15898,7 @@ msgstr "Một tài khoản có ID khách hàng này đã được đăng ký."
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr "Điện thoại"
 
@@ -15850,7 +15906,7 @@ msgstr "Điện thoại"
 #, fuzzy
 #| msgid "Target URL"
 msgctxt "sso_oidc"
-msgid "Base URL"
+msgid "Base URL / issuer"
 msgstr "Đường link trỏ tới"
 
 #: pretix/control/forms/organizer.py
@@ -15926,9 +15982,21 @@ msgstr ""
 "Các tham số truy vấn tùy chọn, sẽ được thêm vào các cuộc gọi đến điểm cuối "
 "ủy quyền."
 
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "Target URL"
+msgid "Base URL / issuer"
+msgstr "Đường link trỏ tới"
+
 #: pretix/control/forms/organizer.py
 msgid "Invalidate old client secret and generate a new one"
 msgstr "Bí mật khách hàng cũ vô hiệu hóa và tạo một cái mới"
+
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "All entries"
+msgid "(will be generated)"
+msgstr "Tất cả các mục"
 
 #: pretix/control/forms/organizer.py
 msgid "Organizer short name"
@@ -17186,7 +17254,7 @@ msgstr "Nhà cung cấp SSO đã được thay đổi."
 msgid "The SSO provider has been deleted."
 msgstr "Nhà cung cấp SSO đã bị xóa."
 
-#: pretix/control/logdisplay.py
+#: pretix/control/logdisplay.py pretix/control/views/organizer.py
 msgid "The SSO client has been created."
 msgstr "Máy khách SSO đã được tạo."
 
@@ -25122,6 +25190,11 @@ msgstr "Trung bình %(id) s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgctxt "reusable_media"
+msgid "Claim token"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "Lịch sử trung bình"
 
@@ -25148,8 +25221,32 @@ msgstr "SSO Client:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
-msgid "Create a new SSO client"
+#, fuzzy
+#| msgid "Create a new SSO client"
+msgid "Create credentials for a new SSO client"
 msgstr "Tạo một ứng dụng khách SSO mới"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+msgid ""
+"After submitting this form, client credentials for your SSO client will be "
+"generated."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a "
+"href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
+"a>."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+msgid ""
+"\n"
+"    \t\"Login with pretix\" in external systems\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -25175,13 +25272,25 @@ msgid "This SSO provider cannot be deleted since it has already been used."
 msgstr "Nhà cung cấp SSO này không thể bị xóa vì nó đã được sử dụng."
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
-msgid "SSO provider:"
-msgstr "Nhà cung cấp SSO:"
+#, fuzzy
+#| msgid "Delete SSO provider:"
+msgid "External SSO provider:"
+msgstr "Xóa nhà cung cấp SSO:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
-msgid "Create a new SSO provider"
+#, fuzzy
+#| msgid "Create a new SSO provider"
+msgid "Connect to an external SSO provider"
 msgstr "Tạo một nhà cung cấp SSO mới"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a href=\"%(url)s\" "
+"target=\"_blank\">Using pretix as an SSO client</a>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #, fuzzy
@@ -25189,6 +25298,13 @@ msgstr "Tạo một nhà cung cấp SSO mới"
 msgctxt "sso"
 msgid "Redirection URL"
 msgstr "Đường link chuyển tiếp"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+msgid ""
+"\n"
+"    \tConnect to an external login provider\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 msgid ""
@@ -25541,6 +25657,12 @@ msgstr "Đang tải…"
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Start editing"
 msgstr "Bắt đầu chỉnh sửa"
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Layout name"
@@ -25978,11 +26100,33 @@ msgid ""
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different check-in list "
+#| "setups. You can therefore not change their check-in lists in bulk."
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
 msgstr ""
 "Bạn đã chọn một bộ ngày hiện có các thiết lập danh sách nhận phòng khác nhau."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different check-in list "
+#| "setups. You can therefore not change their check-in lists in bulk."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr ""
+"Bạn đã chọn một bộ ngày hiện có các thiết lập danh sách nhận phòng khác nhau."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 #, fuzzy
@@ -28543,6 +28687,13 @@ msgid "All events (that I have access to)"
 msgstr "Tất cả các sự kiện (mà tôi có quyền truy cập)"
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
 msgstr "Cổng được chọn đã bị xóa."
 
@@ -28571,17 +28722,9 @@ msgid "The provider has been created."
 msgstr "Nhà cung cấp đã được tạo ra."
 
 #: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid ""
-"The SSO client has been created. Please note down the following client "
-"secret, it will never be shown again: {secret}"
-msgstr "Khách hàng SSO đã được tạo."
-
-#: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
-msgid ""
-"Your changes have been saved. Please note down the following client secret, "
-"it will never be shown again: {secret}"
+"Please note down the following client secret, it will never be shown again."
 msgstr "Những thay đổi của bạn đã được lưu."
 
 #: pretix/control/views/organizer.py
@@ -30784,6 +30927,12 @@ msgid "Split event series by date"
 msgstr "Chuỗi sự kiện phân chia theo ngày"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "Đơn hàng đã được kích hoạt lại"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr "Báo cáo bao gồm các đơn đặt hàng kiểm tra có thể bị xóa sau!"
 
@@ -31002,6 +31151,16 @@ msgstr ""
 #: pretix/plugins/sendmail/forms.py
 msgctxt "sendmail_form"
 msgid "Restrict to products"
+msgstr ""
+
+#: pretix/plugins/sendmail/forms.py
+msgctxt "sendmail_form"
+msgid ""
+"There may be multiple mails sent out to the same mail address if one order "
+"contains multiple attendee products for it, if you restrict to products "
+"while also restricting mails to attendees only. This is intended, as every "
+"one of those get linked to their own separate order page restricted to only "
+"that product."
 msgstr ""
 
 #: pretix/plugins/sendmail/forms.py
@@ -31878,6 +32037,14 @@ msgid "MobilePay"
 msgstr ""
 
 #: pretix/plugins/stripe/payment.py
+msgid "Wero"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 msgid "Destination"
 msgstr "điểm đến"
 
@@ -32208,6 +32375,23 @@ msgid ""
 "or through the WERO wallet app. Please have you app ready."
 msgstr ""
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "EPS via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "EPS qua sọc"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid ""
+#| "This payment method is available to users of the Swiss app TWINT. Please "
+#| "have your app ready."
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"Phương thức thanh toán này có sẵn cho người dùng của ứng dụng Swiss Twint."
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "Phí thành công."
@@ -32524,18 +32708,6 @@ msgstr "Tài khoản Stripe của bạn hiện được kết nối với Pretix
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "Tài khoản Stripe của bạn đã bị ngắt kết nối."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr "Xin lỗi, đã có một lỗi trong quy trình thanh toán."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr "Chúng tôi gặp sự cố cho phép thanh toán thẻ của bạn."
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -35783,6 +35955,28 @@ msgstr "Viết quyền truy cập"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "State"
+#~ msgstr "Nhà nước"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr "Xin lỗi, đã có một lỗi trong quy trình thanh toán."
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr "Chúng tôi gặp sự cố cho phép thanh toán thẻ của bạn."
+
+#~ msgid "SSO provider:"
+#~ msgstr "Nhà cung cấp SSO:"
+
+#, fuzzy, python-brace-format
+#~ msgid ""
+#~ "The SSO client has been created. Please note down the following client "
+#~ "secret, it will never be shown again: {secret}"
+#~ msgstr "Khách hàng SSO đã được tạo."
 
 #~ msgid ""
 #~ "This option currently only affects the calendar of this event series, not "

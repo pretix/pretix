@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
 "PO-Revision-Date: 2026-02-25 23:00+0000\n"
 "Last-Translator: David Ibáñez Cerdeira <dibanez@gmail.com>\n"
 "Language-Team: Greek <https://translate.pretix.eu/projects/pretix/pretix/el/"
@@ -206,11 +206,12 @@ msgid "Allowed Post Logout URIs list, space separated"
 msgstr "Επιτρεπόμενη λίστα URI, διαχωρισμένος χώρος"
 
 #: pretix/api/models.py pretix/base/models/customers.py
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
 msgstr "ταυτότητα πελάτη"
 
-#: pretix/api/models.py
+#: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
 msgstr "Μυστικό πελάτη"
 
@@ -3402,12 +3403,6 @@ msgid "Street"
 msgstr "Διεύθυνση"
 
 #: pretix/base/forms/questions.py
-#, fuzzy
-#| msgid "Status"
-msgid "State"
-msgstr "Κατάσταση"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter your name."
 msgid "Please enter a date between {min} and {max}."
@@ -3960,6 +3955,10 @@ msgid "Event date: {date_range}"
 msgstr "Εύρος ημερομηνιών εκδήλωσης"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr ""
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3976,10 +3975,6 @@ msgstr ""
 msgid ""
 "The Peppol participant ID does not match the validation rules for the prefix "
 "%(number)s. Please reach out to us if you are sure this ID is correct."
-msgstr ""
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
 msgstr ""
 
 #: pretix/base/invoicing/peppol.py
@@ -4887,8 +4882,10 @@ msgstr ""
 msgid "Internal identifier"
 msgstr "Εσωτερικός αναγνωριστικός κωδικός"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "Αυτό το αναγνωριστικό χρησιμοποιείται ήδη για μια διαφορετική ερώτηση."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -5819,9 +5816,14 @@ msgid ""
 msgstr ""
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "Για να αγοράσετε αυτό το προϊόν, ο χρήστης χρειάζεται ένα κουπόνι που ισχύει "
 "για αυτό το προϊόν είτε απευθείας είτε μέσω μιας quota."
@@ -6261,7 +6263,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "Ο ελάχιστος αριθμός πρέπει να είναι ίσος ή μεγαλύτερος από το μηδέν."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "Ο μέγιστος αριθμός πρέπει να είναι ίσος ή μεγαλύτερος από το μηδέν."
 
 #: pretix/base/models/items.py
@@ -6307,7 +6311,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "Η επιλεγμένη παραλλαγή δεν ανήκει σε αυτό το στοιχείο."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "Η μέτρηση πρέπει να είναι ίση ή μεγαλύτερη από μηδέν."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -6454,6 +6460,10 @@ msgid ""
 "If checked, files must be images with an aspect ratio of 3:4. This is "
 "commonly used for photos printed on badges."
 msgstr ""
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "Αυτό το αναγνωριστικό χρησιμοποιείται ήδη για μια διαφορετική ερώτηση."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -8259,6 +8269,20 @@ msgstr ""
 
 #: pretix/base/payment.py
 #, fuzzy
+#| msgid "Gift card"
+msgid "Gift card not found."
+msgstr "Δωροκάρτα"
+
+#: pretix/base/payment.py
+#, fuzzy
+#| msgid "Permanently delete all orders created in test mode"
+msgid "Only test gift card can be used in test mode and vice versa."
+msgstr ""
+"Διαγράψτε μόνιμα όλες τις παραγγελίες που δημιουργούνται στη λειτουργία "
+"δοκιμής"
+
+#: pretix/base/payment.py
+#, fuzzy
 #| msgid ""
 #| "This payment provider does not exist or the respective plugin is disabled."
 msgid ""
@@ -8961,6 +8985,12 @@ msgstr "Ρυθμίσεις"
 #| msgid "Send out emails"
 msgid "Outgoing emails"
 msgstr "Αποστολή emails"
+
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
 
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
@@ -10622,13 +10652,23 @@ msgid "Compute taxes based on net total"
 msgstr ""
 
 #: pretix/base/settings.py
+msgid "Compute taxes based on gross total"
+msgstr ""
+
+#: pretix/base/settings.py
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
 msgstr ""
 
 #: pretix/base/settings.py
@@ -13328,7 +13368,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -15391,35 +15431,51 @@ msgstr "Κάθε πελάτης"
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
+msgstr ""
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Split into new order"
+msgid "Not recommended"
+msgstr "Διαχωρίστε σε νέα παραγγελία"
+
+#: pretix/control/forms/event.py
+msgid ""
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 
 #: pretix/control/forms/event.py
@@ -17844,7 +17900,7 @@ msgstr "Αυτό το εισιτήριο έχει ήδη εξαργυρωθεί.
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr ""
 
@@ -17852,7 +17908,7 @@ msgstr ""
 #, fuzzy
 #| msgid "Target URL"
 msgctxt "sso_oidc"
-msgid "Base URL"
+msgid "Base URL / issuer"
 msgstr "Διεύθυνση URL προορισμού"
 
 #: pretix/control/forms/organizer.py
@@ -17926,12 +17982,24 @@ msgid ""
 "endpoint. Enter as: {example}"
 msgstr ""
 
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "Target URL"
+msgid "Base URL / issuer"
+msgstr "Διεύθυνση URL προορισμού"
+
 #: pretix/control/forms/organizer.py
 #, fuzzy
 #| msgid "A new client secret has been generated and is now effective."
 msgid "Invalidate old client secret and generate a new one"
 msgstr ""
 "Δημιουργήθηκε ένας νέος μυστικός πελάτης και είναι πλέον αποτελεσματικός."
+
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "Amount not refunded"
+msgid "(will be generated)"
+msgstr "Δεν γίνεται επιστροφή χρημάτων για το ποσό"
 
 #: pretix/control/forms/organizer.py
 #, fuzzy
@@ -19382,7 +19450,7 @@ msgstr "Η παραγγελία έχει αλλάξει."
 msgid "The SSO provider has been deleted."
 msgstr "Η παραγγελία διαγράφηκε."
 
-#: pretix/control/logdisplay.py
+#: pretix/control/logdisplay.py pretix/control/views/organizer.py
 #, fuzzy
 #| msgid "The event has been created."
 msgid "The SSO client has been created."
@@ -28209,6 +28277,11 @@ msgid "Medium %(id)s"
 msgstr "Η διεύθυνση ηλεκτρονικού ταχυδρομείου επαληθεύτηκε"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 #, fuzzy
 #| msgid "Team history"
 msgctxt "reusable_media"
@@ -28246,8 +28319,30 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 #, fuzzy
 #| msgid "Create a new event"
-msgid "Create a new SSO client"
+msgid "Create credentials for a new SSO client"
 msgstr "Δημιουργήστε εκδήλωση"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+msgid ""
+"After submitting this form, client credentials for your SSO client will be "
+"generated."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a "
+"href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
+"a>."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+msgid ""
+"\n"
+"    \t\"Login with pretix\" in external systems\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -28276,16 +28371,24 @@ msgstr "Ένα κουπόνι δεν μπορεί να διαγραφεί αν �
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #, fuzzy
-#| msgid "Payment provider:"
-msgid "SSO provider:"
-msgstr "Πάροχος πληρωμής:"
+#| msgid "Delete product"
+msgid "External SSO provider:"
+msgstr "Διαγραφή προϊόντος"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 #, fuzzy
 #| msgid "Create a new product"
-msgid "Create a new SSO provider"
+msgid "Connect to an external SSO provider"
 msgstr "Δημιουργήστε ένα νέο προϊόν"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a href=\"%(url)s\" "
+"target=\"_blank\">Using pretix as an SSO client</a>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #, fuzzy
@@ -28293,6 +28396,13 @@ msgstr "Δημιουργήστε ένα νέο προϊόν"
 msgctxt "sso"
 msgid "Redirection URL"
 msgstr "URI ανακατεύθυνση"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+msgid ""
+"\n"
+"    \tConnect to an external login provider\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 msgid ""
@@ -28671,6 +28781,12 @@ msgstr "Φόρτωση…"
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Start editing"
 msgstr "Ξεκινήστε την επεξεργασία"
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 #, fuzzy
@@ -29191,7 +29307,23 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid "You cannot select a quota that belongs to a different event."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr ""
+"Δεν μπορείτε να επιλέξετε μια ποσόστωση που ανήκει σε διαφορετικό συμβάν."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
@@ -32000,6 +32132,13 @@ msgid "All events (that I have access to)"
 msgstr ""
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 #, fuzzy
 #| msgctxt "subevent"
 #| msgid "The selected date has been deleted."
@@ -32044,20 +32183,12 @@ msgid "The provider has been created."
 msgstr "Η παραγγελία έχει δημιουργηθεί."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
-msgid ""
-"The SSO client has been created. Please note down the following client "
-"secret, it will never be shown again: {secret}"
-msgstr ""
-
-#: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid ""
 #| "Your changes have been saved. Please note that it can take a short period "
 #| "of time until your changes become active."
 msgid ""
-"Your changes have been saved. Please note down the following client secret, "
-"it will never be shown again: {secret}"
+"Please note down the following client secret, it will never be shown again."
 msgstr ""
 "Οι αλλαγές σας έχουν αποθηκευτεί. Λάβετε υπόψη ότι μπορεί να διαρκέσει λίγο "
 "χρονικό διάστημα μέχρι να ενεργοποιηθούν οι αλλαγές σας."
@@ -34551,6 +34682,12 @@ msgid "Split event series by date"
 msgstr "Ημερομηνία και ώρα εκδήλωσης"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "first order received"
+msgstr "Η παραγγελία απορρίφθηκε"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr ""
 
@@ -34809,6 +34946,16 @@ msgstr "Ημερομηνία λήξης"
 msgctxt "sendmail_form"
 msgid "Restrict to products"
 msgstr "Περιορίστε σε χώρες"
+
+#: pretix/plugins/sendmail/forms.py
+msgctxt "sendmail_form"
+msgid ""
+"There may be multiple mails sent out to the same mail address if one order "
+"contains multiple attendee products for it, if you restrict to products "
+"while also restricting mails to attendees only. This is intended, as every "
+"one of those get linked to their own separate order page restricted to only "
+"that product."
+msgstr ""
 
 #: pretix/plugins/sendmail/forms.py
 #, fuzzy
@@ -35814,6 +35961,14 @@ msgid "MobilePay"
 msgstr ""
 
 #: pretix/plugins/stripe/payment.py
+msgid "Wero"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 #, fuzzy
 #| msgid "Description"
 msgid "Destination"
@@ -36171,6 +36326,18 @@ msgid ""
 "or through the WERO wallet app. Please have you app ready."
 msgstr ""
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "iDEAL via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "iDEAL μέσω Stripe"
+
+#: pretix/plugins/stripe/payment.py
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "Επιτυχής χρέωση."
@@ -36503,22 +36670,6 @@ msgstr ""
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "Ο λογαριασμός σας Stripe έχει αποσυνδεθεί."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"Λυπούμαστε, υπήρξε ένα σφάλμα στη διαδικασία πληρωμής. Ελέγξτε τη σύνδεση "
-"στα μηνύματα ηλεκτρονικού ταχυδρομείου για να συνεχίσετε."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"Είχαμε πρόβλημα με την εξουσιοδότηση της πληρωμής της κάρτας σας. Δοκιμάστε "
-"ξανά και επικοινωνήστε μαζί μας αν το πρόβλημα παραμένει."
 
 #: pretix/plugins/stripe/views.py
 #, fuzzy
@@ -40321,6 +40472,30 @@ msgstr "Πρόσβαση για εγγραφή"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Status"
+#~ msgid "State"
+#~ msgstr "Κατάσταση"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "Λυπούμαστε, υπήρξε ένα σφάλμα στη διαδικασία πληρωμής. Ελέγξτε τη σύνδεση "
+#~ "στα μηνύματα ηλεκτρονικού ταχυδρομείου για να συνεχίσετε."
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "Είχαμε πρόβλημα με την εξουσιοδότηση της πληρωμής της κάρτας σας. "
+#~ "Δοκιμάστε ξανά και επικοινωνήστε μαζί μας αν το πρόβλημα παραμένει."
+
+#, fuzzy
+#~| msgid "Payment provider:"
+#~ msgid "SSO provider:"
+#~ msgstr "Πάροχος πληρωμής:"
 
 #~ msgid "PayPal account"
 #~ msgstr "Λογαριασμός PayPal"

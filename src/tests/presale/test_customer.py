@@ -193,7 +193,7 @@ def test_org_login_logout(env, client, mocker):
     })
     assert r.status_code == 302
 
-    customer_signed_in.send.assert_called_once_with(customer.organizer, customer=customer)
+    customer_signed_in.send.assert_called_once_with(customer.organizer, customer=customer, profile=None)
 
     r = client.get('/bigevents/account/')
     assert r.status_code == 200
@@ -317,7 +317,7 @@ def _sso_login(client, provider, email='test@example.org', popup_origin=None, ex
     assert "/authorize" in r['Location']
     u = urlparse(r['Location'])
     state = parse_qs(u.query)['state'][0]
-    r = client.get(f'/bigevents/account/login/{provider.pk}/return?code=test_code&state={quote(state)}')
+    r = return_response = client.get(f'/bigevents/account/login/{provider.pk}/return?code=test_code&state={quote(state)}')
     if not expect_fail:
         if popup_origin:
             assert r.status_code == 200
@@ -336,6 +336,8 @@ def _sso_login(client, provider, email='test@example.org', popup_origin=None, ex
         r = client.get('/bigevents/account/')
         assert r.status_code == 302
 
+    return return_response
+
 
 @pytest.mark.django_db
 def test_org_sso_login_new_customer(env, client, provider, mocker):
@@ -349,7 +351,10 @@ def test_org_sso_login_new_customer(env, client, provider, mocker):
         c = Customer.objects.get(provider=provider)
         assert c.external_identifier == "abcdf"
         customer_created.send.assert_called_once_with(c.organizer, customer=c)
-        customer_signed_in.send.assert_called_once_with(c.organizer, customer=c)
+        customer_signed_in.send.assert_called_once_with(c.organizer, customer=c, profile={
+            'uid': 'abcdf', 'email': 'test@example.org',
+            'oidc_claims': {'sub': 'abcdf', 'email': 'test@example.org'},
+        })
 
     r = client.get('/bigevents/account/')
     assert r.status_code == 200
@@ -394,6 +399,42 @@ def test_org_sso_login_new_customer_popup_invalid_origin(env, client, provider):
 
 
 @pytest.mark.django_db
+def test_org_sso_login_inactive_customer_popup(env, client, provider, mocker):
+    from pretix.base.signals import customer_signed_in
+
+    KnownDomain.objects.create(organizer=env[0], event=env[1], domainname="popuporigin")
+    _sso_login(client, provider, popup_origin="https://popuporigin")
+    with scopes_disabled():
+        c = Customer.objects.get(provider=provider)
+        c.is_active = False
+        c.save()
+
+    mocker.patch('pretix.base.signals.customer_signed_in.send')
+    client.get('/bigevents/account/logout')
+    r = _sso_login(client, provider, popup_origin="https://popuporigin", expect_fail=True)
+    content = r.content.decode()
+    assert '"status": "error"' in content
+    assert '"status": "ok"' not in content
+    customer_signed_in.send.assert_not_called()
+
+
+@pytest.mark.django_db
+def test_org_sso_login_inactive_customer(env, client, provider, mocker):
+    from pretix.base.signals import customer_signed_in
+
+    _sso_login(client, provider)
+    with scopes_disabled():
+        c = Customer.objects.get(provider=provider)
+        c.is_active = False
+        c.save()
+
+    mocker.patch('pretix.base.signals.customer_signed_in.send')
+    client.get('/bigevents/account/logout')
+    _sso_login(client, provider, expect_fail=True)
+    customer_signed_in.send.assert_not_called()
+
+
+@pytest.mark.django_db
 def test_org_sso_login_returning_customer_new_email(env, client, provider, mocker):
     from pretix.base.signals import customer_signed_in
     mocker.patch('pretix.base.signals.customer_signed_in.send')
@@ -401,7 +442,10 @@ def test_org_sso_login_returning_customer_new_email(env, client, provider, mocke
     _sso_login(client, provider)
     with scopes_disabled():
         c = Customer.objects.get(provider=provider)
-        customer_signed_in.send.assert_called_once_with(c.organizer, customer=c)
+        customer_signed_in.send.assert_called_once_with(c.organizer, customer=c, profile={
+            'uid': 'abcdf', 'email': 'test@example.org',
+            'oidc_claims': {'sub': 'abcdf', 'email': 'test@example.org'},
+        })
         customer_signed_in.send.reset_mock()
 
     r = client.get('/bigevents/account/logout')
@@ -410,7 +454,10 @@ def test_org_sso_login_returning_customer_new_email(env, client, provider, mocke
     _sso_login(client, provider, 'new@example.net')
     c.refresh_from_db()
     assert c.email == "new@example.net"
-    customer_signed_in.send.assert_called_once_with(c.organizer, customer=c)
+    customer_signed_in.send.assert_called_once_with(c.organizer, customer=c, profile={
+        'uid': 'abcdf', 'email': 'new@example.net',
+        'oidc_claims': {'sub': 'abcdf', 'email': 'new@example.net'},
+    })
 
 
 @pytest.mark.django_db(transaction=True)

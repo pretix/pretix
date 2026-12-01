@@ -361,7 +361,7 @@ def base_placeholders(sender, **kwargs):
             'currency', ['event'], lambda event: event.currency, lambda event: event.currency
         ),
         SimpleFunctionalTextPlaceholder(
-            'order_email', ['order'], lambda order: order.email, 'john@example.org'
+            'order_email', ['order'], lambda order: order.email or _('anonymous user'), 'john@example.org'
         ),
         SimpleFunctionalTextPlaceholder(
             'invoice_number', ['invoice'],
@@ -750,6 +750,11 @@ def base_placeholders(sender, **kwargs):
     ph.append(SimpleFunctionalTextPlaceholder(
         "name_for_salutation", ["position_or_address"],
         lambda position_or_address: concatenation_for_salutation(get_best_name(position_or_address, parts=True)),
+        lambda event: concatenation_for_salutation(name_scheme['sample']),
+    ))
+    ph.append(SimpleFunctionalTextPlaceholder(
+        "attendee_name_for_salutation", ["position"],
+        lambda position: concatenation_for_salutation(position.attendee_name_parts),
         lambda event: concatenation_for_salutation(name_scheme['sample']),
     ))
 

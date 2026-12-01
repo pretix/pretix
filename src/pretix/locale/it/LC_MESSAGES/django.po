@@ -7,10 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
-"PO-Revision-Date: 2026-08-19 12:12+0000\n"
-"Last-Translator: Translate pretix user 586 "
-"<stefanom@users.noreply.translate.pretix.eu>\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"PO-Revision-Date: 2026-11-25 15:37+0000\n"
+"Last-Translator: william donzelli <willskymaker@gmail.com>\n"
 "Language-Team: Italian <https://translate.pretix.eu/projects/pretix/pretix/"
 "it/>\n"
 "Language: it\n"
@@ -18,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -94,7 +93,7 @@ msgstr "Ebraico"
 
 #: pretix/_base_settings.py
 msgid "Hungarian"
-msgstr ""
+msgstr "Ungherese"
 
 #: pretix/_base_settings.py
 msgid "Indonesian"
@@ -203,11 +202,12 @@ msgid "Allowed Post Logout URIs list, space separated"
 msgstr "Elenco degli URI di post-logout consentiti, separati da uno spazio"
 
 #: pretix/api/models.py pretix/base/models/customers.py
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
 msgstr "ID del client"
 
-#: pretix/api/models.py
+#: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
 msgstr "Secret del client"
 
@@ -443,10 +443,8 @@ msgid "You cannot exchange a medium for a medium."
 msgstr "Non puoi scambiare un mezzo per un mezzo."
 
 #: pretix/api/views/checkin.py
-#, fuzzy
-#| msgid "Product does not support medium exchange."
 msgid "You cannot simulate a medium exchange."
-msgstr "Il prodotto non supporta lo scambio di supporto."
+msgstr "Non puoi simulare uno scambio di supporto."
 
 #: pretix/api/views/oauth.py pretix/control/logdisplay.py
 #, python-brace-format
@@ -1792,16 +1790,12 @@ msgid "Transmission type"
 msgstr "Tipo di trasmissione"
 
 #: pretix/base/exporters/invoices.py
-#, fuzzy
-#| msgid "Transmission type"
 msgid "Transmission status"
-msgstr "Tipo di trasmissione"
+msgstr "Stato della trasmissione"
 
 #: pretix/base/exporters/invoices.py
-#, fuzzy
-#| msgid "Transmission type"
 msgid "Transmission date"
-msgstr "Tipo di trasmissione"
+msgstr "Data di trasmissione"
 
 #: pretix/base/exporters/invoices.py
 msgid "Cancellation"
@@ -3087,13 +3081,8 @@ msgstr ""
 "non è un'immagine."
 
 #: pretix/base/forms/questions.py
-#, fuzzy
 msgid "Street"
-msgstr "Indirizzo"
-
-#: pretix/base/forms/questions.py
-msgid "State"
-msgstr "Stato"
+msgstr "Via"
 
 #: pretix/base/forms/questions.py
 #, python-brace-format
@@ -3614,6 +3603,10 @@ msgid "Event date: {date_range}"
 msgstr "Data evento: {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr "L'ID partecipante Peppol non è registrato nella rete Peppol."
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3638,10 +3631,6 @@ msgid ""
 msgstr ""
 "L'ID partecipante Peppol non corrisponde alle regole di convalida per il "
 "prefisso %(number)s. Contattaci se sei sicuro che questo ID sia corretto."
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
-msgstr "L'ID partecipante Peppol non è registrato nella rete Peppol."
 
 #: pretix/base/invoicing/peppol.py
 msgid "Peppol participant ID"
@@ -4432,8 +4421,10 @@ msgstr "Errore del sistema, richiesto intervento manuale"
 msgid "Internal identifier"
 msgstr "Identificatore interno"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "L'identificatore è già stato usato per un'altra domanda."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -4454,9 +4445,8 @@ msgid "Initialization date"
 msgstr "Data di inizializzazione"
 
 #: pretix/base/models/devices.py
-#, fuzzy
 msgid "Security profile"
-msgstr "Aggiorna il profilo"
+msgstr "Profilo di sicurezza"
 
 #: pretix/base/models/discount.py
 msgctxt "subevent"
@@ -5303,9 +5293,14 @@ msgstr ""
 "ancora venduti."
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "Per acquistare questo prodotto, l'utente ha bisogno di un buono che si "
 "applica a questo prodotto direttamente o tramite una quota."
@@ -5728,7 +5723,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "Il conteggio minimo deve essere uguale o superiore a zero."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "Il conteggio massimo deve essere uguale o superiore a zero."
 
 #: pretix/base/models/items.py
@@ -5773,7 +5770,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "La variante scelta non appartiene a questo prodotto."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "Il conteggio deve essere uguale o superiore a zero."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5819,7 +5818,7 @@ msgstr "Codice nazione (ISO 3166-1 alpha-2)"
 
 #: pretix/base/models/items.py
 msgid "Asked on"
-msgstr ""
+msgstr "Chiesto il"
 
 #: pretix/base/models/items.py pretix/base/models/organizer.py
 msgid ""
@@ -5891,10 +5890,8 @@ msgid "Maximum value"
 msgstr "Valore massimo"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Maximum length"
 msgid "Minimum length"
-msgstr "Lunghezza massima"
+msgstr "Lunghezza minima"
 
 #: pretix/base/models/items.py
 msgid "Maximum length"
@@ -5911,6 +5908,10 @@ msgid ""
 msgstr ""
 "Se selezionata, i file devono essere immagini con un rapporto di aspetto di "
 "3:4. Questa opzione è comunemente utilizzata per le foto stampate sui badge."
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "L'identificatore è già stato usato per un'altra domanda."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -5965,10 +5966,8 @@ msgid "The maximum value must not be lower than the minimum value."
 msgstr "Il valore massimo non può essere inferiore al valore minimo."
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "The maximum value must not be lower than the minimum value."
 msgid "The maximum length must not be shorter than the minimum length."
-msgstr "Il valore massimo non può essere inferiore al valore minimo."
+msgstr "La lunghezza massima non può essere inferiore alla lunghezza minima."
 
 #: pretix/base/models/items.py
 msgid ""
@@ -7536,9 +7535,6 @@ msgid "The payment for this invoice has already been received."
 msgstr "Il pagamento per questa fattura è già stato ricevuto."
 
 #: pretix/base/payment.py
-#, fuzzy
-#| msgid ""
-#| "This payment is already being processed and can not be canceled any more."
 msgid ""
 "This payment is already being processed and cannot be canceled any more."
 msgstr ""
@@ -7666,6 +7662,16 @@ msgstr ""
 #: pretix/base/payment.py
 msgid "This gift card was used in the meantime. Please try again."
 msgstr "Questa gift card è stata già usata nel frattempo. Prova di nuovo."
+
+#: pretix/base/payment.py
+msgid "Gift card not found."
+msgstr "Carta regalo non trovata."
+
+#: pretix/base/payment.py
+msgid "Only test gift card can be used in test mode and vice versa."
+msgstr ""
+"Solo le carte regalo di test possono essere usate in modalità di test e "
+"viceversa."
 
 #: pretix/base/payment.py
 msgid ""
@@ -8271,6 +8277,12 @@ msgstr "Piani dei posti a sedere"
 msgid "Outgoing emails"
 msgstr "Email in uscita"
 
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
+
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
 msgid "Features"
@@ -8313,16 +8325,12 @@ msgid "Presale end"
 msgstr "Fine prevendita"
 
 #: pretix/base/reldate.py
-#, fuzzy
-#| msgid "Order email"
 msgid "Order creation"
-msgstr "Indirizzo email dell'ordine"
+msgstr "Creazione dell'ordine"
 
 #: pretix/base/reldate.py
-#, fuzzy
-#| msgid "Order expired"
 msgid "Order expiry"
-msgstr "Ordine scaduto"
+msgstr "Scadenza dell'ordine"
 
 #: pretix/base/reldate.py
 msgid "before"
@@ -8351,22 +8359,22 @@ msgstr "Non impostato"
 #: pretix/base/reldate.py
 #, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
-msgstr ""
+msgstr "Una data relativa non può essere espressa come \"prima\" per \"{}\""
 
 #: pretix/base/reldate.py
 #, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
-msgstr ""
+msgstr "Una data relativa non può essere espressa come \"dopo\" per \"{}\""
 
 #: pretix/base/reldate.py
 #, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
-msgstr ""
+msgstr "Un orario relativo non può essere espresso come \"prima\" per \"{}\""
 
 #: pretix/base/reldate.py
 #, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
-msgstr ""
+msgstr "Un orario relativo non può essere espresso come \"dopo\" per \"{}\""
 
 #: pretix/base/secrets.py
 msgid "Random (default, works with all pretix apps)"
@@ -9819,9 +9827,19 @@ msgid "Compute taxes based on net total"
 msgstr "Calcola le tasse in base al totale netto"
 
 #: pretix/base/settings.py
+#, fuzzy
+#| msgid "Compute taxes based on net total"
+msgid "Compute taxes based on gross total"
+msgstr "Calcola le tasse in base al totale netto"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid ""
+#| "For business customers, compute taxes based on net total. For "
+#| "individuals, use line-based rounding"
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 "Per i clienti aziendali, calcolare le imposte sul totale al netto. Per i "
 "privati, applicare l'arrotondamento per singola voce"
@@ -9829,6 +9847,14 @@ msgstr ""
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
 msgstr "Calcolare le tasse in base al totale netto con prezzi lordi stabili"
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
+msgstr ""
+"Per i clienti aziendali, calcolare le imposte sul totale al netto. Per i "
+"privati, applicare l'arrotondamento per singola voce"
 
 #: pretix/base/settings.py
 msgid "Allow usage of restricted plugins"
@@ -10385,12 +10411,12 @@ msgstr ""
 
 #: pretix/base/settings.py
 msgid "No dates match your criteria."
-msgstr ""
+msgstr "Nessuna data corrisponde ai tuoi criteri."
 
 #: pretix/base/settings.py
 msgctxt "subevents"
 msgid "Text for empty date results"
-msgstr ""
+msgstr "Testo per risultati di date vuoti"
 
 #: pretix/base/settings.py
 msgctxt "subevents"
@@ -10401,6 +10427,11 @@ msgid ""
 "touch with you to arrange further dates. We do not recommend more than one "
 "or two sentences."
 msgstr ""
+"Questo testo verrà mostrato se il calendario o l'elenco delle date è vuoto, "
+"ad esempio perché un mese non contiene alcuna data o perché un filtro scelto "
+"dall'utente non trova risultati. Puoi usarlo per pubblicizzare modi per "
+"metterti in contatto con te e concordare altre date. Non consigliamo più di "
+"una o due frasi."
 
 #: pretix/base/settings.py
 msgid "Guidance text"
@@ -10577,10 +10608,8 @@ msgstr ""
 "accettato dopo la “Data ultima di pagamento” configurata sopra."
 
 #: pretix/base/settings.py
-#, fuzzy
-#| msgid "Generate invoices for Sales channels"
 msgid "Allow postponed payment choice for sales channels"
-msgstr "Genera fatture per i canali di vendita"
+msgstr "Consenti la scelta del pagamento posticipato per i canali di vendita"
 
 #: pretix/base/settings.py
 msgid ""
@@ -10588,6 +10617,10 @@ msgid ""
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
 msgstr ""
+"Se il pagamento posticipato è consentito su un canale di vendita, i clienti "
+"possono completare il loro ordine senza selezionare un metodo di pagamento. "
+"Questo è utile quando gli ordini non vengono creati dalla stessa persona che "
+"effettua il pagamento."
 
 #: pretix/base/settings.py
 msgid "Show start date"
@@ -12427,7 +12460,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -12436,7 +12469,7 @@ msgstr ""
 "Ciao,\n"
 "\n"
 "in allegato una nuova fattura er l'ordine {code} per {event}. Questo ordine "
-"è stato effettuato via {order_email}.\n"
+"è stato effettuato via: {order_email}\n"
 "\n"
 "Un saluto,  \n"
 "\n"
@@ -14366,26 +14399,20 @@ msgstr ""
 "viene rilasciata la carta regalo."
 
 #: pretix/control/forms/event.py
-#, fuzzy
-#| msgid "Payment date"
 msgid "Payment term"
-msgstr "Data pagamento"
+msgstr "Termine di pagamento"
 
 #: pretix/control/forms/event.py
 msgid "same as above"
-msgstr ""
+msgstr "come sopra"
 
 #: pretix/control/forms/event.py
-#, fuzzy
-#| msgid "Payment term in days"
 msgid "different payment term in days"
-msgstr "Termine di pagamento in giorni"
+msgstr "termine di pagamento diverso in giorni"
 
 #: pretix/control/forms/event.py
-#, fuzzy
-#| msgid "Payment term in minutes"
 msgid "different payment term in minutes"
-msgstr "Termine di pagamento in minuti"
+msgstr "termine di pagamento diverso in minuti"
 
 #: pretix/control/forms/event.py
 msgid "Prices including tax"
@@ -14410,11 +14437,17 @@ msgid "Prices shown to customer"
 msgstr "Prezzi mostrati al cliente"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended when e-invoicing is not required. Each product will be sold "
+#| "with the advertised net and gross price. However, in orders of more than "
+#| "one product, the total tax amount can differ from when it would be "
+#| "computed from the order total."
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 "Consigliato quando non è richiesta la fatturazione elettronica. Ogni "
 "prodotto sarà venduto con il prezzo netto e lordo pubblicizzato. Tuttavia, "
@@ -14422,11 +14455,19 @@ msgstr ""
 "da quando sarebbe calcolato dal totale dell'ordine."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 "Consigliato per la fatturazione elettronica quando si vende principalmente "
 "ai clienti commerciali e mostrare i prezzi ai clienti IVA esclusa. Il prezzo "
@@ -14435,11 +14476,40 @@ msgstr ""
 "Ciò può causare l'importo del pagamento effettivo a variare."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
+msgstr ""
+"Consigliato per la fatturazione elettronica quando si vende principalmente "
+"ai clienti commerciali e mostrare i prezzi ai clienti IVA esclusa. Il prezzo "
+"lordo di alcuni prodotti può essere cambiato per garantire un corretto "
+"arrotondamento, mentre i prezzi netti saranno mantenuti come configurato. "
+"Ciò può causare l'importo del pagamento effettivo a variare."
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Same as above, but only applied to business customers. Line-based "
+#| "rounding will be used for consumers. Recommended when e-invoicing is only "
+#| "used for business customers and consumers do not receive invoices. This "
+#| "can cause the payment amount to change when the invoice address is "
+#| "changed."
+msgid ""
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
 msgstr ""
 "Come sopra, ma applicato solo ai clienti aziendali. Per i consumatori sarà "
 "utilizzato un arrotondamento di tipo Line-based . Raccomandato quando la "
@@ -14448,12 +14518,24 @@ msgstr ""
 "cambiare quando l'indirizzo della fattura viene cambiato."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "Raccomandato"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to consumers. The "
+#| "gross or net price of some products may be changed automatically to "
+#| "ensure correct rounding of the order total. The system attempts to keep "
+#| "gross prices as configured whenever possible. Gross prices may still "
+#| "change if they are impossible to derive from a rounded net price."
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 "Consigliato per la fatturazione elettronica quando si vende principalmente "
 "ai consumatori. Il prezzo lordo o netto di alcuni prodotti può essere "
@@ -16668,14 +16750,14 @@ msgstr "Un account con questo ID cliente è già registrato."
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr "Telefono"
 
 #: pretix/control/forms/organizer.py
 msgctxt "sso_oidc"
-msgid "Base URL"
-msgstr "URL di base"
+msgid "Base URL / issuer"
+msgstr "URL di base / issuer"
 
 #: pretix/control/forms/organizer.py
 msgctxt "sso_oidc"
@@ -16747,9 +16829,17 @@ msgstr ""
 "Parametri di query facoltativi da aggiungere alle chiamate all'endpoint di "
 "autorizzazione. Inseriscili nel formato: {example}"
 
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+msgid "Base URL / issuer"
+msgstr "URL di base / issuer"
+
 #: pretix/control/forms/organizer.py
 msgid "Invalidate old client secret and generate a new one"
 msgstr "Annulla il vecchio segreto del client e generane uno nuovo"
+
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+msgid "(will be generated)"
+msgstr "(verrà generato)"
 
 #: pretix/control/forms/organizer.py
 msgid "Organizer short name"
@@ -16849,7 +16939,7 @@ msgstr "terzo"
 #: pretix/control/forms/rrule.py
 msgctxt "rrule"
 msgid "fourth"
-msgstr ""
+msgstr "quarto"
 
 #: pretix/control/forms/rrule.py
 msgctxt "rrule"
@@ -17984,26 +18074,20 @@ msgid "Queued emails have been aborted."
 msgstr "Le email in coda sono state annullate."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
 msgid "An organizer meta property has been created."
-msgstr "La data dell'evento ès tata creata."
+msgstr "È stata creata una proprietà meta dell'organizzatore."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
 msgid "An organizer meta property has been deleted."
-msgstr "Il posto selezionato {seat} non è disponibile."
+msgstr "È stata eliminata una proprietà meta dell'organizzatore."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The organizer has been changed."
 msgid "An organizer meta property has been changed."
-msgstr "L'organizzatore è stato cambiato."
+msgstr "È stata modificata una proprietà meta dell'organizzatore."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The product has been reordered."
 msgid "An organizer meta property has been reordered."
-msgstr "Il prodotto è stato riordinato."
+msgstr "È stata riordinata una proprietà meta dell'organizzatore."
 
 #: pretix/control/logdisplay.py
 msgid "Gift card acceptance for another organizer has been added."
@@ -18063,7 +18147,7 @@ msgstr "Il provider SSO è stato modificato."
 msgid "The SSO provider has been deleted."
 msgstr "Il provider SSO è stato eliminato."
 
-#: pretix/control/logdisplay.py
+#: pretix/control/logdisplay.py pretix/control/views/organizer.py
 msgid "The SSO client has been created."
 msgstr "Il client SSO è stato creato."
 
@@ -18219,6 +18303,8 @@ msgstr "È stato generato un codice di emergenza a due fattori."
 #: pretix/control/logdisplay.py
 msgid "Drift and throttle values for two-factor devices have been reset."
 msgstr ""
+"I valori di drift e throttle per i dispositivi di autenticazione a due "
+"fattori sono stati reimpostati."
 
 #: pretix/control/logdisplay.py
 #, python-brace-format
@@ -19166,10 +19252,8 @@ msgid "Cancel"
 msgstr "Annulla"
 
 #: pretix/control/templates/pretixcontrol/auth/oauth_authorization.html
-#, fuzzy
-#| msgid "Authorized apps"
 msgid "Authorize"
-msgstr "App autorizzate"
+msgstr "Autorizza"
 
 #: pretix/control/templates/pretixcontrol/auth/oauth_authorization.html
 msgid "Error:"
@@ -20026,7 +20110,6 @@ msgid "Go to event"
 msgstr "Vai all'evento"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "Your upcoming events"
 msgstr "I tuoi prossimi eventi"
 
@@ -20034,125 +20117,102 @@ msgstr "I tuoi prossimi eventi"
 #: pretix/control/templates/pretixcontrol/events/create_base.html
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
-#, fuzzy
 msgid "Create a new event"
 msgstr "Crea un nuovo evento"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "View all upcoming events"
 msgstr "Visualizza tutti gli eventi futuri"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "Your most recent events"
 msgstr "I tuoi eventi più recenti"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "View all recent events"
 msgstr "Visualizza tutti gli eventi recenti"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "Your event series"
 msgstr "La tua serie di eventi"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "View all event series"
-msgstr "Visualizza tutti i eventi in serie"
+msgstr "Visualizza tutte le serie di eventi"
 
 #: pretix/control/templates/pretixcontrol/dashboard.html
-#, fuzzy
 msgid "Other features"
 msgstr "Altre funzionalità"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy
 msgid "Data transfer to external systems"
-msgstr "Vedi un'altra data"
+msgstr "Trasferimento dati a sistemi esterni"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
 #: pretix/control/templates/pretixcontrol/organizers/webhook_logs.html
-#, fuzzy
 msgid "Retry now"
 msgstr "Riprova ora"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy
-#| msgid "Pay now"
 msgid "Sync now"
-msgstr "Paga ora"
+msgstr "Sincronizza ora"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
 #: pretix/control/templates/pretixcontrol/giftcards/payment.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
 #: pretix/plugins/paypal2/templates/pretixplugins/paypal2/control.html
-#, fuzzy
 msgid "Error"
 msgstr "Errore"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy, python-format
+#, python-format
 msgid "Error. Retry %(num)s of %(max)s."
-msgstr "Errore. Riprova %(num)s di %(max)s."
+msgstr "Errore. Tentativo %(num)s di %(max)s."
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy, python-format
-#| msgid "Valid from %(datetime)s"
+#, python-format
 msgid "Waiting until %(datetime)s"
-msgstr "Valido da %(datetime)s"
+msgstr "In attesa fino al %(datetime)s"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy, python-format
-#| msgid "Valid from %(datetime)s"
+#, python-format
 msgid "triggered at %(datetime)s"
-msgstr "Valido da %(datetime)s"
+msgstr "attivato il %(datetime)s"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy
-#| msgid "Identifier"
 msgid "identified by"
-msgstr "Identificatore"
+msgstr "identificato da"
 
 #: pretix/control/templates/pretixcontrol/datasync/control_order_info.html
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "No date selected."
 msgid "No data transmitted."
-msgstr "Nessuna data selezionata."
+msgstr "Nessun dato trasmesso."
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
-#, fuzzy
 msgid "Sync problems"
 msgstr "Problemi di sincronizzazione"
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
-#, fuzzy
 msgid ""
 "On this page, we provide a list of orders where data synchronization to an "
 "external system has failed. You can start another attempt to sync them "
 "manually."
 msgstr ""
-"In questa pagina, ti mostriamo un elenco di ordini in cui la "
-"sincronizzazione con un sistema esterno non è riuscita. Puoi avviare un "
-"nuovo tentativo manualmente."
+"In questa pagina trovi un elenco di ordini per cui la sincronizzazione con "
+"un sistema esterno non è riuscita. Puoi avviare manualmente un nuovo "
+"tentativo di sincronizzazione."
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 msgid "Sync provider"
 msgstr "Provider Sync"
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
-#, fuzzy
-#| msgid "Price mode"
 msgid "Failure mode"
-msgstr "Modalità prezzo"
+msgstr "Modalità di errore"
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
-#, fuzzy, python-format
+#, python-format
 msgid "Temporary error, will retry after %(datetime)s"
-msgstr "Errore temporaneo, riproverà dopo %(datetime)s"
+msgstr "Errore temporaneo, nuovo tentativo dopo %(datetime)s"
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 msgid "No problems."
@@ -20163,24 +20223,20 @@ msgid "Retry selected"
 msgstr "Selezionato riprova"
 
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
-#, fuzzy
-#| msgid "Canceled"
 msgid "Cancel selected"
-msgstr "Eliminato"
+msgstr "Annulla selezionati"
 
 #: pretix/control/templates/pretixcontrol/datasync/property_mappings_formset.html
-#, fuzzy
 msgid "Edit value mapping"
 msgstr "Modifica la mappatura dei valori"
 
 #: pretix/control/templates/pretixcontrol/datasync/property_mappings_formset.html
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy
 msgid "Add property"
 msgstr "Aggiungi proprietà"
 
 #: pretix/control/templates/pretixcontrol/email/confirmation_code.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Hello,\n"
 "\n"
@@ -20211,7 +20267,7 @@ msgstr ""
 "Il team %(instance)s\n"
 
 #: pretix/control/templates/pretixcontrol/email/email_setup.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Hello,\n"
 "\n"
@@ -20252,7 +20308,7 @@ msgstr ""
 "Il team %(instance)s\n"
 
 #: pretix/control/templates/pretixcontrol/email/forgot.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Hello,\n"
 "\n"
@@ -20269,19 +20325,20 @@ msgid ""
 msgstr ""
 "Ciao,\n"
 "\n"
-"Hai richiesto di reimpostare la password per il tuo account %(instance)s. "
-"Per scegliere una nuova password, segui il link qui sotto:\n"
+"abbiamo ricevuto una richiesta di reimpostazione della password per il tuo "
+"account %(instance)s. Per scegliere una nuova password, segui il link qui "
+"sotto:\n"
 "\n"
 "%(url)s\n"
 "\n"
-"Se non hai richiesto questo, puoi ignorare l'email senza preoccupazioni: la "
-"tua password non cambierà.\n"
+"Se non hai fatto tu questa richiesta, puoi ignorare questa email: la tua "
+"password non cambierà.\n"
 "\n"
 "Grazie,\n"
 "Il team %(instance)s\n"
 
 #: pretix/control/templates/pretixcontrol/email/invitation.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Hello,\n"
 "\n"
@@ -20302,23 +20359,23 @@ msgid ""
 msgstr ""
 "Ciao,\n"
 "\n"
-"Sei stato invitato a unirti a un team su %(instance)s, una piattaforma per "
-"la vendita di biglietti per eventi.\n"
+"hai ricevuto un invito a unirti a un team su %(instance)s, una piattaforma "
+"per la vendita di biglietti per eventi.\n"
 "\n"
 "- Organizzatore: %(organizer)s\n"
-"- team: %(team)s\n"
+"- Team: %(team)s\n"
 "\n"
 "Per accettare, segui il link qui sotto:\n"
 "\n"
 "%(url)s\n"
 "\n"
-"Se non vuoi partecipare, puoi ignorare questa email.\n"
+"Se non vuoi unirti, puoi ignorare questa email.\n"
 "\n"
 "Grazie,\n"
 "Il team %(instance)s\n"
 
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Hello,\n"
 "\n"
@@ -20329,17 +20386,15 @@ msgstr ""
 "Abbiamo notato un nuovo accesso al tuo account %(instance)s:\n"
 
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
-#, fuzzy
 msgid "Browser"
 msgstr "Browser"
 
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
-#, fuzzy
 msgid "Operating system"
 msgstr "Sistema operativo"
 
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "If it was you, no action is needed.\n"
 "\n"
@@ -20351,17 +20406,17 @@ msgid ""
 "Thanks,  \n"
 "The %(instance)s Team\n"
 msgstr ""
-"Se eri tu, non c'è bisogno di azioni.\n"
+"Se sei stato tu, non è necessaria alcuna azione.\n"
 "\n"
-"Se non riconosci questo accesso, cambia immediatamente la tua password:\n"
+"Se non riconosci questo accesso, cambia subito la tua password:\n"
 "\n"
 "%(url)s\n"
 "\n"
-"Grazie, \n"
+"Grazie,\n"
 "Il team %(instance)s\n"
 
 #: pretix/control/templates/pretixcontrol/email/security_notice.txt
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Hello,\n"
 "\n"
@@ -20381,62 +20436,55 @@ msgid ""
 msgstr ""
 "Ciao,\n"
 "\n"
-"Sono state apportate le seguenti modifiche al tuo account %(instance)s:\n"
+"sono state apportate le seguenti modifiche al tuo account %(instance)s:\n"
 "\n"
 "%(messages)s\n"
 "\n"
-"Se non hai effettuato queste modifiche, contatta immediatamente il team di "
-"supporto di %(instance)s.\n"
+"Se non sei stato tu a effettuare queste modifiche, contatta immediatamente "
+"il team di supporto di %(instance)s.\n"
 "\n"
-"Puoi revisionare le tue impostazioni qui:\n"
+"Puoi controllare le impostazioni del tuo account qui:\n"
 "\n"
 "%(url)s\n"
 "\n"
-"Grazie, \n"
+"Grazie,\n"
 "Il team %(instance)s\n"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
-#, fuzzy
 msgid "Email sending"
-msgstr "Email"
+msgstr "Invio email"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
-#, fuzzy
 msgid "Use system default"
-msgstr "pretix Standard"
+msgstr "Usa il predefinito di sistema"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
-#, fuzzy
 msgid ""
 "Emails will be sent through the system's default server. They will show the "
 "following sender information:"
 msgstr ""
-"Gli messaggi verranno inviati tramite il server predefinito. Contenneranno "
-"le seguenti informazioni del mittente:"
+"Le email verranno inviate tramite il server predefinito del sistema. "
+"Mostreranno le seguenti informazioni sul mittente:"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
-#, fuzzy
 msgctxt "mail_header"
 msgid "From"
 msgstr "Da"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
-#, fuzzy
 msgctxt "mail_header"
 msgid "Reply-To"
 msgstr "Rispondi a"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "Use system email server with a custom sender address"
 msgstr ""
 "Utilizza il server email di sistema con un indirizzo mittente personalizzato"
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
-#, fuzzy
 msgid ""
 "Emails will be sent through the system's default server but with your own "
 "sender address. This will make your emails look more personalized and coming "
@@ -20462,95 +20510,83 @@ msgstr ""
 "verrà utilizzato per l'invio delle e-mail."
 
 #: pretix/control/templates/pretixcontrol/email_setup.html
-#, fuzzy
 msgid "Reset to organizer settings"
-msgstr "Impostazioni account"
+msgstr "Ripristina le impostazioni dell'organizzatore"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 msgid "This is the SPF record we found on your domain:"
 msgstr "Questo è il record SPF che abbiamo trovato sul tuo dominio:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "To fix this, include the following part before the last word:"
 msgstr ""
-"Per risolvere questo problema, inserisci questa parte prima dell'ultimo "
+"Per risolvere il problema, inserisci la seguente parte prima dell'ultima "
 "parola:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "Your new SPF record could look like this:"
-msgstr "Il tuo nuovo record SPF potrebbe essere simile a questo:"
+msgstr "Il tuo nuovo record SPF potrebbe avere questo aspetto:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid ""
 "Please keep in mind that updates to DNS might require multiple hours to take "
 "effect."
 msgstr ""
-"Tenere presente che gli aggiornamenti al DNS possono richiedere più ore per "
-"prendere effetto."
+"Tieni presente che gli aggiornamenti del DNS possono richiedere diverse ore "
+"per avere effetto."
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "We found an SPF record on your domain that includes this system. Great!"
 msgstr ""
 "Abbiamo trovato un record SPF sul tuo dominio che include questo sistema. "
 "Ottimo!"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "Your new DKIM record should be set up as a CNAME record like this:"
 msgstr ""
 "Il tuo nuovo record DKIM deve essere impostato come record CNAME come segue:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "We found a DKIM record on your domain for this system. Great!"
 msgstr ""
 "Abbiamo trovato un record DKIM sul tuo dominio per questo sistema. Ottimo!"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "Your new DMARC record could look like this:"
-msgstr "Il tuo nuovo record DMARC potrebbe apparire così:"
+msgstr "Il tuo nuovo record DMARC potrebbe avere questo aspetto:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "We found a DMARC record on your domain for this system. Great!"
 msgstr ""
 "Abbiamo trovato un record DMARC sul tuo dominio per questo sistema. Ottimo!"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "Verification"
-msgstr "Variazione"
+msgstr "Verifica"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "We've sent an email to %(recp)s with a confirmation code to verify that this "
 "email address is owned by you. Please enter the verification code below:"
 msgstr ""
-"Gli abbiamo inviato un'email a %(recp)s con un codice di conferma per "
-"verificare che questo indirizzo email sia tuo. Inserisci il codice qui sotto:"
+"Abbiamo inviato un'email a %(recp)s con un codice di conferma per verificare "
+"che questo indirizzo email ti appartenga. Inserisci qui sotto il codice di "
+"verifica:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
-#, fuzzy
 msgid "Verification code"
-msgstr "Domande"
+msgstr "Codice di verifica"
 
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
-#, fuzzy
 msgid ""
 "A test connection to your SMTP server was successful. You can now save your "
 "new settings to put them in use."
 msgstr ""
-"Una connessione di test al server SMTP è riuscita. Ora puoi salvare le nuove "
-"impostazioni per usarle."
+"Il test di connessione al tuo server SMTP è riuscito. Ora puoi salvare le "
+"nuove impostazioni per iniziare a usarle."
 
 #: pretix/control/templates/pretixcontrol/event/cancel.html
-#, fuzzy
 msgid "Cancellation settings"
 msgstr "Impostazioni di annullamento"
 
@@ -20559,7 +20595,6 @@ msgid "Unpaid or free orders"
 msgstr "Non pagati o ordini gratuiti"
 
 #: pretix/control/templates/pretixcontrol/event/cancel.html
-#, fuzzy
 msgid ""
 "If a user requests cancels a paid order and the money can not be refunded "
 "automatically, e.g. due to the selected payment method, you will need to "
@@ -20573,14 +20608,12 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/cancel.html
 #: pretix/control/templates/pretixcontrol/user/settings.html
-#, fuzzy
 msgid "Change notification settings"
 msgstr "Modifica le impostazioni di notifica"
 
 #: pretix/control/templates/pretixcontrol/event/cancel.html
-#, fuzzy
 msgid "Order changes"
-msgstr "Ordine modificato"
+msgstr "Modifiche all'ordine"
 
 #: pretix/control/templates/pretixcontrol/event/cancel.html
 #, fuzzy
@@ -21251,27 +21284,23 @@ msgstr "Nessun risultato"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/mail.html
-#, fuzzy
 msgid "Email settings"
 msgstr "Impostazioni email"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/mail.html
-#, fuzzy
 msgid "Sending method"
-msgstr "Metodo di rimborso"
+msgstr "Metodo di invio"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/mail.html
-#, fuzzy
 msgid "Custom SMTP server"
-msgstr "Cliente"
+msgstr "Server SMTP personalizzato"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/mail.html
-#, fuzzy
 msgid "System-provided email server"
-msgstr "Server di posta elettronica fornito dal sistema"
+msgstr "Server email fornito dal sistema"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/mail_settings_fragment.html
@@ -21293,14 +21322,12 @@ msgid "Edit"
 msgstr "Modifica"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Calendar invites"
-msgstr "Tutte le fatture"
+msgstr "Inviti del calendario"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Email design"
-msgstr "Progettazione email"
+msgstr "Aspetto delle email"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/mail_settings_fragment.html
@@ -21312,17 +21339,14 @@ msgstr "Anteprima"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/mail.html
-#, fuzzy
 msgid "Email content"
-msgstr "Contenuto email"
+msgstr "Contenuto delle email"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Placed order"
-msgstr "Ordine depositato"
+msgstr "Ordine effettuato"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Paid order"
 msgstr "Ordine pagato"
 
@@ -21332,12 +21356,10 @@ msgstr "Ordine gratuito"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/order/index.html
-#, fuzzy
 msgid "Resend link"
-msgstr "Riinvia il collegamento"
+msgstr "Invia di nuovo il link"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Payment reminder"
 msgstr "Promemoria di pagamento"
 
@@ -21346,35 +21368,29 @@ msgid "Payment failed"
 msgstr "Pagamento rifiutato"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Waiting list notification"
-msgstr "Notifica lista d'attesa"
+msgstr "Notifica della lista d'attesa"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Order custom mail"
 msgstr "Email personalizzata per l'ordine"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Reminder to download tickets"
 msgstr "Promemoria per il download dei biglietti"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
-#, fuzzy
 msgid "Order approval process"
 msgstr "Procedura di approvazione dell'ordine"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
-#, fuzzy
 msgid "Attachments"
-msgstr "Vai al negozio"
+msgstr "Allegati"
 
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/user/settings.html
 #: pretix/plugins/sendmail/models.py
-#, fuzzy
 msgid "Enabled"
 msgstr "Abilitato"
 
@@ -21544,7 +21560,6 @@ msgstr "Può cambiare impostazioni organizzatore"
 #: pretix/control/templates/pretixcontrol/user/2fa_main.html
 #: pretix/control/templates/pretixcontrol/user/notifications.html
 #: pretix/presale/templates/pretixpresale/event/timemachine.html
-#, fuzzy
 msgid "Disable"
 msgstr "Disabilita"
 
@@ -21578,7 +21593,6 @@ msgstr "Abilita"
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
 #: pretix/control/templates/pretixcontrol/event/settings_base.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
-#, fuzzy
 msgid "Congratulations!"
 msgstr "Congratulazioni!"
 
@@ -22120,9 +22134,8 @@ msgstr "Modifica dettagli"
 #: pretix/control/templates/pretixcontrol/event/tickets.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_downloads.html
-#, fuzzy
 msgid "Ticket download"
-msgstr "Scarica biglietti"
+msgstr "Download dei biglietti"
 
 #: pretix/control/templates/pretixcontrol/event/tickets.html
 #, fuzzy
@@ -23417,7 +23430,6 @@ msgstr "Completamente riservato"
 #: pretix/presale/templates/pretixpresale/fragment_event_list_status.html
 #: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
 #: pretix/presale/views/widget.py
-#, fuzzy
 msgid "Sold out"
 msgstr "Esaurito"
 
@@ -23493,7 +23505,7 @@ msgstr "Acquistabile solo con un voucher"
 #: pretix/control/templates/pretixcontrol/items/index.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-#, fuzzy, python-format
+#, python-format
 msgid "<strong>plus</strong> %(rate)s%% %(taxname)s"
 msgstr "<strong>più</strong> %(rate)s%% %(taxname)s"
 
@@ -23906,9 +23918,8 @@ msgstr "Capacità rimanente"
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 #: pretix/control/templates/pretixcontrol/vouchers/index.html
 #: pretix/control/templates/pretixcontrol/waitinglist/index.html
-#, fuzzy
 msgid "select row for batch-operation"
-msgstr "Seleziona una riga per un'operazione in batch"
+msgstr "Seleziona la riga per l'operazione in blocco"
 
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/index.html
@@ -24057,7 +24068,6 @@ msgstr "Vuoi davvero approvare questo ordine?"
 #: pretix/control/templates/pretixcontrol/order/pay_cancel.html
 #: pretix/control/templates/pretixcontrol/order/refund_cancel.html
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
-#, fuzzy
 msgid "No, take me back"
 msgstr "No, riportami indietro"
 
@@ -24127,7 +24137,7 @@ msgstr "Sì, elimina la richiesta"
 #: pretix/control/templates/pretixcontrol/order/change.html
 #: pretix/presale/templates/pretixpresale/event/order_change.html
 #: pretix/presale/templates/pretixpresale/event/order_change_confirm.html
-#, fuzzy, python-format
+#, python-format
 msgid "Change order: %(code)s"
 msgstr "Modifica l'ordine: %(code)s"
 
@@ -24275,7 +24285,7 @@ msgstr "Valido da %(datetime)s"
 #: pretix/control/templates/pretixcontrol/order/change.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-#, fuzzy, python-format
+#, python-format
 msgid "Valid until %(datetime)s"
 msgstr "Valido fino a %(datetime)s"
 
@@ -24349,9 +24359,8 @@ msgstr "Altre operazioni"
 #: pretix/control/templates/pretixcontrol/order/change.html
 #: pretix/presale/templates/pretixpresale/event/order_change_confirm.html
 #: pretix/presale/templates/pretixpresale/event/position_change_confirm.html
-#, fuzzy
 msgid "Perform changes"
-msgstr "Applies le modifiche"
+msgstr "Applica le modifiche"
 
 #: pretix/control/templates/pretixcontrol/order/change_contact.html
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
@@ -24394,9 +24403,8 @@ msgstr "(facoltativo)"
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
 msgid "Additional order information"
-msgstr "Informazioni aggiuntive"
+msgstr "Informazioni aggiuntive sull'ordine"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 #, fuzzy
@@ -24450,9 +24458,8 @@ msgstr "NON SICURO"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_question_answer.html
-#, fuzzy
 msgid "not answered"
-msgstr "non ha risposto"
+msgstr "senza risposta"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #, fuzzy, python-format
@@ -24748,7 +24755,6 @@ msgstr "Scansione dell'ingresso: %(date)s"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-#, fuzzy
 msgid "Voucher code used:"
 msgstr "Codice voucher utilizzato:"
 
@@ -24794,15 +24800,13 @@ msgstr "Totale"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
-#, fuzzy
 msgid "Successful payments"
-msgstr "Solo pagamenti con successo"
+msgstr "Pagamenti riusciti"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
-#, fuzzy
 msgid "Pending total"
-msgstr "Ordini pendenti"
+msgstr "Totale in sospeso"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/search/payments.html
@@ -25188,9 +25192,8 @@ msgstr "Invia"
 #: pretix/control/templates/pretixcontrol/order/transactions.html
 #: pretix/presale/templates/pretixpresale/event/order_giftcard.html
 #: pretix/presale/templates/pretixpresale/event/position_giftcard.html
-#, fuzzy
 msgid "Transaction history"
-msgstr "Modifica dettagli"
+msgstr "Cronologia delle transazioni"
 
 #: pretix/control/templates/pretixcontrol/order/transactions.html
 #, fuzzy
@@ -25679,9 +25682,8 @@ msgstr "Ordine confermato"
 
 #: pretix/control/templates/pretixcontrol/orders/fragment_order_status.html
 #: pretix/presale/templates/pretixpresale/event/fragment_order_status.html
-#, fuzzy
 msgid "Canceled (paid fee)"
-msgstr "Annullato (a pagamento)"
+msgstr "Annullato (commissione pagata)"
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/orders/import_start.html
@@ -25948,7 +25950,6 @@ msgstr "I rimborsi non sono attualmente disponibili."
 
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
-#, fuzzy
 msgid "Actions"
 msgstr "Azioni"
 
@@ -26052,7 +26053,6 @@ msgstr "Anonimizza"
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
-#, fuzzy
 msgid "Usages"
 msgstr "Usi"
 
@@ -27168,6 +27168,14 @@ msgstr "Mezzo %(id)s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 #, fuzzy
+#| msgctxt "reusable_medium"
+#| msgid "Claim token"
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr "Richiedi token"
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+#, fuzzy
 msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "Modifica dettagli"
@@ -27201,8 +27209,30 @@ msgstr "Client SSO:"
 #: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 #, fuzzy
-msgid "Create a new SSO client"
+msgid "Create credentials for a new SSO client"
 msgstr "Crea un nuovo organizzatore"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+msgid ""
+"After submitting this form, client credentials for your SSO client will be "
+"generated."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a "
+"href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
+"a>."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+msgid ""
+"\n"
+"    \t\"Login with pretix\" in external systems\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 #, fuzzy
@@ -27230,20 +27260,37 @@ msgid "This SSO provider cannot be deleted since it has already been used."
 msgstr "Questo provider SSO non può essere eliminato poiché è già in uso."
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
-msgid "SSO provider:"
-msgstr "Provider SSO:"
+#, fuzzy
+#| msgid "Delete SSO provider:"
+msgid "External SSO provider:"
+msgstr "Elimina provider SSO:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 #, fuzzy
-msgid "Create a new SSO provider"
+msgid "Connect to an external SSO provider"
 msgstr "Crea un nuovo organizzatore"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a href=\"%(url)s\" "
+"target=\"_blank\">Using pretix as an SSO client</a>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #, fuzzy
 msgctxt "sso"
 msgid "Redirection URL"
 msgstr "Indirizzi URL di reindirizzamento"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+msgid ""
+"\n"
+"    \tConnect to an external login provider\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 #, fuzzy
@@ -27677,6 +27724,12 @@ msgstr "Caricamento…"
 #, fuzzy
 msgid "Start editing"
 msgstr "Modifica il documento"
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 #, fuzzy
@@ -28214,10 +28267,29 @@ msgstr ""
 #, fuzzy
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
 msgstr ""
 "Hai selezionato una serie di date con configurazioni diverse per l'elenco di "
 "check-in. Non è possibile quindi modificare le liste di check-in in blocco."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid "You cannot select a product that belongs to a different event."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr ""
+"Non è possibile selezionare un prodotto che appartiene a un evento diverso."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
+msgstr ""
+"Questa opzione <strong>eliminerà tutte le quote attuali</strong> da "
+"<strong>tutte le date selezionate</strong>."
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 #, fuzzy
@@ -30040,16 +30112,15 @@ msgid "Your changes have not been saved, see below for errors."
 msgstr "Le tue modifiche non sono state salvate, vedi gli errori sotto."
 
 #: pretix/control/views/global_settings.py
-#, fuzzy
 msgid ""
 "You are in violation of the license. If you're not sure whether you qualify "
 "for the additional permission or if you offer the functionality of pretix to "
 "others, you must either use pretix under AGPLv3 terms or obtain a pretix "
 "Enterprise license."
 msgstr ""
-"Sei in violazione del licenziamento. Se non sei certo di poter beneficiare "
-"del permesso aggiuntivo o se offri la funzionalità di pretix ad altri, devi "
-"usare pretix sotto i termini AGPLv3 o ottenere una licenza Enterprise."
+"Sei in violazione della licenza. Se non sei sicuro di rientrare nel permesso "
+"aggiuntivo o se offri la funzionalità di pretix ad altri, devi usare pretix "
+"secondo i termini AGPLv3 oppure ottenere una licenza pretix Enterprise."
 
 #: pretix/control/views/global_settings.py
 #, fuzzy
@@ -31246,6 +31317,13 @@ msgid "All events (that I have access to)"
 msgstr "Tutti gli eventi (a cui hai accesso)"
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 #, fuzzy
 msgid "The selected gate has been deleted."
 msgstr "Il posto selezionato {seat} non è disponibile."
@@ -31281,19 +31359,12 @@ msgid "The provider has been created."
 msgstr "La data dell'evento ès tata creata."
 
 #: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
+#| msgid ""
+#| "Your changes have been saved. Please note down the following client "
+#| "secret, it will never be shown again: {secret}"
 msgid ""
-"The SSO client has been created. Please note down the following client "
-"secret, it will never be shown again: {secret}"
-msgstr ""
-"Il client SSO è stato creato. Ricorda il seguente segreto client, non verrà "
-"mai più mostrato: {secret}"
-
-#: pretix/control/views/organizer.py
-#, python-brace-format
-msgid ""
-"Your changes have been saved. Please note down the following client secret, "
-"it will never be shown again: {secret}"
+"Please note down the following client secret, it will never be shown again."
 msgstr ""
 "Le modifiche sono state salvate. Per favore, annota il seguente segreto del "
 "cliente, che non verrà mai più mostrato: {secret}"
@@ -33948,6 +34019,12 @@ msgstr "Serie di date aggiunte"
 
 #: pretix/plugins/reports/accountingreport.py
 #, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "Ordine riattivato"
+
+#: pretix/plugins/reports/accountingreport.py
+#, fuzzy
 msgid "Report includes test orders which may be deleted later!"
 msgstr ""
 "Il rapporto include ordini di prova che potrebbero essere cancellati in "
@@ -34220,6 +34297,16 @@ msgstr "Data di Fine"
 msgctxt "sendmail_form"
 msgid "Restrict to products"
 msgstr "Limita ai prodotti"
+
+#: pretix/plugins/sendmail/forms.py
+msgctxt "sendmail_form"
+msgid ""
+"There may be multiple mails sent out to the same mail address if one order "
+"contains multiple attendee products for it, if you restrict to products "
+"while also restricting mails to attendees only. This is intended, as every "
+"one of those get linked to their own separate order page restricted to only "
+"that product."
+msgstr ""
 
 #: pretix/plugins/sendmail/forms.py
 #, fuzzy
@@ -35270,6 +35357,14 @@ msgid "MobilePay"
 msgstr "MobilePay"
 
 #: pretix/plugins/stripe/payment.py
+msgid "Wero"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 #, fuzzy
 msgid "Destination"
 msgstr "Descrizione"
@@ -35670,6 +35765,20 @@ msgstr ""
 "bancarie native, sia tramite l'app WERO portafoglio. Assicurati di avere "
 "l'app installata e disponibile."
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+msgid "MB WAY via Stripe"
+msgstr "WERO tramite Stripe"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"Questo metodo di pagamento è disponibile per gli utenti dell'app svizzera "
+"TWINT. Assicurati di avere l'app aperta e disponibile."
+
 #: pretix/plugins/stripe/signals.py
 #, fuzzy
 msgid "Charge succeeded."
@@ -36029,22 +36138,6 @@ msgstr ""
 #, fuzzy
 msgid "Your Stripe account has been disconnected."
 msgstr "L'account Stripe è stato disconnesso."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"Spiacenti, c'è stato un errore durante il pagamento. Segui il link "
-"nell'email per continuare."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"C'è stato un problema durante l'autorizzazione della tua carta. Prova di "
-"nuovo e nel caso il problema persista, contattaci."
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -39738,6 +39831,34 @@ msgstr "Accesso in scrittura"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "State"
+#~ msgstr "Stato"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "Spiacenti, c'è stato un errore durante il pagamento. Segui il link "
+#~ "nell'email per continuare."
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "C'è stato un problema durante l'autorizzazione della tua carta. Prova di "
+#~ "nuovo e nel caso il problema persista, contattaci."
+
+#~ msgid "SSO provider:"
+#~ msgstr "Provider SSO:"
+
+#, fuzzy, python-brace-format
+#~ msgid ""
+#~ "The SSO client has been created. Please note down the following client "
+#~ "secret, it will never be shown again: {secret}"
+#~ msgstr ""
+#~ "Il client SSO è stato creato. Ricorda il seguente segreto client, non "
+#~ "verrà mai più mostrato: {secret}"
 
 #~ msgid ""
 #~ "This option currently only affects the calendar of this event series, not "

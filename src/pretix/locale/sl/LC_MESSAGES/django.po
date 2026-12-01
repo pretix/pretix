@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
 "PO-Revision-Date: 2024-11-18 16:09+0100\n"
 "Last-Translator: Lovro <lovrogrilc@gmail.com>\n"
 "Language-Team: Slovenian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -204,11 +204,12 @@ msgid "Allowed Post Logout URIs list, space separated"
 msgstr "Seznam dovoljenih odjavnih URI naslovov, ločenih s presledkom"
 
 #: pretix/api/models.py pretix/base/models/customers.py
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
 msgstr "ID klienta"
 
-#: pretix/api/models.py
+#: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
 msgstr "Skrivno geslo klienta"
 
@@ -3244,10 +3245,6 @@ msgid "Street"
 msgstr "Ulica"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "Zvezna država"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3785,6 +3782,10 @@ msgid "Event date: {date_range}"
 msgstr "Časovno obdobje dogodka"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr ""
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3801,10 +3802,6 @@ msgstr ""
 msgid ""
 "The Peppol participant ID does not match the validation rules for the prefix "
 "%(number)s. Please reach out to us if you are sure this ID is correct."
-msgstr ""
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
 msgstr ""
 
 #: pretix/base/invoicing/peppol.py
@@ -4626,8 +4623,10 @@ msgstr ""
 msgid "Internal identifier"
 msgstr "Interna oznaka"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "Ta oznaka se že uporablja za drugo vprašanje."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -5531,9 +5530,14 @@ msgstr ""
 "rezervirane, vendar še niso prodane."
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "Za nakup tega izdelka uporabnik potrebuje vavčer, ki velja za ta izdelek "
 "neposredno ali prek kvote."
@@ -5940,7 +5944,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "Najmanjše število mora biti enako nič ali večje."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "Največje število mora biti enako nič ali večje."
 
 #: pretix/base/models/items.py
@@ -5984,7 +5990,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "Izbrana različica ne spada v to postavko."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "Štetje mora biti enako ali večje od nič."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -6123,6 +6131,10 @@ msgid ""
 msgstr ""
 "Če je označeno, morajo biti slike v razmerju stranic 3:4. To se običajno "
 "uporablja za fotografije, natisnjene na značke."
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "Ta oznaka se že uporablja za drugo vprašanje."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -7856,6 +7868,18 @@ msgid "This gift card was used in the meantime. Please try again."
 msgstr "Ta darilna kartica je bila medtem uporabljena. Poskusite ponovno."
 
 #: pretix/base/payment.py
+#, fuzzy
+#| msgid "Gift card code"
+msgid "Gift card not found."
+msgstr "Koda darilne kartice"
+
+#: pretix/base/payment.py
+#, fuzzy
+#| msgid "Only test gift cards can be used in test mode."
+msgid "Only test gift card can be used in test mode and vice versa."
+msgstr "V testnem načinu lahko uporabljate samo testne darilne kartice."
+
+#: pretix/base/payment.py
 msgid ""
 "This payment provider exists for historical purposes only and is no longer "
 "usable."
@@ -8526,6 +8550,12 @@ msgstr "Nastavitve"
 #: pretix/base/permissions.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mails.html
 msgid "Outgoing emails"
+msgstr ""
+
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
 msgstr ""
 
 #: pretix/base/plugins.py
@@ -10182,13 +10212,23 @@ msgid "Compute taxes based on net total"
 msgstr ""
 
 #: pretix/base/settings.py
+msgid "Compute taxes based on gross total"
+msgstr ""
+
+#: pretix/base/settings.py
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
 msgstr ""
 
 #: pretix/base/settings.py
@@ -12402,7 +12442,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -14223,35 +14263,51 @@ msgstr "Datum ustvarjenja"
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
 msgstr ""
 
 #: pretix/control/forms/event.py
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
+msgstr ""
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Can view orders"
+msgid "Not recommended"
+msgstr "Lahko gleda naročila"
+
+#: pretix/control/forms/event.py
+msgid ""
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 
 #: pretix/control/forms/event.py
@@ -16419,7 +16475,7 @@ msgstr "Vaučer s to kodo že obstaja."
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr ""
 
@@ -16427,7 +16483,7 @@ msgstr ""
 #, fuzzy
 #| msgid "Target URL"
 msgctxt "sso_oidc"
-msgid "Base URL"
+msgid "Base URL / issuer"
 msgstr "Ciljni URL"
 
 #: pretix/control/forms/organizer.py
@@ -16501,9 +16557,21 @@ msgid ""
 "endpoint. Enter as: {example}"
 msgstr ""
 
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "Target URL"
+msgid "Base URL / issuer"
+msgstr "Ciljni URL"
+
 #: pretix/control/forms/organizer.py
 msgid "Invalidate old client secret and generate a new one"
 msgstr ""
+
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "All entries"
+msgid "(will be generated)"
+msgstr "Vsi vnosi"
 
 #: pretix/control/forms/organizer.py
 #, fuzzy
@@ -17773,7 +17841,7 @@ msgstr "Naprava je spremenjena."
 msgid "The SSO provider has been deleted."
 msgstr "Davčno pravilo je izbrisano."
 
-#: pretix/control/logdisplay.py
+#: pretix/control/logdisplay.py pretix/control/views/organizer.py
 #, fuzzy
 #| msgid "The event has been created."
 msgid "The SSO client has been created."
@@ -25737,6 +25805,11 @@ msgid "Medium %(id)s"
 msgstr "Stranka #%(id)s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 #, fuzzy
 #| msgid "Can change orders"
 msgctxt "reusable_media"
@@ -25772,8 +25845,30 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 #, fuzzy
 #| msgid "Creation date"
-msgid "Create a new SSO client"
+msgid "Create credentials for a new SSO client"
 msgstr "Datum ustvarjenja"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+msgid ""
+"After submitting this form, client credentials for your SSO client will be "
+"generated."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a "
+"href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
+"a>."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+msgid ""
+"\n"
+"    \t\"Login with pretix\" in external systems\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -25804,16 +25899,24 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #, fuzzy
-#| msgid "Payment provider"
-msgid "SSO provider:"
-msgstr "Ponudnik plačil"
+#| msgid "Delete property:"
+msgid "External SSO provider:"
+msgstr "Izbriši lastnost:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 #, fuzzy
 #| msgid "Creation date"
-msgid "Create a new SSO provider"
+msgid "Connect to an external SSO provider"
 msgstr "Datum ustvarjenja"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a href=\"%(url)s\" "
+"target=\"_blank\">Using pretix as an SSO client</a>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #, fuzzy
@@ -25821,6 +25924,13 @@ msgstr "Datum ustvarjenja"
 msgctxt "sso"
 msgid "Redirection URL"
 msgstr "URIji za preusmeritev"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+msgid ""
+"\n"
+"    \tConnect to an external login provider\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 msgid ""
@@ -26159,6 +26269,12 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Start editing"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
@@ -26598,7 +26714,22 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid "You cannot select a quota that belongs to a different event."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr "Ne morete izbrati kvote, ki pripada drugemu dogodku."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
@@ -29056,6 +29187,13 @@ msgid "All events (that I have access to)"
 msgstr ""
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 #, fuzzy
 #| msgid "The presale period for this event has ended."
 msgid "The selected gate has been deleted."
@@ -29096,17 +29234,8 @@ msgid "The provider has been created."
 msgstr "Ta vnos je anonimiziran in ga ni več mogoče uporabljati."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
-"The SSO client has been created. Please note down the following client "
-"secret, it will never be shown again: {secret}"
-msgstr ""
-
-#: pretix/control/views/organizer.py
-#, python-brace-format
-msgid ""
-"Your changes have been saved. Please note down the following client secret, "
-"it will never be shown again: {secret}"
+"Please note down the following client secret, it will never be shown again."
 msgstr ""
 
 #: pretix/control/views/organizer.py
@@ -31350,6 +31479,12 @@ msgid "Split event series by date"
 msgstr "Datum serije dogodkov je dodan"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "Naročilo znova aktivirano"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr ""
 
@@ -31592,6 +31727,16 @@ msgstr "Datum konca"
 msgctxt "sendmail_form"
 msgid "Restrict to products"
 msgstr "Omeji na države"
+
+#: pretix/plugins/sendmail/forms.py
+msgctxt "sendmail_form"
+msgid ""
+"There may be multiple mails sent out to the same mail address if one order "
+"contains multiple attendee products for it, if you restrict to products "
+"while also restricting mails to attendees only. This is intended, as every "
+"one of those get linked to their own separate order page restricted to only "
+"that product."
+msgstr ""
 
 #: pretix/plugins/sendmail/forms.py
 #, fuzzy
@@ -32484,6 +32629,14 @@ msgid "MobilePay"
 msgstr ""
 
 #: pretix/plugins/stripe/payment.py
+msgid "Wero"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 #, fuzzy
 #| msgid "Description"
 msgid "Destination"
@@ -32792,6 +32945,16 @@ msgid ""
 "or through the WERO wallet app. Please have you app ready."
 msgstr ""
 
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY via Stripe"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr ""
@@ -33088,18 +33251,6 @@ msgstr ""
 
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
-msgstr ""
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
 msgstr ""
 
 #: pretix/plugins/stripe/views.py
@@ -36487,6 +36638,14 @@ msgstr ""
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "State"
+#~ msgstr "Zvezna država"
+
+#, fuzzy
+#~| msgid "Payment provider"
+#~ msgid "SSO provider:"
+#~ msgstr "Ponudnik plačil"
 
 #, fuzzy
 #~| msgid "Account information changed"

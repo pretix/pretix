@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
-"PO-Revision-Date: 2026-09-07 18:00+0000\n"
-"Last-Translator: Yasunobu YesNo Kawaguchi <kawaguti@gmail.com>\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"PO-Revision-Date: 2026-10-05 14:00+0000\n"
+"Last-Translator: Hijiri Umemoto <hijiri@umemoto.org>\n"
 "Language-Team: Japanese <https://translate.pretix.eu/projects/pretix/pretix/"
 "ja/>\n"
 "Language: ja\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.9\n"
+"X-Generator: Weblate 2026.10\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -200,11 +200,12 @@ msgid "Allowed Post Logout URIs list, space separated"
 msgstr "ログアウト後に許可されるURIリスト (スペース区切り)"
 
 #: pretix/api/models.py pretix/base/models/customers.py
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
 msgstr "クライアントID"
 
-#: pretix/api/models.py
+#: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
 msgstr "クライアントシークレット"
 
@@ -1776,16 +1777,12 @@ msgid "Transmission type"
 msgstr "送信タイプ"
 
 #: pretix/base/exporters/invoices.py
-#, fuzzy
-#| msgid "Transmission type"
 msgid "Transmission status"
-msgstr "送信タイプ"
+msgstr "送信ステータス"
 
 #: pretix/base/exporters/invoices.py
-#, fuzzy
-#| msgid "Transmission type"
 msgid "Transmission date"
-msgstr "送信タイプ"
+msgstr "送信日"
 
 #: pretix/base/exporters/invoices.py
 msgid "Cancellation"
@@ -3071,10 +3068,6 @@ msgid "Street"
 msgstr "町丁・番地"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "州・都道府県"
-
-#: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date between {min} and {max}."
 msgstr "{min} から {max}の範囲でデータを入力してください。"
@@ -3584,6 +3577,10 @@ msgid "Event date: {date_range}"
 msgstr "イベントの日程: {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr "Peppol参加者IDはPeppolネットワークに登録されていません。"
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3606,10 +3603,6 @@ msgid ""
 msgstr ""
 "Peppol参加者IDがプレフィックス\"%(number)s\"の検証ルールと一致しません。この"
 "IDが正しいことをご確認の上、お問い合わせください。"
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
-msgstr "Peppol参加者IDはPeppolネットワークに登録されていません。"
 
 #: pretix/base/invoicing/peppol.py
 msgid "Peppol participant ID"
@@ -4378,8 +4371,10 @@ msgstr "システムエラーです。手動での対応が必要です"
 msgid "Internal identifier"
 msgstr "内部識別子"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "この識別子はすでに別の質問で使用されています。"
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -4400,10 +4395,8 @@ msgid "Initialization date"
 msgstr "初期化日"
 
 #: pretix/base/models/devices.py
-#, fuzzy
-#| msgid "Save to profile"
 msgid "Security profile"
-msgstr "プロフィールに保存します"
+msgstr "セキュリティ・プロフィール"
 
 #: pretix/base/models/discount.py
 msgctxt "subevent"
@@ -5222,9 +5215,14 @@ msgstr ""
 "ていない間、両方の製品が一時的に表示される場合があります。"
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "この製品を購入するには、ユーザーはこの製品に直接適用されるか、クォータ経由で"
 "適用されるバウチャーが必要です。"
@@ -5618,7 +5616,9 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "最小数は0以上である必要があります。"
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr "最大数は0以上である必要があります。"
 
 #: pretix/base/models/items.py
@@ -5662,7 +5662,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "選択されたバリエーションはこのアイテムには属していません。"
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "数量は0以上である必要があります。"
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5779,10 +5781,8 @@ msgid "Maximum value"
 msgstr "最大値"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Maximum length"
 msgid "Minimum length"
-msgstr "最大長"
+msgstr "最小長"
 
 #: pretix/base/models/items.py
 msgid "Maximum length"
@@ -5799,6 +5799,10 @@ msgid ""
 msgstr ""
 "チェックされている場合、ファイルは3：4のアスペクト比を持つ画像でなければなり"
 "ません。これはバッジに印刷された写真に一般的に使用されます。"
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "この識別子はすでに別の質問で使用されています。"
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -5853,10 +5857,8 @@ msgid "The maximum value must not be lower than the minimum value."
 msgstr "最大値は最小値より低くできません。"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "The maximum value must not be lower than the minimum value."
 msgid "The maximum length must not be shorter than the minimum length."
-msgstr "最大値は最小値より低くできません。"
+msgstr "最大長は最小長より短くできません。"
 
 #: pretix/base/models/items.py
 msgid ""
@@ -7485,6 +7487,18 @@ msgid "This gift card was used in the meantime. Please try again."
 msgstr "このギフトカードはその間に使用されました。もう一度お試しください。"
 
 #: pretix/base/payment.py
+#, fuzzy
+#| msgid "Gift card code"
+msgid "Gift card not found."
+msgstr "ギフトカードのコード"
+
+#: pretix/base/payment.py
+#, fuzzy
+#| msgid "Only test gift cards can be used in test mode."
+msgid "Only test gift card can be used in test mode and vice versa."
+msgstr "テストモードでは、テスト用のギフトカードのみ使用できます。"
+
+#: pretix/base/payment.py
 msgid ""
 "This payment provider exists for historical purposes only and is no longer "
 "usable."
@@ -8084,6 +8098,12 @@ msgstr "座席プラン"
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mails.html
 msgid "Outgoing emails"
 msgstr "送信する電子メール"
+
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
 
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
@@ -9552,9 +9572,19 @@ msgid "Compute taxes based on net total"
 msgstr "税抜合計に基づいて税額を計算する"
 
 #: pretix/base/settings.py
+#, fuzzy
+#| msgid "Compute taxes based on net total"
+msgid "Compute taxes based on gross total"
+msgstr "税抜合計に基づいて税額を計算する"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid ""
+#| "For business customers, compute taxes based on net total. For "
+#| "individuals, use line-based rounding"
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 "顧客が事業者の場合は本体価格の合計に対して税金が計算されます。個人の場合は、"
 "品目単位で端数計算されます"
@@ -9562,6 +9592,14 @@ msgstr ""
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
 msgstr "税込価格を固定して税抜合計に基づいて税額を計算する"
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
+msgstr ""
+"顧客が事業者の場合は本体価格の合計に対して税金が計算されます。個人の場合は、"
+"品目単位で端数計算されます"
 
 #: pretix/base/settings.py
 msgid "Allow usage of restricted plugins"
@@ -10269,10 +10307,8 @@ msgstr ""
 "す。上記で設定された\"支払いの最終日\"を過ぎてからは支払いを受け付けません。"
 
 #: pretix/base/settings.py
-#, fuzzy
-#| msgid "Generate invoices for Sales channels"
 msgid "Allow postponed payment choice for sales channels"
-msgstr "請求書を生成する販売チャネル"
+msgstr "販売チャネルの支払延期選択を許可する"
 
 #: pretix/base/settings.py
 msgid ""
@@ -10280,6 +10316,9 @@ msgid ""
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
 msgstr ""
+"販売チャネルで支払いの延期が許可されている場合、顧客は支払い方法を選択せずに"
+"注文を完了できます。これは、支払いを行う同じ人物によって注文が作成されていな"
+"い場合に便利です。"
 
 #: pretix/base/settings.py
 msgid "Show start date"
@@ -12032,7 +12071,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -13965,22 +14004,36 @@ msgid "Prices shown to customer"
 msgstr "顧客に表示される価格"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended when e-invoicing is not required. Each product will be sold "
+#| "with the advertised net and gross price. However, in orders of more than "
+#| "one product, the total tax amount can differ from when it would be "
+#| "computed from the order total."
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 "電子インボイスが不要な場合に推奨されます。各製品は表示された税抜価格と税込価"
 "格で販売されます。ただし、複数の製品を含む注文では、合計税額が注文合計から計"
 "算した場合と異なる可能性があります。"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 "主に法人顧客に販売し、顧客に税抜価格を表示する場合の電子インボイスに推奨され"
 "ます。正確な端数処理を確保するために、一部の製品の税込価格が変更される場合が"
@@ -13988,11 +14041,39 @@ msgstr ""
 "なる場合があります。"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
+msgstr ""
+"主に法人顧客に販売し、顧客に税抜価格を表示する場合の電子インボイスに推奨され"
+"ます。正確な端数処理を確保するために、一部の製品の税込価格が変更される場合が"
+"ありますが、税抜価格は設定どおりに保たれます。これにより実際の支払い金額が異"
+"なる場合があります。"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Same as above, but only applied to business customers. Line-based "
+#| "rounding will be used for consumers. Recommended when e-invoicing is only "
+#| "used for business customers and consumers do not receive invoices. This "
+#| "can cause the payment amount to change when the invoice address is "
+#| "changed."
+msgid ""
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
 msgstr ""
 "上記と同様ですが、ビジネス顧客にのみ適用されます。消費者向けに品目ごとの端数"
 "計算が行われます。E-invoicing がビジネス顧客のみで使用され、消費者が請求書を"
@@ -14000,12 +14081,24 @@ msgstr ""
 "可能性があります。"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "おすすめ"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to consumers. The "
+#| "gross or net price of some products may be changed automatically to "
+#| "ensure correct rounding of the order total. The system attempts to keep "
+#| "gross prices as configured whenever possible. Gross prices may still "
+#| "change if they are impossible to derive from a rounded net price."
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 "主に消費者に販売する場合の電子インボイスに推奨されます。注文合計の正確な端数"
 "処理を確保するために、一部の製品の税込価格または税抜価格が自動的に変更される"
@@ -16181,13 +16274,16 @@ msgstr "この顧客IDを持つアカウントはすでに登録されていま�
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr "電話"
 
 #: pretix/control/forms/organizer.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Base URL"
 msgctxt "sso_oidc"
-msgid "Base URL"
+msgid "Base URL / issuer"
 msgstr "ベースURL"
 
 #: pretix/control/forms/organizer.py
@@ -16260,9 +16356,22 @@ msgstr ""
 "認証エンドポイントへの呼び出しに追加されるオプションのクエリパラメータ。この"
 "ように入力: {example}"
 
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Base URL"
+msgid "Base URL / issuer"
+msgstr "ベースURL"
+
 #: pretix/control/forms/organizer.py
 msgid "Invalidate old client secret and generate a new one"
 msgstr "古いクライアントシークレットを無効にし、新しいものを生成"
+
+#: pretix/control/forms/organizer.py pretix/control/views/organizer.py
+#, fuzzy
+#| msgid "will be retried"
+msgid "(will be generated)"
+msgstr "再試行されます"
 
 #: pretix/control/forms/organizer.py
 msgid "Organizer short name"
@@ -16362,7 +16471,7 @@ msgstr "第三"
 #: pretix/control/forms/rrule.py
 msgctxt "rrule"
 msgid "fourth"
-msgstr ""
+msgstr "4番目"
 
 #: pretix/control/forms/rrule.py
 msgctxt "rrule"
@@ -17442,28 +17551,20 @@ msgid "Queued emails have been aborted."
 msgstr "キューに入っていた電子メールが、破棄されました。"
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The property has been created."
 msgid "An organizer meta property has been created."
-msgstr "プロパティが作成されました。"
+msgstr "主催者メタプロパティが作成されました。"
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The selected property has been deleted."
 msgid "An organizer meta property has been deleted."
-msgstr "選択されたプロパティは削除されました。"
+msgstr "オーガナイザーのメタプロパティが削除されました。"
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The organizer has been changed."
 msgid "An organizer meta property has been changed."
-msgstr "主催者が変更されました。"
+msgstr "主催者のメタプロパティが変更されました。"
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The product has been reordered."
 msgid "An organizer meta property has been reordered."
-msgstr "製品の並び順が変更されました。"
+msgstr "オーガナイザーのメタプロパティが再配置されました。"
 
 #: pretix/control/logdisplay.py
 msgid "Gift card acceptance for another organizer has been added."
@@ -17517,7 +17618,7 @@ msgstr "SSOプロバイダーが変更されました。"
 msgid "The SSO provider has been deleted."
 msgstr "SSOプロバイダーは削除されました。"
 
-#: pretix/control/logdisplay.py
+#: pretix/control/logdisplay.py pretix/control/views/organizer.py
 msgid "The SSO client has been created."
 msgstr "SSOクライアントが作成されました。"
 
@@ -17673,7 +17774,7 @@ msgstr "二要素の緊急コードが生成されました。"
 
 #: pretix/control/logdisplay.py
 msgid "Drift and throttle values for two-factor devices have been reset."
-msgstr ""
+msgstr "二要素装置のドリフト値とスロットル値がリセットされました。"
 
 #: pretix/control/logdisplay.py
 #, python-brace-format
@@ -18611,10 +18712,8 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: pretix/control/templates/pretixcontrol/auth/oauth_authorization.html
-#, fuzzy
-#| msgid "Authorized apps"
 msgid "Authorize"
-msgstr "承認されたアプリ"
+msgstr "承認する"
 
 #: pretix/control/templates/pretixcontrol/auth/oauth_authorization.html
 msgid "Error:"
@@ -21418,10 +21517,6 @@ msgstr ""
 "銀行振込の参照としていくつかの場所で使用します。"
 
 #: pretix/control/templates/pretixcontrol/events/create_basics.html
-#, fuzzy
-#| msgid ""
-#| "We strongly recommend against using short forms of more then 16 "
-#| "characters."
 msgid ""
 "We strongly recommend against using short forms of more than 16 characters."
 msgstr "16文字を超える短縮形の使用は強くお勧めしません。"
@@ -25591,6 +25686,14 @@ msgid "Medium %(id)s"
 msgstr "媒体 %(id)s"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+#, fuzzy
+#| msgctxt "reusable_medium"
+#| msgid "Claim token"
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr "クレーム・トークン"
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "メディア（媒体）の履歴"
@@ -25619,8 +25722,32 @@ msgstr "SSOクライアント:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
-msgid "Create a new SSO client"
+#, fuzzy
+#| msgid "Create a new SSO client"
+msgid "Create credentials for a new SSO client"
 msgstr "新しいSSOクライアントを作成"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+msgid ""
+"After submitting this form, client credentials for your SSO client will be "
+"generated."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a "
+"href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
+"a>."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
+msgid ""
+"\n"
+"    \t\"Login with pretix\" in external systems\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -25646,18 +25773,37 @@ msgstr ""
 "このSSOプロバイダはすでに使用されているため、削除することはできません。"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
-msgid "SSO provider:"
-msgstr "SSOプロバイダー:"
+#, fuzzy
+#| msgid "Delete SSO provider:"
+msgid "External SSO provider:"
+msgstr "SSOプロバイダーを削除:"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
-msgid "Create a new SSO provider"
+#, fuzzy
+#| msgid "Create a new SSO provider"
+msgid "Connect to an external SSO provider"
 msgstr "新しいSSOプロバイダを作成"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+#, python-format
+msgid ""
+"For more information, refer to our documentation on <a href=\"%(url)s\" "
+"target=\"_blank\">Using pretix as an SSO client</a>."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 msgctxt "sso"
 msgid "Redirection URL"
 msgstr "リダイレクト先URI"
+
+#: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
+msgid ""
+"\n"
+"    \tConnect to an external login provider\n"
+"    "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 msgid ""
@@ -26028,6 +26174,12 @@ msgstr "読み込み中…"
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Start editing"
 msgstr "編集を開始します"
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Layout name"
@@ -26487,12 +26639,38 @@ msgstr ""
 "すべての現在のクォータ</strong>を削除します。"
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different check-in list "
+#| "setups. You can therefore not change their check-in lists in bulk."
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
 msgstr ""
 "現在、異なるチェックインリストのセットが設定されている日付を選択していますの"
 "で、一括でチェックインリストを変更することはできません。"
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different quota setups."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr "現在異なるクォータ設定を持つ日付のセットを選択しています。"
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "Using this option will <strong>delete all current quotas</strong> from "
+#| "<strong>all selected dates</strong>."
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
+msgstr ""
+"このオプションを使用すると、<strong>選択したすべての日付</strong>から<strong>"
+"すべての現在のクォータ</strong>を削除します。"
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Delete existing quotas"
@@ -27136,26 +27314,22 @@ msgstr "認証バックエンド"
 
 #: pretix/control/templates/pretixcontrol/users/form.html
 msgid "Reset drift and throttle"
-msgstr ""
+msgstr "ドリフトとスロットルをリセットする"
 
 #: pretix/control/templates/pretixcontrol/users/form.html
-#, fuzzy
-#| msgid "Disable two-factor authentication"
 msgid "Available two-factor authentication methods"
-msgstr "二要素認証を無効にする"
+msgstr "選択可能な二要素認証"
 
 #: pretix/control/templates/pretixcontrol/users/form.html
-#, fuzzy, python-format
-#| msgid "Expired since %(date)s"
+#, python-format
 msgid "1 failed attempt since %(date)s"
 msgid_plural "%(cnt)s failed attempts since %(date)s"
-msgstr[0] "%(date)s以降失効"
+msgstr[0] "%(date)s以降%(cnt)s回失敗"
 
 #: pretix/control/templates/pretixcontrol/users/form.html
-#, fuzzy, python-format
-#| msgid "Valid until %(date)s"
+#, python-format
 msgid "Currently locked until %(date)s"
-msgstr "%(date)sまで有効"
+msgstr "現時点で%(date)sまでロックされています"
 
 #: pretix/control/templates/pretixcontrol/users/form.html
 msgid "Team memberships"
@@ -27676,18 +27850,16 @@ msgid "Invalid code, please try again."
 msgstr "無効なコードです。もう一度お試しください。"
 
 #: pretix/control/views/auth.py
-#, fuzzy, python-brace-format
-#| msgid "Invalid code, please try again."
+#, python-brace-format
 msgid "Invalid code. Please try again after waiting {value} minute."
 msgid_plural "Invalid code. Please try again after waiting {value} minutes."
-msgstr[0] "無効なコードです。もう一度お試しください。"
+msgstr[0] "無効なコードです。{value}分後再度お試しください。"
 
 #: pretix/control/views/auth.py
-#, fuzzy, python-brace-format
-#| msgid "Invalid code, please try again."
+#, python-brace-format
 msgid "Invalid code. Please try again after waiting {value} second."
 msgid_plural "Invalid code. Please try again after waiting {value} seconds."
-msgstr[0] "無効なコードです。もう一度お試しください。"
+msgstr[0] "無効なコードです。{value}秒後再度お試しください。"
 
 #: pretix/control/views/checkin.py
 msgid "The selected check-ins have been reverted."
@@ -28533,10 +28705,8 @@ msgid "You entered an order in an event with a different currency."
 msgstr "イベントで異なる通貨で注文を入力しました。"
 
 #: pretix/control/views/orders.py
-#, fuzzy
-#| msgid "You entered an order in an event with a different currency."
 msgid "You entered an order in an event that you do not have access to."
-msgstr "イベントで異なる通貨で注文を入力しました。"
+msgstr "アクセスできないイベントに注文が入力されました。"
 
 #: pretix/control/views/orders.py
 msgid ""
@@ -29064,6 +29234,13 @@ msgid "All events (that I have access to)"
 msgstr "すべてのイベント（私がアクセスできるもの）"
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
 msgstr "選択されたゲートは削除されました。"
 
@@ -29092,19 +29269,12 @@ msgid "The provider has been created."
 msgstr "プロバイダーが作成されました。"
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
+#, fuzzy
+#| msgid ""
+#| "Your changes have been saved. Please note down the following client "
+#| "secret, it will never be shown again: {secret}"
 msgid ""
-"The SSO client has been created. Please note down the following client "
-"secret, it will never be shown again: {secret}"
-msgstr ""
-"SSOクライアントが作成されました。次のクライアントシークレットをメモしてくださ"
-"い。これは二度と表示されません: {secret}"
-
-#: pretix/control/views/organizer.py
-#, python-brace-format
-msgid ""
-"Your changes have been saved. Please note down the following client secret, "
-"it will never be shown again: {secret}"
+"Please note down the following client secret, it will never be shown again."
 msgstr ""
 "変更が保存されました。次のクライアントシークレットをメモしてください。これは"
 "二度と表示されません: {secret}"
@@ -29394,10 +29564,8 @@ msgstr ""
 "ください。このユーザーの過去の緊急トークンは引き続き有効です。"
 
 #: pretix/control/views/users.py
-#, fuzzy
-#| msgid "The password has been reset."
 msgid "The drift values for TOTP devices have been reset."
-msgstr "パスワードがリセットされました。"
+msgstr "TOTP デバイスのドリフト値がリセットされました。"
 
 #: pretix/control/views/users.py
 msgid "The new user has been created."
@@ -29412,14 +29580,12 @@ msgid "Bypass quota"
 msgstr "クォータをバイパスする"
 
 #: pretix/control/views/vouchers.py
-#, fuzzy
-#| msgid "Widget"
 msgid "Budget"
-msgstr "ウィジェット"
+msgstr "予算"
 
 #: pretix/control/views/vouchers.py
 msgid "Budget used"
-msgstr ""
+msgstr "消化済み予算"
 
 #: pretix/control/views/vouchers.py
 msgid "The requested voucher does not exist."
@@ -31350,6 +31516,12 @@ msgid "Split event series by date"
 msgstr "イベントシリーズを日程ごとに分割"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "注文が再び有効になりました"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr "レポートには後で削除されるかもしれないテスト注文が含まれています！"
 
@@ -31579,6 +31751,16 @@ msgstr "送信先"
 msgctxt "sendmail_form"
 msgid "Restrict to products"
 msgstr "製品に制限します"
+
+#: pretix/plugins/sendmail/forms.py
+msgctxt "sendmail_form"
+msgid ""
+"There may be multiple mails sent out to the same mail address if one order "
+"contains multiple attendee products for it, if you restrict to products "
+"while also restricting mails to attendees only. This is intended, as every "
+"one of those get linked to their own separate order page restricted to only "
+"that product."
+msgstr ""
 
 #: pretix/plugins/sendmail/forms.py
 msgid "Filter check-in status"
@@ -32454,6 +32636,14 @@ msgid "MobilePay"
 msgstr "MobilePay"
 
 #: pretix/plugins/stripe/payment.py
+msgid "Wero"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 msgid "Destination"
 msgstr "デスティネーション"
 
@@ -32791,6 +32981,24 @@ msgstr ""
 "銀行アプリまたはWEROウォレットアプリを通じてWEROをサポートしている方がご利用"
 "いただけます。アプリをご用意ください。"
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "WERO via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "Stripe経由でWERO"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid ""
+#| "This payment method is available to users of the Swiss app TWINT. Please "
+#| "have your app ready."
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"この支払い方法は、スイスのアプリTWINTのユーザーに利用可能です。アプリを準備し"
+"てください。"
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "チャージが成功しました。"
@@ -33099,22 +33307,6 @@ msgstr ""
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "あなたのStripeアカウントは切断されました。"
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"申し訳ありません。支払いの処理でエラーが発生しました。続行するには、メール内"
-"のリンクをご確認ください。"
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"カードの支払いを承認する際に問題が発生しました。もう一度お試しください。この"
-"問題が解決しない場合は、お問い合わせください。"
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -33979,29 +34171,27 @@ msgid ""
 "Not sure yet? You can complete your order first and then select a payment "
 "method later."
 msgstr ""
+"まだ確かではありませんか？ご注文を先に完了し、その後でお支払い方法を選択でき"
+"ます。"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
 msgid ""
 "To do so, please first remove the payment methods you already selected above."
-msgstr ""
+msgstr "そのためには、まず上記で既に選択された支払い方法を削除してください。"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
-#, fuzzy, python-format
-#| msgid "Your event needs to be over to use this feature."
+#, python-format
 msgid "Your payment needs to be completed within %(minutes)s minutes."
-msgstr "この機能を使用するには、イベントが終了している必要があります。"
+msgstr "支払いは、%(minutes)s分以内に完了する必要があります。"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
-#, fuzzy, python-format
-#| msgid "Your event needs to be over to use this feature."
+#, python-format
 msgid "Your payment needs to be completed by %(deadline)s."
-msgstr "この機能を使用するには、イベントが終了している必要があります。"
+msgstr "支払いは、%(deadline)sまでに完了させる必要があります。"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
-#, fuzzy
-#| msgid "Proceed with reset"
 msgid "Proceed without selection"
-msgstr "リセットを実行"
+msgstr "選択なしで進む"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
 msgid "Before we continue, we need you to answer some questions."
@@ -36393,6 +36583,34 @@ msgstr "書き込みアクセス"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "コソボ"
+
+#~ msgid "State"
+#~ msgstr "州・都道府県"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "申し訳ありません。支払いの処理でエラーが発生しました。続行するには、メール"
+#~ "内のリンクをご確認ください。"
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "カードの支払いを承認する際に問題が発生しました。もう一度お試しください。こ"
+#~ "の問題が解決しない場合は、お問い合わせください。"
+
+#~ msgid "SSO provider:"
+#~ msgstr "SSOプロバイダー:"
+
+#, python-brace-format
+#~ msgid ""
+#~ "The SSO client has been created. Please note down the following client "
+#~ "secret, it will never be shown again: {secret}"
+#~ msgstr ""
+#~ "SSOクライアントが作成されました。次のクライアントシークレットをメモしてく"
+#~ "ださい。これは二度と表示されません: {secret}"
 
 #~ msgid ""
 #~ "This option currently only affects the calendar of this event series, not "

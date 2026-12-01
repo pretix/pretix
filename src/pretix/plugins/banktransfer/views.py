@@ -239,7 +239,7 @@ class ActionView(View):
             })
 
     def get(self, request, *args, **kwargs):
-        u = request.GET.get('query', '')
+        u = request.GET.get('query', '').strip()
         if len(u) < 2:
             return JsonResponse({'results': []})
 
@@ -257,7 +257,7 @@ class ActionView(View):
                 for i in range(2, 12):
                     invoice_nos.add(u.zfill(i))
 
-        qs = self.order_qs().order_by('pk').filter(
+        qs = self.order_qs().order_by('-pk').filter(
             code
             | Q(email__icontains=u)
             | Q(all_positions__attendee_name_cached__icontains=u)
@@ -633,6 +633,9 @@ class ImportView(ListView):
 
 class OrganizerBanktransferView:
     def dispatch(self, request, *args, **kwargs):
+        # Users can use the bank transfer views if they have sufficient permission for at least one event.
+        # Yes, this allows them to cauase changes in events they don't have access to. This is an accepted
+        # risk because every other way, the bank transfer feature becomes basically unusable.
         has_any_event_perm = request.user.get_events_with_permission(
             "event.orders:write", request=request
         ).filter(organizer=request.organizer).exists()
