@@ -3037,6 +3037,37 @@ def test_questionnaire_create(token_client, organizer, event, question, item, it
 
 
 @pytest.mark.django_db
+def test_questionnaire_update(token_client, organizer, event, question, questionnaire, orderquestionnaire):
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, orderquestionnaire.pk),
+        {
+            "internal_name": "The new name 1",
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    with scopes_disabled():
+        orderquestionnaire.refresh_from_db()
+    assert orderquestionnaire.internal_name == "The new name 1"
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "internal_name": "The new name 2",
+            "all_sales_channels": False,
+            "limit_sales_channels": ["web"],
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    with scopes_disabled():
+        questionnaire.refresh_from_db()
+        assert questionnaire.internal_name == "The new name 2"
+        assert not questionnaire.all_sales_channels
+        assert questionnaire.limit_sales_channels.get().identifier == "web"
+
+
+@pytest.mark.django_db
 def test_questionnaire_update_circular_dependency(token_client, organizer, event, question, questionnaire):
     with scopes_disabled():
         q2 = event.questions.create(container_type='P', internal_name="T-Shirt size", type="B", identifier="FOO")
@@ -3156,6 +3187,7 @@ def test_questionnaire_forbid_container_type_change(token_client, organizer, eve
         format='json'
     )
     assert resp.status_code == 200
+
 
 
 TEST_OPTIONS_RES = {
