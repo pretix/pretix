@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-07-15 14:20+0000\n"
+"PO-Revision-Date: 2026-12-01 17:00+0000\n"
 "Last-Translator: Llewelyn Barkhuizen <llewelyn@akademia.ac.za>\n"
 "Language-Team: Afrikaans <https://translate.pretix.eu/projects/pretix/pretix/"
 "af/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -458,7 +458,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/views/orders.py
 msgid "Order canceled"
-msgstr ""
+msgstr "Bestelling gekanselleer"
 
 #: pretix/api/webhooks.py pretix/base/notifications.py
 msgid "Order reactivated"
@@ -1009,7 +1009,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 #: pretix/presale/templates/pretixpresale/event/fragment_voucher_form.html
 msgid "Voucher code"
-msgstr ""
+msgstr "Koeponkode"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/pdf.py
 msgid "Order code and position number"
@@ -1309,7 +1309,7 @@ msgstr ""
 #: pretix/control/views/item.py pretix/control/views/vouchers.py
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Yes"
-msgstr ""
+msgstr "Ja"
 
 #: pretix/base/exporters/customers.py pretix/base/exporters/events.py
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
@@ -1319,7 +1319,7 @@ msgstr ""
 #: pretix/control/forms/subevents.py pretix/control/views/item.py
 #: pretix/control/views/vouchers.py pretix/plugins/checkinlists/exporters.py
 msgid "No"
-msgstr ""
+msgstr "Nee"
 
 #: pretix/base/exporters/customers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/memberships.py pretix/control/forms/filter.py
@@ -1337,7 +1337,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
 msgid "Canceled"
-msgstr ""
+msgstr "Gekanselleer"
 
 #: pretix/base/exporters/customers.py pretix/base/models/memberships.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
@@ -1886,7 +1886,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
 #: pretix/presale/views/widget.py
 msgid "Waiting list"
-msgstr ""
+msgstr "Waglys"
 
 #: pretix/base/exporters/items.py pretix/base/models/discount.py
 #: pretix/base/models/items.py pretix/base/payment.py
@@ -2199,7 +2199,7 @@ msgstr ""
 #: pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/reports/accountingreport.py
 msgid "Price"
-msgstr ""
+msgstr "Prys"
 
 #: pretix/base/exporters/orderlist.py
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
@@ -2238,7 +2238,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 msgid "Product"
-msgstr ""
+msgstr "Produk"
 
 #: pretix/base/exporters/orderlist.py pretix/base/models/vouchers.py
 #: pretix/control/templates/pretixcontrol/vouchers/bulk.html
@@ -2398,7 +2398,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Quantity"
-msgstr ""
+msgstr "Hoeveelheid"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Internal fee type"
@@ -2552,7 +2552,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/cancel.html
 #: pretix/control/views/item.py
 msgid "Paid orders"
-msgstr ""
+msgstr "Betaalde bestellings"
 
 #: pretix/base/exporters/orderlist.py pretix/control/views/item.py
 msgid "Pending orders"
@@ -2693,7 +2693,7 @@ msgstr ""
 #: pretix/plugins/reports/accountingreport.py
 #: pretix/plugins/sendmail/templates/pretixplugins/sendmail/rule_list.html
 msgid "All"
-msgstr ""
+msgstr "Almal"
 
 #: pretix/base/exporters/orderlist.py pretix/control/forms/filter.py
 msgid "Live"
@@ -3651,7 +3651,7 @@ msgstr ""
 #: pretix/base/models/items.py pretix/base/models/vouchers.py
 #: pretix/base/models/waitinglist.py
 msgid "Product variation"
-msgstr ""
+msgstr "Produkvariasie"
 
 #: pretix/base/modelimport_orders.py
 msgid "The variation can be specified by its internal ID or full name."
@@ -4030,19 +4030,19 @@ msgstr ""
 
 #: pretix/base/models/checkin.py
 msgid "Entry"
-msgstr ""
+msgstr "Ingang"
 
 #: pretix/base/models/checkin.py
 msgid "Exit"
-msgstr ""
+msgstr "Uitgang"
 
 #: pretix/base/models/checkin.py
 msgid "Unknown ticket"
-msgstr ""
+msgstr "Onbekende kaartjie"
 
 #: pretix/base/models/checkin.py
 msgid "Ticket not paid"
-msgstr ""
+msgstr "Kaartjie nie betaal nie"
 
 #: pretix/base/models/checkin.py
 msgid "Forbidden by custom rule"
@@ -4050,23 +4050,23 @@ msgstr ""
 
 #: pretix/base/models/checkin.py
 msgid "Ticket code revoked/changed"
-msgstr ""
+msgstr "Kaartjiekode herroep/verander"
 
 #: pretix/base/models/checkin.py
 msgid "Information required"
-msgstr ""
+msgstr "Inligting word benodig"
 
 #: pretix/base/models/checkin.py
 msgid "Ticket already used"
-msgstr ""
+msgstr "Kaartjie reeds gebruik"
 
 #: pretix/base/models/checkin.py
 msgid "Ticket type not allowed here"
-msgstr ""
+msgstr "Kaartjiesoort word nie hier toegelaat nie"
 
 #: pretix/base/models/checkin.py
 msgid "Ticket code is ambiguous on list"
-msgstr ""
+msgstr "Kaartjiekode is dubbelsinnig op lys"
 
 #: pretix/base/models/checkin.py
 msgid "Server error"
@@ -4074,15 +4074,15 @@ msgstr ""
 
 #: pretix/base/models/checkin.py
 msgid "Ticket blocked"
-msgstr ""
+msgstr "Kaartjie geblokkeer"
 
 #: pretix/base/models/checkin.py
 msgid "Order not approved"
-msgstr ""
+msgstr "Bestelling nie goedgekeur nie"
 
 #: pretix/base/models/checkin.py
 msgid "Ticket not valid at this time"
-msgstr ""
+msgstr "Kaartjie is nie op hierdie tydstip geldig nie"
 
 #: pretix/base/models/checkin.py
 msgid "Check-in annulled"
@@ -4220,7 +4220,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/organizers/gates.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Gate"
-msgstr ""
+msgstr "Hek"
 
 #: pretix/base/models/devices.py
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
@@ -6422,7 +6422,7 @@ msgstr ""
 
 #: pretix/base/models/vouchers.py pretix/control/views/vouchers.py
 msgid "Redeemed"
-msgstr ""
+msgstr "Ingelos"
 
 #: pretix/base/models/vouchers.py
 msgid ""
@@ -6722,12 +6722,12 @@ msgstr ""
 #: pretix/base/payment.py
 msgctxt "payment"
 msgid "Apple Pay"
-msgstr ""
+msgstr "Apple Pay"
 
 #: pretix/base/payment.py
 msgctxt "payment"
 msgid "Google Pay"
-msgstr ""
+msgstr "Google Pay"
 
 #: pretix/base/payment.py
 msgid "You cannot pay with gift cards when buying a gift card."
@@ -7182,7 +7182,7 @@ msgstr ""
 #: pretix/base/pdf.py pretix/base/services/checkin.py
 #: pretix/control/forms/filter.py
 msgid "Friday"
-msgstr ""
+msgstr "Vrydag"
 
 #: pretix/base/pdf.py
 msgid "Event end date and time"
@@ -7625,15 +7625,15 @@ msgstr ""
 
 #: pretix/base/reldate.py
 msgid "Event start"
-msgstr ""
+msgstr "Begin van geleentheid"
 
 #: pretix/base/reldate.py
 msgid "Event end"
-msgstr ""
+msgstr "Einde van geleentheid"
 
 #: pretix/base/reldate.py
 msgid "Event admission"
-msgstr ""
+msgstr "Toegang tot geleentheid"
 
 #: pretix/base/reldate.py
 msgid "Presale start"
@@ -8085,27 +8085,27 @@ msgstr ""
 
 #: pretix/base/services/checkin.py pretix/control/forms/filter.py
 msgid "Monday"
-msgstr ""
+msgstr "Maandag"
 
 #: pretix/base/services/checkin.py pretix/control/forms/filter.py
 msgid "Tuesday"
-msgstr ""
+msgstr "Dinsdag"
 
 #: pretix/base/services/checkin.py pretix/control/forms/filter.py
 msgid "Wednesday"
-msgstr ""
+msgstr "Woensdag"
 
 #: pretix/base/services/checkin.py pretix/control/forms/filter.py
 msgid "Thursday"
-msgstr ""
+msgstr "Donderdag"
 
 #: pretix/base/services/checkin.py pretix/control/forms/filter.py
 msgid "Saturday"
-msgstr ""
+msgstr "Saterdag"
 
 #: pretix/base/services/checkin.py pretix/control/forms/filter.py
 msgid "Sunday"
-msgstr ""
+msgstr "Sondag"
 
 #: pretix/base/services/checkin.py
 #, python-brace-format
@@ -11970,12 +11970,12 @@ msgstr ""
 #: pretix/base/timeframes.py
 msgctxt "reporting_timeframe"
 msgid "Previous week"
-msgstr ""
+msgstr "Vorige week"
 
 #: pretix/base/timeframes.py
 msgctxt "reporting_timeframe"
 msgid "Next week"
-msgstr ""
+msgstr "Volgende week"
 
 #: pretix/base/timeframes.py
 msgctxt "reporting_timeframe"
@@ -11995,12 +11995,12 @@ msgstr ""
 #: pretix/base/timeframes.py
 msgctxt "reporting_timeframe"
 msgid "Previous month"
-msgstr ""
+msgstr "Vorige maand"
 
 #: pretix/base/timeframes.py
 msgctxt "reporting_timeframe"
 msgid "Next month"
-msgstr ""
+msgstr "Volgende maand"
 
 #: pretix/base/timeframes.py
 msgctxt "reporting_timeframe"
@@ -13109,7 +13109,7 @@ msgstr ""
 #: pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/fragment_order_status.html
 msgid "Approval pending"
-msgstr ""
+msgstr "Wag op goedkeuring"
 
 #: pretix/control/forms/filter.py
 msgid "Follow-up configured"
@@ -13257,7 +13257,7 @@ msgstr ""
 
 #: pretix/control/forms/filter.py
 msgid "Search query"
-msgstr ""
+msgstr "Soekterm"
 
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
@@ -13357,7 +13357,7 @@ msgstr ""
 #: pretix/control/forms/filter.py
 #: pretix/presale/templates/pretixpresale/organizers/customer_giftcards.html
 msgid "Valid"
-msgstr ""
+msgstr "Geldig"
 
 #: pretix/control/forms/filter.py
 msgid "Unredeemed"
@@ -16698,7 +16698,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/auth/login.html
 #: pretix/control/templates/pretixcontrol/auth/register.html
 msgid "Register"
-msgstr ""
+msgstr "Registreer"
 
 #: pretix/control/templates/pretixcontrol/auth/login.html
 msgid ""
@@ -16770,7 +16770,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/order_pay_change.html
 #: pretix/presale/templates/pretixpresale/event/position_change.html
 msgid "Continue"
-msgstr ""
+msgstr "Gaan voort"
 
 #: pretix/control/templates/pretixcontrol/auth/oauth_authorization.html
 msgid "Authorize an application"
@@ -16878,7 +16878,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/position_change.html
 #: pretix/presale/templates/pretixpresale/event/position_modify.html
 msgid "Cancel"
-msgstr ""
+msgstr "Kanselleer"
 
 #: pretix/control/templates/pretixcontrol/auth/oauth_authorization.html
 msgid "Authorize"
@@ -17096,7 +17096,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/postmessage.html
 #: pretix/presale/templates/pretixpresale/waiting.html
 msgid "If this takes longer than a few minutes, please contact us."
-msgstr ""
+msgstr "Indien dit langer as ŉ paar minute neem, kontak ons asseblief."
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
@@ -17320,7 +17320,7 @@ msgstr ""
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
 #: pretix/presale/templates/pretixpresale/fragment_event_list_filter.html
 msgid "Filter"
-msgstr ""
+msgstr "Filtreer"
 
 #: pretix/control/templates/pretixcontrol/checkin/checkins.html
 msgid "Your search did not match any check-ins."
@@ -17339,7 +17339,7 @@ msgstr ""
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/transaction_list.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Result"
-msgstr ""
+msgstr "Resultaat"
 
 #: pretix/control/templates/pretixcontrol/checkin/checkins.html
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -17643,7 +17643,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/checkin/simulator.html
 msgid "Additional information required"
-msgstr ""
+msgstr "Bykomende inligting word benodig"
 
 #: pretix/control/templates/pretixcontrol/checkin/simulator.html
 msgid ""
@@ -18553,7 +18553,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/organizers/device_logs.html
 #: pretix/control/templates/pretixcontrol/organizers/logs.html
 msgid "No results"
-msgstr ""
+msgstr "Geen resultate nie"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/organizers/mail.html
@@ -18592,7 +18592,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/vouchers/bulk.html
 #: pretix/plugins/sendmail/templates/pretixplugins/sendmail/send_form.html
 msgid "Edit"
-msgstr ""
+msgstr "Wysig"
 
 #: pretix/control/templates/pretixcontrol/event/mail.html
 msgid "Calendar invites"
@@ -18694,7 +18694,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/position_change_confirm.html
 #: pretix/presale/templates/pretixpresale/event/position_giftcard.html
 msgid "Back"
-msgstr ""
+msgstr "Terug"
 
 #: pretix/control/templates/pretixcontrol/event/payment_provider.html
 msgid "Payment provider:"
@@ -18746,7 +18746,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/plugins.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Search results"
-msgstr ""
+msgstr "Soekresultate"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
@@ -19571,51 +19571,51 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "January"
-msgstr ""
+msgstr "Januarie"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "February"
-msgstr ""
+msgstr "Februarie"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "March"
-msgstr ""
+msgstr "Maart"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "April"
-msgstr ""
+msgstr "April"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "May"
-msgstr ""
+msgstr "Mei"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "June"
-msgstr ""
+msgstr "Junie"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "July"
-msgstr ""
+msgstr "Julie"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "August"
-msgstr ""
+msgstr "Augustus"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "September"
-msgstr ""
+msgstr "September"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "October"
-msgstr ""
+msgstr "Oktober"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "November"
-msgstr ""
+msgstr "November"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "December"
-msgstr ""
+msgstr "Desember"
 
 #: pretix/control/templates/pretixcontrol/global_sysreport.html
 msgid "Generate report"
@@ -19981,7 +19981,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/item/index.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk.html
 msgid "minutes"
-msgstr ""
+msgstr "minute"
 
 #: pretix/control/templates/pretixcontrol/item/index.html
 msgid "hours"
@@ -20216,7 +20216,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
 #: pretix/presale/views/widget.py
 msgid "Sold out"
-msgstr ""
+msgstr "Uitverkoop"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -20311,7 +20311,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
-msgstr ""
+msgstr "Aantal"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, python-format
@@ -21298,7 +21298,7 @@ msgstr ""
 #: pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Total"
-msgstr ""
+msgstr "Totaal"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
@@ -23466,7 +23466,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Text box"
-msgstr ""
+msgstr "Teksblok"
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "QR Code"
@@ -23505,7 +23505,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Duplicate"
-msgstr ""
+msgstr "Dupliseer"
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Undo"
@@ -25125,11 +25125,11 @@ msgstr ""
 
 #: pretix/control/views/dashboards.py
 msgid "Attendees (ordered)"
-msgstr ""
+msgstr "Bywoners (bestel)"
 
 #: pretix/control/views/dashboards.py
 msgid "Attendees (paid)"
-msgstr ""
+msgstr "Bywoners (betaal)"
 
 #: pretix/control/views/dashboards.py
 #, python-brace-format
@@ -27670,7 +27670,7 @@ msgstr ""
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/transaction_list.html
 msgid "Comment:"
-msgstr ""
+msgstr "Opmerking:"
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/transaction_list.html
 msgid "No order code detected"
@@ -27906,7 +27906,7 @@ msgstr ""
 #: pretix/plugins/paypal2/apps.py pretix/plugins/paypal2/payment.py
 #: pretix/plugins/stripe/payment.py
 msgid "PayPal"
-msgstr ""
+msgstr "PayPal"
 
 #: pretix/plugins/paypal2/payment.py
 msgid "PayPal Merchant ID"
@@ -29329,11 +29329,11 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "Bancontact"
-msgstr ""
+msgstr "Bancontact"
 
 #: pretix/plugins/stripe/payment.py
 msgid "SEPA Direct Debit"
-msgstr ""
+msgstr "SEPA-debietorder"
 
 #: pretix/plugins/stripe/payment.py
 msgid ""
@@ -29363,7 +29363,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "Przelewy24"
-msgstr ""
+msgstr "Przelewy24"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Pay by bank"
@@ -29377,7 +29377,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "WeChat Pay"
-msgstr ""
+msgstr "WeChat Pay"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Swish"
@@ -29530,7 +29530,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "giropay"
-msgstr ""
+msgstr "giropay"
 
 #: pretix/plugins/stripe/payment.py
 msgid ""
@@ -29554,7 +29554,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "iDEAL | Wero"
-msgstr ""
+msgstr "iDEAL | Wero"
 
 #: pretix/plugins/stripe/payment.py
 msgid ""
@@ -30090,7 +30090,7 @@ msgstr ""
 
 #: pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/edit.html
 msgid "Ticket design"
-msgstr ""
+msgstr "Kaartjie-ontwerp"
 
 #: pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/edit.html
 msgid "You can modify the design after you saved this page."
@@ -30393,7 +30393,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "plus taxes"
-msgstr ""
+msgstr "plus belasting"
 
 #: pretix/presale/forms/order.py
 msgid "No other variation of this product is currently available for you."
@@ -30422,7 +30422,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_voucher_form.html
 msgctxt "form"
 msgid "required"
-msgstr ""
+msgstr "verpligtend"
 
 #: pretix/presale/ical.py
 #, python-brace-format
@@ -30603,7 +30603,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/event/checkout_base.html
 msgid "Checkout"
-msgstr ""
+msgstr "Voltooi bespreking"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_base.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -30616,7 +30616,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 msgid "Cart expired"
-msgstr ""
+msgstr "Mandjie verval"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_base.html
 msgid "Show full cart"
@@ -30928,12 +30928,12 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Show variants"
-msgstr ""
+msgstr "Wys variante"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Hide variants"
-msgstr ""
+msgstr "Versteek variante"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
@@ -30960,7 +30960,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "incl. taxes"
-msgstr ""
+msgstr "insl. belasting"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
@@ -30978,17 +30978,17 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgctxt "checkbox"
 msgid "Select"
-msgstr ""
+msgstr "Kies"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Decrease quantity"
-msgstr ""
+msgstr "Verminder hoeveelheid"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Increase quantity"
-msgstr ""
+msgstr "Vermeerder hoeveelheid"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
 msgid ""
@@ -31030,7 +31030,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
 #: pretix/presale/views/widget.py
 msgid "Reserved"
-msgstr ""
+msgstr "Gereserveer"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_availability.html
 msgid "All remaining products are reserved but might become available again."
@@ -31180,11 +31180,13 @@ msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they’re available."
 msgstr ""
+"Die items in jou mandjie is nie meer vir jou gereserveer nie. Jy kan steeds "
+"jou bestelling voltooi solank hulle beskikbaar is."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/fragment_modals.html
 msgid "Renew reservation"
-msgstr ""
+msgstr "Hernu reservering"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Reservation renewed"
@@ -31212,7 +31214,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/index.html
 #: pretix/presale/templates/pretixpresale/event/voucher_form.html
 msgid "Redeem a voucher"
-msgstr ""
+msgstr "Los ŉ koepon in"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 msgid "We're applying this voucher to your cart..."
@@ -31436,7 +31438,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_order_status.html
 msgctxt "order state"
 msgid "Confirmed"
-msgstr ""
+msgstr "Bevestig"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_order_status.html
 msgid "Payment pending"
@@ -32314,7 +32316,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/fragment_modals.html
 msgid "Close"
-msgstr ""
+msgstr "Sluit"
 
 #: pretix/presale/templates/pretixpresale/fragment_modals.html
 msgid "Adjust settings in detail"
@@ -32703,7 +32705,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/postmessage.html
 #: pretix/presale/templates/pretixpresale/waiting.html
 msgid "We are processing your request …"
-msgstr ""
+msgstr "Ons verwerk jou versoek …"
 
 #: pretix/presale/utils.py
 msgid "The selected event was not found."
