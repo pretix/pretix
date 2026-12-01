@@ -1,0 +1,22 @@
+{% extends "pretixcontrol/event/base.html" %}
+{% load i18n %}
+{% load bootstrap3 %}
+{% load static %}
+{% load hierarkey_form %}
+{% load formset_tags %}
+{% load icon %}
+{% block title %}{% trans "Customer data settings" %}{% endblock %}
+{% block content %}
+    <h1>{% trans "Customer data (once per order)" %}</h1>
+
+    <form action="" method="post" class="form-horizontal" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% bootstrap_form_errors form %}
+        {% include "pretixcontrol/event/fragment_settings_custdata.html" with sform=form %}
+        <div class="form-group submit-group">
+            <button type="submit" class="btn btn-primary btn-save">
+                {% trans "Save" %}
+            </button>
+        </div>
+    </form>
+{% endblock %}

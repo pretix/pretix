@@ -68,19 +68,7 @@
             <fieldset>
                 <legend>{% trans "Customer and attendee data" %}</legend>
                 <h4>{% trans "Customer data (once per order)" %}</h4>
-                <div class="form-group">
-                    <label class="control-label col-md-3">
-                        {% trans "Email" %}
-                    </label>
-                    <div class="col-md-9">
-                        <div class="checkbox">
-                            <label><input type="checkbox" checked="checked"
-                                          disabled="disabled"> {% trans "Ask and require input" %}</label>
-                        </div>
-                    </div>
-                </div>
-                {% bootstrap_field sform.order_email_asked_twice layout="control" %}
-                {% bootstrap_field sform.order_phone_asked_required layout="control" %}
+                {% include "pretixcontrol/event/fragment_settings_custdata.html" %}
                 <div class="form-group">
                     <label class="control-label col-md-3">
                         {% trans "Name and address" %}

@@ -51,7 +51,7 @@
     {% url "control:event.items.questions.add" organizer=request.event.organizer.slug event=request.event.slug as datafield_create_url %}
     {{ datafield_create_url|json_script:"datafield_create_url" }}
 
-    {% url "control:event.settings" organizer=request.event.organizer.slug event=request.event.slug as settings_url %}
+    {% url "control:event.settings.customerdata" organizer=request.event.organizer.slug event=request.event.slug as settings_url %}
     {{ settings_url|json_script:"settings_url" }}
 
     {% url "control:event.settings.invoice" organizer=request.event.organizer.slug event=request.event.slug as invoicing_settings_url %}

@@ -299,6 +299,7 @@ urlpatterns = [
         re_path(r'^settings/cancel', event.CancelSettings.as_view(), name='event.settings.cancel'),
         re_path(r'^settings/invoice$', event.InvoiceSettings.as_view(), name='event.settings.invoice'),
         re_path(r'^settings/invoice/preview$', event.InvoicePreview.as_view(), name='event.settings.invoice.preview'),
+        re_path(r'^settings/customerdata$', event.CustomerDataSettings.as_view(), name='event.settings.customerdata'),
         re_path(r'^settings/display', event.DisplaySettings.as_view(), name='event.settings.display'),
         re_path(r'^settings/tax/$', event.TaxSettings.as_view(), name='event.settings.tax'),
         re_path(r'^settings/tax/(?P<rule>\d+)/$', event.TaxUpdate.as_view(), name='event.settings.tax.edit'),

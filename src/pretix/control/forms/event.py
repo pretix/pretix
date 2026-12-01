@@ -578,7 +578,77 @@ class EventSettingsValidationMixin:
                 del self.cleaned_data[field]
 
 
-class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, SettingsForm):
+class VirtualAskedRequiredMixin:
+
+    def _resolve_virtual_keys_input(self, data, prefix=''):
+        # set all dependants of virtual_keys and
+        # delete all virtual_fields to prevent them from being saved
+        for virtual_key in self.virtual_keys:
+            if prefix + virtual_key not in data:
+                continue
+            base_key = prefix + virtual_key.rsplit('_', 2)[0]
+            asked_key = base_key + '_asked'
+            required_key = base_key + '_required'
+
+            if data[prefix + virtual_key] == 'optional':
+                data[asked_key] = True
+                data[required_key] = False
+            elif data[prefix + virtual_key] == 'required':
+                data[asked_key] = True
+                data[required_key] = True
+            # Explicitly check for 'do_not_ask'.
+            # Do not overwrite as default-behaviour when no value for virtual field is transmitted!
+            elif data[prefix + virtual_key] == 'do_not_ask':
+                data[asked_key] = False
+                data[required_key] = False
+
+            # hierarkey.forms cannot handle non-existent keys in cleaned_data => do not delete, but set to None
+            if not prefix:
+                data[virtual_key] = None
+        return data
+
+    def clean(self):
+        self.cleaned_data = self._resolve_virtual_keys_input(self.cleaned_data)
+        data = super().clean()
+        return data
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # create "virtual" fields for better UX when editing <name>_asked and <name>_required fields
+        self.virtual_keys = []
+        for asked_key in [key for key in self.fields.keys() if key.endswith('_asked')]:
+            required_key = asked_key.rsplit('_', 1)[0] + '_required'
+            virtual_key = asked_key + '_required'
+            if required_key not in self.fields or virtual_key in self.fields:
+                # either no matching required key or
+                # there already is a field with virtual_key defined manually, so do not overwrite
+                continue
+
+            asked_field = self.fields[asked_key]
+
+            self.fields[virtual_key] = forms.ChoiceField(
+                label=asked_field.label,
+                help_text=asked_field.help_text,
+                required=True,
+                widget=forms.RadioSelect,
+                choices=[
+                    # default key needs a value other than '' because with '' it would also overwrite even if combi-field is not transmitted
+                    ('do_not_ask', _('Do not ask')),
+                    ('optional', _('Ask, but do not require input')),
+                    ('required', _('Ask and require input'))
+                ]
+            )
+            self.virtual_keys.append(virtual_key)
+
+            if self.initial[required_key]:
+                self.initial[virtual_key] = 'required'
+            elif self.initial[asked_key]:
+                self.initial[virtual_key] = 'optional'
+            else:
+                self.initial[virtual_key] = 'do_not_ask'
+
+
+class EventSettingsForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, FormPlaceholderMixin, SettingsForm):
     timezone = forms.ChoiceField(
         choices=((a, a) for a in common_timezones),
         label=_("Event timezone"),
@@ -671,38 +741,6 @@ class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, Sett
         'event_info_text': ['event'],
     }
 
-    def _resolve_virtual_keys_input(self, data, prefix=''):
-        # set all dependants of virtual_keys and
-        # delete all virtual_fields to prevent them from being saved
-        for virtual_key in self.virtual_keys:
-            if prefix + virtual_key not in data:
-                continue
-            base_key = prefix + virtual_key.rsplit('_', 2)[0]
-            asked_key = base_key + '_asked'
-            required_key = base_key + '_required'
-
-            if data[prefix + virtual_key] == 'optional':
-                data[asked_key] = True
-                data[required_key] = False
-            elif data[prefix + virtual_key] == 'required':
-                data[asked_key] = True
-                data[required_key] = True
-            # Explicitly check for 'do_not_ask'.
-            # Do not overwrite as default-behaviour when no value for virtual field is transmitted!
-            elif data[prefix + virtual_key] == 'do_not_ask':
-                data[asked_key] = False
-                data[required_key] = False
-
-            # hierarkey.forms cannot handle non-existent keys in cleaned_data => do not delete, but set to None
-            if not prefix:
-                data[virtual_key] = None
-        return data
-
-    def clean(self):
-        self.cleaned_data = self._resolve_virtual_keys_input(self.cleaned_data)
-        data = super().clean()
-        return data
-
     def __init__(self, *args, **kwargs):
         self.event = kwargs['obj']
         super().__init__(*args, **kwargs)
@@ -730,39 +768,6 @@ class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, Sett
         self.fields['primary_font'].choices = [('Open Sans', 'Open Sans')] + sorted([
             (a, FontSelect.FontOption(title=a, data=v)) for a, v in get_fonts(self.event, pdf_support_required=False).items()
         ], key=lambda a: a[0])
-
-        # create "virtual" fields for better UX when editing <name>_asked and <name>_required fields
-        self.virtual_keys = []
-        for asked_key in [key for key in self.fields.keys() if key.endswith('_asked')]:
-            required_key = asked_key.rsplit('_', 1)[0] + '_required'
-            virtual_key = asked_key + '_required'
-            if required_key not in self.fields or virtual_key in self.fields:
-                # either no matching required key or
-                # there already is a field with virtual_key defined manually, so do not overwrite
-                continue
-
-            asked_field = self.fields[asked_key]
-
-            self.fields[virtual_key] = forms.ChoiceField(
-                label=asked_field.label,
-                help_text=asked_field.help_text,
-                required=True,
-                widget=forms.RadioSelect,
-                choices=[
-                    # default key needs a value other than '' because with '' it would also overwrite even if combi-field is not transmitted
-                    ('do_not_ask', _('Do not ask')),
-                    ('optional', _('Ask, but do not require input')),
-                    ('required', _('Ask and require input'))
-                ]
-            )
-            self.virtual_keys.append(virtual_key)
-
-            if self.initial[required_key]:
-                self.initial[virtual_key] = 'required'
-            elif self.initial[asked_key]:
-                self.initial[virtual_key] = 'optional'
-            else:
-                self.initial[virtual_key] = 'do_not_ask'
 
         for k, v in self.base_context.items():
             self._set_field_placeholders(k, v)
@@ -1181,6 +1186,15 @@ class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
             del self.data['invoice_address_from_state']
         self.fields['invoice_address_from_state'].choices = c
         self.fields['invoice_address_from_state'].label = state_label
+
+
+class CustomerDataSettingsForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, SettingsForm):
+
+    auto_fields = [
+        'order_email_asked_twice',
+        'order_phone_asked',
+        'order_phone_required',
+    ]
 
 
 def contains_web_channel_validate(val):

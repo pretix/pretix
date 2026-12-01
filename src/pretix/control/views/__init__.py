@@ -220,9 +220,15 @@ class TellParentFormMixin:
         result = super().form_valid(form)
         if self.request.GET.get('notify_parent') and isinstance(result, HttpResponseRedirect):
             message_store = messages.get_messages(self.request)
-            msgs = [{'level': msg.level_tag, 'message': msg.message} for msg in message_store]
+            info = {
+                'redirect_url': result.url,
+                'messages': [{'level': msg.level_tag, 'message': msg.message} for msg in message_store],
+            }
+            if hasattr(self, 'object'):
+                info['object'] = self.object.pk
+                info['object_str'] = str(self.object)
             return render(self.request, 'pretixcontrol/notify_parent.html', {
-                'notify_info': {'object': self.object.pk, 'object_str': str(self.object), 'redirect_url': result.url, 'messages': msgs},
+                'notify_info': info,
             })
         else:
             return result
