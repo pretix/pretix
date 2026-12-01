@@ -3101,28 +3101,92 @@ def test_questionnaire_self_dependency(token_client, organizer, event, question,
 
 
 @pytest.mark.django_db
-def test_questionnaire_update_dependency_values(token_client, organizer, event, question, questionnaire):
+def test_questionnaire_update_dependency_values_choice(token_client, organizer, event, question, questionnaire):
     with scopes_disabled():
-        q2 = event.questions.create(container_type='P', internal_name="T-Shirt size", type="B", identifier="FOO")
+        event.questions.create(container_type='P', internal_name="Question 2", type="S", identifier="Q2")
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
                 {"datafield": "ABC"},
-                {"datafield": "FOO", "dependency_datafield": "ABC", "dependency_values": ["a", "b"]},
+                {"datafield": "Q2", "dependency_datafield": "ABC", "dependency_values": ["a"]},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.data == {"rows":[{}, {"dependency_values": ["Dependency values must be any of LVETRWVU."]}]}
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "ABC"},
+                {"datafield": "Q2", "dependency_datafield": "ABC", "dependency_values": ["LVETRWVU"]},
             ],
         },
         format='json'
     )
     assert resp.status_code == 200
     question.refresh_from_db()
-    assert questionnaire.rows.get(user_datafield__identifier='FOO').dependency_values == ["a", "b"]
+    assert questionnaire.rows.get(user_datafield__identifier='Q2').dependency_values == ["LVETRWVU"]
+
+
+@pytest.mark.django_db
+def test_questionnaire_update_dependency_values_bool(token_client, organizer, event, question, questionnaire):
+    with scopes_disabled():
+        event.questions.create(container_type='P', internal_name="Are you sure?", type="B", identifier="Q1")
+        event.questions.create(container_type='P', internal_name="Question 2", type="S", identifier="Q2")
+        event.questions.create(container_type='P', internal_name="Question 3", type="S", identifier="Q3")
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "Q1"},
+                {"datafield": "Q2", "dependency_datafield": "Q1", "dependency_values": ["a", "b"]},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.data == {"rows":[{}, {"dependency_values": ['Dependency values for boolean questions must be "True" and/or "False".']}]}
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "Q1"},
+                {"datafield": "Q2", "dependency_datafield": "Q1", "dependency_values": ["True"]},
+                {"datafield": "Q3", "dependency_datafield": "Q1", "dependency_values": ["False"]},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    question.refresh_from_db()
+    assert questionnaire.rows.get(user_datafield__identifier='Q2').dependency_values == ["True"]
+    assert questionnaire.rows.get(user_datafield__identifier='Q3').dependency_values == ["False"]
+
+
+@pytest.mark.django_db
+def test_questionnaire_forbid_field_twice(token_client, organizer, event, question, questionnaire):
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "FOO"},
+                {"datafield": "FOO"},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
 
 
 @pytest.mark.django_db
 def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event, question, questionnaire):
     with scopes_disabled():
-        q2 = event.questions.create(container_type='P', internal_name="T-Shirt size", type="B", identifier="FOO")
+        q2 = event.questions.create(container_type='P', internal_name="Are you sure?", type="B", identifier="FOO")
         questionnaire.type = 'position_checkin'
         questionnaire.save()
     resp = token_client.patch(
@@ -3130,7 +3194,7 @@ def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event,
         {
             "rows": [
                 {"datafield": "ABC"},
-                {"datafield": "FOO", "dependency_datafield": "ABC", "dependency_values": ["a", "b"]},
+                {"datafield": "FOO", "dependency_datafield": "ABC", "dependency_values": ["LVETRWVU"]},
             ],
         },
         format='json'
@@ -3148,7 +3212,7 @@ def test_questionnaire_unsupported_dependency_types(token_client, organizer, eve
         {
             "rows": [
                 {"datafield": "FOO"},
-                {"datafield": "ABC", "dependency_datafield": "FOO", "dependency_values": ["a", "b"]},
+                {"datafield": "ABC", "dependency_datafield": "FOO", "dependency_values": ["LVETRWVU"]},
             ],
         },
         format='json'

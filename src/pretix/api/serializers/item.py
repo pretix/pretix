@@ -1022,6 +1022,18 @@ class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
                     raise ValidationError('Question dependencies can only be set to boolean or choice questions.')
         return value
 
+    def validate(self, data):
+        data = super().validate(data)
+        if data and data.get('dependency_question') and data.get('dependency_values') and data['dependency_question']['user_datafield']:
+            if data['dependency_question']['user_datafield'].type == Question.TYPE_BOOLEAN:
+                if any(v not in ('True', 'False') for v in data['dependency_values']):
+                    raise ValidationError({'dependency_values': 'Dependency values for boolean questions must be "True" and/or "False".'})
+            if data['dependency_question']['user_datafield'].type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE):
+                allowed_identifiers = list(data['dependency_question']['user_datafield'].options.values_list('identifier', flat=True))
+                if any(v not in allowed_identifiers for v in data['dependency_values']):
+                    raise ValidationError({'dependency_values': f'Dependency values must be any of {", ".join(allowed_identifiers)}.'})
+        return data
+
 
 class QuestionnaireSerializer(I18nAwareModelSerializer):
     items = serializers.PrimaryKeyRelatedField(many=True, queryset=Item.objects.none(), allow_null=True, required=False)
