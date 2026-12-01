@@ -372,6 +372,31 @@ class OrdersTest(BaseOrdersTest):
         with scopes_disabled():
             assert self.ticket_pos.answers.get(question=self.question).answer == 'ABC'
 
+    def test_orders_questions_number_unchanged_not_logged(self):
+        self.event.settings.set('attendee_names_asked', False)
+        with scopes_disabled():
+            number = Question.objects.create(question='Number', type=Question.TYPE_NUMBER, event=self.event,
+                                             required=False)
+            self.ticket.questions.add(number)
+            self.ticket_pos.answers.create(question=number, answer='12345')
+
+        response = self.client.post(
+            '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret), {
+                '%s-question_%s' % (self.ticket_pos.id, self.question.id): 'ABC',
+                '%s-question_%s' % (self.ticket_pos.id, number.id): '12345',
+                'transmission_type': 'email',
+            }, follow=True)
+        self.assertRedirects(response,
+                             '/%s/%s/order/%s/%s/' % (self.orga.slug, self.event.slug, self.order.code,
+                                                      self.order.secret),
+                             target_status_code=200)
+        with scopes_disabled():
+            logentry = self.order.all_logentries().filter(action_type='pretix.event.order.modified').last()
+            changed = [k for row in logentry.parsed_data['data'] for k in row]
+            assert 'question_%s' % self.question.id in changed
+            assert 'question_%s' % number.id not in changed
+            assert self.ticket_pos.answers.get(question=number).answer == '12345'
+
     def test_modify_invoice_address_validated(self):
         self.event.settings.set('invoice_reissue_after_modify', True)
         self.event.settings.set('invoice_address_asked', True)
