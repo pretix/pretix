@@ -94,6 +94,7 @@ from pretix.control.permissions import (
 )
 from pretix.control.signals import item_forms, item_formsets
 from pretix.helpers.models import modelcopy
+from ...base.forms.questions import WrappedPhonePrefixSelect
 
 from ...helpers import GroupConcat
 from ...helpers.compat import CompatDeleteView
@@ -761,6 +762,7 @@ class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
         ctx['questionnaire_type_choices'] = textchoices_to_json(Questionnaire.QuestionnaireType, self.request.event)
         ctx['system_question_choices'] = textchoices_to_json(QuestionnaireRow.SystemDatafield, self.request.event)
         ctx['question_type_choices'] = textchoices_to_json(Question.FieldType, self.request.event)
+        ctx['phone_prefix_choices'] = list(WrappedPhonePrefixSelect().choices)
         return ctx
 
 

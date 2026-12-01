@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  fromJsonScript,
   i18n_any,
   QUESTION_TYPE,
   QUESTION_TYPE_LABEL,
@@ -57,7 +58,7 @@ const editor = ref();
 						<i class="label-required" v-if="question.required">{{ gettext('required') }}</i>
 					</label>
 					<div class="col-md-9">
-						<input :id="id" type="text" v-if="df.type === QUESTION_TYPE.STRING || df.type === QUESTION_TYPE.PHONENUMBER" class="form-control">
+						<input :id="id" type="text" v-if="df.type === QUESTION_TYPE.STRING" class="form-control">
 						<textarea :id="id" v-if="df.type === QUESTION_TYPE.TEXT" class="form-control"></textarea>
 						<div class="checkbox" v-if="df.type === QUESTION_TYPE.BOOLEAN">
 							<label :for="id">
@@ -76,6 +77,12 @@ const editor = ref();
 								<input :id="`${id}-${index}`" type="checkbox"> {{ i18n_any(opt.answer) }}
 							</label>
 						</div>
+            <div class="nameparts-form-group" v-if="df.type === QUESTION_TYPE.PHONENUMBER" :id="id">
+              <select autocomplete="section-1458 tel-country-code" class="form-control">
+                <option :value="value" v-for="[value, text] in fromJsonScript('phone_prefix_choices')">{{ text }}</option>
+              </select>
+              <input type="text" autocomplete="section-1458 tel-national" class="form-control">
+            </div>
 						<div class="help-block" v-html="question.rendered_help_text" v-if="question.rendered_help_text"></div>
 					</div>
 				</template>
