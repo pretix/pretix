@@ -820,7 +820,7 @@ class POSCompatQuestionSerializer(QuestionFormSerializer):
     valid_datetime_max = serializers.DateTimeField(source='user_datafield.valid_datetime_max', allow_null=True)
     valid_string_length_max = serializers.IntegerField(source='user_datafield.valid_string_length_max', allow_null=True)
     valid_string_length_min = serializers.IntegerField(source='user_datafield.valid_string_length_min', allow_null=True)
-    valid_file_portrait = serializers.BooleanField(source='user_datafield.valid_file_portrait', allow_null=True)
+    valid_file_portrait = serializers.BooleanField(source='user_datafield.valid_file_portrait', allow_null=True, default=False)
     dependency_question = serializers.SerializerMethodField('cook_dependency_question_id', read_only=True)
     dependency_value = serializers.SerializerMethodField('empty', read_only=True)
     position = serializers.SerializerMethodField(read_only=True)

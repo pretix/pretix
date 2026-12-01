@@ -278,6 +278,34 @@ TEST_QUESTION_RES = {
 }
 
 
+TEST_ATTENDEE_NAME_COMPAT_QUESTION_RES = {
+    "question": {"en": "Name"},
+    "type": "S",
+    "required": False,
+    "items": [],
+    "ask_during_checkin": False,
+    "show_during_checkin": False,
+    "hidden": False,
+    "print_on_invoice": False,
+    "identifier": "@attendee_name_parts:full_name",
+    "position": 0,
+    "dependency_question": None,
+    "dependency_value": None,
+    "dependency_values": [],
+    "valid_number_min": None,
+    "valid_number_max": None,
+    "valid_date_min": None,
+    "valid_date_max": None,
+    "valid_datetime_min": None,
+    "valid_datetime_max": None,
+    "valid_file_portrait": False,
+    "valid_string_length_min": None,
+    "valid_string_length_max": None,
+    "help_text": None,
+    "options": []
+}
+
+
 TEST_DATAFIELD_RES = {
     "internal_name": "T-Shirt size",
     "type": "C",
@@ -359,19 +387,45 @@ def test_question_detail_public_compat(token_client, organizer, event, question,
 
 
 @pytest.mark.django_db
-def test_question_list_pretixpos_compat(device_client, device, organizer, event, question, questionnaire, item):
+def test_question_list_pretixpos_compat(device_client, device, organizer, event, question, attendee_data_questionnaire, questionnaire, item, item2, personalized_item):
     with scopes_disabled():
         device.software_brand = 'pretixPOS'
         device.save()
+        questionnaire.position = 1
+        questionnaire.save()
+    compat_res = dict(TEST_ATTENDEE_NAME_COMPAT_QUESTION_RES)
+    compat_res["id"] = QuestionnaireRow.cook_id_from_parts(attendee_data_questionnaire.pk, None, '@attendee_name_parts:full_name')
+    compat_res["questionnaire_id"] = attendee_data_questionnaire.pk
+    compat_res["items"] = [personalized_item.pk]
+
     res = dict(TEST_QUESTION_RES)
     res["id"] = QuestionnaireRow.cook_id_from_parts(questionnaire.pk, question.pk, None)
     res["questionnaire_id"] = questionnaire.pk
-    res["items"] = [item.pk]
+    res["items"] = [item.pk, personalized_item.pk]
+    res["position"] = 1000000001
     res["options"][0]["id"] = question.options.first().pk
 
     resp = device_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
-    assert [res] == resp.data['results']
+    assert compat_res == resp.data['results'][0]
+    assert res == resp.data['results'][1]
+    assert [compat_res, res] == resp.data['results']
+
+    with scopes_disabled():
+        q2 = item2.questionnaires.create(event=event, type='position_purchase', internal_name='Item 2 questions', position=2)
+        q2.rows.create(user_datafield=question, label=LazyI18nString('T-Shirt size 2'), required=True, help_text={"en": "This is an example question 2"})
+
+    res2 = dict(res)
+    res2["id"] = QuestionnaireRow.cook_id_from_parts(q2.pk, question.pk, None)
+    res2["questionnaire_id"] = q2.pk
+    res2["items"] = [item2.pk]
+    res2["position"] = 2000000001
+    res2["question"] = {"en": "T-Shirt size 2"}
+    res2["help_text"] = {"en": "This is an example question 2"}
+
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert [compat_res, res, res2] == resp.data['results']
 
 
 @pytest.mark.django_db
