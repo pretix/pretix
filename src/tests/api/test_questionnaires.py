@@ -31,27 +31,21 @@
 # Unless required by applicable law or agreed to in writing, software distributed under the Apache License 2.0 is
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations under the License.
-import os
-import time
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from unittest import mock
 
 import pytest
-from django.conf import settings
-from django.core.files.base import ContentFile
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
 from tests.const import SAMPLE_PNG
 
 from pretix.base.models import (
-    CartPosition, InvoiceAddress, Item, ItemAddOn, ItemBundle, ItemCategory,
-    ItemProgramTime, ItemVariation, Order, OrderPosition, Question,
-    QuestionOption, Quota,
+    CartPosition, InvoiceAddress, Order, OrderPosition, Question,
+    QuestionOption, QuestionnaireRow,
 )
 from pretix.base.models.orders import OrderFee
-from pretix.testutils.queries import assert_num_queries
 
 
 @pytest.fixture
@@ -312,7 +306,7 @@ TEST_DATAFIELD_RES = {
 
 
 @pytest.mark.django_db
-def test_question_list(token_client, organizer, event, question, item):
+def test_question_list_public_compat(token_client, organizer, event, question, item):
     res = dict(TEST_QUESTION_RES)
     res["id"] = question.pk
     res["items"] = [item.pk]
@@ -321,6 +315,7 @@ def test_question_list(token_client, organizer, event, question, item):
     resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
     assert [res] == resp.data['results']
+    assert 'deprecation_warning' in resp.data
 
     resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?required=true'.format(
         organizer.slug, event.slug
@@ -349,7 +344,7 @@ def test_question_list(token_client, organizer, event, question, item):
 
 
 @pytest.mark.django_db
-def test_question_detail(token_client, organizer, event, question, item):
+def test_question_detail_public_compat(token_client, organizer, event, question, item):
     res = dict(TEST_QUESTION_RES)
 
     res["id"] = question.pk
@@ -361,6 +356,22 @@ def test_question_detail(token_client, organizer, event, question, item):
     assert resp.status_code == 200
     del resp.data['deprecation_warning']
     assert res == resp.data
+
+
+@pytest.mark.django_db
+def test_question_list_pretixpos_compat(device_client, device, organizer, event, question, questionnaire, item):
+    with scopes_disabled():
+        device.software_brand = 'pretixPOS'
+        device.save()
+    res = dict(TEST_QUESTION_RES)
+    res["id"] = QuestionnaireRow.cook_id_from_parts(questionnaire.pk, question.pk, None)
+    res["questionnaire_id"] = questionnaire.pk
+    res["items"] = [item.pk]
+    res["options"][0]["id"] = question.options.first().pk
+
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert [res] == resp.data['results']
 
 
 @pytest.mark.django_db
