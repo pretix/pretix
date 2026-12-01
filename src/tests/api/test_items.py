@@ -285,12 +285,12 @@ def item(event):
 
 
 @pytest.fixture
-def item2(event2):
+def item_on_event2(event2):
     return event2.items.create(name="Budget Ticket", default_price=23)
 
 
 @pytest.fixture
-def item3(event):
+def item2(event):
     return event.items.create(name="Budget Ticket", default_price=23)
 
 
@@ -434,7 +434,7 @@ def test_item_list(token_client, organizer, event, team, item, questionnaire):
 
 
 @pytest.mark.django_db
-def test_item_list_queries(token_client, organizer, event, team, item, item3, personalized_item):
+def test_item_list_queries(token_client, organizer, event, team, item, item2, personalized_item):
     with assert_num_queries(17):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug))
         assert resp.status_code == 200
@@ -1044,7 +1044,7 @@ def test_item_create_with_addon(token_client, organizer, event, item, category, 
 
 
 @pytest.mark.django_db
-def test_item_create_with_bundle(token_client, organizer, event, item, category, item2, taxrule):
+def test_item_create_with_bundle(token_client, organizer, event, item, category, item_on_event2, taxrule):
     with scopes_disabled():
         i = event.items.create(name="Included thing", default_price=2)
     resp = token_client.post(
@@ -1122,7 +1122,7 @@ def test_item_create_with_bundle(token_client, organizer, event, item, category,
             "has_variations": True,
             "bundles": [
                 {
-                    "bundled_item": item2.pk,
+                    "bundled_item": item_on_event2.pk,
                     "bundled_variation": None,
                     "count": 2,
                     "designated_price": "3.00",
@@ -1135,7 +1135,7 @@ def test_item_create_with_bundle(token_client, organizer, event, item, category,
     assert resp.content.decode() == '{"bundles":["The bundled item must belong to the same event as the item."]}'
 
     with scopes_disabled():
-        v = item2.variations.create(value="foo")
+        v = item_on_event2.variations.create(value="foo")
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug),
         {
@@ -1176,7 +1176,7 @@ def test_item_create_with_bundle(token_client, organizer, event, item, category,
     assert resp.status_code == 400
     assert resp.content.decode() == '{"bundles":["The chosen variation does not belong to this item."]}'
     with scopes_disabled():
-        v = item2.variations.create(value="foo")
+        v = item_on_event2.variations.create(value="foo")
 
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug),
@@ -1271,7 +1271,7 @@ def test_item_create_with_product_time(token_client, organizer, event, item, cat
 
 
 @pytest.mark.django_db(transaction=True)
-def test_item_update(token_client, organizer, event, item, category, item2, category2, taxrule2):
+def test_item_update(token_client, organizer, event, item, category, item_on_event2, category2, taxrule2):
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
         {
@@ -1353,7 +1353,7 @@ def test_item_update(token_client, organizer, event, item, category, item2, cate
         {
             "bundles": [
                 {
-                    "bundled_item": item2.pk,
+                    "bundled_item": item_on_event2.pk,
                     "bundled_variation": None,
                     "count": 2,
                     "designated_price": "3.00",
@@ -1660,10 +1660,10 @@ def variations(item):
 
 
 @pytest.fixture
-def variations2(item2):
+def variations2(item_on_event2):
     v = []
-    v.append(item2.variations.create(value="ChildB1"))
-    v.append(item2.variations.create(value="ChildB2"))
+    v.append(item_on_event2.variations.create(value="ChildB1"))
+    v.append(item_on_event2.variations.create(value="ChildB2"))
     return v
 
 
@@ -1820,7 +1820,7 @@ def test_variations_create_not_allowed(token_client, organizer, event, item):
 
 
 @pytest.mark.django_db
-def test_variations_update(token_client, organizer, event, item, item3, variation):
+def test_variations_update(token_client, organizer, event, item, item2, variation):
     res = dict(TEST_VARIATIONS_UPDATE)
     res["id"] = variation.pk
     res["price"] = "20.00"
@@ -1848,7 +1848,7 @@ def test_variations_update(token_client, organizer, event, item, item3, variatio
 
     # Variation exists but do not belong to item
     resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/items/{}/variations/{}/'.format(organizer.slug, event.slug, item3.pk, variation.pk),
+        '/api/v1/organizers/{}/events/{}/items/{}/variations/{}/'.format(organizer.slug, event.slug, item2.pk, variation.pk),
         {
             "position": 1
         },
@@ -1905,8 +1905,8 @@ def test_only_variation_not_delete(token_client, organizer, event, item, variati
 
 
 @pytest.fixture
-def bundle(item, item3, category):
-    return item.bundles.create(bundled_item=item3, count=1, designated_price=2)
+def bundle(item, item2, category):
+    return item.bundles.create(bundled_item=item2, count=1, designated_price=2)
 
 
 TEST_BUNDLE_RES = {
@@ -1918,10 +1918,10 @@ TEST_BUNDLE_RES = {
 
 
 @pytest.mark.django_db
-def test_bundles_list(token_client, organizer, event, item, bundle, item3):
+def test_bundles_list(token_client, organizer, event, item, bundle, item2):
     res = dict(TEST_BUNDLE_RES)
     res["id"] = bundle.pk
-    res["bundled_item"] = item3.pk
+    res["bundled_item"] = item2.pk
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug,
                                                                                        item.pk))
     assert resp.status_code == 200
@@ -1929,10 +1929,10 @@ def test_bundles_list(token_client, organizer, event, item, bundle, item3):
 
 
 @pytest.mark.django_db
-def test_bundles_detail(token_client, organizer, event, item, bundle, item3):
+def test_bundles_detail(token_client, organizer, event, item, bundle, item2):
     res = dict(TEST_BUNDLE_RES)
     res["id"] = bundle.pk
-    res["bundled_item"] = item3.pk
+    res["bundled_item"] = item2.pk
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/bundles/{}/'.format(organizer.slug, event.slug,
                                                                                           item.pk, bundle.pk))
     assert resp.status_code == 200
@@ -1940,11 +1940,11 @@ def test_bundles_detail(token_client, organizer, event, item, bundle, item3):
 
 
 @pytest.mark.django_db
-def test_bundles_create(token_client, organizer, event, item, item2, item3):
+def test_bundles_create(token_client, organizer, event, item, item_on_event2, item2):
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug, item.pk),
         {
-            "bundled_item": item3.pk,
+            "bundled_item": item2.pk,
             "bundled_variation": None,
             "count": 1,
             "designated_price": "1.50",
@@ -1954,7 +1954,7 @@ def test_bundles_create(token_client, organizer, event, item, item2, item3):
     assert resp.status_code == 201
     with scopes_disabled():
         b = ItemBundle.objects.get(pk=resp.data['id'])
-    assert b.bundled_item == item3
+    assert b.bundled_item == item2
     assert b.bundled_variation is None
     assert b.designated_price == 1.5
     assert b.count == 1
@@ -1962,7 +1962,7 @@ def test_bundles_create(token_client, organizer, event, item, item2, item3):
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug, item.pk),
         {
-            "bundled_item": item2.pk,
+            "bundled_item": item_on_event2.pk,
             "bundled_variation": None,
             "count": 1,
             "designated_price": "1.50",
@@ -1986,11 +1986,11 @@ def test_bundles_create(token_client, organizer, event, item, item2, item3):
     assert resp.content.decode() == '{"non_field_errors":["The bundled item must not be the same item as the bundling one."]}'
 
     with scopes_disabled():
-        item3.bundles.create(bundled_item=item, count=1, designated_price=3)
+        item2.bundles.create(bundled_item=item, count=1, designated_price=3)
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug, item.pk),
         {
-            "bundled_item": item3.pk,
+            "bundled_item": item2.pk,
             "bundled_variation": None,
             "count": 1,
             "designated_price": "1.50",
@@ -2380,11 +2380,11 @@ TEST_QUOTA_RES = {
 
 
 @pytest.mark.django_db
-def test_quota_list(token_client, organizer, event, quota, item, item3, subevent):
-    quota.items.add(item3)
+def test_quota_list(token_client, organizer, event, quota, item, item2, subevent):
+    quota.items.add(item2)
     res = dict(TEST_QUOTA_RES)
     res["id"] = quota.pk
-    res["items"] = [item.pk, item3.pk]
+    res["items"] = [item.pk, item2.pk]
 
     resp = token_client.get('/api/v1/organizers/{}/events/{}/quotas/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
@@ -2403,7 +2403,7 @@ def test_quota_list(token_client, organizer, event, quota, item, item3, subevent
     assert [] == resp.data['results']
 
     resp = token_client.get(
-        '/api/v1/organizers/{}/events/{}/quotas/?items__in={},{},0'.format(organizer.slug, event.slug, item.pk, item3.pk))
+        '/api/v1/organizers/{}/events/{}/quotas/?items__in={},{},0'.format(organizer.slug, event.slug, item.pk, item2.pk))
     assert [res] == resp.data['results']
     resp = token_client.get(
         '/api/v1/organizers/{}/events/{}/quotas/?items__in=0'.format(organizer.slug, event.slug))
