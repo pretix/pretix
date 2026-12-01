@@ -158,12 +158,12 @@ const preview_mode = ref(false)
 				</div>
 				<div class="editor-action-area">
           <div class="btn-group">
-            <button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" target="_blank">
+            <button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <span class="fa fa-wrench"></span>
             </button>
             <ul class="dropdown-menu dropdown-menu-right">
-              <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'" target="_blank">{{ gettext('Configure invoice address form') }}</a></li>
-              <li><a :href="fromJsonScript('settings_url') + '#tab-0-2-open'" target="_blank">{{ gettext('Configure name format') }}</a></li>
+              <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'">{{ gettext('Configure invoice address form') }}</a></li>
+              <li><a :href="fromJsonScript('settings_url') + '#tab-0-2-open'">{{ gettext('Configure name format') }}</a></li>
             </ul>
           </div>
 				</div>
