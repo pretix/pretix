@@ -144,6 +144,9 @@ class DatafieldsTest(ItemFormTest):
         doc = self.post_doc('/control/event/%s/%s/questions/add' % (self.orga1.slug, self.event1.slug), form_data)
         assert doc.select(".alert-success")
         self.assertIn("shoe size", doc.select("#page-wrapper table")[1].text)
+        with scopes_disabled():
+            assert self.event1.questions.filter(internal_name='What is your shoe size?', type='N',
+                                                container_type=Question.ContainerType.ORDERPOSITION).exists()
 
     def test_create_order(self):
         doc = self.get_doc('/control/event/%s/%s/questions/add?container_type=O' % (self.orga1.slug, self.event1.slug))
@@ -153,6 +156,9 @@ class DatafieldsTest(ItemFormTest):
         doc = self.post_doc('/control/event/%s/%s/questions/add?container_type=O' % (self.orga1.slug, self.event1.slug), form_data)
         assert doc.select(".alert-success")
         self.assertIn("shoe size", doc.select("#page-wrapper table")[0].text)
+        with scopes_disabled():
+            assert self.event1.questions.filter(internal_name='What is your shoe size?', type='N',
+                                                container_type=Question.ContainerType.ORDER).exists()
 
     def test_update_choices(self):
         with scopes_disabled():
