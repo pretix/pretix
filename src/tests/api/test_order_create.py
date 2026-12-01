@@ -992,7 +992,7 @@ def test_order_create_payment_provider_optional_free(token_client, organizer, ev
 
 
 @pytest.mark.django_db
-def test_order_create_payment_provider_giftcard_forbidden(token_client, organizer, event, item, quota, question):
+def test_order_create_payment_provider_giftcard_forbidden(token_client, organizer, event, item, quota, orderquestion, question):
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     res['positions'][0]['item'] = item.pk
     res['positions'][0]['answers'][0]['question'] = question.pk
@@ -1138,7 +1138,7 @@ def test_order_create_tax_rules(token_client, organizer, event, item, quota, ord
 
 
 @pytest.mark.django_db
-def test_order_create_tax_rule_explicit(token_client, organizer, event, item, quota, question, taxrule):
+def test_order_create_tax_rule_explicit(token_client, organizer, event, item, quota, orderquestion, question, taxrule):
     item.tax_rule = None
     item.save()
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
@@ -1163,7 +1163,7 @@ def test_order_create_tax_rule_explicit(token_client, organizer, event, item, qu
 
 
 @pytest.mark.django_db
-def test_order_create_tax_rule_custom_rate_and_code(token_client, organizer, event, item, quota, question, taxrule):
+def test_order_create_tax_rule_custom_rate_and_code(token_client, organizer, event, item, quota, orderquestion, question, taxrule):
     item.tax_rule = None
     item.save()
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
@@ -1281,7 +1281,7 @@ def test_order_create_fee_with_auto_tax(token_client, organizer, event, item, qu
 
 
 @pytest.mark.django_db
-def test_order_create_fee_with_explicit_tax_and_percentage(token_client, organizer, event, item, quota, question, taxrule):
+def test_order_create_fee_with_explicit_tax_and_percentage(token_client, organizer, event, item, quota, orderquestion, question, taxrule):
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     res['fees'][0]['tax_rate'] = '7.00'
     res['fees'][0]['tax_rule'] = taxrule.pk
@@ -1308,7 +1308,7 @@ def test_order_create_fee_with_explicit_tax_and_percentage(token_client, organiz
 
 
 @pytest.mark.django_db
-def test_order_create_fee_with_explicit_tax_and_split_requested(token_client, organizer, event, item, quota, question, taxrule):
+def test_order_create_fee_with_explicit_tax_and_split_requested(token_client, organizer, event, item, quota, orderquestion, question, taxrule):
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     res['fees'][0]['tax_rate'] = '7.00'
     res['fees'][0]['tax_rule'] = taxrule.pk
@@ -3894,7 +3894,7 @@ def test_order_create_use_gift_card_invalid_secret(token_client, organizer, even
      {"tax_value": "2.40", "price": "15.01", "price_includes_rounding_correction": "0.01", "tax_value_includes_rounding_correction": "0.00"},
      "Tax rounding 0.00 in position 1 does not match backend computation of 0.01."),
 ])
-def test_order_tax_match_validation(token_client, organizer, event, item, quota, question, taxrule,
+def test_order_tax_match_validation(token_client, organizer, event, item, quota, orderquestion, question, taxrule,
                                     rounding_mode, data, error):
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     del res['fees']
@@ -3938,7 +3938,7 @@ def test_order_tax_match_validation(token_client, organizer, event, item, quota,
       "tax_value_includes_rounding_correction": "0.00"},
      "Tax rounding 0.00 in fee does not match backend computation of -0.01."),
 ])
-def test_order_tax_match_validation_of_fee(token_client, organizer, event, item, quota, question, taxrule,
+def test_order_tax_match_validation_of_fee(token_client, organizer, event, item, quota, orderquestion, question, taxrule,
                                            rounding_mode, data, error):
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     res['tax_rounding_mode'] = rounding_mode
@@ -3962,7 +3962,7 @@ def test_order_tax_match_validation_of_fee(token_client, organizer, event, item,
 
 
 @pytest.mark.django_db
-def test_order_expect_total(token_client, organizer, event, item, quota, question, taxrule):
+def test_order_expect_total(token_client, organizer, event, item, quota, orderquestion, question, taxrule):
     # Force a rounding difference to make sure it's the last step of total computation that is compared
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     del res['fees']
