@@ -37,6 +37,7 @@ const sales_channels: Ref<SalesChannel[]> = inject('pretix:env:organizer:sales_c
 
 let nextId = 1;
 watch(() => props.questionnaire.rows, () => {
+  nextId = 1;
 	for (let qc of props.questionnaire.rows) {
 		if (!qc._cid) qc._cid = id + (++nextId);
 	}
@@ -46,13 +47,14 @@ function addExistingDatafield (...fields) {
   for (const field of fields) {
     if (askedDatafields.value.has(field.identifier)) continue;
     props.questionnaire.rows.push({
-      _cid: useId(),
+      _cid: id + (++nextId),
       datafield: field.identifier,
       required: false,
       label: field.question ?? {en: field.internal_name},
       help_text: {},
       dependency_datafield: null,
       dependency_values: [],
+      _newly_added: true,
     })
   }
 	dlgAddExisting.value.close()

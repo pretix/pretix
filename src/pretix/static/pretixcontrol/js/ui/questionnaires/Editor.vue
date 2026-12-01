@@ -40,6 +40,14 @@ async function refreshDatafieldList () {
 }
 await Promise.all([refreshQuestionnaireList(), refreshDatafieldList()])
 
+function updateObjectsInArray(existingArray, updateArray) {
+  if (!(existingArray instanceof Array)) existingArray = []
+  existingArray = existingArray.slice(0, updateArray.length)
+  for(let i = 0; i < existingArray.length; i++)
+    Object.assign(existingArray[i], updateArray[i])
+  existingArray.push(...updateArray.slice(existingArray.length))
+  return existingArray
+}
 function saveQuestionnaire(questionnaire) {
 	let result;
 	questionnaire._loading = true
@@ -50,7 +58,7 @@ function saveQuestionnaire(questionnaire) {
 	}
 	result = result.then(d => {
 		questionnaire.id = d.id
-		questionnaire.rows = d.rows
+    questionnaire.rows = updateObjectsInArray(questionnaire.rows, d.rows)
 		questionnaire._err_mes = null
 		questionnaire._loading = false
 		return d;

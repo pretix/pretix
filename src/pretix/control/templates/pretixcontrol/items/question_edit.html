@@ -15,6 +15,14 @@
         <h1>{% blocktrans with name=question.internal_name %}Data field: {{ name }}{% endblocktrans %}</h1>
     {% else %}
         <h1>{% trans "Create new data field" %}</h1>
+        {% if 'notify_parent' in request.GET %}
+            <p class="text-muted">
+                {% blocktrans %}
+                In this step, you create the data field in which answers are stored. After clicking "Continue", there is a
+                second step where you enter the question and help text that are displayed to your customers.
+                {% endblocktrans %}
+            </p>
+        {% endif %}
     {% endif %}
     <form action="" method="post" class="form-horizontal">
         {% csrf_token %}
@@ -144,7 +152,7 @@
 
         <div class="form-group submit-group">
             <button type="submit" class="btn btn-primary btn-save">
-                {% trans "Save" %}
+                {% if not question and 'notify_parent' in request.GET %}{% trans "Continue" %}{% else %}{% trans "Save" %}{% endif %}
             </button>
         </div>
     </form>

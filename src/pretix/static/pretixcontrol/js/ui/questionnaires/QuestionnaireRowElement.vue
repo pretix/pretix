@@ -9,7 +9,7 @@ import {
 } from './helper';
 import NativeDialog from './NativeDialog.vue';
 import I18nTextField from './I18nTextField.vue';
-import {useId, ref, computed} from 'vue'
+import {useId, ref, computed, onMounted} from 'vue'
 import { DragHandle } from 'vue-slicksort';
 import {getDatafieldCreateUrl, getDatafieldEditUrl, getDatafieldViewUrl} from "./api";
 import I18nTextArea from "./I18nTextArea.vue";
@@ -41,6 +41,14 @@ if (!question.value.label) question.value.label = {};
 if (!question.value.help_text) question.value.help_text = {};
 
 const editor = ref();
+
+onMounted(() => {
+  if (props.question._newly_added) {
+    editor.value.show()
+    delete props.question._newly_added
+  }
+})
+
 </script>
 
 <template>
