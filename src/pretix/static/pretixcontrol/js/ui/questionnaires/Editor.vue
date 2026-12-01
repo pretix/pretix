@@ -147,7 +147,7 @@ const preview_mode = ref(false)
 					{{ gettext('Email and phone number') }}
 				</div>
 				<div class="editor-action-area">
-					<a @click="dlgCustomerDataSettings.open(fromJsonScript('settings_url') + '?notify_parent=true')" class="btn btn-default" target="_blank">
+					<a @click="dlgCustomerDataSettings.open(fromJsonScript('customerdata_settings_url') + '?notify_parent=true')" class="btn btn-default">
 						<span class="fa fa-wrench"></span>
 					</a>
 				</div>
@@ -157,9 +157,15 @@ const preview_mode = ref(false)
 					{{ gettext('Name and invoice address') }}
 				</div>
 				<div class="editor-action-area">
-					<a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'" class="btn btn-default" target="_blank">
-						<span class="fa fa-wrench"></span>
-					</a>
+          <div class="btn-group">
+            <button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" target="_blank">
+              <span class="fa fa-wrench"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right">
+              <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'" target="_blank">{{ gettext('Configure invoice address form') }}</a></li>
+              <li><a :href="fromJsonScript('settings_url') + '#tab-0-2-open'" target="_blank">{{ gettext('Configure name format') }}</a></li>
+            </ul>
+          </div>
 				</div>
 			</div>
 		</div>

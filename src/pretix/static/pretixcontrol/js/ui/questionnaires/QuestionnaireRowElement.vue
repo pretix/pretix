@@ -139,6 +139,9 @@ const editor = ref();
 								{{ ' ' }}
                 <a class="btn btn-sm btn-default" :href="getDatafieldViewUrl(df.id)" target="_blank"><span class="fa fa-external-link"></span> {{ gettext('View answers') }}</a>
               </div>
+              <div v-else-if="question.datafield === '@attendee_name_parts'">
+                <a class="btn btn-sm btn-default" :href="fromJsonScript('settings_url') + '#tab-0-2-open'" target="_blank"><span class="fa fa-wrench"></span> {{ gettext('Configure name format') }}</a>
+              </div>
 						</div>
           </div>
         </div>
