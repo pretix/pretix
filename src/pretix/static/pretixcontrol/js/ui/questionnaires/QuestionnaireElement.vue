@@ -20,6 +20,7 @@ import QuestionnaireEditForm from "./QuestionnaireEditForm.vue";
 import SalesChannelIcon from "./SalesChannelIcon.vue";
 import {SalesChannel} from "./model";
 import I18nTextArea from "./I18nTextArea.vue";
+import ErrorMessageElement from "@/pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue";
 
 const dlgEditor = ref()
 const dlgAddExisting = ref()
@@ -106,13 +107,6 @@ async function deleteQuestionnaire () {
 	}
 }
 
-onMounted(() => {
-	// Auto-open edit dialog for newly created, unsaved questionnaire
-	if (!props.questionnaire.id) {
-		dlgEditor.value.show()
-	}
-})
-
 const isHidden = computed(() => props.selected_product && props.questionnaire.items.indexOf(props.selected_product) === -1)
 const isEditable = computed(() => props.selected_product && props.questionnaire.items.indexOf(props.selected_product) !== -1)
 const askedDatafields = computed(() => new Set(props.questionnaire.rows.map(row => row.datafield)))
@@ -121,20 +115,12 @@ const anyAddressFieldAsked = computed(() => addressFieldIdentifiers.intersection
 const allAddressFieldsAsked = computed(() => addressFieldIdentifiers.isSubsetOf(askedDatafields.value))
 const allAddressFields = computed(() => props.datafields.filter(df => addressFieldIdentifiers.has(df.identifier)))
 
-const flatten_error = (err_json) => {
-	if (typeof err_json === 'string') {
-		return [err_json]
-	} else if (Array.isArray(err_json)) {
-		return err_json.map(e => flatten_error(e)).flat(Infinity)
-	} else if (typeof err_json === 'object') {
-		return Object.values(err_json).map(e => flatten_error(e)).flat(Infinity)
-	}
-}
 </script>
 
 <template>
 
-  <details class="questionnaire-panel" :open="preview_mode"
+  <details class="questionnaire-panel" :open="preview_mode || props.questionnaire._open"
+    @toggle="props.questionnaire._open = $event.target.open"
     :class="{ 'hidden-questionnaire': isHidden }">
     <summary class="questionnaire-panel-heading">
 			<div class="editor-row">
@@ -178,12 +164,7 @@ const flatten_error = (err_json) => {
 			</div>
     </summary>
     <div class="questionnaire-panel-body" v-if="!isHidden">
-			<div class="alert alert-warning" v-if="questionnaire._err_mes">
-        <ul v-if="questionnaire._err_mes.api_error">
-					<li v-for="message in flatten_error(questionnaire._err_mes.api_error)">{{ message }}</li>
-        </ul>
-        <p v-else>{{ questionnaire._err_mes }}</p>
-      </div>
+      <ErrorMessageElement :err_mes="questionnaire._err_mes"/>
       <div class="form-horizontal" :id="`questionListParent${props.questionnaire.id}`">
 				<SlickList axis="y" v-model:list="props.questionnaire.rows" useDragHandle helperClass="drag-helper" :appendTo="`#questionListParent${props.questionnaire.id}`" @update:list="emit('update')">
 					<SlickItem v-for="(child, index) in props.questionnaire.rows" :key="child._cid" :index="index">

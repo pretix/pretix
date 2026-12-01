@@ -8,16 +8,22 @@ import {computed, inject, nextTick, onMounted, onUnmounted, ref} from 'vue';
 import { SlickList, SlickItem } from 'vue-slicksort';
 import { ProgressBar } from "./ProgressBar";
 import DjangoDialog from "./DjangoDialog.vue";
+import NativeDialog from "./NativeDialog.vue";
+import QuestionnaireEditForm from "./QuestionnaireEditForm.vue";
+import ErrorMessageElement from "./ErrorMessageElement.vue";
 
 const grouped_items = inject('pretix:env:event:grouped_items')
 const all_items = inject('pretix:env:event:items')
 
-type QuestionnaireMaybeUnsaved = Omit<Questionnaire, 'id'> & { _new_id?: number, id?: number };
+type QuestionnaireMaybeUnsaved = Omit<Questionnaire, 'id'> & { _new_id?: number, id?: number, _open?: boolean, _err_mes?: any, _loading?: boolean };
 const order_questionnaires = ref<QuestionnaireMaybeUnsaved[]>();
 const position_questionnaires = ref<QuestionnaireMaybeUnsaved[]>();
 const order_datafields = ref<Datafield[]>();
 const position_datafields = ref<Datafield[]>();
 const dlgCustomerDataSettings = ref<DjangoDialog>();
+
+const dlgCreateQuestionnaire = ref();
+const new_questionnaire = ref<QuestionnaireMaybeUnsaved>();
 
 let lastDataRefresh = 0
 async function refreshQuestionnaireList () {
@@ -56,18 +62,34 @@ function saveQuestionnaire(questionnaire) {
 	return result;
 }
 function addPositionQuestionnaire () {
-	position_questionnaires.value.push({
+	new_questionnaire.value = {
 		all_sales_channels: true, rows: [], limit_sales_channels: [], position: position_questionnaires.value.length,
-		items: [], internal_name: gettext('Unnamed questionnaire'), type: 'position_purchase', compat_personalization: false,
-		_new_id: Date.now(),
-	});
+		items: [], internal_name: '', type: 'position_purchase', compat_personalization: false,
+		_new_id: Date.now(), _open: true,
+	}
+  dlgCreateQuestionnaire.value.show()
 }
 function addOrderQuestionnaire () {
-	order_questionnaires.value.push({
-		all_sales_channels: true, rows: [], limit_sales_channels: [], position: order_questionnaires.value.length,
-		items: [], internal_name: gettext('Unnamed questionnaire'), type: 'order_purchase', compat_personalization: false,
-		_new_id: Date.now(),
-	});
+	new_questionnaire.value = {
+    all_sales_channels: true, rows: [], limit_sales_channels: [], position: order_questionnaires.value.length,
+    items: [], internal_name: '', type: 'order_purchase', compat_personalization: false,
+    _new_id: Date.now(), _open: true,
+  }
+  dlgCreateQuestionnaire.value.show()
+}
+async function createQuestionnaireFromDialog() {
+  await saveQuestionnaire(new_questionnaire.value)
+  console.log('saveQuestionnaire done', new_questionnaire.value._err_mes)
+  if (new_questionnaire.value._err_mes) {
+    return
+  }
+  if (new_questionnaire.value.type.startsWith('position_')) {
+    position_questionnaires.value.push(new_questionnaire.value)
+  } else {
+    order_questionnaires.value.push(new_questionnaire.value)
+  }
+  dlgCreateQuestionnaire.value.close()
+  new_questionnaire.value = null
 }
 async function saveData () {
 	using pb = ProgressBar.show('saving questionnaires')
@@ -224,6 +246,21 @@ const preview_mode = ref(false)
 			</div>
 		</div>
 	</div>
+
+  <NativeDialog ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal"
+                :title="gettext('Create questionnaire')">
+    <ErrorMessageElement :err_mes="new_questionnaire?._err_mes"/>
+    <QuestionnaireEditForm :questionnaire="new_questionnaire" :grouped_items="new_questionnaire.type.startsWith('position_') ? grouped_items : null" />
+
+    <p class="modal-card-confirm modal-card-confirm-spread">
+      <button @click.prevent="createQuestionnaireFromDialog()" class="btn btn-primary btn-lg" :disabled="new_questionnaire?._loading">
+        <span class="fa fa-check" v-if="!new_questionnaire?._loading"></span>
+        <span class="fa fa-cog fa-spin" v-if="new_questionnaire?._loading"></span>
+        {{ gettext('Create') }}
+      </button>
+      <button @click="dlgCreateQuestionnaire.close()" class="btn btn-default btn-lg"><span class="fa fa-trash"></span> {{ gettext('Cancel') }}</button>
+    </p>
+  </NativeDialog>
 
   <DjangoDialog ref="dlgCustomerDataSettings" max-width="992px"></DjangoDialog>
 </template>
