@@ -935,7 +935,6 @@ Resource endpoints
             "active": true,
             "phone": null,
             "address": "",
-            "notification_email": "",
             "confirmation_required": false,
             "can_invoice": false,
             "external_identifier": null
@@ -977,7 +976,6 @@ Resource endpoints
         "active": true,
         "phone": null,
         "address": "",
-        "notification_email": "",
         "confirmation_required": false,
         "can_invoice": false,
         "external_identifier": null
@@ -1005,7 +1003,6 @@ Resource endpoints
         "active": true,
         "phone": null,
         "address": "",
-        "notification_email": "",
         "confirmation_required": false,
         "can_invoice": false,
         "external_identifier": null
@@ -1051,7 +1048,6 @@ Resource endpoints
         "active": true,
         "phone": null,
         "address": "",
-        "notification_email": "",
         "confirmation_required": false,
         "can_invoice": false,
         "external_identifier": null
@@ -1105,7 +1101,6 @@ Resource endpoints
         "active": true,
         "phone": null,
         "address": "",
-        "notification_email": "",
         "confirmation_required": false,
         "can_invoice": false,
         "external_identifier": null
