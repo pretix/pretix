@@ -22,7 +22,6 @@ async function loadEnvironmentData() {
 	sort(items_list, numericComp(item => categories[item.category]?.position), numericComp(item => item.position));
 	grouped_items.value = [...groupBy(items_list, item => categories[item.category])]
   all_items.value = Object.fromEntries(items_list.map(item => [item.id, item]));
-  console.log('all_items', all_items.value)
 }
 loadEnvironmentData()
 

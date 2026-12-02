@@ -55,6 +55,11 @@ export async function getQuestionnaires() {
 	return await api_get_all<Questionnaire>(`organizers/${organizer_slug}/events/${event_slug}/questionnaires/`);
 }
 
+export async function getEventSettings() {
+	using pb = ProgressBar.show('loading event settings')
+	return await $.getJSON(`/api/v1/organizers/${organizer_slug}/events/${event_slug}/settings/`);
+}
+
 export async function updateQuestionnaire(id, data) {
 	return await api_json_request(`organizers/${organizer_slug}/events/${event_slug}/questionnaires/${id}/`, 'PATCH', data);
 }

@@ -19,9 +19,9 @@ const all_items = inject('pretix:env:event:items')
 type QuestionnaireMaybeUnsaved = Omit<Questionnaire, 'id'> & { _new_id?: number, id?: number, _open?: boolean, _err_mes?: any, _loading?: boolean };
 const order_questionnaires = ref<QuestionnaireMaybeUnsaved[]>();
 const position_questionnaires = ref<QuestionnaireMaybeUnsaved[]>();
-const order_datafields = ref<Datafield[]>();
-const position_datafields = ref<Datafield[]>();
-const dlgCustomerDataSettings = ref<DjangoDialog>();
+const order_datafields = ref<Datafield[]>([]);
+const position_datafields = ref<Datafield[]>([]);
+const event_settings = ref({});
 const dlgOrderContactSettings = ref<DjangoDialog>();
 
 const dlgCreateQuestionnaire = ref();
@@ -40,7 +40,12 @@ async function refreshDatafieldList () {
 	position_datafields.value = (await api.getDatafields('position')).concat(Object.values(SYSTEM_DATAFIELDS))
 	console.log('datafield list refreshed')
 }
-await Promise.all([refreshQuestionnaireList(), refreshDatafieldList()])
+async function refreshEventSettings () {
+	event_settings.value = await api.getEventSettings()
+}
+await refreshQuestionnaireList();
+refreshDatafieldList();
+refreshEventSettings();
 
 function updateObjectsInArray(existingArray, updateArray) {
   if (!(existingArray instanceof Array)) existingArray = []
