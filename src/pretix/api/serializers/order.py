@@ -341,27 +341,30 @@ class MixedAnswerListSerializer(ListSerializer):
 
     def run_child_validation(self, data):
         answer = data
-        settings = self.context['event'].settings
-        if "question" in answer or ("datafield" in answer and answer["datafield"] in QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS):
-            if "question" in answer:
+        if "question" in answer:
+            try:
                 qid, dfid, sys_df = QuestionnaireRow.uncook_id(answer["question"])
-            else:
-                qid, dfid, sys_df = None, None, answer["datafield"]
-            if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):   # TODO maybe move this into the to_internal_value loop
-                raise ValidationError(f"Unexpected data field {dfid or sys_df}")
-            if dfid is not None:
-                answer["question"] = dfid
-                return super().run_child_validation(answer)
-            else:
-                return self.parse_system_datafield_answer(settings, sys_df, answer)
+            except (ValueError, KeyError):
+                raise ValidationError({"question": "Invalid question ID"})
+        elif "datafield" in answer and answer["datafield"] in QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS:
+            qid, dfid, sys_df = None, None, answer["datafield"]
         else:
             return super().run_child_validation(answer)
 
-    def parse_system_datafield_answer(self, settings, sys_df, answer):
+        if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):   # TODO maybe move this into the to_internal_value loop
+            raise ValidationError(f"Unexpected data field {dfid or sys_df}")
+        if dfid is not None:
+            answer["question"] = dfid
+            return super().run_child_validation(answer)
+        else:
+            return self.parse_system_datafield_answer(sys_df, answer)
+
+    def parse_system_datafield_answer(self, sys_df, answer):
+        settings = self.context['event'].settings
         if sys_df == "@country":
             country = Country(answer["answer"])
             if not country.name:
-                raise ValidationError("Data field @country needs a valid country code.")
+                raise ValidationError({"answer": "Data field @country needs a valid country code."})
             return ('country', country)
         elif sys_df == "@attendee_name_parts:salutation":
             valid_salutations = dict(PERSON_NAME_SALUTATIONS)
