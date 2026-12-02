@@ -224,6 +224,8 @@ error_messages = {
     'country_blocked': gettext_lazy('One of the selected products is not available in the selected country.'),
     'media_usage_not_implemented': gettext_lazy('The configuration of this product requires mapping to a physical '
                                                 'medium, which is currently not available online.'),
+    'medium_not_provided': gettext_lazy('The product expects a medium to be linked to.'),
+    'medium_not_found': gettext_lazy('No medium found.'),
 }
 
 
@@ -269,7 +271,7 @@ def _get_voucher_availability(event, voucher_use_diff, now_dt, exclude_position_
 def _check_position_constraints(
     event: Event, item: Item, variation: ItemVariation, voucher: Voucher, subevent: SubEvent,
     seat: Seat, sales_channel: SalesChannel, already_in_cart: bool, cart_is_expired: bool, real_now_dt: datetime,
-    item_requires_seat: bool, is_addon: bool, is_bundled: bool,
+    item_requires_seat: bool, is_addon: bool, is_bundled: bool, has_linked_reusable_medium: bool,
 ):
     """
     Checks if a cart position with the given constraints can still be sold. This checks configuration and time-based
@@ -291,9 +293,10 @@ def _check_position_constraints(
     if item.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
         mt = MEDIA_TYPES[item.media_type]
         if not mt.medium_created_by_server:
-            raise CartPositionError(error_messages['media_usage_not_implemented'])
-    elif item.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
-        raise CartPositionError(error_messages['media_usage_not_implemented'])
+            if item.media_policy == Item.MEDIA_POLICY_NEW or not has_linked_reusable_medium:
+                raise CartPositionError(error_messages['media_usage_not_implemented'])
+    elif item.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND) and not has_linked_reusable_medium:
+        raise CartPositionError(error_messages['medium_not_provided'])
 
     # Item removed from sales channel
     if not item.all_sales_channels:
@@ -403,7 +406,7 @@ class CartManager:
     AddOperation = namedtuple('AddOperation', ('count', 'item', 'variation', 'voucher', 'quotas',
                                                'addon_to', 'subevent', 'bundled', 'seat', 'listed_price',
                                                'price_after_voucher', 'custom_price_input',
-                                               'custom_price_input_is_net', 'voucher_ignored'))
+                                               'custom_price_input_is_net', 'voucher_ignored', 'linked_reusable_medium'))
     RemoveOperation = namedtuple('RemoveOperation', ('position',))
     VoucherOperation = namedtuple('VoucherOperation', ('position', 'voucher', 'price_after_voucher'))
     ExtendOperation = namedtuple('ExtendOperation', ('position', 'count', 'item', 'variation', 'voucher',
@@ -598,9 +601,11 @@ class CartManager:
             if isinstance(op, self.AddOperation):
                 is_addon = op.addon_to
                 is_bundled = op.addon_to == "FAKE"
+                has_linked_reusable_medium = bool(op.linked_reusable_medium)
             else:
                 is_addon = op.position.addon_to
                 is_bundled = op.position.is_bundled
+                has_linked_reusable_medium = bool(op.position.linked_reusable_medium)
 
             try:
                 _check_position_constraints(
@@ -617,6 +622,7 @@ class CartManager:
                     item_requires_seat=self._is_seated(op.item, op.subevent),
                     is_addon=is_addon,
                     is_bundled=is_bundled,
+                    has_linked_reusable_medium=has_linked_reusable_medium,
                 )
                 # Quota, seat, and voucher availability is checked for in perform_operations
                 # Price changes are checked for in extend_expired_positions
@@ -929,6 +935,18 @@ class CartManager:
 
                 custom_price = round_decimal(custom_price, currency=self.event.currency)
 
+            linked_reusable_medium = None
+            if rm := i.get('linked_reusable_medium'):
+                if isinstance(rm, dict):
+                    rm = rm.get(i['item'])
+                if isinstance(rm, list):
+                    rm = rm[0]
+                if isinstance(rm, int):
+                    try:
+                        linked_reusable_medium = self.event.organizer.reusable_media.get(pk=rm)
+                    except ReusableMedium.DoesNotExist:
+                        raise CartError(error_messages['medium_not_found'])
+
             op = self.AddOperation(
                 count=i['count'],
                 item=item,
@@ -944,6 +962,7 @@ class CartManager:
                 custom_price_input=custom_price,
                 custom_price_input_is_net=self.event.settings.display_net_prices,
                 voucher_ignored=voucher_ignored,
+                linked_reusable_medium=linked_reusable_medium,
             )
             self._check_item_constraints(op)
             operations.append(op)
@@ -1392,6 +1411,7 @@ class CartManager:
                             line_price_gross=line_price.gross,
                             tax_rate=line_price.rate,
                             price=line_price.gross,
+                            linked_reusable_medium=op.linked_reusable_medium,
                         )
                         if self.event.settings.attendee_names_asked:
                             scheme = PERSON_NAME_SCHEMES.get(self.event.settings.name_scheme)
@@ -1716,7 +1736,7 @@ def add_items_to_cart(self, event: int, items: List[dict], cart_id: str=None, lo
     """
     Adds a list of items to a user's cart.
     :param event: The event ID in question
-    :param items: A list of dicts with the keys item, variation, count, custom_price, voucher, seat ID
+    :param items: A list of dicts with the keys item, variation, count, custom_price, voucher, seat ID, reusable_media
     :param cart_id: Session ID of a guest
     :raises CartError: On any error that occurred
     """
