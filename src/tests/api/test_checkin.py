@@ -945,7 +945,9 @@ def question(event, item):
 def assert_questions_response_one(questions, df, qrow):
     assert len(questions) == 1
     serialized = DatafieldSerializer(df).data
-    for k in ('type', 'options', 'show_during_checkin', 'identifier', 'print_on_invoice', 'valid_number_min', 'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max', 'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait'):
+    for k in ('type', 'options', 'show_during_checkin', 'identifier', 'print_on_invoice', 'valid_number_min',
+              'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
+              'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait'):
         assert questions[0][k] == serialized[k]
     for k in ('id', 'items', 'position', 'ask_during_checkin', 'dependency_question', 'dependency_values', 'hidden', 'dependency_value'):
         assert k in questions[0]
@@ -1070,6 +1072,13 @@ def test_question_optional(token_client, organizer, clist, event, order, questio
     assert resp.data['status'] == 'ok'
 
 
+COMPAT_QUESTION_DEFAULTS = {
+    'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None,
+    'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None,
+    'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False,
+}
+
+
 @pytest.mark.django_db
 def test_question_system(token_client, organizer, clist, event, order, question, attendee_questionnaire):
     with scopes_disabled():
@@ -1077,7 +1086,9 @@ def test_question_system(token_client, organizer, clist, event, order, question,
 
     cid_company = QuestionnaireRow.cook_id_from_parts(attendee_questionnaire.id, None, '@company')
     SYS_QUESTIONS_RES = [
-        {'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [1], 'options': [], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company', 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': attendee_questionnaire.id}
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [1],
+         'options': [], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company',
+         'questionnaire_id': attendee_questionnaire.id}
     ]
 
     resp = _redeem(token_client, organizer, clist, p.pk, {})
@@ -1086,11 +1097,18 @@ def test_question_system(token_client, organizer, clist, event, order, question,
     with scopes_disabled():
         assert len(resp.data['questions']) == 2
         assert resp.data['questions'] == [
-            {'id': 1000000101, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [1], 'options': [{'id': 1, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0}, {'id': 2, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 0}], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': question.datafield.identifier, 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': question.qrow.questionnaire_id},
+            {**COMPAT_QUESTION_DEFAULTS, 'id': 1000000101, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [1], 'options': [
+                {'id': 1, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0},
+                {'id': 2, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 0}],
+             'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': question.datafield.identifier,
+             'questionnaire_id': question.qrow.questionnaire_id},
             *SYS_QUESTIONS_RES,
         ]
 
-    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {'1000000101': question.answers[0].pk, str(cid_company): "VEB Eintrittskartenverkauf"}})
+    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {
+        '1000000101': question.answers[0].pk,
+        str(cid_company): "VEB Eintrittskartenverkauf"
+    }})
     assert resp.status_code == 201
     assert resp.data['status'] == 'ok'
 
@@ -1115,14 +1133,24 @@ def test_question_system_name_fields(token_client, organizer, clist, event, orde
     cid_name_family_name = QuestionnaireRow.cook_id_from_parts(attendee_questionnaire.id, None, '@attendee_name_parts:family_name')
     cid_company = QuestionnaireRow.cook_id_from_parts(attendee_questionnaire.id, None, '@company')
     SYS_QUESTIONS_RES = [
-        {'id': cid_name_salutation, 'question': {'en': 'Salutation'}, 'type': Question.FieldType.CHOICE, 'required': True, 'items': [1], 'options': [
-            {'id': 1, 'identifier': 'Ms', 'answer': {'en': 'Ms'}, 'position': 1},
-            {'id': 2, 'identifier': 'Mr', 'answer': {'en': 'Mr'}, 'position': 2},
-            {'id': 3, 'identifier': 'Mx', 'answer': {'en': 'Mx'}, 'position': 3}
-        ], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:salutation', 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': attendee_questionnaire.id},
-        {'id': cid_name_given_name, 'question': {'en': 'Given name'}, 'type': 'S', 'required': True, 'items': [1], 'options': [], 'position': 1, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:given_name', 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': attendee_questionnaire.id},
-        {'id': cid_name_family_name, 'question': {'en': 'Family name'}, 'type': 'S', 'required': True, 'items': [1], 'options': [], 'position': 2, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:family_name', 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': attendee_questionnaire.id},
-        {'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [1], 'options': [], 'position': 3, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company', 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': attendee_questionnaire.id}
+        {**COMPAT_QUESTION_DEFAULTS,
+         'id': cid_name_salutation, 'question': {'en': 'Salutation'}, 'type': Question.FieldType.CHOICE, 'required': True, 'items': [1],
+         'options': [
+             {'id': 1, 'identifier': 'Ms', 'answer': {'en': 'Ms'}, 'position': 1},
+             {'id': 2, 'identifier': 'Mr', 'answer': {'en': 'Mr'}, 'position': 2},
+             {'id': 3, 'identifier': 'Mx', 'answer': {'en': 'Mx'}, 'position': 3},
+         ],
+         'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:salutation',
+         'questionnaire_id': attendee_questionnaire.id},
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_name_given_name, 'question': {'en': 'Given name'}, 'type': 'S', 'required': True, 'items': [1],
+         'options': [], 'position': 1, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:given_name',
+         'questionnaire_id': attendee_questionnaire.id},
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_name_family_name, 'question': {'en': 'Family name'}, 'type': 'S', 'required': True, 'items': [1],
+         'options': [], 'position': 2, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:family_name',
+         'questionnaire_id': attendee_questionnaire.id},
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [1],
+         'options': [], 'position': 3, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company',
+         'questionnaire_id': attendee_questionnaire.id}
     ]
 
     resp = _redeem(token_client, organizer, clist, p.pk, {})
@@ -1131,11 +1159,22 @@ def test_question_system_name_fields(token_client, organizer, clist, event, orde
     with scopes_disabled():
         assert len(resp.data['questions']) == 5
         assert resp.data['questions'] == [
-            {'id': cid_question, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [1], 'options': [{'id': 1, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0}, {'id': 2, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 0}], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': question.datafield.identifier, 'dependency_question': None, 'dependency_values': [], 'hidden': False, 'dependency_value': None, 'print_on_invoice': False, 'help_text': None, 'valid_number_min': None, 'valid_number_max': None, 'valid_date_min': None, 'valid_date_max': None, 'valid_datetime_min': None, 'valid_datetime_max': None, 'valid_string_length_max': None, 'valid_string_length_min': None, 'valid_file_portrait': False, 'questionnaire_id': question.qrow.questionnaire_id},
+            {**COMPAT_QUESTION_DEFAULTS,
+             'id': cid_question, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [1],
+             'options': [
+                 {'id': 1, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0},
+                 {'id': 2, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 0}
+             ], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': question.datafield.identifier,
+             'questionnaire_id': question.qrow.questionnaire_id},
             *SYS_QUESTIONS_RES,
         ]
 
-    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {str(cid_name_salutation): 'Mx', str(cid_name_given_name): 'Jane', str(cid_name_family_name): 'Doe', str(cid_company): "VEB Eintrittskartenverkauf"}})
+    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {
+        str(cid_name_salutation): 'Mx',
+        str(cid_name_given_name): 'Jane',
+        str(cid_name_family_name): 'Doe',
+        str(cid_company): "VEB Eintrittskartenverkauf"
+    }})
     assert resp.status_code == 400
     assert resp.data['status'] == 'incomplete'
     with scopes_disabled():
@@ -1165,13 +1204,17 @@ def test_question_multiple_choice(token_client, organizer, clist, event, order, 
     with scopes_disabled():
         assert_questions_response_one(resp.data['questions'], question.datafield, question.qrow)
 
-    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {question.datafield.pk: "{},{}".format(question.answers[0].pk, question.answers[1].pk)}})
+    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {
+        question.datafield.pk: "{},{}".format(question.answers[0].pk, question.answers[1].pk)
+    }})
     print(resp.data)
     assert resp.status_code == 201
     assert resp.data['status'] == 'ok'
     with scopes_disabled():
         assert order.positions.first().answers.get(question=question.datafield).answer == 'M, L'
-        assert set(order.positions.first().answers.get(question=question.datafield).options.all()) == {question.answers[0], question.answers[1]}
+        assert set(order.positions.first().answers.get(question=question.datafield).options.all()) == {
+            question.answers[0], question.answers[1]
+        }
 
 
 @pytest.mark.django_db
@@ -1209,28 +1252,6 @@ def test_question_upload(token_client, organizer, clist, event, order, question)
     with scopes_disabled():
         assert order.positions.first().answers.get(question=question.datafield).answer.startswith('file://')
         assert order.positions.first().answers.get(question=question.datafield).file
-
-
-@pytest.mark.django_db
-def test_question_upload_optional(token_client, organizer, clist, event, order, question):
-    with scopes_disabled():
-        p = order.positions.first()
-    question.datafield.type = 'F'
-    question.datafield.save()
-    question.qrow.required = False
-    question.qrow.save()
-
-    resp = _redeem(token_client, organizer, clist, p.pk, {})
-    assert resp.status_code == 400
-    assert resp.data['status'] == 'incomplete'
-    with scopes_disabled():
-        assert_questions_response_one(resp.data['questions'], question.datafield, question.qrow)
-
-    resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {question.datafield.pk: ""}})
-    assert resp.status_code == 201
-    assert resp.data['status'] == 'ok'
-    with scopes_disabled():
-        assert not order.positions.first().answers.filter(question=question.datafield).exists()
 
 
 @pytest.mark.django_db

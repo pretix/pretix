@@ -84,8 +84,8 @@ from .organizer import Organizer, Team
 if TYPE_CHECKING:
     from hierarkey.proxy import HierarkeyProxy
 
-    from .organizer import SalesChannel
     from .items import Questionnaire
+    from .organizer import SalesChannel
 
 logger = logging.getLogger(__name__)
 

@@ -4956,21 +4956,26 @@ class QuestionsTestCase(BaseCheckoutTestCase, TestCase):
         self.q1.options.create(answer='IT', identifier='IT')
 
         self.q2a = self.event.questions.create(internal_name='What is your occupation?', type=Question.TYPE_CHOICE_MULTIPLE)
-        self.qr2a = qaire.rows.create(user_datafield=self.q2a, label=self.q2a.internal_name, required=False, dependency_question=self.qr1, dependency_values=['TECH', 'IT'])
+        self.qr2a = qaire.rows.create(user_datafield=self.q2a, label=self.q2a.internal_name, required=False,
+                                      dependency_question=self.qr1, dependency_values=['TECH', 'IT'])
         self.q2a.options.create(answer='Software developer', identifier='DEV')
         self.q2a.options.create(answer='System administrator', identifier='ADMIN')
 
         self.q2b = self.event.questions.create(internal_name='What is your occupation?', type=Question.TYPE_CHOICE_MULTIPLE)
-        self.qr2b = qaire.rows.create(user_datafield=self.q2b, label=self.q2b.internal_name, required=True, dependency_question=self.qr1, dependency_values=['HEALTH'])
+        self.qr2b = qaire.rows.create(user_datafield=self.q2b, label=self.q2b.internal_name, required=True,
+                                      dependency_question=self.qr1, dependency_values=['HEALTH'])
         self.q2b.options.create(answer='Doctor', identifier='DOC')
         self.q2b.options.create(answer='Nurse', identifier='NURSE')
 
         self.q3 = self.event.questions.create(internal_name='Do you like Python?', type=Question.TYPE_BOOLEAN)
-        self.qr3 = qaire.rows.create(user_datafield=self.q3, label=self.q3.internal_name, required=False, dependency_question=self.qr2a, dependency_values=['DEV'])
+        self.qr3 = qaire.rows.create(user_datafield=self.q3, label=self.q3.internal_name, required=False,
+                                     dependency_question=self.qr2a, dependency_values=['DEV'])
         self.q4a = self.event.questions.create(internal_name='Why?', type=Question.TYPE_TEXT)
-        self.qr4a = qaire.rows.create(user_datafield=self.q4a, label=self.q4a.internal_name, required=True, dependency_question=self.qr3, dependency_values=['True'])
+        self.qr4a = qaire.rows.create(user_datafield=self.q4a, label=self.q4a.internal_name, required=True,
+                                      dependency_question=self.qr3, dependency_values=['True'])
         self.q4b = self.event.questions.create(internal_name='Why not?', type=Question.TYPE_TEXT)
-        self.qr4b = qaire.rows.create(user_datafield=self.q4b, label=self.q4b.internal_name, required=True, dependency_question=self.qr3, dependency_values=['False'])
+        self.qr4b = qaire.rows.create(user_datafield=self.q4b, label=self.q4b.internal_name, required=True,
+                                      dependency_question=self.qr3, dependency_values=['False'])
 
     def test_question_dependencies_first_path(self):
         self._setup_dependency_questions()

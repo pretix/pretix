@@ -635,7 +635,9 @@ def question(event, item):
 def assert_questions_response(questions, df, qrow):
     assert len(questions) == 1
     serialized = DatafieldSerializer(df).data
-    for k in ('type', 'options', 'show_during_checkin', 'identifier', 'print_on_invoice', 'valid_number_min', 'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max', 'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait'):
+    for k in ('type', 'options', 'show_during_checkin', 'identifier', 'print_on_invoice', 'valid_number_min', 'valid_number_max',
+              'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max', 'valid_string_length_max', 'valid_string_length_min',
+              'valid_file_portrait'):
         assert questions[0][k] == serialized[k]
     for k in ('id', 'items', 'position', 'ask_during_checkin', 'dependency_question', 'dependency_values', 'hidden', 'dependency_value'):
         assert k in questions[0]
@@ -781,8 +783,9 @@ def test_question_multiple_choice(token_client, organizer, clist, event, order, 
     assert resp.data['status'] == 'ok'
     with scopes_disabled():
         assert order.positions.first().answers.get(question=question.datafield).answer == 'M, L'
-        assert set(order.positions.first().answers.get(question=question.datafield).options.all()) == {question.answers[0],
-                                                                                                question.answers[1]}
+        assert set(order.positions.first().answers.get(question=question.datafield).options.all()) == {
+            question.answers[0], question.answers[1]
+        }
 
 
 @pytest.mark.django_db

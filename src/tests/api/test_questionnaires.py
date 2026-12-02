@@ -39,11 +39,10 @@ import pytest
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
-from tests.const import SAMPLE_PNG
 
 from pretix.base.models import (
     CartPosition, InvoiceAddress, Order, OrderPosition, Question,
-    QuestionOption, QuestionnaireRow,
+    QuestionnaireRow, QuestionOption,
 )
 from pretix.base.models.orders import OrderFee
 
@@ -387,7 +386,10 @@ def test_question_detail_public_compat(token_client, organizer, event, question,
 
 
 @pytest.mark.django_db
-def test_question_list_pretixpos_compat(device_client, device, organizer, event, question, attendee_data_questionnaire, questionnaire, item, item2, personalized_item):
+def test_question_list_pretixpos_compat(
+        device_client, device, organizer, event, question, attendee_data_questionnaire, questionnaire,
+        item, item2, personalized_item
+):
     with scopes_disabled():
         device.software_brand = 'pretixPOS'
         device.save()
@@ -695,7 +697,7 @@ def test_questionnaire_update(token_client, organizer, event, question, question
 @pytest.mark.django_db
 def test_questionnaire_update_circular_dependency(token_client, organizer, event, question, questionnaire):
     with scopes_disabled():
-        q2 = event.questions.create(container_type='P', internal_name="T-Shirt size", type="B", identifier="FOO")
+        event.questions.create(container_type='P', internal_name="T-Shirt size", type="B", identifier="FOO")
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
@@ -740,7 +742,7 @@ def test_questionnaire_update_dependency_values_choice(token_client, organizer, 
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.data == {"rows":[{}, {"dependency_values": ["Dependency values must be any of LVETRWVU."]}]}
+    assert resp.data == {"rows": [{}, {"dependency_values": ["Dependency values must be any of LVETRWVU."]}]}
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
@@ -774,7 +776,7 @@ def test_questionnaire_update_dependency_values_bool(token_client, organizer, ev
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.data == {"rows":[{}, {"dependency_values": ['Dependency values for boolean questions must be "True" and/or "False".']}]}
+    assert resp.data == {"rows": [{}, {"dependency_values": ['Dependency values for boolean questions must be "True" and/or "False".']}]}
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
@@ -811,7 +813,7 @@ def test_questionnaire_forbid_field_twice(token_client, organizer, event, questi
 @pytest.mark.django_db
 def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event, question, questionnaire):
     with scopes_disabled():
-        q2 = event.questions.create(container_type='P', internal_name="Are you sure?", type="B", identifier="FOO")
+        event.questions.create(container_type='P', internal_name="Are you sure?", type="B", identifier="FOO")
         questionnaire.type = 'position_checkin'
         questionnaire.save()
     resp = token_client.patch(
@@ -825,13 +827,13 @@ def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event,
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.data == {"non_field_errors":["Dependencies are not supported during check-in."]}
+    assert resp.data == {"non_field_errors": ["Dependencies are not supported during check-in."]}
 
 
 @pytest.mark.django_db
 def test_questionnaire_unsupported_dependency_types(token_client, organizer, event, question, questionnaire):
     with scopes_disabled():
-        q2 = event.questions.create(container_type='P', internal_name="A string field", type="S", identifier="FOO")
+        event.questions.create(container_type='P', internal_name="A string field", type="S", identifier="FOO")
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
@@ -843,7 +845,7 @@ def test_questionnaire_unsupported_dependency_types(token_client, organizer, eve
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.data == {"non_field_errors":["A question can only depend on a boolean or choice question."]}
+    assert resp.data == {"non_field_errors": ["A question can only depend on a boolean or choice question."]}
 
 
 @pytest.mark.django_db
@@ -856,7 +858,7 @@ def test_questionnaire_forbid_container_type_change(token_client, organizer, eve
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.data == {"type":"Cannot change container part of type field"}
+    assert resp.data == {"type": "Cannot change container part of type field"}
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
@@ -866,7 +868,7 @@ def test_questionnaire_forbid_container_type_change(token_client, organizer, eve
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.data == {"type":"Cannot change container part of type field"}
+    assert resp.data == {"type": "Cannot change container part of type field"}
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),

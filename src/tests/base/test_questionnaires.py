@@ -24,10 +24,8 @@ from datetime import datetime, timezone
 import pytest
 from django_scopes import scopes_disabled
 
-
-from pretix.base.models import Event, Question, QuestionnaireRow
+from pretix.base.models import Event, Organizer, Question, QuestionnaireRow
 from pretix.base.models.orders import QuestionAnswer, QuestionnaireRenderer
-from pretix.base.models import Organizer
 
 
 @pytest.fixture

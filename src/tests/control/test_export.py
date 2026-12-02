@@ -28,8 +28,8 @@ from django.utils.timezone import now
 from tests.base import extract_form_fields
 
 from pretix.base.models import (
-    Event, Item, Organizer, ScheduledEventExport, ScheduledOrganizerExport,
-    Team, User,
+    Event, Organizer, ScheduledEventExport, ScheduledOrganizerExport, Team,
+    User,
 )
 
 

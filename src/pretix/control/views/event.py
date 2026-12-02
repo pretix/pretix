@@ -85,10 +85,11 @@ from pretix.base.services.invoices import build_preview_invoice_pdf
 from pretix.base.signals import get_defining_app, register_ticket_outputs
 from pretix.base.templatetags.rich_text import markdown_compile_email
 from pretix.control.forms.event import (
-    CancelSettingsForm, CommentForm, ConfirmTextFormset, CustomerDataSettingsForm, EventDeleteForm,
-    EventFooterLinkFormset, EventMetaValueForm, EventSettingsForm,
-    EventUpdateForm, InvoiceSettingsForm, ItemMetaPropertyForm,
-    MailSettingsForm, PaymentSettingsForm, ProviderForm, QuickSetupForm,
+    CancelSettingsForm, CommentForm, ConfirmTextFormset,
+    CustomerDataSettingsForm, EventDeleteForm, EventFooterLinkFormset,
+    EventMetaValueForm, EventSettingsForm, EventUpdateForm,
+    InvoiceSettingsForm, ItemMetaPropertyForm, MailSettingsForm,
+    PaymentSettingsForm, ProviderForm, QuickSetupForm,
     QuickSetupProductFormSet, TaxRuleForm, TaxRuleLineFormSet, TaxSettingsForm,
     TicketSettingsForm, WidgetCodeForm,
 )
@@ -121,7 +122,10 @@ from ...helpers.format import (
 )
 from ..forms.filter import LogFilterForm
 from ..logdisplay import OVERVIEW_BANLIST
-from . import CreateView, LargeResultSetPaginator, PaginationMixin, TellParentFormMixin, UpdateView
+from . import (
+    CreateView, LargeResultSetPaginator, PaginationMixin, TellParentFormMixin,
+    UpdateView,
+)
 
 logger = logging.getLogger(__name__)
 

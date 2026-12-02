@@ -94,8 +94,8 @@ from pretix.control.permissions import (
 )
 from pretix.control.signals import item_forms, item_formsets
 from pretix.helpers.models import modelcopy
-from ...base.forms.questions import WrappedPhonePrefixSelect
 
+from ...base.forms.questions import WrappedPhonePrefixSelect
 from ...helpers import GroupConcat
 from ...helpers.compat import CompatDeleteView
 from ...helpers.i18n import i18n_all_from_gettext

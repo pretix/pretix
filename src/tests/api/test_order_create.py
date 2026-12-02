@@ -306,8 +306,8 @@ def test_order_create(token_client, organizer, event, item, quota, orderquestion
     assert answ.answer == "S"
     with scopes_disabled():
         assert o.transactions.count() == 2
-        assert  o.answers.get().answer == "A comment for the whole order"
-        assert  o.answers.get().question.pk == orderquestion.pk
+        assert o.answers.get().answer == "A comment for the whole order"
+        assert o.answers.get().question.pk == orderquestion.pk
 
 
 @pytest.mark.django_db

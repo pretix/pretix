@@ -34,10 +34,8 @@ from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
 from tests.const import SAMPLE_PNG
 
-from pretix.api.serializers.order import AnswerSerializer
 from pretix.base.models import (
-    InvoiceAddress, Order, OrderPosition, Question, QuestionnaireRow,
-    SeatingPlan,
+    InvoiceAddress, Order, OrderPosition, Question, SeatingPlan,
 )
 from pretix.base.models.orders import OrderFee
 from pretix.base.services.invoices import generate_invoice
@@ -594,7 +592,7 @@ def test_order_remove_orderlevel_answer(token_client, organizer, event, order, o
 @pytest.mark.django_db
 def test_order_add_orderlevel_answer(token_client, organizer, event, order, orderquestion):
     with scopes_disabled():
-        oq2 = event.questions.create(container_type=Question.ContainerType.ORDER, internal_name="Test", type="S", identifier="TEST")
+        event.questions.create(container_type=Question.ContainerType.ORDER, internal_name="Test", type="S", identifier="TEST")
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/orders/{}/'.format(
             organizer.slug, event.slug, order.code

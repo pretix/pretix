@@ -300,10 +300,10 @@ class DatafieldsTest(ItemFormTest):
                                      expires=now() + datetime.timedelta(days=10),
                                      sales_channel=self.event1.organizer.sales_channels.get(identifier="web"),
                                      total=14, locale='en')
-            op = OrderPosition.objects.create(order=o, item=item1, variation=None, price=Decimal("14"),
-                                              attendee_name_parts={'full_name': "Peter"})
-            op = OrderPosition.objects.create(order=o, item=item1, variation=None, price=Decimal("14"),
-                                              attendee_name_parts={'full_name': "Michael"})
+            OrderPosition.objects.create(order=o, item=item1, variation=None, price=Decimal("14"),
+                                         attendee_name_parts={'full_name': "Peter"})
+            OrderPosition.objects.create(order=o, item=item1, variation=None, price=Decimal("14"),
+                                         attendee_name_parts={'full_name': "Michael"})
             o.answers.create(question=c, answer='42')
 
         doc = self.get_doc('/control/event/%s/%s/questions/%s/' % (self.orga1.slug, self.event1.slug, c.id))
@@ -317,6 +317,7 @@ class DatafieldsTest(ItemFormTest):
         o.status = Order.STATUS_PAID
         o.save()
         doc = self.get_doc('/control/event/%s/%s/questions/%s/?status=p' % (self.orga1.slug, self.event1.slug, c.id))
+        tbl = doc.select('.container-fluid table.table-bordered tbody')[0]
         assert tbl.select('tr')[0].select('td')[0].text.strip() == '42'
         assert tbl.select('tr')[0].select('td')[1].text.strip() == '1'
 

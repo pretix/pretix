@@ -42,13 +42,11 @@ from django.conf import settings
 from django.core.files.base import ContentFile
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
-from i18nfield.strings import LazyI18nString
 from tests.const import SAMPLE_PNG
 
 from pretix.base.models import (
     CartPosition, InvoiceAddress, Item, ItemAddOn, ItemBundle, ItemCategory,
-    ItemProgramTime, ItemVariation, Order, OrderPosition, Question,
-    QuestionOption, Quota,
+    ItemProgramTime, ItemVariation, Order, OrderPosition, Quota,
 )
 from pretix.base.models.orders import OrderFee
 from pretix.testutils.queries import assert_num_queries
@@ -1455,8 +1453,8 @@ def test_item_update_personalized(token_client, organizer, event, personalized_i
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug,
                                                                                personalized_item.pk))
     assert resp.status_code == 200
-    assert resp.data['admission'] == True
-    assert resp.data['personalized'] == True
+    assert resp.data['admission'] is True
+    assert resp.data['personalized'] is True
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, personalized_item.pk),
@@ -1506,8 +1504,8 @@ def test_item_update_personalized(token_client, organizer, event, personalized_i
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug,
                                                                                personalized_item.pk))
     assert resp.status_code == 200
-    assert resp.data['admission'] == False
-    assert resp.data['personalized'] == True
+    assert resp.data['admission'] is False
+    assert resp.data['personalized'] is True
 
 
 @pytest.mark.django_db

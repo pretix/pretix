@@ -2230,7 +2230,7 @@ def test_pdf_data(token_client, organizer, event, order, item, django_assert_num
         order.positions.create(item=item, price=Decimal("23"), attendee_name_parts={"full_name": "Jane", "_scheme": "full"}, canceled=False, positionid=3)
 
     with django_assert_num_queries(34):  # this number should stay the same as in the django_assert_num_queries above!
-                                             # otherwise, we have probably created a N+1 queries situation
+        #                                # otherwise, we have probably created a N+1 queries situation
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
@@ -2320,13 +2320,11 @@ def test_order_compat_answers(device_client, token_client, organizer, event, ord
     assert resp.status_code == 200
     assert len(resp.data['results'][0]['positions']) == 2
 
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?compat_answers=true'.format(organizer.slug, event.slug,
-                                                                                order.code))
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?compat_answers=true'.format(organizer.slug, event.slug, order.code))
     assert resp.status_code == 200
     assert json.loads(json.dumps(res)) == json.loads(json.dumps(resp.data))
 
-    resp = device_client.get('/api/v1/organizers/{}/events/{}/orders/{}/'.format(organizer.slug, event.slug,
-                                                                                order.code))
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orders/{}/'.format(organizer.slug, event.slug, order.code))
     assert resp.status_code == 200
     assert json.loads(json.dumps(res)) == json.loads(json.dumps(resp.data))
 
@@ -2351,14 +2349,12 @@ def test_orderposition_compat_answers(device_client, device, organizer, event, o
         "option_identifiers": [],
         "questionnaire_id": questionnaire.pk,
     })
-    resp = device_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug,
-                                                                                        op.pk))
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug, op.pk))
     assert resp.status_code == 200
     assert res == resp.data
 
     order.status = 'p'
     order.save()
     event.settings.ticketoutput_pdf__enabled = True
-    resp = device_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug,
-                                                                                        op.pk))
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug, op.pk))
     assert len(resp.data['downloads']) == 1
