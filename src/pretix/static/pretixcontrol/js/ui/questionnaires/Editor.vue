@@ -153,7 +153,7 @@ const preview_mode = ref(false)
 	<div class="questionnaires-editor panel panel-default" v-if="!preview_mode">
 		<div class="panel-heading">
 			<h2 class="panel-title">
-				{{ gettext('Customer data (once per order)') }}
+        <strong>{{ gettext('Contact information') }}</strong> <em>{{ gettext('(once per order)') }}</em>
 			</h2>
 		</div>
 		<div class="questionnaires-list settings-reference-list panel-body">
@@ -165,22 +165,6 @@ const preview_mode = ref(false)
 					<a @click="dlgOrderContactSettings.open(fromJsonScript('ordercontact_settings_url') + '?notify_parent=true')" class="btn btn-default">
 						<span class="fa fa-wrench"></span>
 					</a>
-				</div>
-			</div>
-			<div class="settings-reference editor-row">
-				<div class="editor-preview-area">
-					{{ gettext('Name and invoice address') }}
-				</div>
-				<div class="editor-action-area">
-          <div class="btn-group">
-            <button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <span class="fa fa-wrench"></span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-right">
-              <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'">{{ gettext('Configure invoice address form') }}</a></li>
-              <li><a :href="fromJsonScript('settings_url') + '#tab-0-2-open'">{{ gettext('Configure name format') }}</a></li>
-            </ul>
-          </div>
 				</div>
 			</div>
 		</div>
@@ -208,6 +192,40 @@ const preview_mode = ref(false)
 		</div>
 	</div>
 
+	<div class="questionnaires-editor panel panel-default" v-if="!preview_mode">
+		<div class="panel-heading">
+			<h2 class="panel-title">
+        <strong>{{ gettext('Invoice information') }}
+        <template v-if="!(event_settings.invoice_address_required || event_settings.invoice_name_required)">({{ gettext('optional')}})</template>
+        </strong> <em>{{ gettext('(once per order)') }}</em>
+			</h2>
+		</div>
+
+		<div class="questionnaires-list settings-reference-list panel-body">
+			<div class="settings-reference editor-row" v-if="localize_string(event_settings.invoice_address_explanation_text || '')">
+				<div class="editor-preview-area">
+          {{ localize_string(event_settings.invoice_address_explanation_text || '') }}
+				</div>
+			</div>
+			<div class="settings-reference editor-row">
+				<div class="editor-preview-area">
+					{{ gettext('Name and invoice address') }}
+				</div>
+				<div class="editor-action-area">
+          <div class="btn-group">
+            <button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <span class="fa fa-wrench"></span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right">
+              <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'">{{ gettext('Configure invoice address form') }}</a></li>
+              <li><a :href="fromJsonScript('settings_url') + '#tab-0-2-open'">{{ gettext('Configure name format') }}</a></li>
+            </ul>
+          </div>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<div :class="`questionnaires-editor panel panel-default ${selected_product ? 'product-selected':''} ${preview_mode ? 'preview-mode':''}`">
 		<div class="panel-heading" v-if="preview_mode">
 			<h2 class="panel-title">
@@ -219,7 +237,7 @@ const preview_mode = ref(false)
     <template v-else>
       <div class="panel-heading">
         <h2 class="panel-title">
-          {{ gettext('Attendee data (once per ticket)') }}
+          <strong>{{ gettext('Attendee data') }}</strong> <em>{{ gettext('(once per ticket)') }}</em>
         </h2>
       </div>
       <div class="panel-subhead">
