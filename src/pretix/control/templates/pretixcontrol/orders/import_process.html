@@ -47,6 +47,11 @@
                 {% bootstrap_form form layout="horizontal" %}
                 <div class="alert alert-warning">
                     {% blocktrans trimmed %}
+                        Importing add-on products is currently unsupported, they will be added as normal products instead.
+                    {% endblocktrans %}
+                </div>
+                <div class="alert alert-warning">
+                    {% blocktrans trimmed %}
                         The import will be performed regardless of your quotas, so it will be possible to overbook your event using this option.
                     {% endblocktrans %}
                 </div>
