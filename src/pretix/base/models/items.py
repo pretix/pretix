@@ -1723,13 +1723,14 @@ class Question(LoggedModel):  # TODO(questionnaires)  -  rename to Datafield ?
         verbose_name=_("Required question"),
         db_column="required",
     )
-    # items = models.ManyToManyField(  # TODO(questionnaires) : to be removed, -> Questionnaire
-    #     Item,
-    #     related_name='questions',
-    #     verbose_name=_("Products"),
-    #     blank=True,
-    #     help_text=_('This question will be asked to buyers of the selected products')
-    # )
+    tbd_items = models.ManyToManyField(  # TODO(questionnaires) : to be removed, -> Questionnaire
+        Item,
+        related_name='tbd_questions',
+        verbose_name=_("Products"),
+        blank=True,
+        help_text=_('This question will be asked to buyers of the selected products'),
+        db_table="pretixbase_question_items",
+    )
     tbd_position = models.PositiveIntegerField(  # TODO(questionnaires) : to be removed, -> Questionnaire + QuestionnaireRow
         default=0,
         verbose_name=_("Position"),
