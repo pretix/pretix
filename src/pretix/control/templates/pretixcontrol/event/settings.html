@@ -5,6 +5,7 @@
 {% load hierarkey_form %}
 {% load formset_tags %}
 {% load icon %}
+{% load wrap_in %}
 {% block title %}{% trans "General settings" %}{% endblock %}
 {% block custom_header %}
     {{ block.super }}
@@ -67,42 +68,22 @@
             </fieldset>
             <fieldset>
                 <legend>{% trans "Customer and attendee data" %}</legend>
-                <h4>{% trans "Customer data (once per order)" %}</h4>
-                {% include "pretixcontrol/event/fragment_settings_custdata.html" %}
-                <div class="form-group">
-                    <label class="control-label col-md-3">
-                        {% trans "Name and address" %}
-                    </label>
-                    <div class="col-md-9 static-form-row">
-                        <p>
-                            <a href="{% url "control:event.settings.invoice" event=request.event.slug organizer=request.organizer.slug %}#tab-0-1-open"
-                               target="_blank">
-                                {% trans "See invoice settings" %}
-                            </a>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="control-label col-md-3">
-                        {% trans "Custom fields" %}
-                    </label>
-                    <div class="col-md-9 static-form-row">
-                        <p>
-                            <a href="{% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug %}"
-                               target="_blank">
-                                {% trans "Manage questionnaires" %}
-                            </a>
-                        </p>
-                    </div>
-                </div>
-
-                <h4>{% trans "Attendee data (once per personalized ticket)" %}</h4>
+                <h4>{% trans "Contact details and custom questions" %}</h4>
 
                 <div class="form-group">
                     <label class="control-label col-md-3">
                     </label>
                     <div class="col-md-9 static-form-row">
+                        <div class="alert alert-primary alert-fa-icon">
+                            {% icon "hand-o-right" %}
+                            <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
+                            {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
+                            <p>
+                                {% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                                    To select which questions your customers are asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                                {% endblocktrans %}
+                            </p>
+                        </div>
                         <p>
                             <a href="{% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug %}"
                                target="_blank" class="btn btn-default">
@@ -111,6 +92,10 @@
                             <a href="{% url "control:event.items.questions" event=request.event.slug organizer=request.organizer.slug %}"
                                target="_blank" class="btn btn-default">
                                 {% icon "wrench" %} {% trans "Manage data fields" %}
+                            </a>
+                            <a href="{% url "control:event.settings.invoice" event=request.event.slug organizer=request.organizer.slug %}#tab-0-1-open"
+                               target="_blank" class="btn btn-default">
+                                {% icon "wrench" %} {% trans "Manage invoice address form" %}
                             </a>
                         </p>
                     </div>
@@ -205,8 +190,20 @@
                 </div>
 
                 {% bootstrap_field sform.checkout_success_text layout="control" %}
-                {% bootstrap_field sform.checkout_email_helptext layout="control" %}
-                {% bootstrap_field sform.checkout_phone_helptext layout="control" %}
+                <div class="form-group">
+                    <label class="control-label col-md-3">
+                    </label>
+                    <div class="col-md-9 static-form-row">
+                        <div class="alert alert-primary alert-fa-icon">
+                            {% icon "hand-o-right" %}
+                            <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
+                            {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
+                            <p>{% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                                To change the help texts of questions asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                            {% endblocktrans %}</p>
+                        </div>
+                    </div>
+                </div>
                 {% bootstrap_field sform.banner_text layout="control" %}
                 {% bootstrap_field sform.banner_text_bottom layout="control" %}
                 {% bootstrap_field sform.event_info_text layout="control" %}
