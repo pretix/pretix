@@ -147,7 +147,7 @@ const preview_mode = ref(false)
 	<div class="questionnaires-editor panel panel-default" v-if="!preview_mode">
 		<div class="panel-heading">
 			<h2 class="panel-title">
-				{{ gettext('Order questionnaires') }}
+				{{ gettext('Customer data (once per order)') }}
 			</h2>
 		</div>
 		<div class="questionnaires-list settings-reference-list panel-body">
@@ -210,22 +210,26 @@ const preview_mode = ref(false)
 				<em>{{ selected_product_details?.internal_name || localize_string(selected_product_details?.name) }}</em>
 			</h2>
 		</div>
-		<div class="panel-heading" v-else>
-			<h2 class="panel-title">
-				{{ gettext('Questionnaires for product:') }}
-				<select v-model="selected_product" class="form-control">
-					<option value="">(all)</option>
-					<optgroup v-for="[category, items] in grouped_items" :label="category.internal_name || localize_string(category.name)">
-						<option v-for="item in items" :value="item.id">
-							{{ item.internal_name || localize_string(item.name) }}
-						</option>
-					</optgroup>
-				</select>
-				&nbsp;
-				<button class="btn btn-default" @click="preview_mode = true" :disabled="!selected_product"> {{ gettext('Preview') }}</button>
-			</h2>
-		</div>
-
+    <template v-else>
+      <div class="panel-heading">
+        <h2 class="panel-title">
+          {{ gettext('Attendee data (once per ticket)') }}
+        </h2>
+      </div>
+      <div class="panel-subhead">
+        {{ gettext('Manage questionnaires for product:') }}
+        <select v-model="selected_product" class="form-control">
+          <option value="">(all)</option>
+          <optgroup v-for="[category, items] in grouped_items" :label="category.internal_name || localize_string(category.name)">
+            <option v-for="item in items" :value="item.id">
+              {{ item.internal_name || localize_string(item.name) }}
+            </option>
+          </optgroup>
+        </select>
+        &nbsp;
+        <button class="btn btn-default" @click="preview_mode = true" :disabled="!selected_product"> {{ gettext('Preview') }}</button>
+      </div>
+    </template>
 		<div class="questionnaires-list panel-body" v-if="preview_mode && selected_product">
 			<QuestionnaireElement v-for="(questionnaire, index) in position_questionnaires.filter(q => q.items.indexOf(selected_product as any) !== -1)"
 				:questionnaire="questionnaire"

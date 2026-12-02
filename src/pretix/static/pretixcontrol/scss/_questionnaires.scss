@@ -4,17 +4,15 @@
 }
 
 .questionnaires-editor {
-  .panel-title {
-    &:has(.form-control) {
-      line-height: 1.42857;
-    }
-
+  .panel-subhead {
+    padding: 15px;
+    background: $table-bg-accent;
+    border-bottom: 1px solid $table-border-color;
     .form-control {
       width: auto;
       display: inline;
     }
   }
-
   .questionnaires-list {
     padding: 0 190px 20px 0;
     background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
