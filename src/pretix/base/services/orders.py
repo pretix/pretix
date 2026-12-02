@@ -114,20 +114,13 @@ from pretix.presale.productlist import prepare_item_list_for_shop
 from pretix.testutils.middleware import debugflags_var
 
 
-# todo before pr ready: (aka note to myself)
-#  think about placing this helper function somewhere better
-#  also: check those mail send functions, instead of replacing
-#  maybe we still want to use them here instead of generic send_mail
-#  and/or maybe we want to generalize this thing to also include order mails
-#  (let's maybe not rewrite the whole mail logic?!)
-#  but also, remember to write tests - a whole bunch of tests
 def _attendee_email(
     event: Event,
     order: Order,
     positions: list,
     template,
     subject,
-    user,
+    user: User = None,
     invoices: list = None,
     log_entry_type: str = 'pretix.event.order.email.sent',
     attach_tickets: bool = False,
@@ -178,7 +171,7 @@ def _attendee_email(
             template=template,
             context=email_ctx,
             log_entry_type=log_entry_type,
-            user=user if user else None,
+            user=user,
             invoices=invoices,
             attach_tickets=attach_tickets,
             attach_ical=attach_ical,
