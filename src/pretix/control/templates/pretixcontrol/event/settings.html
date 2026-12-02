@@ -80,7 +80,7 @@
                             {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
                             <p>
                                 {% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
-                                    To select which questions your customers are asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                                    To customize which questions your customers are asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
                                 {% endblocktrans %}
                             </p>
                         </div>
@@ -102,8 +102,6 @@
                 </div>
 
                 <h4>{% trans "Form settings" %}</h4>
-                {% bootstrap_field sform.name_scheme layout="control" %}
-                {% bootstrap_field sform.name_scheme_titles layout="control" %}
                 {% bootstrap_field sform.checkout_show_copy_answers_button layout="control" %}
 
                 <h4>{% trans "Changes to existing orders" %}</h4>

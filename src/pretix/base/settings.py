@@ -3529,6 +3529,12 @@ Your {organizer} team"""))  # noqa: W291
         'serializer_class': serializers.ChoiceField,
         'serializer_kwargs': {},
     },
+    'name_scheme_titles': {
+        'default': '',
+        'type': str,
+        'serializer_class': serializers.ChoiceField,
+        'serializer_kwargs': {},
+    },
     'giftcard_length': {
         'default': settings.ENTROPY['giftcard_secret'],
         'type': int,
@@ -3963,6 +3969,7 @@ PERSON_NAME_SCHEMES = OrderedDict([
 ])
 
 DEFAULTS['name_scheme']['serializer_kwargs']['choices'] = ((k, k) for k in PERSON_NAME_SCHEMES)
+DEFAULTS['name_scheme_titles']['serializer_kwargs']['choices'] = ((k, k) for k in PERSON_NAME_TITLE_GROUPS)
 
 COUNTRIES_WITH_STATE_IN_ADDRESS = {
     # Source: http://www.bitboost.com/ref/international-address-formats.html

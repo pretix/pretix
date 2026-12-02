@@ -97,6 +97,7 @@ from pretix.control.signals import item_forms, item_formsets
 from pretix.helpers.models import modelcopy
 
 from ...base.forms.questions import WrappedPhonePrefixSelect
+from ...base.settings import PERSON_NAME_SALUTATIONS, PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS
 from ...helpers import GroupConcat
 from ...helpers.compat import CompatDeleteView
 from ...helpers.i18n import i18n_all_from_gettext
@@ -764,6 +765,9 @@ class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
         ctx['system_question_choices'] = textchoices_to_json(QuestionnaireRow.SystemDatafield, self.request.event)
         ctx['question_type_choices'] = textchoices_to_json(Question.FieldType, self.request.event)
         ctx['phone_prefix_choices'] = list(WrappedPhonePrefixSelect().choices)
+        ctx['person_name_schemes'] = {ident: {"fields": v["fields"], "sample": v["sample"]} for ident, v in PERSON_NAME_SCHEMES.items()}
+        ctx['person_name_title_groups'] = PERSON_NAME_TITLE_GROUPS
+        ctx['person_name_salutations'] = PERSON_NAME_SALUTATIONS
         ctx["locales"] = {
             l: dict(settings.LANGUAGES).get(l, l)
             for l in self.request.event.settings.get("locales")

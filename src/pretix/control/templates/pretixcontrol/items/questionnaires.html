@@ -42,6 +42,9 @@
     {{ question_type_choices|json_script:"question_type_choices" }}
     {{ system_question_choices|json_script:"system_question_choices" }}
     {{ phone_prefix_choices|json_script:"phone_prefix_choices" }}
+    {{ person_name_schemes|json_script:"person_name_schemes" }}
+    {{ person_name_salutations|json_script:"person_name_salutations" }}
+    {{ person_name_title_groups|json_script:"person_name_title_groups" }}
 
     {% url "control:event.items.questions.edit" organizer=request.event.organizer.slug event=request.event.slug question=0 as datafield_edit_url %}
     {{ datafield_edit_url|json_script:"datafield_edit_url" }}
@@ -57,6 +60,9 @@
 
     {% url "control:event.settings.ordercontact" organizer=request.event.organizer.slug event=request.event.slug as ordercontact_settings_url %}
     {{ ordercontact_settings_url|json_script:"ordercontact_settings_url" }}
+
+    {% url "control:event.settings.namescheme" organizer=request.event.organizer.slug event=request.event.slug as namescheme_settings_url %}
+    {{ namescheme_settings_url|json_script:"namescheme_settings_url" }}
 
     {% url "control:event.settings.invoice" organizer=request.event.organizer.slug event=request.event.slug as invoicing_settings_url %}
     {{ invoicing_settings_url|json_script:"invoicing_settings_url" }}

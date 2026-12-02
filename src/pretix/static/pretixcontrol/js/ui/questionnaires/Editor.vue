@@ -4,7 +4,7 @@ import * as api from './api';
 import {Datafield, Questionnaire} from './model';
 import {SYSTEM_DATAFIELDS, fromJsonScript} from './helper';
 import { gettext } from './gettextstub';
-import {computed, inject, nextTick, onMounted, onUnmounted, ref} from 'vue';
+import {computed, inject, nextTick, onMounted, onUnmounted, provide, ref} from 'vue';
 import { SlickList, SlickItem } from 'vue-slicksort';
 import { ProgressBar } from "./ProgressBar";
 import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
@@ -23,6 +23,10 @@ const order_datafields = ref<Datafield[]>([]);
 const position_datafields = ref<Datafield[]>([]);
 const event_settings = ref({});
 const dlgOrderContactSettings = ref<DjangoDialog>();
+const dlgNameSchemeSettings = ref<DjangoDialog>();
+
+provide('pretix:env:event:settings', event_settings)
+provide('pretix:dialogs:nameschemesettings', dlgNameSchemeSettings)
 
 const dlgCreateQuestionnaire = ref();
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>();
@@ -218,7 +222,7 @@ const preview_mode = ref(false)
             </button>
             <ul class="dropdown-menu dropdown-menu-right">
               <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'">{{ gettext('Configure invoice address form') }}</a></li>
-              <li><a :href="fromJsonScript('settings_url') + '#tab-0-2-open'">{{ gettext('Configure name format') }}</a></li>
+              <li><a href="javascript:" @click="dlgNameSchemeSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')">{{ gettext('Configure name format') }}</a></li>
             </ul>
           </div>
 				</div>
@@ -306,4 +310,5 @@ const preview_mode = ref(false)
   </NativeDialog>
 
   <DjangoDialog ref="dlgOrderContactSettings" max-width="992px"></DjangoDialog>
+  <DjangoDialog ref="dlgNameSchemeSettings" @confirm="refreshEventSettings()" max-width="992px"></DjangoDialog>
 </template>

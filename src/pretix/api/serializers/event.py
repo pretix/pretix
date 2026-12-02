@@ -876,6 +876,7 @@ class EventSettingsSerializer(SettingsSerializer):
         'logo_show_title',
         'og_image',
         'name_scheme',
+        'name_scheme_titles',
         'reusable_media_active',
         'reusable_media_usage_enforced',
         'reusable_media_type_barcode',

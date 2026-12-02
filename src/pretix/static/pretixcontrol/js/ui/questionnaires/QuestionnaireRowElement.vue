@@ -7,10 +7,11 @@ import {
 } from './helper';
 import NativeDialog from './NativeDialog.vue';
 import I18nInput from '@/pretix/static/pretixbase/components/i18n-input.vue';
-import {useId, ref, computed, onMounted} from 'vue'
+import {useId, ref, computed, onMounted, inject} from 'vue'
 import {getDatafieldEditUrl, getDatafieldViewUrl, getEventLocales} from "./api";
 import DjangoDialog from "./DjangoDialog.vue";
 import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
+import NamePartsFormField from "@/pretix/static/pretixcontrol/js/ui/questionnaires/NamePartsFormField.vue";
 
 const locales = getEventLocales();
 
@@ -21,6 +22,7 @@ const gettext = (window as any).gettext;
 const question = ref(props.question);
 
 const dlgEditDatafield = ref()
+const dlgNameSchemeSettings = inject('pretix:dialogs:nameschemesettings')
 
 const df = computed(() => question.value.datafield === null ?
     null :
@@ -65,7 +67,8 @@ onMounted(() => {
 						<i class="label-required" v-if="question.required">{{ gettext('required') }}</i>
 					</label>
 					<div class="col-md-9">
-						<input :id="id" type="text" v-if="df.type === QUESTION_TYPE.STRING" class="form-control">
+            <NamePartsFormField :id="id" v-if="question.datafield === '@attendee_name_parts'"/>
+						<input :id="id" type="text" v-else-if="df.type === QUESTION_TYPE.STRING" class="form-control">
 						<textarea :id="id" v-if="df.type === QUESTION_TYPE.TEXT" class="form-control"></textarea>
 						<div class="checkbox" v-if="df.type === QUESTION_TYPE.BOOLEAN">
 							<label :for="id">
@@ -147,7 +150,7 @@ onMounted(() => {
                 <a class="btn btn-sm btn-default" :href="getDatafieldViewUrl(df.id)" target="_blank"><span class="fa fa-external-link"></span> {{ gettext('View answers') }}</a>
               </div>
               <div v-else-if="question.datafield === '@attendee_name_parts'">
-                <a class="btn btn-sm btn-default" :href="fromJsonScript('settings_url') + '#tab-0-2-open'" target="_blank"><span class="fa fa-wrench"></span> {{ gettext('Configure name format') }}</a>
+                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgNameSchemeSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')"><span class="fa fa-wrench"></span> {{ gettext('Configure name format') }}</a>
               </div>
 						</div>
           </div>

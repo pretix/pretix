@@ -89,7 +89,7 @@ from pretix.control.forms.event import (
     OrderContactForm, EventDeleteForm, EventFooterLinkFormset,
     EventMetaValueForm, EventSettingsForm, EventUpdateForm,
     InvoiceSettingsForm, ItemMetaPropertyForm, MailSettingsForm,
-    PaymentSettingsForm, ProviderForm, QuickSetupForm,
+    PaymentSettingsForm, ProviderForm, NameSchemeSettingsForm, QuickSetupForm,
     QuickSetupProductFormSet, TaxRuleForm, TaxRuleLineFormSet, TaxSettingsForm,
     TicketSettingsForm, WidgetCodeForm,
 )
@@ -755,6 +755,19 @@ class OrderContactSettings(TellParentFormMixin, EventSettingsViewMixin, EventSet
 
     def get_success_url(self) -> str:
         return reverse('control:event.settings.ordercontact', kwargs={
+            'organizer': self.request.event.organizer.slug,
+            'event': self.request.event.slug
+        })
+
+
+class NameSchemeSettings(TellParentFormMixin, EventSettingsViewMixin, EventSettingsFormView):
+    model = Event
+    form_class = NameSchemeSettingsForm
+    template_name = 'pretixcontrol/event/dialog_settings_namescheme.html'
+    permission = 'event.settings.general:write'
+
+    def get_success_url(self) -> str:
+        return reverse('control:event.settings.namescheme', kwargs={
             'organizer': self.request.event.organizer.slug,
             'event': self.request.event.slug
         })
