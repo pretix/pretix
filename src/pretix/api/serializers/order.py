@@ -250,6 +250,16 @@ class MixedAnswerListSerializer(ListSerializer):
     def get_value(self, dictionary):
         return dictionary
 
+    def to_representation(self, data):
+        try:
+            answers_qs = get_attribute(data, ['answers'])
+        except (KeyError, AttributeError):
+            return None
+        answers = super().to_representation(answers_qs)
+        if self.is_compat_request():
+            self.add_compat_answers(answers, data)
+        return answers
+
     def is_compat_request(self):
         if request := self.context.get('request'):
             if 'compat_answers' in request.query_params:
@@ -313,62 +323,6 @@ class MixedAnswerListSerializer(ListSerializer):
                         "questionnaire_id": qc.questionnaire_id,
                     })
 
-
-    def to_representation(self, data):
-        try:
-            answers_qs = get_attribute(data, ['answers'])
-        except (KeyError, AttributeError):
-            return None
-        answers = super().to_representation(answers_qs)
-        if self.is_compat_request():
-            self.add_compat_answers(answers, data)
-        return answers
-
-    def run_child_validation(self, data):
-        answer = data
-        settings = self.context['event'].settings
-        if "question" in answer or ("datafield" in answer and answer["datafield"] in QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS):
-            if "question" in answer:
-                qid, dfid, sys_df = QuestionnaireRow.uncook_id(answer["question"])
-            else:
-                qid, dfid, sys_df = None, None, answer["datafield"]
-            if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):   # TODO maybe move this into the to_internal_value loop
-                raise ValidationError(f"Unexpected data field {dfid or sys_df}")
-            if dfid is not None:
-                answer["question"] = dfid
-                return super().run_child_validation(answer)
-            elif sys_df == "@country":
-                country = Country(answer["answer"])
-                if not country.name:
-                    raise ValidationError("Data field @country needs a valid country code.")
-                return ('country', country)
-            elif sys_df == "@attendee_name_parts:salutation":
-                valid_salutations = dict(PERSON_NAME_SALUTATIONS)
-                if "options" in answer and len(answer["options"]) == 1 and answer["options"][0] <= len(PERSON_NAME_SALUTATIONS):
-                    salutation = PERSON_NAME_SALUTATIONS[answer["options"][0] - 1][0]
-                elif "option_identifiers" in answer and len(answer["option_identifiers"]) == 1 and answer["option_identifiers"][0] in valid_salutations:
-                    salutation = answer["option_identifiers"][0]
-                else:
-                    raise ValidationError("Data field @attendee_name_parts:salutation requires valid options")
-                return ('attendee_name_parts', {'salutation': salutation})
-            elif sys_df == "@attendee_name_parts:title" and settings.name_scheme_titles:
-                valid_titles = PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1]
-                if "options" in answer and len(answer["options"]) == 1 and answer["options"][0] <= len(valid_titles):
-                    title = valid_titles[answer["options"][0] - 1]
-                elif "option_identifiers" in answer and len(answer["option_identifiers"]) == 1 and answer["option_identifiers"][0] in valid_titles:
-                    title = answer["option_identifiers"][0]
-                else:
-                    raise ValidationError("Data field @attendee_name_parts:title requires valid options")
-                return ('attendee_name_parts', {'title': title})
-            elif sys_df.startswith("@attendee_name_parts:"):
-                return ('attendee_name_parts', {sys_df[len("@attendee_name_parts:"):]: answer["answer"]})
-            elif sys_df == "@attendee_name_parts":
-                raise ValidationError("Must not send answer for @attendee_name_parts, only for subfields")
-            else:
-                return (sys_df[1:], answer["answer"])
-        else:
-            return super().run_child_validation(answer)
-
     def to_internal_value(self, data):
         result = {}
         if 'answers' in data:
@@ -384,6 +338,55 @@ class MixedAnswerListSerializer(ListSerializer):
                 else:
                     result['answers'].append(answer)
         return result
+
+    def run_child_validation(self, data):
+        answer = data
+        settings = self.context['event'].settings
+        if "question" in answer or ("datafield" in answer and answer["datafield"] in QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS):
+            if "question" in answer:
+                qid, dfid, sys_df = QuestionnaireRow.uncook_id(answer["question"])
+            else:
+                qid, dfid, sys_df = None, None, answer["datafield"]
+            if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):   # TODO maybe move this into the to_internal_value loop
+                raise ValidationError(f"Unexpected data field {dfid or sys_df}")
+            if dfid is not None:
+                answer["question"] = dfid
+                return super().run_child_validation(answer)
+            else:
+                return self.parse_system_datafield_answer(settings, sys_df, answer)
+        else:
+            return super().run_child_validation(answer)
+
+    def parse_system_datafield_answer(self, settings, sys_df, answer):
+        if sys_df == "@country":
+            country = Country(answer["answer"])
+            if not country.name:
+                raise ValidationError("Data field @country needs a valid country code.")
+            return ('country', country)
+        elif sys_df == "@attendee_name_parts:salutation":
+            valid_salutations = dict(PERSON_NAME_SALUTATIONS)
+            if "options" in answer and len(answer["options"]) == 1 and answer["options"][0] <= len(PERSON_NAME_SALUTATIONS):
+                salutation = PERSON_NAME_SALUTATIONS[answer["options"][0] - 1][0]
+            elif "option_identifiers" in answer and len(answer["option_identifiers"]) == 1 and answer["option_identifiers"][0] in valid_salutations:
+                salutation = answer["option_identifiers"][0]
+            else:
+                raise ValidationError("Data field @attendee_name_parts:salutation requires valid options")
+            return ('attendee_name_parts', {'salutation': salutation})
+        elif sys_df == "@attendee_name_parts:title" and settings.name_scheme_titles:
+            valid_titles = PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1]
+            if "options" in answer and len(answer["options"]) == 1 and answer["options"][0] <= len(valid_titles):
+                title = valid_titles[answer["options"][0] - 1]
+            elif "option_identifiers" in answer and len(answer["option_identifiers"]) == 1 and answer["option_identifiers"][0] in valid_titles:
+                title = answer["option_identifiers"][0]
+            else:
+                raise ValidationError("Data field @attendee_name_parts:title requires valid options")
+            return ('attendee_name_parts', {'title': title})
+        elif sys_df.startswith("@attendee_name_parts:"):
+            return ('attendee_name_parts', {sys_df[len("@attendee_name_parts:"):]: answer["answer"]})
+        elif sys_df == "@attendee_name_parts":
+            raise ValidationError('Unexpected data field @attendee_name_parts, use parts instead ("@attendee_name_parts:{part}")')
+        else:
+            return (sys_df[1:], answer["answer"])
 
 
 class OrderAnswerListSerializer(ListSerializer):
