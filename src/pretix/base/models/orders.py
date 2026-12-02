@@ -1630,7 +1630,7 @@ class QuestionAnswer(models.Model):
         if self.question.type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE):
             return [o.identifier for o in self.options.all()]
         elif self.question.type in (Question.TYPE_BOOLEAN, Question.TYPE_COUNTRYCODE):
-            return self.answer
+            return [self.answer]
 
     def save(self, *args, **kwargs):
         if self.orderposition and self.cartposition:
