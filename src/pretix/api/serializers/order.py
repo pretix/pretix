@@ -362,6 +362,8 @@ class MixedAnswerListSerializer(ListSerializer):
                 return ('attendee_name_parts', {'title': title})
             elif sys_df.startswith("@attendee_name_parts:"):
                 return ('attendee_name_parts', {sys_df[len("@attendee_name_parts:"):]: answer["answer"]})
+            elif sys_df == "@attendee_name_parts":
+                raise ValidationError("Must not send answer for @attendee_name_parts, only for subfields")
             else:
                 return (sys_df[1:], answer["answer"])
         else:
