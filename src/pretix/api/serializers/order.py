@@ -302,15 +302,16 @@ class MixedAnswerListSerializer(ListSerializer):
                                 "option_identifiers": options_ident,
                                 "questionnaire_id": qc.questionnaire_id,
                             })
-                answers.append({
-                    "question": qc.cooked_id,
-                    "answer": sys_answer,
-                    "question_identifier": f'{qc.system_datafield}',
-                    "datafield": f'{qc.system_datafield}',
-                    "options": [],
-                    "option_identifiers": [],
-                    "questionnaire_id": qc.questionnaire_id,
-                })
+                else:
+                    answers.append({
+                        "question": qc.cooked_id,
+                        "answer": sys_answer,
+                        "question_identifier": f'{qc.system_datafield}',
+                        "datafield": f'{qc.system_datafield}',
+                        "options": [],
+                        "option_identifiers": [],
+                        "questionnaire_id": qc.questionnaire_id,
+                    })
 
 
     def to_representation(self, data):
