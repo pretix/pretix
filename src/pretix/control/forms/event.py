@@ -1183,7 +1183,7 @@ class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
         self.fields['invoice_address_from_state'].label = state_label
 
 
-class CustomerDataSettingsForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, SettingsForm):
+class OrderContactForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, SettingsForm):
 
     auto_fields = [
         'order_email_asked_twice',

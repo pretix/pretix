@@ -55,8 +55,8 @@
     {% url "control:event.settings" organizer=request.event.organizer.slug event=request.event.slug as settings_url %}
     {{ settings_url|json_script:"settings_url" }}
 
-    {% url "control:event.settings.customerdata" organizer=request.event.organizer.slug event=request.event.slug as customerdata_settings_url %}
-    {{ customerdata_settings_url|json_script:"customerdata_settings_url" }}
+    {% url "control:event.settings.ordercontact" organizer=request.event.organizer.slug event=request.event.slug as ordercontact_settings_url %}
+    {{ ordercontact_settings_url|json_script:"ordercontact_settings_url" }}
 
     {% url "control:event.settings.invoice" organizer=request.event.organizer.slug event=request.event.slug as invoicing_settings_url %}
     {{ invoicing_settings_url|json_script:"invoicing_settings_url" }}

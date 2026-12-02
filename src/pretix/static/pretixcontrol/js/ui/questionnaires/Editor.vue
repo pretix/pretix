@@ -22,6 +22,7 @@ const position_questionnaires = ref<QuestionnaireMaybeUnsaved[]>();
 const order_datafields = ref<Datafield[]>();
 const position_datafields = ref<Datafield[]>();
 const dlgCustomerDataSettings = ref<DjangoDialog>();
+const dlgOrderContactSettings = ref<DjangoDialog>();
 
 const dlgCreateQuestionnaire = ref();
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>();
@@ -156,7 +157,7 @@ const preview_mode = ref(false)
 					{{ gettext('Email and phone number') }}
 				</div>
 				<div class="editor-action-area">
-					<a @click="dlgCustomerDataSettings.open(fromJsonScript('customerdata_settings_url') + '?notify_parent=true')" class="btn btn-default">
+					<a @click="dlgOrderContactSettings.open(fromJsonScript('ordercontact_settings_url') + '?notify_parent=true')" class="btn btn-default">
 						<span class="fa fa-wrench"></span>
 					</a>
 				</div>
@@ -281,5 +282,5 @@ const preview_mode = ref(false)
     </p>
   </NativeDialog>
 
-  <DjangoDialog ref="dlgCustomerDataSettings" max-width="992px"></DjangoDialog>
+  <DjangoDialog ref="dlgOrderContactSettings" max-width="992px"></DjangoDialog>
 </template>
