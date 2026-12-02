@@ -1313,6 +1313,52 @@ def test_position_update_question_handling(token_client, organizer, event, order
         ), format='json', data=payload
     )
     assert resp.status_code == 400
+
+    payload = {
+        'answers': [
+            {
+                'question': question.identifier,
+                'answer': 'FOOBAR',
+            },
+        ]
+    }
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(
+            organizer.slug, event.slug, op.pk
+        ), format='json', data=payload
+    )
+    assert resp.status_code == 400
+
+    payload = {
+        'answers': [
+            {
+                'question': '@secret',
+                'answer': 'FOOBAR',
+            },
+        ]
+    }
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(
+            organizer.slug, event.slug, op.pk
+        ), format='json', data=payload
+    )
+    assert resp.status_code == 400
+
+    payload = {
+        'answers': [
+            {
+                'datafield': '@secret',
+                'answer': 'FOOBAR',
+            },
+        ]
+    }
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(
+            organizer.slug, event.slug, op.pk
+        ), format='json', data=payload
+    )
+    assert resp.status_code == 400
+
     payload = {
         'answers': [
             {
