@@ -605,7 +605,7 @@ class CartManager:
                 is_bundled = op.addon_to == "FAKE"
                 has_linked_reusable_medium = bool(op.linked_reusable_medium)
                 if has_linked_reusable_medium and op.linked_reusable_medium.organizer != self.event.organizer:
-                    raise CartError(error_messages['medium_organizer_mismatch'])
+                    raise CartPositionError(error_messages['medium_organizer_mismatch'])
             else:
                 is_addon = op.position.addon_to
                 is_bundled = op.position.is_bundled
