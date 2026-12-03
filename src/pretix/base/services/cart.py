@@ -1507,7 +1507,8 @@ class CartManager:
                                         line_price_gross=bline_price.gross,
                                         tax_rate=bline_price.rate,
                                         price=bline_price.gross,
-                                        is_bundled=True
+                                        is_bundled=True,
+                                        linked_reusable_medium=op.linked_reusable_medium,
                                     ))
 
                         new_cart_positions.append(cp)
