@@ -49,8 +49,8 @@ from tests.testdummy.signals import FoobarSalesChannel
 from pretix.base.decimal import round_decimal
 from pretix.base.models import (
     CartPosition, Discount, Event, InvoiceAddress, Item, ItemCategory,
-    ItemVariation, Organizer, Question, QuestionAnswer, Quota, SeatingPlan,
-    Voucher,
+    ItemVariation, Organizer, Question, QuestionAnswer, Quota, ReusableMedium,
+    SeatingPlan, Voucher,
 )
 from pretix.base.models.items import (
     ItemAddOn, ItemBundle, SubEventItem, SubEventItemVariation,
@@ -4736,6 +4736,85 @@ class CartSeatingTest(CartTestMixin, TestCase):
             self.cm.commit()
 
         assert not CartPosition.objects.filter(cart_id=self.session_key).exists()
+
+
+class CartReusableMediaTest(CartTestMixin, TestCase):
+
+    @scopes_disabled()
+    def setUp(self):
+        super().setUp()
+        self.reusable_medium = ReusableMedium.objects.create(
+            organizer=self.orga,
+            type='barcode',
+            identifier='12345678',
+        )
+        self.orga.reusable_media.add(self.reusable_medium)
+        self.orga2 = Organizer.objects.create(name='DDD', slug='ddd')
+        self.reusable_medium2 = ReusableMedium.objects.create(
+            organizer=self.orga2,
+            type='barcode',
+            identifier='22222',
+        )
+        self.orga2.reusable_media.add(self.reusable_medium2)
+        self.cm = CartManager(event=self.event, cart_id=self.session_key, sales_channel=self.orga.sales_channels.get(identifier="web"))
+        self.ticket.media_policy = Item.MEDIA_POLICY_APPEND
+        self.ticket.media_type = 'barcode'
+        self.ticket.save()
+
+    @classscope(attr='orga')
+    def test_add(self):
+        self.cm.add_new_items([
+            {
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 1,
+                'linked_reusable_medium': self.reusable_medium.pk,
+            }
+        ])
+        self.cm.commit()
+        assert CartPosition.objects.count() == 1
+        cp = CartPosition.objects.last()
+        assert cp.linked_reusable_medium == self.reusable_medium
+
+    @classscope(attr='orga')
+    def test_add_media_required(self):
+        with self.assertRaises(CartError):
+            self.cm.add_new_items([
+                {
+                    'item': self.ticket.pk,
+                    'variation': None,
+                    'count': 1,
+                }
+            ])
+
+    @classscope(attr='orga')
+    def test_add_from_wrong_organizer(self):
+        with self.assertRaises(CartError):
+            self.cm.add_new_items([
+                {
+                    'item': self.ticket.pk,
+                    'variation': None,
+                    'count': 1,
+                    'linked_reusable_medium': self.reusable_medium2.pk,
+                }
+            ])
+
+    @classscope(attr='orga')
+    def test_add_wrong_media_policy(self):
+        self.ticket.media_policy = Item.MEDIA_POLICY_NEW
+        self.ticket.save()
+        self.cm.add_new_items([
+            {
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 1,
+                'linked_reusable_medium': self.reusable_medium.pk,
+            }
+        ])
+        self.cm.commit()
+        cp = CartPosition.objects.last()
+        assert cp.item == self.ticket
+        assert cp.linked_reusable_medium == None
 
 
 class CartTimemachineTest(CartTestMixin, TimemachineTestMixin, TestCase):
