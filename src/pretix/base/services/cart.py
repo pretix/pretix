@@ -1145,6 +1145,7 @@ class CartManager:
                     custom_price_input=custom_price,
                     custom_price_input_is_net=self.event.settings.display_net_prices,
                     voucher_ignored=False,
+                    linked_reusable_medium=None,
                 )
                 self._check_item_constraints(op)
                 operations.append(op)
