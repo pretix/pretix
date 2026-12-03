@@ -430,7 +430,7 @@ def subevent_select2(request, **kwargs):
     except ValueError:
         page = 1
 
-    qf = Q(name__icontains=i18ncomp(query)) | Q(location__icontains=query)
+    qf = Q(name__icontains=i18ncomp(query)) | Q(location__icontains=query) | Q(pk__icontains=query)
     tz = request.event.timezone
 
     dt = parse_date_localized(query)
