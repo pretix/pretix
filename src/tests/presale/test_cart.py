@@ -4828,7 +4828,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         self.cm.commit()
         cp = CartPosition.objects.last()
         assert cp.item == self.ticket
-        assert cp.linked_reusable_medium == None
+        assert cp.linked_reusable_medium is None
 
 
 class CartTimemachineTest(CartTestMixin, TimemachineTestMixin, TestCase):
