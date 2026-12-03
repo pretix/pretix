@@ -228,6 +228,7 @@ error_messages = {
     'medium_not_found': gettext_lazy('No medium found.'),
     'medium_organizer_mismatch': gettext_lazy('The medium is not known to the organizer of this event.'),
     'medium_wrong_format': gettext_lazy('Medium needs to be of type int or ReusableMedium.'),
+    'medium_not_active': gettext_lazy('Medium is not valid.'),
 }
 
 
