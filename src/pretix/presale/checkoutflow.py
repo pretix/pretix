@@ -37,6 +37,7 @@ import uuid
 from collections import defaultdict
 from datetime import time
 from decimal import Decimal
+from urllib.parse import urlencode
 
 from django import forms
 from django.conf import settings
@@ -686,7 +687,13 @@ class AddOnsStep(CartMixin, AsyncAction, TemplateFlowStep):
         if 'async_id' in request.GET and settings.HAS_CELERY:
             return self.get_result(request)
         if len(self.forms) == 0 and len(self.cross_selling_data) == 0 and self.is_completed(request):
-            return redirect(self.get_prev_url(request) if request.GET.get('dir') == 'prev' else self.get_next_url(request))
+            if request.GET.get('dir') == 'prev':
+                url = redirect(self.get_prev_url(request))
+            else:
+                url = self.get_next_url(request)
+                params = {k: v for k, v in self.request.GET.items() if k in ("gclid", "_gl") or k.startswith("utm_")}
+                url += ('&' if '?' in url else '?') + urlencode(params)
+            return redirect(url)
         return TemplateFlowStep.get(self, request)
 
     def _clean_category(self, form, category):
