@@ -4777,6 +4777,20 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         assert cp.linked_reusable_medium == self.reusable_medium
 
     @classscope(attr='orga')
+    def test_add_inactive(self):
+        self.reusable_medium.active = False
+        self.reusable_medium.save()
+        with self.assertRaises(CartError):
+            self.cm.add_new_items([
+                {
+                    'item': self.ticket.pk,
+                    'variation': None,
+                    'count': 1,
+                    'linked_reusable_medium': self.reusable_medium.pk,
+                }
+            ])
+
+    @classscope(attr='orga')
     def test_add_media_required(self):
         with self.assertRaises(CartError):
             self.cm.add_new_items([

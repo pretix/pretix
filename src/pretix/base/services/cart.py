@@ -611,6 +611,9 @@ class CartManager:
                 is_bundled = op.position.is_bundled
                 has_linked_reusable_medium = bool(op.position.linked_reusable_medium)
 
+            if has_linked_reusable_medium and not (op.linked_reusable_medium or op.position.linked_reusable_medium).active:
+                raise CartPositionError(error_messages['medium_not_active'])
+
             try:
                 _check_position_constraints(
                     event=self.event,
