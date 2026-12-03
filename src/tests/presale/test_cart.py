@@ -4777,6 +4777,74 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         assert cp.linked_reusable_medium == self.reusable_medium
 
     @classscope(attr='orga')
+    def test_add_structured(self):
+        self.cm.add_new_items([
+            {
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 1,
+                'linked_reusable_medium': {
+                    self.ticket.pk: self.reusable_medium.pk
+                },
+            }
+        ])
+        self.cm.commit()
+        assert CartPosition.objects.count() == 1
+        cp = CartPosition.objects.last()
+        assert cp.linked_reusable_medium == self.reusable_medium
+
+    @classscope(attr='orga')
+    def test_add_bundled(self):
+        trans = Item.objects.create(event=self.event, name='Public Transport Ticket',
+                                         default_price=2.50, require_bundling=True, 
+                                         media_policy=Item.MEDIA_POLICY_APPEND, media_type='barcode')
+        self.quota_all.items.add(trans)
+
+        rm_bundle1 = ReusableMedium.objects.create(
+            organizer=self.orga,
+            type='barcode',
+            identifier='b1234567',
+        )
+        self.orga.reusable_media.add(rm_bundle1)
+        rm_bundle2 = ReusableMedium.objects.create(
+            organizer=self.orga,
+            type='barcode',
+            identifier='b2345678',
+        )
+        self.orga.reusable_media.add(rm_bundle2)
+
+        bundle1 = ItemBundle.objects.create(
+            base_item=self.ticket,
+            bundled_item=trans,
+            designated_price=1.5,
+            count=1
+        )
+        bundle2 = ItemBundle.objects.create(
+            base_item=self.ticket,
+            bundled_item=trans,
+            designated_price=1.5,
+            count=1
+        )
+
+        self.cm.add_new_items([
+            {
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 1,
+                'linked_reusable_medium': {
+                    self.ticket.pk: self.reusable_medium.pk,
+                    trans.pk: [rm_bundle1, rm_bundle2]
+                },
+            }
+        ])
+        self.cm.commit()
+        assert CartPosition.objects.count() == 3
+        cps = list(CartPosition.objects.all())
+        assert cps[0].linked_reusable_medium == self.reusable_medium
+        assert cps[1].linked_reusable_medium == rm_bundle1
+        assert cps[2].linked_reusable_medium == rm_bundle2
+
+    @classscope(attr='orga')
     def test_add_inactive(self):
         self.reusable_medium.active = False
         self.reusable_medium.save()
