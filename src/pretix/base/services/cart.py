@@ -57,8 +57,8 @@ from pretix.base.decimal import round_decimal
 from pretix.base.i18n import language
 from pretix.base.media import MEDIA_TYPES
 from pretix.base.models import (
-    CartPosition, Event, InvoiceAddress, Item, ItemVariation, SalesChannel,
-    Seat, SeatCategoryMapping, Voucher,
+    CartPosition, Event, InvoiceAddress, Item, ItemVariation, ReusableMedium,
+    SalesChannel, Seat, SeatCategoryMapping, Voucher,
 )
 from pretix.base.models.event import SubEvent
 from pretix.base.models.orders import CheckoutSession, OrderFee
@@ -227,6 +227,7 @@ error_messages = {
     'medium_not_provided': gettext_lazy('The product expects a medium to be linked to.'),
     'medium_not_found': gettext_lazy('No medium found.'),
     'medium_organizer_mismatch': gettext_lazy('The medium is not known to the organizer of this event.'),
+    'medium_wrong_format': gettext_lazy('Medium needs to be of type int or ReusableMedium.'),
 }
 
 
@@ -871,6 +872,32 @@ class CartManager:
             else:
                 quotas = []
 
+            # get best matching linked_reusable_medium for item
+            rm_stock = i.get('linked_reusable_medium') or None  # always normalize to None
+            linked_reusable_medium = None
+            if item.media_policy and item.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
+                # item takes a reusable medium if provided
+                if isinstance(rm_stock, dict):
+                    if isinstance(rm_stock.get(i['item']), list):
+                        linked_reusable_medium = rm_stock[i['item']].pop(0) if rm_stock[i['item']] else None
+                    else:
+                        linked_reusable_medium = rm_stock.pop(i['item'], None)
+                elif isinstance(rm_stock, list):
+                    linked_reusable_medium = rm_stock.pop(0)
+                elif isinstance(rm_stock, int):
+                    linked_reusable_medium = rm_stock
+                    rm_stock = None
+                elif rm_stock:
+                    raise CartError(error_messages['medium_wrong_format'])
+
+                if isinstance(linked_reusable_medium, int):
+                    try:
+                        linked_reusable_medium = self.event.organizer.reusable_media.get(pk=linked_reusable_medium)
+                    except ReusableMedium.DoesNotExist:
+                        raise CartError(error_messages['medium_not_found'])
+                if linked_reusable_medium and not isinstance(linked_reusable_medium, ReusableMedium):
+                    raise CartError(error_messages['medium_wrong_format'])
+
             # Fetch bundled items
             bundled = []
             db_bundles = list(item.bundles.all())
@@ -897,6 +924,25 @@ class CartManager:
                 else:
                     bundled_price = bundle.designated_price
 
+                blinked_reusable_medium = None
+                if bitem.media_policy and bitem.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
+                    # bitem takes a reusable medium if provided
+                    if isinstance(rm_stock, dict):
+                        if isinstance(rm_stock.get(bundle.bundled_item_id), list):
+                            blinked_reusable_medium = rm_stock[bundle.bundled_item_id].pop(0) if rm_stock[bundle.bundled_item_id] else None
+                        else:
+                            blinked_reusable_medium = rm_stock.pop(bundle.bundled_item_id, None)
+                    elif isinstance(rm_stock, list):
+                        blinked_reusable_medium = rm_stock.pop(0)
+
+                if isinstance(blinked_reusable_medium, int):
+                    try:
+                        blinked_reusable_medium = self.event.organizer.reusable_media.get(pk=linked_reusable_medium)
+                    except ReusableMedium.DoesNotExist:
+                        raise CartError(error_messages['medium_not_found'])
+                if blinked_reusable_medium and not isinstance(blinked_reusable_medium, ReusableMedium):
+                    raise CartError(error_messages['medium_wrong_format'])
+
                 bop = self.AddOperation(
                     count=bundle.count,
                     item=bitem,
@@ -912,6 +958,7 @@ class CartManager:
                     custom_price_input=None,
                     custom_price_input_is_net=False,
                     voucher_ignored=False,
+                    linked_reusable_medium=blinked_reusable_medium,
                 )
                 self._check_item_constraints(bop)
                 bundled.append(bop)
@@ -937,18 +984,6 @@ class CartManager:
                     raise CartError(error_messages['price_too_high'])
 
                 custom_price = round_decimal(custom_price, currency=self.event.currency)
-
-            linked_reusable_medium = None
-            if rm := i.get('linked_reusable_medium'):
-                if isinstance(rm, dict):
-                    rm = rm.get(i['item'])
-                if isinstance(rm, list):
-                    rm = rm[0]
-                if isinstance(rm, int):
-                    try:
-                        linked_reusable_medium = self.event.organizer.reusable_media.get(pk=rm)
-                    except ReusableMedium.DoesNotExist:
-                        raise CartError(error_messages['medium_not_found'])
 
             op = self.AddOperation(
                 count=i['count'],
