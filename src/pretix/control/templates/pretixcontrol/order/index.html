@@ -16,6 +16,7 @@
     {% endblocktrans %}
 {% endblock %}
 {% block content %}
+    {% eventsignal event "pretix.control.signals.order_info_top" order=order request=request %}
     {% blocktrans asvar s_taxes %}taxes{% endblocktrans %}
     <h1>
         {% blocktrans trimmed with code=order.code %}
