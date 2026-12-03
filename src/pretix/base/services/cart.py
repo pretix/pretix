@@ -878,7 +878,7 @@ class CartManager:
 
             # get best matching linked_reusable_medium for item
             rm_stock = i.get('linked_reusable_medium') or None  # always normalize to None
-            if rm_stock:
+            if isinstance(rm_stock, dict):
                 # convert keys from JSON-dict-strings to int
                 rm_stock = {int(k): v for k, v in rm_stock.items()}
             linked_reusable_medium = None
