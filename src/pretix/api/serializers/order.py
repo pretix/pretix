@@ -181,7 +181,7 @@ class InvoiceAddressSerializer(I18nAwareModelSerializer):
                             "transmission_type": "The selected transmission type is not available for this country or address type."
                         })
 
-                    ts = TransmissionInfoSerializer(transmission_type=t, data=data.get("transmission_info", {}))
+                    ts = TransmissionInfoSerializer(transmission_type=t, data=data.get("transmission_info") or {})
                     try:
                         ts.is_valid(raise_exception=True)
                     except ValidationError as e:
