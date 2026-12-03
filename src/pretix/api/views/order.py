@@ -299,7 +299,7 @@ class OrderViewSetMixin:
         ctx['pdf_data'] = False
         return ctx
 
-    @scopes_disabled()  # we are sure enough that get_queryset() is correct, so we save some perforamnce
+    @scopes_disabled()  # we are sure enough that get_queryset() is correct, so we save some performance
     def list(self, request, **kwargs):
         date = serializers.DateTimeField().to_representation(now())
         queryset = self.filter_queryset(self.get_queryset())
@@ -1093,7 +1093,7 @@ class OrderPositionViewSetMixin:
         return ctx
 
     def get_queryset(self):
-        if self.request.query_params.get('include_canceled_positions', 'false').lower() == 'true':
+        if self.request.query_params.get('include_canceled_positions', 'false').lower() == 'true' or self.action != "list":
             qs = OrderPosition.all
         else:
             qs = OrderPosition.objects
