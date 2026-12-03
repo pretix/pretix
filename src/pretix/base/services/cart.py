@@ -878,6 +878,9 @@ class CartManager:
 
             # get best matching linked_reusable_medium for item
             rm_stock = i.get('linked_reusable_medium') or None  # always normalize to None
+            if rm_stock:
+                # convert keys from JSON-dict-strings to int
+                rm_stock = {int(k): v for k, v in rm_stock.items()}
             linked_reusable_medium = None
             if item.media_policy and item.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
                 # item takes a reusable medium if provided
