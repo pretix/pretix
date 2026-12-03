@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-12-02 15:00+0000\n"
-"Last-Translator: Johan Engelbrecht <johan.engelbrecht@akademia.ac.za>\n"
+"PO-Revision-Date: 2026-12-03 13:08+0000\n"
+"Last-Translator: Llewelyn Barkhuizen <llewelyn@akademia.ac.za>\n"
 "Language-Team: Afrikaans <https://translate.pretix.eu/projects/pretix/pretix/"
 "af/>\n"
 "Language: af\n"
@@ -365,7 +365,7 @@ msgstr "\"{input}\" is nie 'n geldige keuse nie."
 #: pretix/base/services/orders.py
 #, python-brace-format
 msgid "The selected seat \"{seat}\" is not available."
-msgstr "Die gekose sitplek \"{seat}\" is nie beskikbaar nie."
+msgstr "Die gekose sitplek “{seat}” is nie beskikbaar nie."
 
 #: pretix/api/serializers/order.py
 #, python-brace-format
@@ -854,7 +854,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
 msgid "Attendee name"
-msgstr "Naam van bywoner"
+msgstr "Naam van funksieganger"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee"
@@ -866,7 +866,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
-msgstr "E-posadres van bywoner"
+msgstr "E-posadres van funksieganger"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee or order email"
@@ -878,7 +878,7 @@ msgstr ""
 #: pretix/plugins/ticketoutputpdf/exporters.py
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
-msgstr "Maatskappy van bywoner"
+msgstr "Maatskappy van funksieganger"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee address street"
@@ -2885,7 +2885,8 @@ msgstr ""
 #: pretix/base/forms/auth.py pretix/base/forms/user.py
 #: pretix/control/views/user.py pretix/presale/forms/customer.py
 msgid "For security reasons, please wait 5 minutes before you try again."
-msgstr "Wag asseblief om veiligheidsredes 5 minute voordat jy weer probeer."
+msgstr ""
+"Wag asseblief om veiligheidsredes vyf (5) minute voordat jy weer probeer."
 
 #: pretix/base/forms/auth.py
 msgid "This account is inactive."
@@ -2899,7 +2900,7 @@ msgstr ""
 #: pretix/base/forms/auth.py pretix/base/forms/user.py
 #: pretix/control/forms/users.py pretix/presale/forms/customer.py
 msgid "Please enter the same password twice"
-msgstr "Voer asseblief dieselfde wagwoord twee keer in"
+msgstr "Voer asseblief dieselfde wagwoord twee keer in."
 
 #: pretix/base/forms/auth.py pretix/presale/forms/customer.py
 msgid "Repeat password"
@@ -2929,13 +2930,12 @@ msgid ""
 "The field \"%(label)s\" may not contain special characters such as "
 "\"%(chars)s\"."
 msgstr ""
-"Die veld \"%(label)s\" mag nie spesiale karakters soos \"%(chars)s\" bevat "
-"nie."
+"Die veld “%(label)s” mag nie spesiale karakters soos “%(chars)s” bevat nie."
 
 #: pretix/base/forms/questions.py
 #, python-format
 msgid "The field \"%(label)s\" may not contain an URL (%(url)s)."
-msgstr "Die veld \"%(label)s\" mag nie ŉ URL (%(url)s) bevat nie."
+msgstr "Die veld “%(label)s” mag nie ŉ URL (%(url)s) bevat nie."
 
 #: pretix/base/forms/questions.py
 msgctxt "phonenumber"
@@ -2964,8 +2964,8 @@ msgid ""
 "The file you uploaded has a very large number of pixels, please upload an "
 "image no larger than 10000 x 10000 pixels."
 msgstr ""
-"Die lêer wat jy opgelaai het, het ŉ baie groot aantal pieksels. Laai "
-"asseblief ŉ beeld op wat nie groter as 10000 x 10000 pieksels is nie."
+"Die lêer wat jy opgelaai het, het ŉ baie groot aantal beeldelemente. Laai "
+"asseblief ŉ beeld op wat nie groter as 10 000 x 10 000 beeldelemente is nie."
 
 #: pretix/base/forms/questions.py pretix/helpers/images.py
 msgid ""
@@ -2985,12 +2985,12 @@ msgstr "Voer asseblief ŉ datum tussen {min} en {max} in."
 #: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date no earlier than {min}."
-msgstr "Voer asseblief ŉ datum nie vroeër as {min} nie in."
+msgstr "Voer asseblief ŉ datum in wat nie vroeër as {min} is nie."
 
 #: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date no later than {max}."
-msgstr "Voer asseblief ŉ datum nie later as {max} nie in."
+msgstr "Voer asseblief ŉ datum in wat nie later as {max} is nie."
 
 #: pretix/base/forms/questions.py
 #, python-brace-format
@@ -3000,12 +3000,12 @@ msgstr "Voer asseblief ŉ datum en tyd tussen {min} en {max} in."
 #: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date and time no earlier than {min}."
-msgstr "Voer asseblief ŉ datum en tyd nie vroeër as {min} nie in."
+msgstr "Voer asseblief ŉ datum en tyd in wat nie vroeër as {min} is nie."
 
 #: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date and time no later than {max}."
-msgstr "Voer asseblief ŉ datum en tyd nie later as {max} nie in."
+msgstr "Voer asseblief ŉ datum en tyd in wat nie later as {max} is nie."
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3017,7 +3017,7 @@ msgstr ""
 
 #: pretix/base/forms/questions.py
 msgid "Street and Number"
-msgstr "Straat en nommer"
+msgstr "Straatnaam en -nommer"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3037,7 +3037,7 @@ msgstr ""
 
 #: pretix/base/forms/questions.py
 msgid "No invoice requested"
-msgstr "Geen faktuur aangevra nie"
+msgstr "Geen faktuur aangevra nie."
 
 #: pretix/base/forms/questions.py
 msgid "Invoice transmission method"
@@ -3064,8 +3064,8 @@ msgid ""
 "The selected transmission type is not available in your country or for your "
 "type of address."
 msgstr ""
-"Die gekose lewermetode is nie in jou land of vir jou soort adres beskikbaar "
-"nie."
+"Die gekose afleweringsmetode is nie in jou land of vir jou soort adres "
+"beskikbaar nie."
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3187,15 +3187,15 @@ msgstr "Individuele kliënt"
 
 #: pretix/base/invoicing/email.py
 msgid "Email invoice directly to accounting department"
-msgstr "E-pos die faktuur direk aan die rekeningafdeling"
+msgstr "E-pos die faktuur direk aan die rekeningafdeling."
 
 #: pretix/base/invoicing/email.py
 msgid ""
 "If not selected, the invoice will be sent to you using the email address "
 "listed above."
 msgstr ""
-"Indien dit nie gekies word nie, sal die faktuur na die e-posadres hierbo aan "
-"jou gestuur word."
+"Indien dit nie gekies word nie, sal die faktuur na die e-posadres hier bo "
+"aan jou gestuur word."
 
 #: pretix/base/invoicing/email.py
 msgid "Email address for invoice"
@@ -3240,8 +3240,8 @@ msgid ""
 msgstr ""
 "Hierdie PDF-dokument is ŉ visuele afskrif van die faktuur en is nie ŉ "
 "faktuur vir BTW-doeleindes nie. Die faktuur word in XML-formaat uitgereik en "
-"oorgedra ooreenkomstig die prosedures en voorwaardes uiteengesit in No. "
-"89757/2018 van 30 April 2018, uitgereik deur die Direkteur van die Inkomste-"
+"oorgedra ooreenkomstig die prosedures en voorwaardes uiteengesit in Nr. "
+"89757/2018 van 30 April 2018, uitgereik deur die direkteur van die Inkomste-"
 "agentskap."
 
 #: pretix/base/invoicing/pdf.py
@@ -3738,7 +3738,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
-msgstr "Adres van bywoner"
+msgstr "Adres van funksieganger"
 
 #: pretix/base/modelimport_orders.py
 msgid "Calculate from product"
@@ -5879,22 +5879,22 @@ msgstr "Hierdie bestelling is nog nie deur die organiseerder goedgekeur nie."
 #: pretix/base/models/orders.py
 #, python-brace-format
 msgid "The ordered product \"{item}\" is no longer available."
-msgstr "Die bestelde produk \"{item}\" is nie meer beskikbaar nie."
+msgstr "Die bestelde produk “{item}” is nie meer beskikbaar nie."
 
 #: pretix/base/models/orders.py
 #, python-brace-format
 msgid "The seat \"{seat}\" is no longer available."
-msgstr "Die sitplek \"{seat}\" is nie meer beskikbaar nie."
+msgstr "Die sitplek “{seat}” is nie meer beskikbaar nie."
 
 #: pretix/base/models/orders.py
 #, python-brace-format
 msgid "The voucher \"{voucher}\" no longer has sufficient budget."
-msgstr "Die koepon \"{voucher}\" het nie meer genoeg begroting oor nie."
+msgstr "Die koepon “{voucher}” het nie meer genoeg begroting oor nie."
 
 #: pretix/base/models/orders.py
 #, python-brace-format
 msgid "The voucher \"{voucher}\" has been used in the meantime."
-msgstr "Die koepon \"{voucher}\" is intussen gebruik."
+msgstr "Die koepon “{voucher}” is intussen gebruik."
 
 #: pretix/base/models/orders.py
 msgid "<file>"
@@ -6815,7 +6815,7 @@ msgid ""
 "This gift card can not be redeemed since its code is not unique. Please "
 "contact the organizer of this event."
 msgstr ""
-"Hierdie geskenkbewys kan nie ingelos word nie, aangesien die kode nie uniek "
+"Hierdie geskenkbewys kan nie gebruik word nie, aangesien die kode nie uniek "
 "is nie. Kontak asseblief die organiseerder van hierdie geleentheid."
 
 #: pretix/base/payment.py
@@ -6838,7 +6838,7 @@ msgstr ""
 msgid ""
 "Users will not be able to choose this payment provider after the given date."
 msgstr ""
-"Gebruikers sal nie hierdie betaalverskaffer na die gegewe datum kan kies nie."
+"Gebruikers sal nie hierdie betaalverskaffer ná die gegewe datum kan kies nie."
 
 #: pretix/base/payment.py
 msgid "Minimum order total"
@@ -6897,7 +6897,7 @@ msgstr ""
 "Ons beveel aan dat jy dit aktiveer as jy wil hê dat jou gebruikers die "
 "betaalfooie van jou betaalverskaffer moet betaal. <a href=\"{docs_url}\" "
 "target=\"_blank\" rel=\"noopener\">Klik hier vir volledige inligting oor wat "
-"dit doen.</a> Moenie vergeet om die korrekte fooie hierbo in te stel nie!"
+"dit doen.</a> Moenie vergeet om die korrekte fooie hier bo in te stel nie!"
 
 #: pretix/base/payment.py
 msgid "Text on invoices"
@@ -7107,7 +7107,7 @@ msgstr "Geskenkbewys nie gevind nie."
 
 #: pretix/base/payment.py
 msgid "Only test gift card can be used in test mode and vice versa."
-msgstr "Slegs toetsgeskenkbewyse kan in toetsmodus gebruik word, en andersom."
+msgstr "Slegs toetsgeskenkbewyse kan in toetsmodus gebruik word en andersom."
 
 #: pretix/base/payment.py
 msgid ""
@@ -7850,7 +7850,7 @@ msgid ""
 "for details."
 msgstr ""
 "Sommige van die produkte wat jy gekies het, is nie meer beskikbaar nie. Sien "
-"asseblief hieronder vir besonderhede."
+"asseblief hier onder vir besonderhede."
 
 #: pretix/base/services/cart.py
 msgid ""
@@ -7858,7 +7858,7 @@ msgid ""
 "you selected. Please see below for details."
 msgstr ""
 "Sommige van die produkte wat jy gekies het, is nie meer in die gekose "
-"hoeveelheid beskikbaar nie. Sien asseblief hieronder vir besonderhede."
+"hoeveelheid beskikbaar nie. Sien asseblief hier onder vir besonderhede."
 
 #: pretix/base/services/cart.py
 #, python-format
@@ -7973,10 +7973,10 @@ msgid_plural ""
 "The voucher code \"%(voucher)s\" can only be used if you select at least "
 "%(number)s matching products."
 msgstr[0] ""
-"Die koeponkode \"%(voucher)s\" kan slegs gebruik word as jy ten minste %"
+"Die koeponkode “%(voucher)s” kan slegs gebruik word as jy ten minste %"
 "(number)s ooreenstemmende produk kies."
 msgstr[1] ""
-"Die koeponkode \"%(voucher)s\" kan slegs gebruik word as jy ten minste %"
+"Die koeponkode “%(voucher)s” kan slegs gebruik word as jy ten minste %"
 "(number)s ooreenstemmende produkte kies."
 
 #: pretix/base/services/cart.py
@@ -7990,11 +7990,11 @@ msgid_plural ""
 "%(number)s matching products. We have therefore removed some positions from "
 "your cart that can no longer be purchased like this."
 msgstr[0] ""
-"Die koeponkode \"%(voucher)s\" kan slegs gebruik word as jy ten minste %"
+"Die koeponkode “%(voucher)s” kan slegs gebruik word as jy ten minste %"
 "(number)s ooreenstemmende produk kies. Ons het dus sommige items uit jou "
 "mandjie verwyder wat nie meer so gekoop kan word nie."
 msgstr[1] ""
-"Die koeponkode \"%(voucher)s\" kan slegs gebruik word as jy ten minste %"
+"Die koeponkode “%(voucher)s” kan slegs gebruik word as jy ten minste %"
 "(number)s ooreenstemmende produkte kies. Ons het dus sommige items uit jou "
 "mandjie verwyder wat nie meer so gekoop kan word nie."
 
@@ -8012,14 +8012,14 @@ msgid ""
 "process. You can try to use it again in %d minutes."
 msgstr ""
 "Hierdie koeponkode is tans gesluit, aangesien dit reeds in ŉ mandjie is. Dit "
-"kan beteken dat iemand anders hierdie koepon nou inlos, of dat jy dit "
-"voorheen probeer inlos het maar nie die bespreking voltooi het nie. Jy kan "
+"kan beteken dat iemand anders hierdie koepon nou gebruik of dat jy dit "
+"voorheen probeer gebruik het maar nie die bespreking voltooi het nie. Jy kan "
 "oor %d minute weer probeer om dit te gebruik."
 
 #: pretix/base/services/cart.py
 #, python-format
 msgid "This voucher code can only be redeemed %d more times."
-msgstr "Hierdie koeponkode kan nog slegs %d keer ingelos word."
+msgstr "Hierdie koeponkode kan nog slegs %d keer gebruik word."
 
 #: pretix/base/services/cart.py
 msgid ""
@@ -8055,7 +8055,7 @@ msgid ""
 msgstr ""
 "Ons het geen item in jou mandjie gevind waarvoor ons hierdie koepon kon "
 "gebruik nie. Indien jy iets nuuts met daardie koepon by jou mandjie wil "
-"voeg, kan jy dit doen met die koepon-inlossingsopsie onderaan die bladsy."
+"voeg, kan jy dit doen met die koepongebruiksopsie onderaan die bladsy."
 
 #: pretix/base/services/cart.py
 msgid "Your voucher is valid for a product that is currently not for sale."
@@ -8672,7 +8672,7 @@ msgid ""
 "for details."
 msgstr ""
 "Sommige van die produkte wat jy gekies het, was nie meer beskikbaar nie. "
-"Sien asseblief hieronder vir besonderhede."
+"Sien asseblief hier onder vir besonderhede."
 
 #: pretix/base/services/orders.py
 msgid ""
@@ -8680,7 +8680,7 @@ msgid ""
 "you selected. Please see below for details."
 msgstr ""
 "Sommige van die produkte wat jy gekies het, was nie meer in die gekose "
-"hoeveelheid beskikbaar nie. Sien asseblief hieronder vir besonderhede."
+"hoeveelheid beskikbaar nie. Sien asseblief hier onder vir besonderhede."
 
 #: pretix/base/services/orders.py
 msgid ""
@@ -8688,7 +8688,7 @@ msgid ""
 "Please see below for details."
 msgstr ""
 "Die prys van sommige van die items in jou mandjie het intussen verander. "
-"Sien asseblief hieronder vir besonderhede."
+"Sien asseblief hier onder vir besonderhede."
 
 #: pretix/base/services/orders.py
 msgid "An internal error occurred, please try again."
@@ -8734,10 +8734,10 @@ msgid_plural ""
 "The voucher code \"%(voucher)s\" can only be used if you select at least "
 "%(number)s matching products."
 msgstr[0] ""
-"Die koeponkode \"%(voucher)s\" kan slegs gebruik word as jy ten minste %"
+"Die koeponkode “%(voucher)s” kan slegs gebruik word as jy ten minste %"
 "(number)s ooreenstemmende produk kies."
 msgstr[1] ""
-"Die koeponkode \"%(voucher)s\" kan slegs gebruik word as jy ten minste %"
+"Die koeponkode “%(voucher)s” kan slegs gebruik word as jy ten minste %"
 "(number)s ooreenstemmende produkte kies."
 
 #: pretix/base/services/orders.py
@@ -8837,7 +8837,7 @@ msgid ""
 "order has already been redeemed."
 msgstr ""
 "Hierdie bestelling kan nie gekanselleer word nie, aangesien die geskenkbewys "
-"{card} wat in hierdie bestelling gekoop is, reeds ingelos is."
+"{card} wat in hierdie bestelling gekoop is, reeds gebruik is."
 
 #: pretix/base/services/orders.py pretix/control/forms/orders.py
 msgid ""
@@ -8857,7 +8857,7 @@ msgstr ""
 "Terwyl ons probeer het om jou bestelling te plaas, het ons opgemerk dat die "
 "bestellingstotaal verander het. Óf een van die pryse het pas verander, óf ŉ "
 "geskenkbewys wat jy gebruik het, is intussen gebruik. Gaan asseblief die "
-"pryse hieronder na en probeer weer."
+"pryse hier onder na en probeer weer."
 
 #: pretix/base/services/orders.py
 msgid "You need to select a variation of the product."
@@ -8911,8 +8911,8 @@ msgid ""
 "You selected seat \"{seat}\" for a date that does not match the selected "
 "ticket date. Please choose a seat again."
 msgstr ""
-"Jy het sitplek \"{seat}\" gekies vir ŉ datum wat nie ooreenstem met die "
-"gekose kaartjiedatum nie. Kies asseblief weer ŉ sitplek."
+"Jy het sitplek “{seat}” gekies vir ŉ datum wat nie ooreenstem met die gekose "
+"kaartjiedatum nie. Kies asseblief weer ŉ sitplek."
 
 #: pretix/base/services/orders.py
 msgid "The selected product requires you to select a seat."
@@ -8945,7 +8945,7 @@ msgid ""
 "order has already been redeemed."
 msgstr ""
 "ŉ Item kan nie gekanselleer word nie, aangesien die geskenkbewys {card} wat "
-"in hierdie bestelling gekoop is, reeds ingelos is."
+"in hierdie bestelling gekoop is, reeds gebruik is."
 
 #: pretix/base/services/orders.py
 msgid ""
@@ -10665,16 +10665,16 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Jy ontvang hierdie boodskap omdat jy gevra het dat ons die skakel\n"
-"na jou bestelling vir {event} aan jou stuur.\n"
+"Jy ontvang hierdie boodskap omdat jy gevra het dat ons die skakel na jou "
+"bestelling vir {event} aan jou stuur.\n"
 "\n"
 "Jy kan jou bestellingsbesonderhede verander en die status van jou bestelling "
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10695,14 +10695,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Iemand het ŉ lys van jou bestellings vir {event} aangevra.\n"
 "Die lys is soos volg:\n"
 "\n"
 "{orders}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10718,14 +10718,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo {attendee_name},\n"
+"Goeiedag {attendee_name}\n"
 "\n"
 "Jy is suksesvol vir {event} geregistreer.\n"
 "\n"
 "Jy kan die besonderhede en status van jou kaartjie hier sien:\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10742,17 +10742,16 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Jou bestelling vir {event} was suksesvol. Aangesien jy slegs gratis produkte "
-"bestel het,\n"
-"word geen betaling benodig nie.\n"
+"bestel het, word geen betaling benodig nie.\n"
 "\n"
 "Jy kan jou bestellingsbesonderhede verander en die status van jou bestelling "
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10770,17 +10769,17 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Ons het jou bestelling vir {event} suksesvol ontvang. Aangesien jy ŉ produk\n"
-"bestel het wat deur die organiseerder goedgekeur moet word, vra ons dat jy\n"
-"geduldig wag vir ons volgende e-pos.\n"
+"Ons het jou bestelling vir {event} suksesvol ontvang. Aangesien jy ŉ produk "
+"bestel het wat deur die organiseerder goedgekeur moet word, vra ons dat jy "
+"geduldig wag vir ons volgende e-pos. \n"
 "\n"
 "Jy kan jou bestellingsbesonderhede verander en die status van jou bestelling "
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10800,9 +10799,9 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Ons het jou bestelling vir {event} met ŉ totale waarde van\n"
+"Ons het jou bestelling vir {event} met ŉ totale waarde van "
 "{total_with_currency} suksesvol ontvang. Voltooi asseblief jou betaling voor "
 "{expire_date}.\n"
 "\n"
@@ -10812,7 +10811,7 @@ msgstr ""
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10844,14 +10843,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo {attendee_name},\n"
+"Goeiedag {attendee_name}\n"
 "\n"
 "ŉ Kaartjie vir {event} is vir jou bestel.\n"
 "\n"
 "Jy kan die besonderhede en status van jou kaartjie hier sien:\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10872,14 +10871,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Jou bestelling vir {event} is verander.\n"
 "\n"
 "Jy kan die status van jou bestelling sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10902,7 +10901,7 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Ons het jou betaling vir {event} suksesvol ontvang. Baie dankie!\n"
 "\n"
@@ -10912,7 +10911,7 @@ msgstr ""
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -10933,14 +10932,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo {attendee_name},\n"
+"Goeiedag {attendee_name}\n"
 "\n"
 "ŉ Kaartjie vir {event} wat vir jou bestel is, is nou betaal.\n"
 "\n"
 "Jy kan die besonderhede en status van jou kaartjie hier sien:\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py pretix/control/forms/event.py
@@ -10974,17 +10973,16 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Ons het nog nie die volle betaling vir jou bestelling vir {event} ontvang "
-"nie.\n"
-"Onthou asseblief dat ons jou bestelling slegs waarborg as ons\n"
-"jou betaling voor {expire_date} ontvang.\n"
+"nie. Onthou asseblief dat ons jou bestelling slegs waarborg indien ons jou "
+"betaling voor {expire_date} ontvang.\n"
 "\n"
 "Jy kan die betalingsinligting en die status van jou bestelling sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11006,16 +11004,15 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Ons het nog nie die volle betaling vir jou bestelling vir {event} ontvang "
-"nie.\n"
-"Onthou asseblief dat jy voor {expire_date} moet betaal.\n"
+"nie. Onthou asseblief dat jy voor {expire_date} moet betaal.\n"
 "\n"
 "Jy kan die betalingsinligting en die status van jou bestelling sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11040,19 +11037,18 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Ons het ŉ betaling vir jou bestelling vir {event} ontvang.\n"
 "\n"
 "Ongelukkig is die ontvangde bedrag minder as die volle bedrag\n"
 "wat benodig word. Jou bestelling word dus steeds as onbetaal beskou, "
-"aangesien\n"
-"ŉ bykomende betaling van **{pending_sum}** uitstaande is.\n"
+"aangesien ŉ bykomende betaling van **{pending_sum}** uitstaande is.\n"
 "\n"
 "Jy kan die betalingsinligting en die status van jou bestelling sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11077,7 +11073,7 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Jou betalingspoging vir jou bestelling vir {event} het misluk.\n"
 "\n"
@@ -11087,13 +11083,13 @@ msgstr ""
 "Jy kan die betaling weer probeer en die status van jou bestelling sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
 #, python-brace-format
 msgid "You have been selected from the waitinglist for {event}"
-msgstr "Jy is van die waglys vir {event} gekies"
+msgstr "Jy is van die waglys vir {event} gekies."
 
 #: pretix/base/settings.py
 #, python-brace-format
@@ -11125,13 +11121,13 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Jy het jouself op die waglys vir {event} geplaas,\n"
-"vir die produk {product}.\n"
+"Jy het jou naam op die waglys vir {event} geplaas, vir die produk {product}"
+".\n"
 "\n"
-"Ons het nou ŉ kaartjie vir jou gereed! Jy kan dit op ons besprekingsblad\n"
-"binne die volgende {hours} uur inlos deur die volgende koeponkode in te "
+"Ons het nou ŉ kaartjie vir jou gereed! Jy kan dit op ons besprekingsblad "
+"binne die volgende {hours} uur gebruik deur die volgende koeponkode in te "
 "voer:\n"
 "\n"
 "{code}\n"
@@ -11141,19 +11137,16 @@ msgstr ""
 "{url}\n"
 "\n"
 "Let asseblief daarop dat hierdie skakel slegs vir die volgende {hours} uur "
-"geldig is!\n"
-"Ons sal die kaartjie aan die volgende persoon op die lys toeken as jy nie\n"
-"die koepon binne daardie tyd inlos nie.\n"
+"geldig is! Ons sal die kaartjie aan die volgende persoon op die lys toeken "
+"indien jy nie die koepon binne daardie tyd gebruik nie.\n"
 "\n"
 "Indien jy NIE meer ŉ kaartjie nodig het nie, vra ons vriendelik dat jy op "
-"die\n"
-"volgende skakel klik om ons te laat weet. Sodoende kan ons die kaartjie so "
-"gou\n"
-"moontlik aan die volgende persoon op die waglys stuur:\n"
+"die volgende skakel klik om ons te laat weet. Sodoende kan ons die kaartjie "
+"so gou moontlik aan die volgende persoon op die waglys stuur:\n"
 "\n"
 "{url_remove}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11176,7 +11169,7 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Jou bestelling {code} vir {event} is gekanselleer.\n"
 "\n"
@@ -11185,7 +11178,7 @@ msgstr ""
 "Jy kan die besonderhede van jou bestelling sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11210,18 +11203,17 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Ons het jou bestelling vir {event} goedgekeur en sien daarna uit om jou\n"
-"by ons geleentheid te verwelkom.\n"
+"Ons het jou bestelling vir {event} goedgekeur en sien daarna uit om jou by "
+"ons geleentheid te verwelkom.\n"
 "\n"
 "Gaan asseblief voort deur vir jou bestelling voor {expire_date} te betaal.\n"
 "\n"
 "Jy kan ŉ betaalmetode kies en die betaling hier doen:\n"
-"\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11237,14 +11229,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Ons het ŉ kaartjie wat vir jou vir {event} bestel is, goedgekeur.\n"
+"Ons het ŉ kaartjie goedgekeur wat vir jou vir {event} bestel is.\n"
 "\n"
 "Jy kan die besonderhede en status van jou kaartjie hier sien:\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11266,17 +11258,17 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
-"Ons het jou bestelling vir {event} goedgekeur en sien daarna uit om jou\n"
-"by ons geleentheid te verwelkom. Aangesien jy slegs gratis produkte bestel "
-"het, word geen betaling benodig nie.\n"
+"Ons het jou bestelling vir {event} goedgekeur en sien daarna uit om jou by "
+"ons geleentheid te verwelkom. Aangesien jy slegs gratis produkte bestel het, "
+"word geen betaling benodig nie.\n"
 "\n"
 "Jy kan jou bestellingsbesonderhede verander en die status van jou bestelling "
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11300,7 +11292,7 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Ongelukkig het ons jou bestellingsversoek vir {event} afgekeur.\n"
 "\n"
@@ -11310,7 +11302,7 @@ msgstr ""
 "\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11324,13 +11316,13 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Jy kan jou bestellingsbesonderhede verander en die status van jou bestelling "
 "sien by\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11369,14 +11361,14 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo {attendee_name},\n"
+"Goeiedag {attendee_name}\n"
 "\n"
 "Jy is vir {event} geregistreer.\n"
 "\n"
 "Indien jy dit nog nie gedoen het nie, kan jy jou kaartjie hier aflaai:\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
@@ -11392,20 +11384,20 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Jy het ŉ kaartjie vir {event} gekoop.\n"
 "\n"
 "Indien jy dit nog nie gedoen het nie, kan jy jou kaartjie hier aflaai:\n"
 "{url}\n"
 "\n"
-"Vriendelike groete,  \n"
+"Vriendelike groete  \n"
 "Die {event}-span"
 
 #: pretix/base/settings.py
 #, python-brace-format
 msgid "Activate your account at {organizer}"
-msgstr "Aktiveer jou rekening by {organizer}"
+msgstr "Aktiveer jou rekening by {organizer}."
 
 #: pretix/base/settings.py
 #, python-brace-format
@@ -11426,26 +11418,24 @@ msgid ""
 "\n"
 "Your {organizer} team"
 msgstr ""
-"Hallo {name},\n"
+"Goeiedag {name}\n"
 "\n"
 "Dankie dat jy vir ŉ rekening by {organizer} geregistreer het!\n"
 "\n"
 "Klik asseblief hier om jou rekening te aktiveer en ŉ wagwoord te skep:\n"
-"\n"
 "{url}\n"
 "\n"
 "Hierdie skakel is vir een dag geldig.\n"
 "\n"
 "Indien jy nie self geregistreer het nie, ignoreer asseblief hierdie e-pos.\n"
 "\n"
-"Vriendelike groete,  \n"
-"\n"
+"Vriendelike groete  \n"
 "Die {organizer}-span"
 
 #: pretix/base/settings.py
 #, python-brace-format
 msgid "Confirm email address for your account at {organizer}"
-msgstr "Bevestig die e-posadres vir jou rekening by {organizer}"
+msgstr "Bevestig die e-posadres vir jou rekening by {organizer}."
 
 #: pretix/base/settings.py
 #, python-brace-format
@@ -11466,27 +11456,25 @@ msgid ""
 "\n"
 "Your {organizer} team"
 msgstr ""
-"Hallo {name},\n"
+"Goeiedag {name}\n"
 "\n"
 "Jy het versoek om die e-posadres van jou rekening by {organizer} te "
-"verander!\n"
+"verander.\n"
 "\n"
 "Klik asseblief hier om die verandering te bevestig:\n"
-"\n"
 "{url}\n"
 "\n"
 "Hierdie skakel is vir een dag geldig.\n"
 "\n"
 "Indien jy dit nie versoek het nie, ignoreer asseblief hierdie e-pos.\n"
 "\n"
-"Vriendelike groete,  \n"
-"\n"
+"Vriendelike groete  \n"
 "Die {organizer}-span"
 
 #: pretix/base/settings.py
 #, python-brace-format
 msgid "Set a new password for your account at {organizer}"
-msgstr "Stel ŉ nuwe wagwoord vir jou rekening by {organizer}"
+msgstr "Stel ŉ nuwe wagwoord vir jou rekening by {organizer}."
 
 #: pretix/base/settings.py
 #, python-brace-format
@@ -11507,12 +11495,11 @@ msgid ""
 "\n"
 "Your {organizer} team"
 msgstr ""
-"Hallo {name},\n"
+"Goeiedag {name}\n"
 "\n"
 "Jy het ŉ nuwe wagwoord vir jou rekening by {organizer} versoek!\n"
 "\n"
 "Klik asseblief hier om ŉ nuwe wagwoord te skep:\n"
-"\n"
 "{url}\n"
 "\n"
 "Hierdie skakel is vir een dag geldig.\n"
@@ -11520,14 +11507,13 @@ msgstr ""
 "Indien jy nie ŉ nuwe wagwoord versoek het nie, ignoreer asseblief hierdie e-"
 "pos.\n"
 "\n"
-"Vriendelike groete,  \n"
-"\n"
+"Vriendelike groete  \n"
 "Die {organizer}-span"
 
 #: pretix/base/settings.py
 #, python-brace-format
 msgid "Changes to your account at {organizer}"
-msgstr "Veranderinge aan jou rekening by {organizer}"
+msgstr "Veranderinge aan jou rekening by {organizer}."
 
 #: pretix/base/settings.py
 #, python-brace-format
@@ -11548,21 +11534,19 @@ msgid ""
 "\n"
 "Your {organizer} team"
 msgstr ""
-"Hallo {name},\n"
+"Goeiedag {name}\n"
 "\n"
 "Die volgende verandering is aan jou rekening by {organizer} aangebring:\n"
 "\n"
 "{message}\n"
 "\n"
 "Jy kan jou rekeninginstellings hier nagaan en verander:\n"
-"\n"
 "{url}\n"
 "\n"
 "Indien jy nie hierdie verandering aangebring het nie, kontak ons asseblief "
 "onmiddellik.\n"
 "\n"
-"Vriendelike groete,  \n"
-"\n"
+"Vriendelike groete  \n"
 "Die {organizer}-span"
 
 #: pretix/base/settings.py
@@ -11902,7 +11886,7 @@ msgstr "Mnr."
 #: pretix/base/settings.py
 msgctxt "person_name_salutation"
 msgid "Mx"
-msgstr "Mx"
+msgstr "Mx."
 
 #: pretix/base/settings.py
 msgctxt "person_name_sample"
@@ -11958,7 +11942,7 @@ msgstr "Mnr."
 #: pretix/base/settings.py
 msgctxt "person_name"
 msgid "Degree (after name)"
-msgstr "Graad (na naam)"
+msgstr "Graad (ná naam)"
 
 #: pretix/base/settings.py
 msgctxt "person_name_sample"
@@ -12132,8 +12116,8 @@ msgid ""
 "Your browser told us that you want to access \"%(header_host)s\". "
 "Unfortunately, we don't have any content for this domain."
 msgstr ""
-"Jou blaaier het aangedui dat jy \"%(header_host)s\" wil besoek. Ongelukkig "
-"het ons geen inhoud vir hierdie domein nie."
+"Jou blaaier het aangedui dat jy “%(header_host)s” wil besoek. Ongelukkig het "
+"ons geen inhoud vir hierdie domein nie."
 
 #: pretix/base/templates/400_hostname.html
 msgid ""
@@ -12142,7 +12126,7 @@ msgid ""
 "wrong site URL or your reverse proxy is sending the wrong header."
 msgstr ""
 "Dit lyk asof hierdie ŉ nuwe installasie van pretix is. Hierdie foutboodskap "
-"word waarskynlik veroorsaak omdat jou konfigurasie die verkeerde webwerf-URL "
+"word waarskynlik veroorsaak omdat jou konfigurasie die verkeerde webblad-URL "
 "bevat of omdat jou omgekeerde instaanbediener die verkeerde kopskrif stuur."
 
 #: pretix/base/templates/400_hostname.html
@@ -12166,8 +12150,8 @@ msgid ""
 "If you just configured this as a domain for your ticket shop, you now need "
 "to set this up as a \"custom domain\" in your organizer account."
 msgstr ""
-"Indien jy dit pas as ŉ domein vir jou besprekingsblad ingestel het, moet jy "
-"dit nou as ŉ \"gepasmaakte domein\" in jou organiseerderrekening opstel."
+"Indien jy dit as ŉ domein vir jou besprekingsblad ingestel het, moet jy dit "
+"nou as ŉ “gepasmaakte domein” in jou organiseerderrekening opstel."
 
 #: pretix/base/templates/403.html
 msgid "Permission denied"
@@ -12194,7 +12178,7 @@ msgstr "Ons kon ongelukkig nie die hulpbron vind wat jy versoek het nie."
 
 #: pretix/base/templates/500.html
 msgid "Internal Server Error"
-msgstr "Interne bedienerfout"
+msgstr "Internebedienerfout"
 
 #: pretix/base/templates/500.html
 msgid "We had trouble processing your request."
@@ -12270,7 +12254,7 @@ msgid ""
 "Thanks,  \n"
 "The %(instance)s Team"
 msgstr ""
-"Dankie,  \n"
+"Dankie  \n"
 "Die %(instance)s-span"
 
 #: pretix/base/templates/pretixbase/email/email_footer.html
@@ -12385,7 +12369,7 @@ msgid ""
 "Thanks,  \n"
 "The %(instance)s Team\n"
 msgstr ""
-"Hallo,\n"
+"Goeiedag\n"
 "\n"
 "Die volgende dataverwyderingstaak is voltooi:\n"
 "\n"
@@ -12394,10 +12378,10 @@ msgstr ""
 "- Datakeuse: %(shredders)s\n"
 "- Begintyd: %(start_time)s\n"
 "\n"
-"Data wat na die begintyd by die geleentheid gevoeg is, is moontlik nie "
+"Data wat ná die begintyd by die geleentheid gevoeg is, is moontlik nie "
 "verwyder nie.\n"
 "\n"
-"Dankie,  \n"
+"Dankie  \n"
 "Die %(instance)s-span\n"
 
 #: pretix/base/templates/pretixbase/forms/widgets/checkbox_sales_channel_option.html
@@ -12430,7 +12414,7 @@ msgstr "%(number)s dae %(relation)s %(relation_to)s om %(time_of_day)s"
 #: pretix/base/templates/pretixbase/framebreak.html
 #: pretix/presale/templates/pretixpresale/event/cookies.html
 msgid "Please continue in a new tab"
-msgstr "Gaan asseblief in ŉ nuwe oortjie voort"
+msgstr "Gaan asseblief in ŉ nuwe oortjie voort."
 
 #: pretix/base/templates/pretixbase/framebreak.html
 msgid "For security reasons, the following step is only possible in a new tab."
@@ -12459,12 +12443,12 @@ msgid ""
 "The link you clicked on wants to redirect you to a destination on the "
 "website %(host)s."
 msgstr ""
-"Die skakel waarop jy geklik het, wil jou na ŉ bestemming op die webwerf %"
+"Die skakel waarop jy geklik het, wil jou na ŉ bestemming op die webblad %"
 "(host)s herlei."
 
 #: pretix/base/templates/pretixbase/redirect.html
 msgid "Please only proceed if you trust this website to be safe."
-msgstr "Gaan asseblief slegs voort as jy vertrou dat hierdie webwerf veilig is."
+msgstr "Gaan asseblief slegs voort as jy vertrou dat hierdie webblad veilig is."
 
 #: pretix/base/templates/pretixbase/redirect.html
 #, python-format
@@ -12480,7 +12464,7 @@ msgid ""
 "This site is powered by free software. If you want to read the license terms "
 "or obtain the source code, follow these links or instructions:"
 msgstr ""
-"Hierdie webwerf word deur vrye sagteware aangedryf. Volg hierdie skakels of "
+"Hierdie webblad word deur vrye sagteware aangedryf. Volg hierdie skakels of "
 "instruksies as jy die lisensievoorwaardes wil lees of die bronkode wil bekom:"
 
 #: pretix/base/ticketoutput.py
@@ -13688,7 +13672,7 @@ msgstr ""
 #: pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/fragment_order_status.html
 msgid "Approval pending"
-msgstr "Wag op goedkeuring"
+msgstr "Wag vir goedkeuring"
 
 #: pretix/control/forms/filter.py
 msgid "Follow-up configured"
@@ -17291,7 +17275,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/organizers/customer_login.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_resetpw.html
 msgid "Log in"
-msgstr "Teken in"
+msgstr "Meld aan"
 
 #: pretix/control/templates/pretixcontrol/auth/login.html
 msgid "Lost password?"
@@ -17575,7 +17559,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/base.html
 #: pretix/presale/templates/pretixpresale/fragment_login_status.html
 msgid "Log out"
-msgstr "Teken uit"
+msgstr "Meld af"
 
 #: pretix/control/templates/pretixcontrol/base.html
 msgid "Organizer account"
@@ -17600,7 +17584,7 @@ msgid ""
 "based technologies and is no longer supported by this website."
 msgstr ""
 "Internet Explorer is ŉ ou blaaier wat baie nuwe webtegnologieë nie "
-"ondersteun nie en word nie meer deur hierdie webwerf ondersteun nie."
+"ondersteun nie en word nie meer deur hierdie webblad ondersteun nie."
 
 #: pretix/control/templates/pretixcontrol/base.html
 #: pretix/presale/templates/pretixpresale/base.html
@@ -17680,7 +17664,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/postmessage.html
 #: pretix/presale/templates/pretixpresale/waiting.html
 msgid "If this takes longer than a few minutes, please contact us."
-msgstr "Indien dit langer as ŉ paar minute neem, kontak ons asseblief."
+msgstr "Kontak ons asseblief indien dit langer as ŉ paar minute neem."
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
@@ -26339,7 +26323,7 @@ msgstr "Onbekende bestellingskode of geen toegang tot hierdie bestelling nie."
 
 #: pretix/control/views/orders.py pretix/presale/views/order.py
 msgid "Ticket download is not enabled for this product."
-msgstr "Kaartjie aflaai is nie vir hierdie produk geaktiveer nie."
+msgstr "Kaartjie-aflaai is nie vir hierdie produk geaktiveer nie."
 
 #: pretix/control/views/orders.py
 msgid "The order has been deleted."
@@ -26566,7 +26550,7 @@ msgstr ""
 
 #: pretix/control/views/orders.py pretix/presale/views/order.py
 msgid "This invoice has not been found"
-msgstr "Hierdie faktuur is nie gevind nie"
+msgstr "Hierdie faktuur is nie gevind nie."
 
 #: pretix/control/views/orders.py pretix/presale/views/order.py
 msgid "The invoice file is no longer stored on the server."
@@ -26600,7 +26584,7 @@ msgstr ""
 
 #: pretix/control/views/orders.py pretix/presale/views/order.py
 msgid "An error occurred. Please see the details below."
-msgstr "ŉ Fout het voorgekom. Sien asseblief die besonderhede hieronder."
+msgstr "ŉ Fout het voorgekom. Sien asseblief die besonderhede hier onder."
 
 #: pretix/control/views/orders.py
 msgid "The order has been changed and the user has been notified."
@@ -26616,7 +26600,7 @@ msgid ""
 "We had difficulties processing your input. Please review the errors below."
 msgstr ""
 "Ons het probleme ondervind om jou invoer te verwerk. Gaan asseblief die "
-"foute hieronder na."
+"foute hier onder na."
 
 #: pretix/control/views/orders.py
 msgid "Nothing about the order had to be changed."
@@ -27793,7 +27777,7 @@ msgid ""
 "Please note: special characters other than letters, numbers, and some "
 "punctuation can cause problems with some banks."
 msgstr ""
-"Let wel: spesiale karakters behalwe letters, syfers en sommige leestekens "
+"Let wel: Spesiale karakters behalwe letters, syfers en sommige leestekens "
 "kan by sommige banke probleme veroorsaak."
 
 #: pretix/plugins/banktransfer/payment.py
@@ -27883,11 +27867,11 @@ msgid ""
 msgstr ""
 "Plaas een IBAN of IBAN-voorvoegsel per reël. Die stelsel sal nie probeer om "
 "terugbetalings na enige van hierdie IBAN's te stuur nie. Nuttig bv. as jy "
-"baie \"aangestuurde betalings\" van ŉ derdeparty-betaalverskaffer ontvang. "
-"Jy kan ook landkodes soos \"GB\" lys as jy nooit terugbetalings na IBAN's "
-"van ŉ spesifieke land wil stuur nie. Die kontrolesyfers word by die "
-"vergelyking geïgnoreer, dus kan jy bv. DE0012345 blokkeer om alle Duitse "
-"IBAN's met ŉ bankidentifiseerder wat met 12345 begin, te blokkeer."
+"baie “aangestuurde betalings” van ŉ derdepartybetaalverskaffer ontvang. Jy "
+"kan ook landkodes soos “GB” lys as jy nooit terugbetalings na IBAN's van ŉ "
+"spesifieke land wil stuur nie. Die kontrolesyfers word by die vergelyking "
+"geïgnoreer, dus kan jy bv. DE0012345 blokkeer om alle Duitse IBAN's met ŉ "
+"bankidentifiseerder wat met 12345 begin, te blokkeer."
 
 #: pretix/plugins/banktransfer/payment.py
 msgid "Restrict to business customers"
@@ -27899,7 +27883,7 @@ msgid ""
 "address and select \"Business or institutional customer\"."
 msgstr ""
 "Laat slegs toe dat hierdie betaalverskaffer gekies word deur kliënte wat ŉ "
-"faktuuradres invoer en \"Sake- of institusionele kliënt\" kies."
+"faktuuradres invoer en “Sake- of institusionele kliënt” kies."
 
 #: pretix/plugins/banktransfer/payment.py
 msgid "Please fill out your bank account details."
@@ -27942,7 +27926,7 @@ msgstr "Bankrekening {iban}"
 #: pretix/plugins/banktransfer/payment.py
 msgid "Can only create a bank transfer refund from an existing payment."
 msgstr ""
-"Kan slegs ŉ bankoorplasing-terugbetaling vanaf ŉ bestaande betaling skep."
+"Kan slegs ŉ bankoorplasingsterugbetaling vanaf ŉ bestaande betaling skep."
 
 #: pretix/plugins/banktransfer/payment.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/new_refund_control_form.html
@@ -27951,7 +27935,7 @@ msgstr ""
 
 #: pretix/plugins/banktransfer/payment.py
 msgid "Your input was invalid, please see below for details."
-msgstr "Jou invoer was ongeldig. Sien asseblief hieronder vir besonderhede."
+msgstr "Jou invoer was ongeldig. Sien asseblief hier onder vir besonderhede."
 
 #: pretix/plugins/banktransfer/refund_export.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/control.html
@@ -28004,14 +27988,14 @@ msgstr "Verwysingskode (belangrik):"
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/checkout_payment_form.html
 msgid "We will assign you a personal reference code in the next step."
-msgstr "Ons sal jou in die volgende stap ŉ persoonlike verwysingskode gee."
+msgstr "Ons sal vir jou in die volgende stap ŉ persoonlike verwysingskode gee."
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/checkout_payment_form.html
 msgid ""
 "We will assign you a personal reference code to use after you completed the "
 "order."
 msgstr ""
-"Ons sal jou ŉ persoonlike verwysingskode gee om te gebruik nadat jy die "
+"Ons sal vir jou ŉ persoonlike verwysingskode gee om te gebruik nadat jy die "
 "bestelling voltooi het."
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/checkout_payment_form.html
@@ -30928,11 +30912,11 @@ msgstr "Skep nuwe adres"
 
 #: pretix/presale/forms/checkout.py
 msgid "Save address in my customer account for future purchases"
-msgstr "Stoor adres in my kliënterekening vir toekomstige aankope"
+msgstr "Stoor adres in my kliënterekening vir toekomstige aankope."
 
 #: pretix/presale/forms/checkout.py
 msgid "Save answers to my customer profiles for future purchases"
-msgstr "Stoor antwoorde in my kliëntprofiele vir toekomstige aankope"
+msgstr "Stoor antwoorde in my kliëntprofiele vir toekomstige aankope."
 
 #: pretix/presale/forms/checkout.py
 msgid "Save to profile"
@@ -30978,8 +30962,7 @@ msgid ""
 msgstr ""
 "Jy het nog nie jou rekening geaktiveer en ŉ wagwoord geskep nie. Klik "
 "asseblief op die skakel in die e-pos wat ons aan jou gestuur het. Indien jy "
-"dit nie kan vind nie, klik op \"Wagwoord vergeet?\" om ŉ nuwe e-pos te "
-"ontvang."
+"dit nie kan vind nie, klik op “Wagwoord vergeet?” om ŉ nuwe e-pos te ontvang."
 
 #: pretix/presale/forms/customer.py
 msgid "Forgot your password?"
@@ -30990,8 +30973,8 @@ msgid ""
 "We've received a lot of registration requests from you, please wait 10 "
 "minutes before you try again."
 msgstr ""
-"Ons het baie registrasieversoeke van jou ontvang. Wag asseblief 10 minute "
-"voordat jy weer probeer."
+"Ons het baie registrasieversoeke van jou ontvang. Wag asseblief tien (10) "
+"minute voordat jy weer probeer."
 
 #: pretix/presale/forms/customer.py
 msgid ""
@@ -30999,7 +30982,7 @@ msgid ""
 "in or reset your password instead."
 msgstr ""
 "ŉ Rekening met hierdie e-posadres is reeds geregistreer. Probeer asseblief "
-"eerder om in te teken of jou wagwoord terug te stel."
+"eerder om aan te meld of jou wagwoord terug te stel."
 
 #: pretix/presale/forms/customer.py
 #, python-brace-format
@@ -31012,7 +30995,8 @@ msgstr "Voer asseblief die korrekte antwoord in."
 
 #: pretix/presale/forms/customer.py
 msgid "For security reasons, please wait 10 minutes before you try again."
-msgstr "Wag asseblief om veiligheidsredes 10 minute voordat jy weer probeer."
+msgstr ""
+"Wag asseblief om veiligheidsredes tien (10) minute voordat jy weer probeer."
 
 #: pretix/presale/forms/customer.py
 msgid "A user with this email address is not known in our system."
@@ -31020,7 +31004,7 @@ msgstr "ŉ Gebruiker met hierdie e-posadres is nie aan ons stelsel bekend nie."
 
 #: pretix/presale/forms/customer.py
 msgid "Only required if you change your email address"
-msgstr "Slegs nodig as jy jou e-posadres verander"
+msgstr "Slegs nodig as jy jou e-posadres verander."
 
 #: pretix/presale/forms/customer.py
 #, python-brace-format
@@ -31029,7 +31013,7 @@ msgid ""
 "log out and log in again."
 msgstr ""
 "Om jou e-posadres te verander, verander dit in jou {provider}-rekening en "
-"teken dan uit en weer in."
+"meld dan af en weer aan."
 
 #: pretix/presale/forms/order.py
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
@@ -31126,7 +31110,7 @@ msgstr "kies taal"
 #: pretix/presale/templates/pretixpresale/organizers/base.html
 #, python-format
 msgid "Website in %(language)s"
-msgstr "Webwerf in %(language)s"
+msgstr "Webblad in %(language)s"
 
 #: pretix/presale/templates/pretixpresale/event/base.html
 #, python-format
@@ -31180,7 +31164,7 @@ msgid ""
 "ticket shop is in test mode!"
 msgstr ""
 "Bestellings wat via hierdie verkoopskanaal geplaas word, kan nie geskrap "
-"word nie – selfs as die besprekingsblad in toetsmodus is!"
+"word nie – selfs as die besprekingsblad in toetsmodus is."
 
 #: pretix/presale/templates/pretixpresale/event/base.html
 msgctxt "alert-messages"
@@ -31226,7 +31210,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/event/checkout_addons.html
 msgid "We're now trying to book these add-ons for you!"
-msgstr "Ons probeer nou om hierdie byvoegings vir jou te bespreek!"
+msgstr "Ons probeer nou om hierdie byvoegings vir jou te bespreek."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_addons.html
 msgid "Additional options for"
@@ -31289,7 +31273,7 @@ msgstr "Gaan bestelling na"
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Please review the details below and confirm your order."
 msgstr ""
-"Gaan asseblief die besonderhede hieronder na en bevestig jou bestelling."
+"Gaan asseblief die besonderhede hier onder na en bevestig jou bestelling."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Add or remove tickets"
@@ -31331,7 +31315,7 @@ msgid ""
 "approval by the event organizer before it can be confirmed and forms a valid "
 "contract."
 msgstr ""
-"Nadat jy jou bestelling met die knoppie hieronder ingedien het, moet dit "
+"Nadat jy jou bestelling met die knoppie hier onder ingedien het, moet dit "
 "deur die organiseerder goedgekeur word voordat dit bevestig kan word en ŉ "
 "geldige ooreenkoms vorm."
 
@@ -31340,7 +31324,7 @@ msgid ""
 "After you submitted your order using the button below, it will require "
 "approval by the event organizer."
 msgstr ""
-"Nadat jy jou bestelling met die knoppie hieronder ingedien het, moet dit "
+"Nadat jy jou bestelling met die knoppie hier onder ingedien het, moet dit "
 "deur die organiseerder goedgekeur word."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -31368,11 +31352,11 @@ msgstr "Dien registrasie in"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_customer.html
 msgid "Log in with a customer account"
-msgstr "Teken in met ŉ kliënterekening"
+msgstr "Meld aan met ŉ kliënterekening"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_customer.html
 msgid "You are currently logged in with the following credentials."
-msgstr "Jy is tans met die volgende besonderhede ingeteken."
+msgstr "Jy is tans met die volgende besonderhede aangemeld."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_customer.html
 #, python-format
@@ -31382,7 +31366,7 @@ msgid ""
 "orders in one place and access them at any time."
 msgstr ""
 "Indien jy al voorheen ŉ kliënterekening by %(org)s geskep het, kan jy nou "
-"inteken en jou bestelling aan jou rekening koppel. Sodoende kan jy al jou "
+"aanmeld en jou bestelling aan jou rekening koppel. Sodoende kan jy al jou "
 "bestellings op een plek sien en dit enige tyd raadpleeg."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_customer.html
@@ -31434,7 +31418,7 @@ msgid ""
 "account that includes a valid membership or authorization for this type of "
 "product."
 msgstr ""
-"Hierdie produk kan slegs gekoop word wanneer jy ingeteken is met ŉ "
+"Hierdie produk kan slegs gekoop word wanneer jy aangemeld is met ŉ "
 "kliënterekening wat ŉ geldige lidmaatskap of magtiging vir hierdie soort "
 "produk insluit."
 
@@ -31453,7 +31437,7 @@ msgstr "Oorblywende saldo"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
 msgid "Please select a payment method below."
-msgstr "Kies asseblief hieronder ŉ betaalmetode."
+msgstr "Kies asseblief hier onder ŉ betaalmetode."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
 msgid "Please select how you want to pay the remaining balance:"
@@ -31475,7 +31459,7 @@ msgstr "Hierdie verkoopskanaal ondersteun nie toetsmodus nie."
 msgid "If you continue, you might pay an actual order with non-existing money!"
 msgstr ""
 "Indien jy voortgaan, kan jy ŉ werklike bestelling met nie-bestaande geld "
-"betaal!"
+"betaal."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
 msgid "This payment provider does not provide support for test mode."
@@ -31508,7 +31492,7 @@ msgstr ""
 msgid ""
 "To do so, please first remove the payment methods you already selected above."
 msgstr ""
-"Verwyder hiervoor asseblief eers die betaalmetodes wat jy reeds hierbo "
+"Verwyder hiervoor asseblief eers die betaalmetodes wat jy reeds hier bo "
 "gekies het."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_payment.html
@@ -31539,7 +31523,7 @@ msgstr "Vul vorm in"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
 msgid "Copy answers from above"
-msgstr "Kopieer antwoorde van hierbo"
+msgstr "Kopieer antwoorde van hier bo"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
 msgid "Auto-fill with profile"
@@ -31552,9 +31536,9 @@ msgid ""
 "embedded into the website. Please try to open the ticket shop in a new tab "
 "or change your browser settings."
 msgstr ""
-"Jou blaaier is ingestel om koekies van derdeparty-webwerfelemente te "
+"Jou blaaier is ingestel om koekies van derdepartywebbladelemente te "
 "blokkeer. Ongelukkig beteken dit dat ons nie hierdie besprekingsblad in die "
-"webwerf kan wys nie. Probeer asseblief om die besprekingsblad in ŉ nuwe "
+"webblad kan wys nie. Probeer asseblief om die besprekingsblad in ŉ nuwe "
 "oortjie oop te maak of verander jou blaaierinstellings."
 
 #: pretix/presale/templates/pretixpresale/event/cookies.html
@@ -31563,7 +31547,7 @@ msgstr "Ons vra om verskoning vir die ongerief!"
 
 #: pretix/presale/templates/pretixpresale/event/cookies.html
 msgid "Cookies not supported"
-msgstr "Koekies word nie ondersteun nie"
+msgstr "Koekies word nie ondersteun nie."
 
 #: pretix/presale/templates/pretixpresale/event/cookies.html
 msgid ""
@@ -31701,7 +31685,7 @@ msgstr "Daar is geen byvoegings vir hierdie produk beskikbaar nie."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_availability.html
 msgid "Enter a voucher code below to buy this product."
-msgstr "Voer hieronder ŉ koeponkode in om hierdie produk te koop."
+msgstr "Voer hier onder ŉ koeponkode in om hierdie produk te koop."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_availability.html
 msgid "Not available yet."
@@ -31719,7 +31703,7 @@ msgstr "UITVERKOOP"
 #: pretix/presale/templates/pretixpresale/event/fragment_availability.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "FULLY BOOKED"
-msgstr "VOLBESPREEK"
+msgstr "VOL BESPREEK"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_availability.html
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
@@ -31729,12 +31713,11 @@ msgstr "VOLBESPREEK"
 #: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
 #: pretix/presale/views/widget.py
 msgid "Reserved"
-msgstr "Gereserveer"
+msgstr "Bespreek"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_availability.html
 msgid "All remaining products are reserved but might become available again."
-msgstr ""
-"Alle oorblywende produkte is gereserveer, maar kan weer beskikbaar word."
+msgstr "Alle oorblywende produkte is bespreek, maar kan weer beskikbaar word."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Price per item"
@@ -31783,7 +31766,7 @@ msgstr[1] "Hierdie kaartjie is %(count)s keer gebruik."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "No attendee name provided"
-msgstr "Geen naam van bywoner verskaf nie"
+msgstr "Geen naam van funksieganger verskaf nie"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -31792,7 +31775,7 @@ msgstr "Die prys van hierdie produk is weens ŉ outomatiese afslag verminder."
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #, python-format
 msgid "%(percent)s %% Discount"
-msgstr "%(percent)s %% afslag"
+msgstr "%(percent)s %%-afslag"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Discounted"
@@ -31822,7 +31805,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "We're trying to reserve another one for you!"
-msgstr "Ons probeer om nog een vir jou te reserveer!"
+msgstr "Ons probeer om nog een vir jou te bespreek!"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/index.html
@@ -31873,32 +31856,31 @@ msgid ""
 "exclusive price. Due to rounding, this caused a small change to the total "
 "price."
 msgstr ""
-"Aangesien jy ŉ sakeadres ingevoer het, is jou prys vanaf die prys sonder BTW "
-"bereken. Weens afronding het dit ŉ klein verandering aan die totale prys "
+"Aangesien jy ŉ sakeadres ingevoer het, is jou prys volgens die prys sonder "
+"BTW bereken. Weens afronding het dit ŉ klein verandering aan die totale prys "
 "veroorsaak."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #, python-format
 msgid "The items in your cart are reserved for you for %(minutes)s minutes."
-msgstr ""
-"Die items in jou mandjie word vir %(minutes)s minute vir jou gereserveer."
+msgstr "Die items in jou mandjie word vir %(minutes)s minute vir jou bespreek."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they’re available."
 msgstr ""
-"Die items in jou mandjie is nie meer vir jou gereserveer nie. Jy kan steeds "
-"jou bestelling voltooi solank hulle beskikbaar is."
+"Die items in jou mandjie is nie meer vir jou bespreek nie. Jy kan steeds jou "
+"bestelling voltooi solank dit beskikbaar is."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/fragment_modals.html
 msgid "Renew reservation"
-msgstr "Hernu reservering"
+msgstr "Hernu bespreking"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Reservation renewed"
-msgstr "Reservering hernu"
+msgstr "Bespreking hernu"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Overview of your ordered products."
@@ -31906,7 +31888,7 @@ msgstr "Oorsig van jou bestelde produkte."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 msgid "Continue with order process"
-msgstr "Gaan voort met bestelproses"
+msgstr "Gaan voort met die bestelproses"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 #: pretix/presale/templates/pretixpresale/event/index.html
@@ -31922,16 +31904,16 @@ msgstr "Maak mandjie leeg"
 #: pretix/presale/templates/pretixpresale/event/index.html
 #: pretix/presale/templates/pretixpresale/event/voucher_form.html
 msgid "Redeem a voucher"
-msgstr "Los ŉ koepon in"
+msgstr "Gebruik ŉ koepon"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 msgid "We're applying this voucher to your cart..."
-msgstr "Ons pas hierdie koepon op jou mandjie toe …"
+msgstr "Ons gebruik hierdie koepon in jou mandjie …"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 #: pretix/presale/templates/pretixpresale/event/fragment_voucher_form.html
 msgid "Redeem voucher"
-msgstr "Los koepon in"
+msgstr "Gebruik koepon"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 msgid "Change summary"
@@ -31943,15 +31925,14 @@ msgid ""
 "Change position #%(positionid)s from \"%(old_item)s – %(old_variation)s\" to "
 "\"%(new_item)s – %(new_variation)s\""
 msgstr ""
-"Verander posisie #%(positionid)s van \"%(old_item)s – %(old_variation)s\" na "
-"\"%(new_item)s – %(new_variation)s\""
+"Verander posisie #%(positionid)s van “%(old_item)s – %(old_variation)s” na “%"
+"(new_item)s – %(new_variation)s”"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 #, python-format
 msgid ""
 "Change position #%(positionid)s from \"%(old_item)s\" to \"%(new_item)s\""
-msgstr ""
-"Verander posisie #%(positionid)s van \"%(old_item)s\" na \"%(new_item)s\""
+msgstr "Verander posisie #%(positionid)s van “%(old_item)s” na “%(new_item)s”"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 #, python-format
@@ -31961,8 +31942,7 @@ msgstr "Byvoegingsproduk by posisie #%(positionid)s"
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 #, python-format
 msgid "Change date of position #%(positionid)s from \"%(old)s\" to \"%(new)s\""
-msgstr ""
-"Verander datum van posisie #%(positionid)s van \"%(old)s\" na \"%(new)s\""
+msgstr "Verander datum van posisie #%(positionid)s van “%(old)s” na “%(new)s”"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 #, python-format
@@ -31999,15 +31979,15 @@ msgstr "Nuwe bestellingstotaal"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 msgid "You already paid"
-msgstr "Jy het reeds betaal"
+msgstr "Jy het reeds betaal."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 msgid "You will need to pay"
-msgstr "Jy sal moet betaal"
+msgstr "Jy sal moet betaal."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 msgid "You will be refunded"
-msgstr "Jy sal terugbetaal word"
+msgstr "Jy sal terugbetaal word."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
@@ -32016,7 +31996,7 @@ msgid ""
 "refund."
 msgstr ""
 "Die organiseerder sal jou kontak om die besonderhede van jou terugbetaling "
-"uit te klaar."
+"te reël."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 #: pretix/presale/templates/pretixpresale/event/order.html
@@ -32048,7 +32028,7 @@ msgid ""
 "bit longer."
 msgstr ""
 "Met die betaalmetode wat jy gebruik het, <strong>kan die terugbetaalde "
-"bedrag nie outomaties aan jou teruggestuur word nie</strong>. Die "
+"bedrag nie outomaties aan jou terugbetaal word nie</strong>. Die "
 "organiseerder sal die oorplasing eerder handmatig moet doen. Wees asseblief "
 "geduldig, aangesien dit ŉ bietjie langer kan neem."
 
@@ -32125,7 +32105,7 @@ msgstr "Hou asseblief jou kaartjie gereed wanneer jy die geleentheid bywoon."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_downloads.html
 msgid "Download your tickets using the buttons below."
-msgstr "Laai jou kaartjies af met die knoppies hieronder."
+msgstr "Laai jou kaartjies af met die knoppies hier onder."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_downloads.html
 #, python-format
@@ -32180,7 +32160,7 @@ msgstr "Betaling hangende"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Your order qualifies for a discount"
-msgstr "Jou bestelling kwalifiseer vir ŉ afslag"
+msgstr "Jou bestelling kwalifiseer vir ŉ afslag."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_product_list.html
 msgid "Uncategorized items"
@@ -32305,7 +32285,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid "Please select a date to redeem your voucher."
-msgstr "Kies asseblief ŉ datum om jou koepon in te los."
+msgstr "Kies asseblief ŉ datum om jou koepon te gebruik."
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid "View other date"
@@ -32331,7 +32311,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/seatingplan.html
 #: pretix/presale/templates/pretixpresale/event/voucher.html
 msgid "We're now trying to reserve this for you!"
-msgstr "Ons probeer nou om dit vir jou te reserveer!"
+msgstr "Ons probeer nou om dit vir jou te bespreek."
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid ""
@@ -32339,13 +32319,13 @@ msgid ""
 "you want, you can add yourself to the waiting list. We will then notify if "
 "seats are available again."
 msgstr ""
-"Sommige van die kategorieë in die sitplekplan hierbo is tans uitverkoop. "
-"Indien jy wil, kan jy jouself op die waglys plaas. Ons sal jou dan laat weet "
-"as sitplekke weer beskikbaar is."
+"Sommige van die kategorieë in die sitplekplan hier bo is tans uitverkoop. "
+"Indien jy wil, kan jy jou naam op die waglys plaas. Ons sal jou dan laat "
+"weet as sitplekke weer beskikbaar is."
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid "Join waiting list"
-msgstr "Sluit by waglys aan"
+msgstr "Sluit by die waglys aan"
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 #: pretix/presale/templates/pretixpresale/event/voucher.html
@@ -32360,7 +32340,7 @@ msgstr "Voeg by mandjie"
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid "If you have already ordered a ticket"
-msgstr "Indien jy reeds ŉ kaartjie bestel het"
+msgstr "Indien jy reeds ŉ kaartjie bestel het."
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid ""
@@ -32382,7 +32362,7 @@ msgstr "Stuur bestellingskakel weer"
 
 #: pretix/presale/templates/pretixpresale/event/offline.html
 msgid "Shop offline"
-msgstr "Blad aflyn"
+msgstr "Blad vanlyn"
 
 #: pretix/presale/templates/pretixpresale/event/offline.html
 msgid "This ticket shop is currently turned off."
@@ -32402,16 +32382,16 @@ msgstr "Baie dankie!"
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Your order has been placed successfully. See below for details."
-msgstr "Jou bestelling is suksesvol geplaas. Sien hieronder vir besonderhede."
+msgstr "Jou bestelling is suksesvol geplaas. Sien hier onder vir besonderhede."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Your order has been processed successfully! See below for details."
-msgstr "Jou bestelling is suksesvol verwerk! Sien hieronder vir besonderhede."
+msgstr "Jou bestelling is suksesvol verwerk! Sien hier onder vir besonderhede."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "We successfully received your payment. See below for details."
 msgstr ""
-"Ons het jou betaling suksesvol ontvang. Sien hieronder vir besonderhede."
+"Ons het jou betaling suksesvol ontvang. Sien hier onder vir besonderhede."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid ""
@@ -32467,7 +32447,7 @@ msgstr "ŉ Betaling van %(total)s is steeds vir hierdie bestelling uitstaande."
 #: pretix/presale/templates/pretixpresale/event/order.html
 #, python-format
 msgid "Please complete your payment before %(date)s"
-msgstr "Voltooi asseblief jou betaling voor %(date)s"
+msgstr "Voltooi asseblief jou betaling voor %(date)s."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Re-try payment or choose another payment method"
@@ -32498,9 +32478,9 @@ msgid ""
 "We've issued your refund of %(amount)s as a gift card. On your next purchase "
 "with us, you can use the following gift card code during payment:"
 msgstr ""
-"Ons het jou terugbetaling van %(amount)s as ŉ geskenkbewys uitgereik. By jou "
-"volgende aankoop by ons kan jy die volgende geskenkbewyskode tydens betaling "
-"gebruik:"
+"Ons het jou terugbetaling van %(amount)s as ŉ geskenkbewys uitgereik. Tydens "
+"jou volgende aankoop by ons kan jy die volgende geskenkbewyskode tydens "
+"betaling gebruik:"
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 #, python-format
@@ -32534,7 +32514,7 @@ msgstr "Verander besonderhede"
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid ""
 "You need to select a payment method above before you can request an invoice."
-msgstr "Jy moet hierbo ŉ betaalmetode kies voordat jy ŉ faktuur kan aanvra."
+msgstr "Jy moet hier bo ŉ betaalmetode kies voordat jy ŉ faktuur kan aanvra."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
@@ -32633,7 +32613,7 @@ msgid ""
 msgstr ""
 "Jy kan versoek dat hierdie bestelling gekanselleer word. Indien jou versoek "
 "goedgekeur word, sal ŉ kansellasiefooi van <strong>%(fee)s</strong> "
-"teruggehou word en jy sal die res terugbetaal word."
+"teruggehou word en die res sal aan jou terugbetaal word."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 #, python-format
@@ -32643,8 +32623,8 @@ msgid ""
 "remainder."
 msgstr ""
 "Jy kan hierdie bestelling kanselleer. In hierdie geval sal ŉ kansellasiefooi "
-"van <strong>%(fee)s</strong> teruggehou word en jy sal die res terugbetaal "
-"word."
+"van <strong>%(fee)s</strong> teruggehou word en die res sal aan jou "
+"terugbetaal word."
 
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid ""
@@ -32690,16 +32670,17 @@ msgid ""
 msgstr ""
 "Jy kan op hierdie bladsy die kansellasie van jou bestelling versoek. Die "
 "organiseerder sal dan oor jou versoek besluit. Indien dit goedgekeur word, "
-"sal jou bestelling gekanselleer word en alle kaartjies ongeldig gemaak word."
+"sal jou bestelling gekanselleer word en alle kaartjies ongeldig verklaar "
+"word."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 msgid ""
 "If you cancel this order, all tickets will be invalidated and you can no "
 "longer use them. You cannot revert this action."
 msgstr ""
-"Indien jy hierdie bestelling kanselleer, sal alle kaartjies ongeldig gemaak "
-"word en kan jy hulle nie meer gebruik nie. Jy kan hierdie handeling nie "
-"ongedaan maak nie."
+"Indien jy hierdie bestelling kanselleer, sal alle kaartjies ongeldig "
+"verklaar word en kan jy hulle nie meer gebruik nie. Jy kan hierdie handeling "
+"nie ongedaan maak nie."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 #, python-format
@@ -32716,7 +32697,7 @@ msgstr "Indien jy wil, kan jy ŉ volle terugbetaling aanvra."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 msgid "Enter custom amount"
-msgstr "Voer gepasmaakte bedrag in"
+msgstr "Voer gepasmaakte bedrag in."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 msgid "Refund amount:"
@@ -32729,12 +32710,13 @@ msgstr "Jou geskenkbewys sal geldig wees tot %(expiry_date)s."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 msgid "I want the refund as a gift card for later purchases"
-msgstr "Ek wil die terugbetaling as ŉ geskenkbewys vir latere aankope hê"
+msgstr "Ek wil die terugbetaling as ŉ geskenkbewys vir latere aankope hê."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 msgid "I want the refund to be sent to my original payment method"
 msgstr ""
-"Ek wil hê dat die terugbetaling na my oorspronklike betaalmetode gestuur word"
+"Ek wil hê dat die terugbetaling na my oorspronklike betaalmetode gestuur "
+"word."
 
 #: pretix/presale/templates/pretixpresale/event/order_cancel.html
 msgid "The following payment methods will be used to refund the money to you:"
@@ -32815,12 +32797,12 @@ msgid ""
 "Scan this image with your banking app’s QR-Reader to start the payment "
 "process."
 msgstr ""
-"Skandeer hierdie beeld met jou bankapp se QR-leser om die betaalproses te "
+"Skandeer hierdie beeld met jou banktoep se QR-leser om die betaalproses te "
 "begin."
 
 #: pretix/presale/templates/pretixpresale/event/payment_qr_codes.html
 msgid "Scan the QR code with your banking app"
-msgstr "Skandeer die QR-kode met jou bankapp"
+msgstr "Skandeer die QR-kode met jou banktoep"
 
 #: pretix/presale/templates/pretixpresale/event/position.html
 msgid "Registration details"
@@ -32903,7 +32885,7 @@ msgid ""
 msgstr ""
 "Indien jy die skakel na jou bestelling of bestellings verloor het, voer "
 "asseblief die e-posadres in wat jy vir jou bestelling gebruik het. Ons sal "
-"jou ŉ e-pos stuur met skakels na alle bestellings wat jy met hierdie e-"
+"aan jou ŉ e-pos stuur met skakels na alle bestellings wat jy met hierdie e-"
 "posadres geplaas het."
 
 #: pretix/presale/templates/pretixpresale/event/resend_link.html
@@ -32935,7 +32917,7 @@ msgstr "Aktiveer tydmasjien"
 #: pretix/presale/templates/pretixpresale/event/voucher.html
 #: pretix/presale/templates/pretixpresale/event/voucher_form.html
 msgid "Voucher redemption"
-msgstr "Koepon-inlossing"
+msgstr "Koepongebruik"
 
 #: pretix/presale/templates/pretixpresale/event/voucher.html
 msgid "This voucher is valid only for the following specific date and time."
@@ -32974,7 +32956,7 @@ msgstr "Jy moet ten minste %(number)s produkte kies."
 
 #: pretix/presale/templates/pretixpresale/event/waitinglist.html
 msgid "Add me to the waiting list"
-msgstr "Plaas my op die waglys"
+msgstr "Plaas my naam op die waglys"
 
 #: pretix/presale/templates/pretixpresale/event/waitinglist.html
 #, python-format
@@ -33015,16 +32997,17 @@ msgid ""
 "been added to the waiting list. We will only contact you once a spot opens "
 "up."
 msgstr ""
-"Jy sal <strong>nie</strong> ŉ bevestigings-e-pos ontvang nadat jy op die "
-"waglys geplaas is nie. Ons sal jou slegs kontak sodra ŉ plek beskikbaar word."
+"Jy sal <strong>nie</strong> ŉ bevestiging-e-pos ontvang nadat jou naam op "
+"die waglys geplaas is nie. Ons sal jou slegs kontak sodra ŉ plek beskikbaar "
+"word."
 
 #: pretix/presale/templates/pretixpresale/event/waitinglist.html
 msgid "Add me to the list"
-msgstr "Plaas my op die lys"
+msgstr "Plaas my naam op die lys"
 
 #: pretix/presale/templates/pretixpresale/event/waitinglist_remove.html
 msgid "Remove me from the waiting list"
-msgstr "Verwyder my van die waglys"
+msgstr "Verwyder my naam van die waglys af"
 
 #: pretix/presale/templates/pretixpresale/event/waitinglist_remove.html
 msgid ""
@@ -33033,8 +33016,8 @@ msgid ""
 "list so we can pass it on to the next person waiting as quickly as possible!"
 msgstr ""
 "Jy is van ons waglys gekies om ŉ kaartjie te koop. Indien jy nie meer die "
-"kaartjie nodig het nie, wees asseblief so gaaf om jou kaartjie van die lys "
-"te verwyder sodat ons dit so gou moontlik aan die volgende persoon kan gee!"
+"kaartjie nodig het nie, verwyder asseblief jou naam van die lys af sodat ons "
+"dit so gou as moontlik aan die volgende persoon kan gee."
 
 #: pretix/presale/templates/pretixpresale/event/waitinglist_remove.html
 msgctxt "waitinglist"
@@ -33093,7 +33076,7 @@ msgstr "Bespreek nou"
 #: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
 #: pretix/presale/views/widget.py
 msgid "Fully booked"
-msgstr "Volbespreek"
+msgstr "Vol bespreek"
 
 #: pretix/presale/templates/pretixpresale/fragment_calendar.html
 #, python-format
@@ -33138,7 +33121,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/fragment_event_list_status.html
 msgid "Not yet on sale"
-msgstr "Nog nie te koop nie"
+msgstr "Nog nie te koop nie."
 
 #: pretix/presale/templates/pretixpresale/fragment_event_list_status.html
 #, python-format
@@ -33178,7 +33161,7 @@ msgstr "Sluit"
 
 #: pretix/presale/templates/pretixpresale/fragment_modals.html
 msgid "Adjust settings in detail"
-msgstr "Pas instellings in besonderhede aan"
+msgstr "Pas instellings in detail aan"
 
 #: pretix/presale/templates/pretixpresale/fragment_modals.html
 msgid "Required cookies"
@@ -33256,7 +33239,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/index.html
 msgid "Hello!"
-msgstr "Hallo!"
+msgstr "Goeiedag!"
 
 #: pretix/presale/templates/pretixpresale/index.html
 #, python-format
@@ -33265,7 +33248,7 @@ msgid ""
 "open source ticket sales software</a>."
 msgstr ""
 "Hierdie is ŉ selfgehuisveste installasie van <a %(a_attr)s>pretix, jou "
-"gratis en oopbron-kaartjieverkoopsagteware</a>."
+"gratis en oopbronkaartjieverkoopsagteware</a>."
 
 #: pretix/presale/templates/pretixpresale/index.html
 msgid ""
@@ -33377,7 +33360,7 @@ msgid ""
 "purchased gift cards show up under the orders tab."
 msgstr ""
 "Tans verskyn slegs geskenkbewyse wat uit terugbetalings voortspruit hier; "
-"gekoopte geskenkbewyse verskyn onder die bestellings-oortjie."
+"gekoopte geskenkbewyse verskyn onder die bestellingsoortjie."
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_info.html
 msgid "Account information"
@@ -33390,7 +33373,7 @@ msgstr "Werk jou rekeninginligting by"
 #: pretix/presale/templates/pretixpresale/organizers/customer_login.html
 #, python-format
 msgid "Sign in to your account at %(org)s"
-msgstr "Teken in op jou rekening by %(org)s"
+msgstr "Meld aan op jou rekening by %(org)s"
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_login.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_registration.html
@@ -33422,8 +33405,8 @@ msgid ""
 "You started logging in from a link opened inside an app (such as Instagram "
 "or an email app), and then continued the login in your main browser."
 msgstr ""
-"Jy het begin aanmeld vanaf ŉ skakel wat binne ŉ app (soos Instagram of ŉ e-"
-"pos-app) oopgemaak is, en toe die aanmelding in jou hoofblaaier voortgesit."
+"Jy het begin aanmeld vanaf ŉ skakel wat binne ŉ toep (soos Instagram of ŉ e-"
+"postoep) oopgemaak is, en toe die aanmelding in jou hoofblaaier voortgesit."
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_login_interrupted_message.html
 msgid "You refreshed the page or used the back button during login."
@@ -33432,7 +33415,7 @@ msgstr ""
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_login_interrupted_message.html
 msgid "The site was opened in more than one tab or window at the same time."
-msgstr "Die webwerf is gelyktydig in meer as een oortjie of venster oopgemaak."
+msgstr "Die webblad is gelyktydig in meer as een oortjie of venster oopgemaak."
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_login_interrupted_message.html
 msgid ""
@@ -33454,7 +33437,7 @@ msgid ""
 "Open this website again directly in your main browser (for example Safari or "
 "Chrome)."
 msgstr ""
-"Maak hierdie webwerf weer direk in jou hoofblaaier oop (byvoorbeeld Safari "
+"Maak hierdie webblad weer direk in jou hoofblaaier oop (byvoorbeeld Safari "
 "of Chrome)."
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_login_interrupted_message.html
@@ -33465,7 +33448,7 @@ msgid ""
 msgstr ""
 "Begin weer met die bespreking of aanmelding en voltooi dit in dieselfde "
 "blaaiervenster, sonder om die bladsy te herlaai, nuwe oortjies oop te maak "
-"of halfpad van app te wissel."
+"of halfpad van toep te wissel."
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_login_interrupted_message.html
 msgid ""
@@ -33534,11 +33517,11 @@ msgstr "Wil jy regtig die volgende profiel uit jou rekening skrap?"
 #: pretix/presale/templates/pretixpresale/organizers/customer_profiles.html
 #: pretix/presale/views/customer.py
 msgid "Attendee profiles"
-msgstr "Bywonerprofiele"
+msgstr "Funksiegangerprofiele"
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_profiles.html
 msgid "You don’t have any attendee profiles in your account yet."
-msgstr "Jy het nog geen bywonerprofiele in jou rekening nie."
+msgstr "Jy het nog geen funksiegangerprofiele in jou rekening nie."
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_registration.html
 msgid "Registration"
@@ -33551,7 +33534,7 @@ msgstr "Skep ŉ nuwe rekening by %(org)s"
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_registration.html
 msgid "Log in to an existing account"
-msgstr "Teken in op ŉ bestaande rekening"
+msgstr "Meld aan op ŉ bestaande rekening"
 
 #: pretix/presale/templates/pretixpresale/organizers/customer_resetpw.html
 msgid "Request a new password"
@@ -33650,12 +33633,12 @@ msgid ""
 "Your cart timeout was extended. Please note that some of the prices in your "
 "cart changed."
 msgstr ""
-"Jou mandjie se reserveringstyd is verleng. Let asseblief daarop dat sommige "
+"Jou mandjie se besprekingstyd is verleng. Let asseblief daarop dat sommige "
 "van die pryse in jou mandjie verander het."
 
 #: pretix/presale/views/cart.py
 msgid "Your cart timeout was extended."
-msgstr "Jou mandjie se reserveringstyd is verleng."
+msgstr "Jou mandjie se besprekingstyd is verleng."
 
 #: pretix/presale/views/cart.py
 msgid "The products have been successfully added to your cart."
@@ -33683,7 +33666,7 @@ msgstr "Ons kon nie die gespesifiseerde datum vind nie."
 
 #: pretix/presale/views/checkout.py
 msgid "Your cart is empty"
-msgstr "Jou mandjie is leeg"
+msgstr "Jou mandjie is leeg."
 
 #: pretix/presale/views/checkout.py
 msgid "The booking period for this event is over or has not yet started."
@@ -33705,7 +33688,7 @@ msgstr "Jy het op ŉ ongeldige skakel geklik."
 
 #: pretix/presale/views/customer.py
 msgid "Your new password has been set! You can now use it to log in."
-msgstr "Jou nuwe wagwoord is gestel! Jy kan dit nou gebruik om in te teken."
+msgstr "Jou nuwe wagwoord is gestel! Jy kan dit nou gebruik om aan te meld."
 
 #: pretix/presale/views/customer.py
 msgid ""
@@ -33903,8 +33886,8 @@ msgid ""
 msgstr ""
 "Indien die e-posadres wat jy ingevoer het geldig is en aan ŉ kaartjie "
 "gekoppel is, het ons reeds in die afgelope {number} uur ŉ e-pos met ŉ skakel "
-"na jou kaartjie aan jou gestuur. Indien die e-pos nie aangekom het nie, kyk "
-"asseblief in jou gemorspos-lêer en maak ook seker dat jy die korrekte e-"
+"na jou kaartjie aan jou gestuur. Indien die e-pos nie ontvang is nie, kyk "
+"asseblief in jou gemorsposlêer en maak ook seker dat jy die korrekte e-"
 "posadres gebruik het."
 
 #: pretix/presale/views/user.py
@@ -33932,7 +33915,7 @@ msgid ""
 "You cannot add yourself to the waiting list as this product is currently "
 "available."
 msgstr ""
-"Jy kan jouself nie op die waglys plaas nie, aangesien hierdie produk tans "
+"Jy kan nie jou naam op die waglys plaas nie, aangesien hierdie produk tans "
 "beskikbaar is."
 
 #: pretix/presale/views/waiting.py
@@ -33941,8 +33924,8 @@ msgid ""
 "We've added you to the waiting list. We will send an email to {email} as "
 "soon as this product gets available again."
 msgstr ""
-"Ons het jou op die waglys geplaas. Ons sal ŉ e-pos aan {email} stuur sodra "
-"hierdie produk weer beskikbaar is."
+"Ons het jou naam op die waglys geplaas. Ons sal ŉ e-pos na {email} stuur "
+"sodra hierdie produk weer beskikbaar is."
 
 #: pretix/presale/views/waiting.py
 msgid "We could not find you on our waiting list."
@@ -33954,7 +33937,7 @@ msgid ""
 "more to do here."
 msgstr ""
 "Jou plek op die waglys is nie meer geldig nie of is reeds gebruik. Daar is "
-"niks meer hier om te doen nie."
+"niks meer om hier te doen nie."
 
 #: pretix/presale/views/waiting.py
 msgid ""
