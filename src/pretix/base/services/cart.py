@@ -226,6 +226,7 @@ error_messages = {
                                                 'medium, which is currently not available online.'),
     'medium_not_provided': gettext_lazy('The product expects a medium to be linked to.'),
     'medium_not_found': gettext_lazy('No medium found.'),
+    'medium_organizer_mismatch': gettext_lazy('The medium is not known to the organizer of this event.'),
 }
 
 
@@ -602,6 +603,8 @@ class CartManager:
                 is_addon = op.addon_to
                 is_bundled = op.addon_to == "FAKE"
                 has_linked_reusable_medium = bool(op.linked_reusable_medium)
+                if has_linked_reusable_medium and op.linked_reusable_medium.organizer != self.event.organizer:
+                    raise CartError(error_messages['medium_organizer_mismatch'])
             else:
                 is_addon = op.position.addon_to
                 is_bundled = op.position.is_bundled
