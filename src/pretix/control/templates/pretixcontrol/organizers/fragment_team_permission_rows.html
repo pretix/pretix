@@ -1,0 +1,21 @@
+{% load i18n %}
+{% for pg, option, is_lowest in summary %}
+    <dt>
+        {{ pg.label }}
+        {% if pg.help_text %}
+            <span class="fa fa-info-circle text-muted" data-toggle="tooltip" title="{{ pg.help_text }}" aria-hidden="true"></span>
+            <span class="sr-only">{{ pg.help_text }}</span>
+        {% endif %}
+    </dt>
+    <dd{% if is_lowest %} class="text-muted"{% endif %}>
+        {% if option %}
+            {{ option.label }}
+            {% if option.help_text %}
+                <span class="fa fa-question-circle text-muted" data-toggle="tooltip" title="{{ option.help_text }}" aria-hidden="true"></span>
+                <span class="sr-only">{{ option.help_text }}</span>
+            {% endif %}
+        {% else %}
+            <em>{% trans "Custom" %}</em>
+        {% endif %}
+    </dd>
+{% endfor %}

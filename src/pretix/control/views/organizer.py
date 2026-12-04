@@ -100,6 +100,9 @@ from pretix.base.models.organizer import (
     SalesChannel, TeamAPIToken, TeamQuerySet,
 )
 from pretix.base.payment import PaymentException
+from pretix.base.permissions import (
+    get_all_event_permission_groups, get_all_organizer_permission_groups,
+)
 from pretix.base.plugins import (
     PLUGIN_LEVEL_EVENT, PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID,
     PLUGIN_LEVEL_ORGANIZER, plugin_is_available,
@@ -1002,6 +1005,15 @@ class TeamDeleteView(OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin,
         return redirect(success_url)
 
 
+def _team_permission_summary(groups, limit_permissions):
+    summary = []
+    for pg in groups.values():
+        selected = sorted(a for a in pg.actions if limit_permissions.get(f"{pg.name}:{a}"))
+        option = next((opt for opt in pg.options if sorted(opt.actions) == selected), None)
+        summary.append((pg, option, option is not None and option is pg.options[0]))
+    return summary
+
+
 class TeamMemberView(OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin, DetailView):
     template_name = 'pretixcontrol/organizers/team_members.html'
     context_object_name = 'team'
@@ -1026,6 +1038,19 @@ class TeamMemberView(OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin,
         ctx['add_form'] = self.add_form
         ctx['add_token_form'] = self.add_token_form
         ctx['tokens'] = self.object.tokens.order_by("-active", "name", "pk")
+        team = self.object
+        if not team.all_organizer_permissions:
+            ctx['organizer_permission_summary'] = _team_permission_summary(
+                get_all_organizer_permission_groups(), team.limit_organizer_permissions
+            )
+        if not team.all_event_permissions:
+            ctx['event_permission_summary'] = _team_permission_summary(
+                get_all_event_permission_groups(), team.limit_event_permissions
+            )
+        if not team.all_events:
+            events = team.limit_events.order_by('-has_subevents', '-date_from')
+            ctx['team_events'] = list(events[:10])
+            ctx['team_events_more'] = max(events.count() - 10, 0)
         return ctx
 
     def _send_invite(self, instance):
