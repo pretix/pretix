@@ -1180,7 +1180,7 @@ function show_iframe_dialog(url, callback) {
 		}
 	}
 	var $dlg = $('<dialog class="modal-card no-padding no-scroll" closedby="any"><center><i class="fa fa-cog big-rotating-icon"></i></center><iframe height="100" width="100%"></iframe></div>')
-		.css('max-width', '60em')
+		.css('max-width', '992px')
 	$dlg.find("iframe").attr("src", url).css("visibility", "hidden").css("border", "0")
 	window.addEventListener('message', messageEvent)
 	$dlg.appendTo("body")

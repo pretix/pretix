@@ -87,14 +87,14 @@
                         <p>
                             <a href="{% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug %}"
                                target="_blank" class="btn btn-default">
-                                {% icon "wrench" %} {% trans "Manage questionnaires" %}
+                                {% icon "comments" %} {% trans "Manage questionnaires" %}
                             </a>
                             <a href="{% url "control:event.items.questions" event=request.event.slug organizer=request.organizer.slug %}"
                                target="_blank" class="btn btn-default">
                                 {% icon "wrench" %} {% trans "Manage data fields" %}
                             </a>
-                            <a href="{% url "control:event.settings.invoice" event=request.event.slug organizer=request.organizer.slug %}#tab-0-1-open"
-                               target="_blank" class="btn btn-default">
+                            <a href="{% url "control:event.settings.invoice.address" event=request.event.slug organizer=request.organizer.slug %}"
+                               target="_blank" class="btn btn-default" data-iframe-dialog="true">
                                 {% icon "wrench" %} {% trans "Manage invoice address form" %}
                             </a>
                         </p>
