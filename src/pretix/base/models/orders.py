@@ -2798,7 +2798,8 @@ class OrderPosition(AbstractPosition):
                 medium.log_action(
                     'pretix.reusable_medium.linked_orderposition.added',
                     data={
-                        'linked_orderposition': op,
+                        'by_order': order.code,
+                        'linked_orderposition': op.id,
                     }
                 )
 
