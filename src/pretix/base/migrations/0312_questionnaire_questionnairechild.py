@@ -19,11 +19,20 @@ from pretix.helpers.iter import sort_groupby, sort_groupby_exp
 logger = logging.getLogger(__name__)
 
 FakeQuestion = namedtuple(
-    'FakeQuestion', 'id question position required help_text'
+    'FakeQuestion', 'id question position required help_text items_list'
 )
 
+qrow_candidate = namedtuple(
+    'qrow_candidate', ['item_info', 'question']
+)
+dummy_item = namedtuple(
+    'dummy_item', ['id', 'internal_name', 'name', 'personalized']
+)
+DUMMY_UNASSIGNED = dummy_item(-1, '(no products assigned)', None, False)
+DUMMY_PERSONALIZED = dummy_item(-2, '(no products assigned)', None, True)
 
-def get_fake_questions(settings):
+
+def get_fake_questions(settings, items_list):
     def b(s):
         return s == 'True'
     fq = []
@@ -31,30 +40,60 @@ def get_fake_questions(settings):
     _ = LazyI18nString.from_gettext
 
     if LazyI18nString(settings.get('attendee_data_explanation_text', '')):
-        fq.append(FakeQuestion(None, '', -1, False, settings.get('attendee_data_explanation_text', '')))
+        fq.append(FakeQuestion(None, '', -1, False, settings.get('attendee_data_explanation_text', ''), items_list))
 
     if b(settings.get('attendee_names_asked', 'True')):
-        fq.append(FakeQuestion('@attendee_name_parts', _('Attendee name'), sqo.get('attendee_name_parts', 0), b(settings.get('attendee_names_required')), None))
+        fq.append(FakeQuestion('@attendee_name_parts', _('Attendee name'), sqo.get('attendee_name_parts', 0), b(settings.get('attendee_names_required')), None, items_list))
 
     if b(settings.get('attendee_emails_asked')):
-        fq.append(FakeQuestion('@attendee_email', _('Attendee email'), sqo.get('attendee_email', 0), b(settings.get('attendee_emails_required')), None))
+        fq.append(FakeQuestion('@attendee_email', _('Attendee email'), sqo.get('attendee_email', 0), b(settings.get('attendee_emails_required')), None, items_list))
 
     if b(settings.get('attendee_company_asked')):
-        fq.append(FakeQuestion('@company', _('Company'), sqo.get('company', 0), b(settings.get('attendee_company_required')), None))
+        fq.append(FakeQuestion('@company', _('Company'), sqo.get('company', 0), b(settings.get('attendee_company_required')), None, items_list))
 
     if b(settings.get('attendee_addresses_asked')):
-        fq.append(FakeQuestion('@street', _('Street'), sqo.get('street', 0), b(settings.get('attendee_addresses_required')), None))
-        fq.append(FakeQuestion('@zipcode', _('ZIP code'), sqo.get('zipcode', 0), b(settings.get('attendee_addresses_required')), None))
-        fq.append(FakeQuestion('@city', _('City'), sqo.get('city', 0), b(settings.get('attendee_addresses_required')), None))
-        fq.append(FakeQuestion('@state', _(pgettext_lazy("address", "State")), sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None))
-        fq.append(FakeQuestion('@country', _('Country'), sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None))
+        fq.append(FakeQuestion('@street', _('Street'), sqo.get('street', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@zipcode', _('ZIP code'), sqo.get('zipcode', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@city', _('City'), sqo.get('city', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@state', _(pgettext_lazy("address", "State")), sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@country', _('Country'), sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None, items_list))
     return fq
 
 
-qrow_candidate = namedtuple('qrow_candidate', ['item_info', 'question_id', 'question'])
-dummy_item = namedtuple('dummy_item', ['id', 'internal_name', 'name', 'personalized'])
-DUMMY_UNASSIGNED = dummy_item('dummy_unassigned', '(no products assigned)', None, False)
-DUMMY_PERSONALIZED = dummy_item('dummy_personalized', '(no products assigned)', None, True)
+def annotate_questions(qs):
+    questions = list()
+    for q in qs:
+        q.items_list = list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
+        questions.append(q)
+    return questions
+
+
+def build_qrow_candidates(annotated_questions):
+    return (
+        qrow_candidate(item, q)
+        for q in annotated_questions
+        for item in q.items_list
+    )
+
+
+def group_item_questionnaires(qrow_candidates_iter):
+    # group by item, creating a unique questionnaire per item  ->  iter[tuple[list[Question], item_info]]
+    item_questionnaires = (
+        ([c.question for c in group], item_info)
+        for item_info, group in sort_groupby(
+            qrow_candidates_iter,
+            group_key=lambda c: c.item_info,
+            inner_sort_key=lambda c: c.question.position,
+        )
+    )
+
+    # group again, combining all questionnaires containing an identical set of questions (by means of grouping by a list of question-ids)
+    merged_questionnaires = sort_groupby_exp(item_questionnaires, group_key=lambda questions, item_info: [str(q.id) for q in questions])
+    for _unused, grouped_data in merged_questionnaires:
+        questions = grouped_data[0][0]
+        item_infos = [item_info for _c, item_info in grouped_data if item_info is not None]
+
+        yield questions, item_infos
 
 
 def migrate_questions_forward(apps, schema_editor):
@@ -69,27 +108,8 @@ def migrate_questions_forward(apps, schema_editor):
     QuestionnaireRow = apps.get_model("pretixbase", "QuestionnaireRow")
     EventSettingsStore = apps.get_model('pretixbase', 'Event_SettingsStore')
 
-    def group_item_questionnaires(qrow_candidates_iter):
-        # group by item, creating a unique questionnaire per item  ->  iter[tuple[list[Question], item_info]]
-        item_questionnaires = (
-            ([c.question for c in group], item_info)
-            for item_info, group in sort_groupby(
-                qrow_candidates_iter,
-                group_key=lambda c: c.item_info,
-                inner_sort_key=lambda c: c.question.position,
-            )
-        )
-
-        # group again, combining all questionnaires containing an identical set of questions (by means of grouping by a list of question-ids)
-        merged_questionnaires = sort_groupby_exp(item_questionnaires, group_key=lambda questions, item_info: [str(q.id) for q in questions])
-        for _unused, grouped_data in merged_questionnaires:
-            questions = grouped_data[0][0]
-            item_infos = [item_info for _c, item_info in grouped_data if item_info is not None]
-
-            yield questions, item_infos
-
-    def create_questionnaires(event, qrow_candidates_iter, label_prefix, questionnaire_type, personalized_items):
-        for questions, item_infos in group_item_questionnaires(qrow_candidates_iter):
+    def create_questionnaires(event, questionnaires, label_prefix, questionnaire_type, personalized_items):
+        for questions, item_infos in questionnaires:
             internal_name = label_prefix + ', '.join(str(ii.internal_name or ii.name) for ii in item_infos)
             compat_personalization = False
             if all(ii.personalized for ii in item_infos) and len(item_infos) == len(personalized_items):
@@ -136,8 +156,8 @@ def migrate_questions_forward(apps, schema_editor):
                         help_text=question.help_text,
                         dependency_values=question.dependency_values,
                     )
-                    if question.dependency_question:
-                        deps_to_add.append((question.id, question.dependency_question.id))
+                    if question.dependency_question_id:
+                        deps_to_add.append((question.id, question.dependency_question_id))
             for q, dep in deps_to_add:
                 new_rows[q].dependency_question = new_rows[dep]
                 new_rows[q].save()
@@ -155,42 +175,19 @@ def migrate_questions_forward(apps, schema_editor):
             # [P] get all ticket-level questions (user-defined and system provided), along with the products for which they're asked
             questions = event.questions.filter(container_type='P')
 
-            personalized_items = event.items.filter(personalized=True).values_list('id', 'internal_name', 'name', 'personalized', named=True)
             personalized_items = list(event.items.filter(personalized=True).values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_PERSONALIZED]
 
-
-            # [position_checkout] presale
-            rows = group_item_questionnaires(chain((
-                qrow_candidate(item, 0, q)
-                for q in get_fake_questions(settings)
-                for item in personalized_items
-            ), (
-                qrow_candidate(item, q.id, q)
-                for q in questions.filter(hidden=False, ask_during_checkin=False)
-                for item in list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
-            )))
-
             # Questionnaire.QuestionnaireType.POSITION_PURCHASE == "position_purchase"
+            annotated_questions = get_fake_questions(settings, personalized_items) + annotate_questions(questions.filter(hidden=False, ask_during_checkin=False))
+            rows = group_item_questionnaires(build_qrow_candidates(annotated_questions))
             create_questionnaires(event, rows, '', "position_purchase", personalized_items)
 
-            # [position_checkin] checkin
-            rows = group_item_questionnaires(chain((
-                qrow_candidate(item, q.id, q)
-                for q in questions.filter(ask_during_checkin=True)
-                for item in list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
-            )))
-
             # Questionnaire.QuestionnaireType.POSITION_CHECKIN == "position_checkin"
+            rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(questions.filter(ask_during_checkin=True))))
             create_questionnaires(event, rows, _('Check-in questions for '), "position_checkin", personalized_items)
 
-            # [position_hidden] hidden
-            rows = group_item_questionnaires(chain((
-                qrow_candidate(item, q.id, q)
-                for q in questions.filter(hidden=True, ask_during_checkin=False)
-                for item in list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
-            )))
-
             # Questionnaire.QuestionnaireType.POSITION_HIDDEN == "position_hidden"
+            rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(questions.filter(hidden=True, ask_during_checkin=False))))
             create_questionnaires(event, rows, _('Hidden questions for '), "position_hidden", personalized_items)
 
             # [O] get all order-level questions
@@ -217,8 +214,8 @@ def migrate_questions_forward(apps, schema_editor):
                         help_text=question.help_text,
                         dependency_values=question.dependency_values,
                     )
-                    if question.dependency_question:
-                        deps_to_add.append((question.id, question.dependency_question.id))
+                    if question.dependency_question_id:
+                        deps_to_add.append((question.id, question.dependency_question_id))
                 for q, dep in deps_to_add:
                     new_rows[q].dependency_question = new_rows[dep]
                     new_rows[q].save()
