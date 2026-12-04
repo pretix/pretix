@@ -293,6 +293,7 @@ def _check_position_constraints(
         raise CartPositionError(error_messages['unavailable'])
 
     # Invalid media policy for online sale
+    # TODO: what if a linked_reusable_medium get inactive while in cart? Check linked_reusable_medium instead of has_linked_reusable_medium?
     if item.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
         mt = MEDIA_TYPES[item.media_type]
         if not mt.medium_created_by_server:
@@ -968,6 +969,8 @@ class CartManager:
                 )
                 self._check_item_constraints(bop)
                 bundled.append(bop)
+
+            # TODO: should we raise an error if not all privided linked_reusable_medium have been assigned/used?
 
             listed_price = get_listed_price(item, variation, subevent)
             if voucher:
