@@ -14,7 +14,7 @@ const dlgEventSettings = inject('pretix:dialogs:eventsettings')
     <summary class="questionnaire-panel-heading">
 			<div class="editor-row">
 				<div class="editor-preview-area">
-          {{ gettext('Email and phone number') }}
+          {{ ' ' }} {{ gettext('Email and phone number') }}
         </div>
 				<div class="editor-action-area">
           <button class="btn btn-default" :title="gettext('Contact info settings')" data-toggle="tooltip"

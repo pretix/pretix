@@ -17,7 +17,7 @@ const isBusiness = ref('business')
     <summary class="questionnaire-panel-heading">
 			<div class="editor-row">
 				<div class="editor-preview-area">
-          {{ gettext('Customer name and invoice address') }}
+          {{ ' ' }} {{ gettext('Customer name and invoice address') }}
         </div>
 				<div class="editor-action-area">
           <button class="btn btn-default" :title="gettext('Configure invoice address form')" data-toggle="tooltip"
