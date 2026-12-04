@@ -142,6 +142,7 @@ def migrate_questions_forward(apps, schema_editor):
             new_rows[q].save()
 
     def create_questionnaires(event, questionnaires, label_prefix, questionnaire_type, personalized_items):
+        nonlocal questionnaire_position
         for questions, item_infos in questionnaires:
             internal_name = label_prefix + ', '.join(str(ii.internal_name or ii.name) for ii in item_infos)
             compat_personalization = False
@@ -158,14 +159,16 @@ def migrate_questions_forward(apps, schema_editor):
 
             # create questionnaires and rows
             questionnaire = Questionnaire.objects.create(
-                event=event, type=questionnaire_type, position=0, all_sales_channels=True,
+                event=event, type=questionnaire_type, position=questionnaire_position, all_sales_channels=True,
                 internal_name=internal_name, compat_personalization=compat_personalization
             )
+            questionnaire_position += 1
             if not (len(item_infos) == 1 and isinstance(item_infos[0], dummy_item)):
                 questionnaire.items.set([ii.id for ii in item_infos])
             create_rows(event, questionnaire, questions)
 
     for event in Event.objects.iterator():
+        questionnaire_position = 0
         # get relevant settings
         settings = {
             setting.key: setting.value for setting in EventSettingsStore.objects.filter(object_id=event.id, key__in=(
