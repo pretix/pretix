@@ -19,6 +19,8 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
+import importlib
+import json
 from datetime import datetime, timezone
 
 import pytest
@@ -71,3 +73,25 @@ def test_questionnaire_renderer(event):
     assert len(renderer.leftovers) == 1
     assert renderer.leftovers[0].user_datafield == q3
     assert renderer.leftovers[0].answer.answer == 'meow'
+
+
+UNSET_SYSTEM_QUESTION_ORDER = {
+    'attendee_name_parts': 0,
+    'attendee_email': 0,
+    'company': 0,
+    'street': 0,
+    'zipcode': 0,
+    'city': 0,
+    'country': 0,
+}
+
+
+def test_migration_fakequestions():
+    migration_module = importlib.import_module('pretix.base.migrations.0312_questionnaire_questionnairechild')
+    fqs = migration_module.get_fake_questions({
+        'system_question_order': json.dumps(UNSET_SYSTEM_QUESTION_ORDER), 'attendee_data_explanation_text': {'en': 'Some explanation text'},
+        'attendee_names_asked': 'True', 'attendee_names_required': 'False', 'attendee_emails_asked': 'True', 'attendee_emails_required': 'True',
+    }, [])
+    fqs = sorted(fqs, key=lambda fq: fq.position)
+    assert [fq.id for fq in fqs] == [None, '@attendee_name_parts', '@attendee_email']
+    assert fqs[0].help_text['en'] == 'Some explanation text'
