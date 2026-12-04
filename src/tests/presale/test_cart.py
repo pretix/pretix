@@ -4851,12 +4851,16 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
 
     @classscope(attr='orga')
     def test_add_bundled(self):
-        trans = Item.objects.create(event=self.event, name='Public Transport Ticket',
-                                         default_price=2.50, require_bundling=True, 
-                                         media_policy=Item.MEDIA_POLICY_APPEND, media_type='barcode')
+        trans = Item.objects.create(
+            event=self.event, name='Public Transport Ticket',
+            default_price=2.50, require_bundling=True,
+            media_policy=Item.MEDIA_POLICY_APPEND, media_type='barcode'
+        )
 
-        shirt = Item.objects.create(event=self.event, name='T-Shirt',
-                                         default_price=25.0, require_bundling=True)
+        shirt = Item.objects.create(
+            event=self.event, name='T-Shirt',
+            default_price=25.0, require_bundling=True
+        )
         self.quota_all.items.add(trans)
         self.quota_all.items.add(shirt)
 
@@ -4873,19 +4877,19 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         )
         self.orga.reusable_media.add(rm_bundle2)
 
-        bundle1 = ItemBundle.objects.create(
+        ItemBundle.objects.create(
             base_item=self.ticket,
             bundled_item=trans,
             designated_price=1.5,
             count=1
         )
-        bundle2 = ItemBundle.objects.create(
+        ItemBundle.objects.create(
             base_item=self.ticket,
             bundled_item=trans,
             designated_price=1.5,
             count=1
         )
-        bundle3 = ItemBundle.objects.create(
+        ItemBundle.objects.create(
             base_item=self.ticket,
             bundled_item=shirt,
             designated_price=0.0,
@@ -4909,7 +4913,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         assert cps[0].linked_reusable_medium == self.reusable_medium
         assert cps[1].linked_reusable_medium == rm_bundle1
         assert cps[2].linked_reusable_medium == rm_bundle2
-        assert cps[3].linked_reusable_medium == None
+        assert cps[3].linked_reusable_medium is None
 
     @classscope(attr='orga')
     def test_add_inactive(self):
