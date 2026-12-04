@@ -28,7 +28,7 @@ function messageEvent(e: MessageEvent) {
 	if (e.origin === location.origin && e.data.type === 'pretix:notify-parent') {
 		dlgDjangoDialog.value.close()
 		emit('confirm', e.data.data)
-		if (e.data.data.messages) {
+		if (e.data.data.messages?.length) {
 			alert(e.data.data.messages.map(m => m.message).join('\n\n'))
 		}
 	}

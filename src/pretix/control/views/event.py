@@ -604,6 +604,7 @@ class PaymentProviderSettings(EventSettingsViewMixin, EventPermissionRequiredMix
 class EventSettingsFormView(EventPermissionRequiredMixin, DecoupleMixin, FormView):
     model = Event
     permission = 'event.settings.general:write'
+    success_message = _('Your changes have been saved.')
 
     def get_context_data(self, *args, **kwargs) -> dict:
         context = super().get_context_data(*args, **kwargs)
@@ -630,7 +631,8 @@ class EventSettingsFormView(EventPermissionRequiredMixin, DecoupleMixin, FormVie
                 }
             )
         self.form_success()
-        messages.success(self.request, _('Your changes have been saved.'))
+        if self.success_message:
+            messages.success(self.request, self.success_message)
         return redirect(self.get_success_url())
 
     @transaction.atomic
@@ -752,6 +754,7 @@ class InvoiceAddressSettings(TellParentFormMixin, EventSettingsViewMixin, EventS
     form_class = InvoiceAddressSettingsForm
     template_name = 'pretixcontrol/event/dialog_settings_invoiceaddress.html'
     permission = AnyPermissionOf('event.settings.invoicing:write', 'event.settings.general:write')
+    success_message = None
 
     def get_success_url(self) -> str:
         return reverse('control:event.settings.invoice.address', kwargs={
@@ -765,6 +768,7 @@ class OrderContactSettings(TellParentFormMixin, EventSettingsViewMixin, EventSet
     form_class = OrderContactForm
     template_name = 'pretixcontrol/event/dialog_settings_ordercontact.html'
     permission = 'event.settings.general:write'
+    success_message = None
 
     def get_success_url(self) -> str:
         return reverse('control:event.settings.ordercontact', kwargs={
@@ -778,6 +782,7 @@ class NameSchemeSettings(TellParentFormMixin, EventSettingsViewMixin, EventSetti
     form_class = NameSchemeSettingsForm
     template_name = 'pretixcontrol/event/dialog_settings_namescheme.html'
     permission = 'event.settings.general:write'
+    success_message = None
 
     def get_success_url(self) -> str:
         return reverse('control:event.settings.namescheme', kwargs={

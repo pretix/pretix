@@ -5,9 +5,9 @@
 {% load hierarkey_form %}
 {% load formset_tags %}
 {% load icon %}
-{% block title %}{% trans "Customer data settings" %}{% endblock %}
+{% block title %}{% trans "Contact info settings" %}{% endblock %}
 {% block content %}
-    <h1>{% trans "Customer data (once per order)" %}</h1>
+    <h1>{% trans "Contact info" %} <small>{% trans "(once per order)" %}</small></h1>
 
     <form action="" method="post" class="form-horizontal" enctype="multipart/form-data">
         {% csrf_token %}

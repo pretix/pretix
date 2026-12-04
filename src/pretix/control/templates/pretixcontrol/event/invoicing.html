@@ -48,7 +48,7 @@
                     {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
                     <p>
                         {% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
-                            To customize which questions your customers are asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                            To customise the information requested from your customers during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
                         {% endblocktrans %}
                     </p>
                 </div>

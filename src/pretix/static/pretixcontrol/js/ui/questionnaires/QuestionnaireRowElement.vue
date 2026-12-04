@@ -145,12 +145,12 @@ onMounted(() => {
               <div class="text-muted"><small>{{ gettext('Internal reference') }}: <code>{{ df.identifier }}</code> &middot; {{ gettext('Question type') }}: {{ QUESTION_TYPE_LABEL_FROM_VALUE[df.type] }}
               </small></div>
               <div v-if="!question.datafield.startsWith('@')">
-                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEditDatafield.open(getDatafieldEditUrl(df.id))"><span class="fa fa-wrench"></span> {{ gettext('Manage data field details') }}</a>
+                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEditDatafield.open(getDatafieldEditUrl(df.id))"><span class="fa fa-cog"></span> {{ gettext('Manage data field details') }}</a>
 								{{ ' ' }}
                 <a class="btn btn-sm btn-default" :href="getDatafieldViewUrl(df.id)" target="_blank"><span class="fa fa-external-link"></span> {{ gettext('View answers') }}</a>
               </div>
               <div v-else-if="question.datafield === '@attendee_name_parts'">
-                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEventSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')"><span class="fa fa-wrench"></span> {{ gettext('Configure name format') }}</a>
+                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEventSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')"><span class="fa fa-cog"></span> {{ gettext('Configure name format') }}</a>
               </div>
 						</div>
           </div>

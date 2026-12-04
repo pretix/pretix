@@ -5,9 +5,9 @@
 {% load hierarkey_form %}
 {% load formset_tags %}
 {% load icon %}
-{% block title %}{% trans "Invoice address form" %}{% endblock %}
+{% block title %}{% trans "Customer name and invoice address" %}{% endblock %}
 {% block content %}
-    <h1>{% trans "Invoice address form" %}</h1>
+    <h1>{% trans "Customer name and invoice address" %} <small>{% trans "(once per order)" %}</small></h1>
 
     <form action="" method="post" class="form-horizontal" enctype="multipart/form-data">
         {% csrf_token %}

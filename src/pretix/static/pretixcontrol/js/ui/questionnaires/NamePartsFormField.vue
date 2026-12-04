@@ -24,9 +24,11 @@ const titles = computed(() => title_groups[event_settings.value.name_scheme_titl
   <div class="nameparts-form-group">
     <template v-for="[ident, label, weight] in fields">
       <select v-if="ident === 'title' && titles" class="form-control">
+        <option></option>
         <option v-for="title in titles">{{ title }}</option>
       </select>
       <select v-else-if="ident === 'salutation'" class="form-control">
+        <option></option>
         <option v-for="[value, label] in salutations" :value="value">{{ label }}</option>
       </select>
       <input v-else type="text" :placeholder="label" :data-size="weight" class="form-control">
