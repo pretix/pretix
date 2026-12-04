@@ -13,10 +13,14 @@
       display: inline;
     }
   }
+  .panel-subhead select { max-width: 100%; }
   .questionnaires-list {
-    padding: 0 190px 0 0;
-    background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
-
+    padding: 0 160px 0 0;
+    background: linear-gradient(to right, #fff 0, #fff calc(100% - 142px), #ddd calc(100% - 141px), #f6f2f8 calc(100% - 141px), #fff calc(100% - 100px), #fff 100%);
+    @media (min-width: 992px) {
+      padding: 0 190px 0 0;
+      background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
+    }
     &.settings-reference-list {
       .settings-reference {
         border-top: 1px solid $panel-default-border;
@@ -65,13 +69,16 @@
       }
     }
 
-    .hidden-questionnaire {
-      opacity: 0.3;
+    .hidden-questionnaire > summary .editor-preview-area {
+      color: #777;
     }
 
     .editor-row {
       display: flex;
-      width: calc(100% + 190px);
+      width: calc(100% + 160px);
+      @media (min-width: 992px) {
+        width: calc(100% + 190px);
+      }
       background: transparent;
 
       &:hover {
@@ -86,13 +93,20 @@
       .editor-preview-area {
         flex: 1;
         padding-left: 10px;
-        padding-right: 40px;
+        padding-right: 15px;
+        @media (min-width: 992px) {
+          padding-right: 40px;
+        }
         padding-block: 10px;
       }
 
       .editor-action-area {
-        width: 160px;
-        padding-left: 20px;
+        width: 140px;
+        padding-left: 10px;
+        @media (min-width: 992px) {
+          width: 160px;
+          padding-left: 20px;
+        }
         padding-block: 10px;
       }
     }
@@ -127,8 +141,12 @@
 
 
     .editor-action-row {
-      padding: 15px 170px 15px 0;
-      width: calc(100% + 190px);
+      padding: 15px 150px 15px 10px;
+      width: calc(100% + 170px);
+      @media (min-width: 992px) {
+        padding: 15px 170px 15px 0;
+        width: calc(100% + 190px);
+      }
 
       p {
         margin: 0;
