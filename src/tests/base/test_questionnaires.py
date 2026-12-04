@@ -21,6 +21,7 @@
 #
 import importlib
 import json
+from collections import namedtuple
 from datetime import datetime, timezone
 
 import pytest
@@ -95,3 +96,27 @@ def test_migration_fakequestions():
     fqs = sorted(fqs, key=lambda fq: fq.position)
     assert [fq.id for fq in fqs] == [None, '@attendee_name_parts', '@attendee_email']
     assert fqs[0].help_text['en'] == 'Some explanation text'
+
+
+def test_migration_regrouping():
+    migration_module = importlib.import_module('pretix.base.migrations.0312_questionnaire_questionnairechild')
+    mock_question = namedtuple('mock_question', ['id', 'position', 'question', 'help_text', 'required', 'dependency_question_id', 'dependency_values', 'items_list'])
+    # mock_item_info = namedtuple('mock_item_info', ['id', 'internal_name', 'name', 'personalized'])
+    qs = migration_module.get_fake_questions({
+        'system_question_order': json.dumps(UNSET_SYSTEM_QUESTION_ORDER), 'attendee_data_explanation_text': {'en': 'Some explanation text'},
+        'attendee_names_asked': 'True', 'attendee_names_required': 'False', 'attendee_emails_asked': 'True', 'attendee_emails_required': 'True',
+    }, [migration_module.DUMMY_PERSONALIZED])
+    qs += [
+        mock_question(1, 0, 'Shirt?', '', False, None, [], [migration_module.DUMMY_UNASSIGNED]),
+        mock_question(2, 1, 'Shirt size', '', True, 1, ['True'], [migration_module.DUMMY_UNASSIGNED]),
+    ]
+    questionnaires = list(migration_module.group_item_questionnaires(migration_module.build_qrow_candidates(qs)))
+    assert len(questionnaires) == 2
+    questions, item_infos = questionnaires[1]
+    assert [fq.id for fq in questions] == [None, '@attendee_name_parts', '@attendee_email']
+    assert questions[0].help_text['en'] == 'Some explanation text'
+    assert item_infos == [migration_module.DUMMY_PERSONALIZED]
+
+    questions, item_infos = questionnaires[0]
+    assert [fq.id for fq in questions] == [1, 2]
+    assert item_infos == [migration_module.DUMMY_UNASSIGNED]
