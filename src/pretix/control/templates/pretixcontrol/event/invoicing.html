@@ -40,9 +40,9 @@
             </fieldset>
             <fieldset>
                 <legend>{% trans "Address form" %}</legend>
+                {% bootstrap_field form.invoice_name_required layout="control" %}
                 {% bootstrap_field form.invoice_address_asked layout="control" %}
                 {% bootstrap_field form.invoice_address_required layout="control" %}
-                {% bootstrap_field form.invoice_name_required layout="control" %}
                 {% bootstrap_field form.invoice_address_company_required layout="control" %}
                 {% bootstrap_field form.invoice_address_vatid layout="control" %}
                 {% bootstrap_field form.invoice_address_vatid_required_countries layout="control" %}
