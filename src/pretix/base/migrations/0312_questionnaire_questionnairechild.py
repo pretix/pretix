@@ -108,6 +108,39 @@ def migrate_questions_forward(apps, schema_editor):
     QuestionnaireRow = apps.get_model("pretixbase", "QuestionnaireRow")
     EventSettingsStore = apps.get_model('pretixbase', 'Event_SettingsStore')
 
+    def create_rows(event, questionnaire, questions):
+        valid_deps = {question.id for question in questions}
+        new_rows = {}
+        deps_to_add = []
+        for position, question in enumerate(questions):
+            if isinstance(question, FakeQuestion):
+                QuestionnaireRow.objects.create(
+                    questionnaire=questionnaire,
+                    position=position + 1,
+                    system_datafield=question.id,
+                    required=question.required,
+                    label=question.question,
+                    help_text=question.help_text,
+                )
+            else:
+                if question.dependency_question_id and question.dependency_question_id not in valid_deps:
+                    logger.warning('Question with invalid dependency ignored %s/%s/%d', event.organizer.slug, event.slug, question.id)
+                    continue
+                new_rows[question.id] = QuestionnaireRow.objects.create(
+                    questionnaire=questionnaire,
+                    position=position + 1,
+                    user_datafield=question,
+                    required=question.required,
+                    label=question.question,
+                    help_text=question.help_text,
+                    dependency_values=question.dependency_values,
+                )
+                if question.dependency_question_id:
+                    deps_to_add.append((question.id, question.dependency_question_id))
+        for q, dep in deps_to_add:
+            new_rows[q].dependency_question = new_rows[dep]
+            new_rows[q].save()
+
     def create_questionnaires(event, questionnaires, label_prefix, questionnaire_type, personalized_items):
         for questions, item_infos in questionnaires:
             internal_name = label_prefix + ', '.join(str(ii.internal_name or ii.name) for ii in item_infos)
@@ -130,37 +163,7 @@ def migrate_questions_forward(apps, schema_editor):
             )
             if not (len(item_infos) == 1 and isinstance(item_infos[0], dummy_item)):
                 questionnaire.items.set([ii.id for ii in item_infos])
-            valid_deps = {question.id for question in questions}
-            new_rows = {}
-            deps_to_add = []
-            for position, question in enumerate(questions):
-                if isinstance(question, FakeQuestion):
-                    QuestionnaireRow.objects.create(
-                        questionnaire=questionnaire,
-                        position=position + 1,
-                        system_datafield=question.id,
-                        required=question.required,
-                        label=question.question,
-                        help_text=question.help_text,
-                    )
-                else:
-                    if question.dependency_question_id and question.dependency_question_id not in valid_deps:
-                        logger.warning('Question with invalid dependency ignored %s/%s/%d', event.organizer.slug, event.slug, question.id)
-                        continue
-                    new_rows[question.id] = QuestionnaireRow.objects.create(
-                        questionnaire=questionnaire,
-                        position=position + 1,
-                        user_datafield=question,
-                        required=question.required,
-                        label=question.question,
-                        help_text=question.help_text,
-                        dependency_values=question.dependency_values,
-                    )
-                    if question.dependency_question_id:
-                        deps_to_add.append((question.id, question.dependency_question_id))
-            for q, dep in deps_to_add:
-                new_rows[q].dependency_question = new_rows[dep]
-                new_rows[q].save()
+            create_rows(event, questionnaire, questions)
 
     for event in Event.objects.iterator():
         # get relevant settings
@@ -198,28 +201,7 @@ def migrate_questions_forward(apps, schema_editor):
                     event=event, type="order_purchase", position=0, all_sales_channels=True,
                     internal_name=_('Per-order questions'),
                 )
-                valid_deps = {question.id for question in questions}
-                new_rows = {}
-                deps_to_add = []
-                for position, question in enumerate(questions):
-                    if question.dependency_question_id and question.dependency_question_id not in valid_deps:
-                        logger.warning('Question with invalid dependency ignored %s/%s/%d', event.organizer.slug, event.slug, question.id)
-                        continue
-                    new_rows[question.id] = QuestionnaireRow.objects.create(
-                        questionnaire=questionnaire,
-                        position=position + 1,
-                        user_datafield=question,
-                        required=question.required,
-                        label=question.question,
-                        help_text=question.help_text,
-                        dependency_values=question.dependency_values,
-                    )
-                    if question.dependency_question_id:
-                        deps_to_add.append((question.id, question.dependency_question_id))
-                for q, dep in deps_to_add:
-                    new_rows[q].dependency_question = new_rows[dep]
-                    new_rows[q].save()
-
+                create_rows(event, questionnaire, questions)
 
             for question in event.questions.all():
                 question.internal_name = str(question.question)
