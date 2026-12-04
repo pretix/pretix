@@ -8,221 +8,228 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-04 18:00+0000\n"
+"Last-Translator: Giorgi Garsevanishvili <george.garsevanidi@gmail.com>\n"
+"Language-Team: Georgian <https://translate.pretix.eu/projects/pretix/pretix/"
+"ka/>\n"
 "Language: ka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: pretix/_base_settings.py
 msgid "English"
-msgstr ""
+msgstr "ქართული"
 
 #: pretix/_base_settings.py
 msgid "German"
-msgstr ""
+msgstr "გერმანული"
 
 #: pretix/_base_settings.py
 msgid "German (informal)"
-msgstr ""
+msgstr "გერმანული (არაფორმალური)"
 
 #: pretix/_base_settings.py
 msgid "Arabic"
-msgstr ""
+msgstr "არაბული"
 
 #: pretix/_base_settings.py
 msgid "Basque"
-msgstr ""
+msgstr "ბასკური"
 
 #: pretix/_base_settings.py
 msgid "Catalan"
-msgstr ""
+msgstr "კატალონიური"
 
 #: pretix/_base_settings.py
 msgid "Chinese (simplified)"
-msgstr ""
+msgstr "ჩინური (გამარტივებული)"
 
 #: pretix/_base_settings.py
 msgid "Chinese (traditional)"
-msgstr ""
+msgstr "ჩინური (ტრადიციული)"
 
 #: pretix/_base_settings.py
 msgid "Czech"
-msgstr ""
+msgstr "ჩეხური"
 
 #: pretix/_base_settings.py
 msgid "Croatian"
-msgstr ""
+msgstr "ხორვატიული"
 
 #: pretix/_base_settings.py
 msgid "Danish"
-msgstr ""
+msgstr "დანიური"
 
 #: pretix/_base_settings.py
 msgid "Dutch"
-msgstr ""
+msgstr "ჰოლანდიური"
 
 #: pretix/_base_settings.py
 msgid "Dutch (informal)"
-msgstr ""
+msgstr "ჰოლანდიური (არაფორმალური)"
 
 #: pretix/_base_settings.py
 msgid "French"
-msgstr ""
+msgstr "ფრანგული"
 
 #: pretix/_base_settings.py
 msgid "Finnish"
-msgstr ""
+msgstr "ფინური"
 
 #: pretix/_base_settings.py
 msgid "Galician"
-msgstr ""
+msgstr "გალიციური"
 
 #: pretix/_base_settings.py
 msgid "Greek"
-msgstr ""
+msgstr "ბერძნული"
 
 #: pretix/_base_settings.py
 msgid "Hebrew"
-msgstr ""
+msgstr "ებრაული"
 
 #: pretix/_base_settings.py
 msgid "Hungarian"
-msgstr ""
+msgstr "უნგრული"
 
 #: pretix/_base_settings.py
 msgid "Indonesian"
-msgstr ""
+msgstr "ინდონეზიური"
 
 #: pretix/_base_settings.py
 msgid "Italian"
-msgstr ""
+msgstr "იტალიური"
 
 #: pretix/_base_settings.py
 msgid "Japanese"
-msgstr ""
+msgstr "იაპონური"
 
 #: pretix/_base_settings.py
 msgid "Latvian"
-msgstr ""
+msgstr "ლატვიური"
 
 #: pretix/_base_settings.py
 msgid "Norwegian Bokmål"
-msgstr ""
+msgstr "ნორვეგიული ბოკმოლი"
 
 #: pretix/_base_settings.py
 msgid "Polish"
-msgstr ""
+msgstr "პოლონური"
 
 #: pretix/_base_settings.py
 msgid "Portuguese (Portugal)"
-msgstr ""
+msgstr "პორტუგალიური (პორტუგალია)"
 
 #: pretix/_base_settings.py
 msgid "Portuguese (Brazil)"
-msgstr ""
+msgstr "პორტუგალიური (ბრაზილია)"
 
 #: pretix/_base_settings.py
 msgid "Romanian"
-msgstr ""
+msgstr "რუმინული"
 
 #: pretix/_base_settings.py
 msgid "Russian"
-msgstr ""
+msgstr "რუსული"
 
 #: pretix/_base_settings.py
 msgid "Slovak"
-msgstr ""
+msgstr "სლოვაკური"
 
 #: pretix/_base_settings.py
 msgid "Swedish"
-msgstr ""
+msgstr "შვედური"
 
 #: pretix/_base_settings.py
 msgid "Spanish"
-msgstr ""
+msgstr "ესპანური"
 
 #: pretix/_base_settings.py
 msgid "Spanish (Latin America)"
-msgstr ""
+msgstr "ესპანური (ლათინური ამერიკა)"
 
 #: pretix/_base_settings.py
 msgid "Thai"
-msgstr ""
+msgstr "ტაილანდური"
 
 #: pretix/_base_settings.py
 msgid "Turkish"
-msgstr ""
+msgstr "თურქული"
 
 #: pretix/_base_settings.py
 msgid "Ukrainian"
-msgstr ""
+msgstr "უკრაინული"
 
 #: pretix/api/auth/devicesecurity.py
 msgid ""
 "Full device access (reading and changing orders and gift cards, reading of "
 "products and settings)"
 msgstr ""
+"მოწყობილობაზე სრული წვდომა (შეკვეთებისა და სასაჩუქრე ბარათების წაკითხვა და "
+"შეცვლა, პროდუქტებისა და პარამეტრების წაკითხვა)"
 
 #: pretix/api/auth/devicesecurity.py
 msgid "pretixSCAN"
-msgstr ""
+msgstr "pretixSCAN (პრეტიქს-სკანი)"
 
 #: pretix/api/auth/devicesecurity.py
 msgid "pretixSCAN (kiosk mode, no order sync, no search)"
 msgstr ""
+"pretixSCAN (კიოსკის რეჟიმი, შეკვეთების სინქრონიზაციის გარეშე, ძიების გარეშე)"
 
 #: pretix/api/auth/devicesecurity.py
 msgid "pretixSCAN (online only, no order sync)"
-msgstr ""
+msgstr "pretixSCAN (მხოლოდ ონლაინ, შეკვეთების სინქრონიზაციის გარეშე)"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 msgid "Application name"
-msgstr ""
+msgstr "აპლიკაციის სახელი"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 msgid "Redirection URIs"
-msgstr ""
+msgstr "გადამისამართების URI-ები (ბმულები)"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 msgid "Allowed URIs list, space separated"
-msgstr ""
+msgstr "ნებადართული URI-ების (ბმულების) სია, გამოყოფილი ინტერვალებით"
 
 #: pretix/api/models.py
 msgid "Allowed Post Logout URIs list, space separated"
 msgstr ""
+"სისტემიდან გასვლის შემდეგ დასაშვები URI-ების (ბმულების) სია (გამოყოფილი "
+"ინტერვალებით)"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 #: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
-msgstr ""
+msgstr "კლიენტის ID"
 
 #: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
-msgstr ""
+msgstr "კლიენტის საიდუმლო"
 
 #: pretix/api/models.py
 msgid "Enable webhook"
-msgstr ""
+msgstr "ვებჰუკის ჩართვა"
 
 #: pretix/api/models.py
 #: pretix/control/templates/pretixcontrol/organizers/webhooks.html
 msgid "Target URL"
-msgstr ""
+msgstr "სამიზნე URL (ბმული)"
 
 #: pretix/api/models.py pretix/base/models/devices.py
 #: pretix/base/models/organizer.py
 msgid "All events (including newly created ones)"
-msgstr ""
+msgstr "ყველა ღონისძიება (მათ შორის ახლად შექმნილებიც)"
 
 #: pretix/api/models.py pretix/base/models/devices.py
 #: pretix/base/models/organizer.py
 msgid "Limit to events"
-msgstr ""
+msgstr "ღონისძიებების შემოფარგვლა"
 
 #: pretix/api/models.py pretix/base/exporters/orderlist.py
 #: pretix/base/modelimport_vouchers.py pretix/base/models/orders.py
@@ -234,77 +241,81 @@ msgstr ""
 #: pretix/plugins/banktransfer/refund_export.py
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Comment"
-msgstr ""
+msgstr "კომენტარი"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
 #, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
-msgstr ""
+msgstr "პროდუქტი \"{}\" კვოტაზე არ არის მიბმული."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/event.py
 #: pretix/base/models/items.py
 msgid "One or more items do not belong to this event."
-msgstr ""
+msgstr "ერთი ან მეტი ელემენტი არ ეკუთვნის აღნიშნულ ღონისძიებას."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
 #: pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
-msgstr ""
+msgstr "ქვე-ღონისძიება არ ეკუთვნის ამ ღონისძიებას."
 
 #: pretix/api/serializers/event.py
 msgid ""
 "Events cannot be created as 'live'. Quotas and payment must be added to the "
 "event before sales can go live."
 msgstr ""
+"ღონისძიებების შექმნა „ლაივ“ (აქტიურ) რეჟიმში შეუძლებელია. გაყიდვების "
+"დაწყებამდე ღონისძიებას უნდა დაემატოს კვოტები და გადახდის პარამეტრები."
 
 #: pretix/api/serializers/event.py
 #, python-brace-format
 msgid "Meta data property '{name}' does not exist."
-msgstr ""
+msgstr "მეტა მონაცემების თვისება {name}' არ არსებობს."
 
 #: pretix/api/serializers/event.py
 #, python-brace-format
 msgid "Meta data property '{name}' does not allow value '{value}'."
-msgstr ""
+msgstr "მეტა მონაცემების თვისება „{name}“ არ იძლევა მნიშვნელობას „{value}“."
 
 #: pretix/api/serializers/event.py pretix/api/serializers/organizer.py
 #, python-brace-format
 msgid "Unknown plugin: '{name}'."
-msgstr ""
+msgstr "უცნობი დანამატი: '{name}'."
 
 #: pretix/api/serializers/event.py pretix/api/serializers/organizer.py
 #, python-brace-format
 msgid "Restricted plugin: '{name}'."
-msgstr ""
+msgstr "შეზღუდული დანამატი: '{name}'."
 
 #: pretix/api/serializers/item.py
 #, python-brace-format
 msgid "Item meta data property '{name}' does not exist."
-msgstr ""
+msgstr "ელემენტის მეტამონაცემების თვისება „{name}“ არ არსებობს."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "The bundled item must not be the same item as the bundling one."
 msgstr ""
+"კომპლექტში შემავალი ნივთი არ უნდა იყოს იმავე ნივთის იდენტური, რომელიც თავად "
+"ქმნის კომპლექტს."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "The bundled item must not have bundles on its own."
-msgstr ""
+msgstr "კომპლექტში შემავალ ერთეულს თავად არ უნდა ჰქონდეს კომპლექტები."
 
 #: pretix/api/serializers/item.py
 msgid "The program start must not be empty."
-msgstr ""
+msgstr "პროგრამის დასაწყისი არ უნდა იყოს ცარიელი."
 
 #: pretix/api/serializers/item.py
 msgid "The program end must not be empty."
-msgstr ""
+msgstr "პროგრამის დასასრული არ უნდა იყოს ცარიელი."
 
 #: pretix/api/serializers/item.py pretix/base/models/items.py
 msgid "The program end must not be before the program start."
-msgstr ""
+msgstr "პროგრამის დასასრული არ უნდა იყოს პროგრამის დაწყებაზე ადრე."
 
 #: pretix/api/serializers/item.py pretix/base/models/items.py
 msgid "You cannot use program times on an event series."
-msgstr ""
+msgstr "ღონისძიებათა სერიაზე პროგრამის დროების გამოყენება არ შეგიძლიათ."
 
 #: pretix/api/serializers/item.py
 msgid ""
