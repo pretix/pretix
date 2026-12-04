@@ -4798,7 +4798,11 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         trans = Item.objects.create(event=self.event, name='Public Transport Ticket',
                                          default_price=2.50, require_bundling=True, 
                                          media_policy=Item.MEDIA_POLICY_APPEND, media_type='barcode')
+
+        shirt = Item.objects.create(event=self.event, name='T-Shirt',
+                                         default_price=25.0, require_bundling=True)
         self.quota_all.items.add(trans)
+        self.quota_all.items.add(shirt)
 
         rm_bundle1 = ReusableMedium.objects.create(
             organizer=self.orga,
@@ -4825,6 +4829,12 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
             designated_price=1.5,
             count=1
         )
+        bundle3 = ItemBundle.objects.create(
+            base_item=self.ticket,
+            bundled_item=shirt,
+            designated_price=0.0,
+            count=1
+        )
 
         self.cm.add_new_items([
             {
@@ -4838,11 +4848,12 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
             }
         ])
         self.cm.commit()
-        assert CartPosition.objects.count() == 3
+        assert CartPosition.objects.count() == 4
         cps = list(CartPosition.objects.all())
         assert cps[0].linked_reusable_medium == self.reusable_medium
         assert cps[1].linked_reusable_medium == rm_bundle1
         assert cps[2].linked_reusable_medium == rm_bundle2
+        assert cps[3].linked_reusable_medium == None
 
     @classscope(attr='orga')
     def test_add_inactive(self):
@@ -4882,7 +4893,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
             ])
 
     @classscope(attr='orga')
-    def test_add_wrong_media_policy(self):
+    def test_ignore_medium(self):
         self.ticket.media_policy = Item.MEDIA_POLICY_NEW
         self.ticket.save()
         self.cm.add_new_items([
