@@ -941,10 +941,9 @@ class CartManager:
                             blinked_reusable_medium = rm_stock.pop(bundle.bundled_item_id, None)
                     elif isinstance(rm_stock, list):
                         blinked_reusable_medium = rm_stock.pop(0)
-
                 if isinstance(blinked_reusable_medium, int):
                     try:
-                        blinked_reusable_medium = self.event.organizer.reusable_media.get(pk=linked_reusable_medium)
+                        blinked_reusable_medium = self.event.organizer.reusable_media.get(pk=blinked_reusable_medium)
                     except ReusableMedium.DoesNotExist:
                         raise CartError(error_messages['medium_not_found'])
                 if blinked_reusable_medium and not isinstance(blinked_reusable_medium, ReusableMedium):
