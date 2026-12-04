@@ -753,15 +753,19 @@ let form_handlers = function (el) {
 
 	el.find("[data-iframe-dialog]").on("click", function(e) {
 		let url;
+		const target = this.getAttribute("data-iframe-dialog-target");
 		if (this.tagName === "A" && !this.hasAttribute("data-iframe-dialog-url")) {
 			url = this.getAttribute("href")
-			url += (url.includes('?') ? '&' : '?') + 'notify_parent=true'
+			url += (url.includes('?') ? '&' : '?') + 'notify_parent=' + (target === 'reload-page' ? 'keep_messages' : 'true')
 		} else {
 			url = this.getAttribute("data-iframe-dialog-url")
 		}
 		show_iframe_dialog(url, (data) => {
-			if (this.getAttribute("data-iframe-dialog-target")) {
-				var $target = findDependency(this.getAttribute("data-iframe-dialog-target"), this)
+			if (target === 'reload-page') {
+				location.href = location.href;
+				return true;
+			} else if (target) {
+				var $target = findDependency(target, this)
 				if ($target.is('select')) {
 					$target.append(new Option(data.object_str, data.object, false, true)).trigger('change')
 				}
@@ -1171,12 +1175,12 @@ function show_iframe_dialog(url, callback) {
 			$dlg.find("center").remove()
 		}
 		if (e.origin === location.origin && e.data.type === 'pretix:notify-parent') {
-			$dlg[0].close()
 			if (!callback(e.data.data)) {
 				if (e.data.data.messages?.length) {
 					alert(e.data.data.messages.map(m => m.message).join('\n\n'))
 				}
 			}
+			$dlg[0].close()
 		}
 	}
 	var $dlg = $('<dialog class="modal-card no-padding no-scroll" closedby="any"><center><i class="fa fa-cog big-rotating-icon"></i></center><iframe height="100" width="100%"></iframe></div>')

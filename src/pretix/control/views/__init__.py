@@ -219,11 +219,14 @@ class TellParentFormMixin:
     def form_valid(self, form):
         result = super().form_valid(form)
         if self.request.GET.get('notify_parent') and isinstance(result, HttpResponseRedirect):
-            message_store = messages.get_messages(self.request)
-            info = {
-                'redirect_url': result.url,
-                'messages': [{'level': msg.level_tag, 'message': msg.message} for msg in message_store],
-            }
+            if self.request.GET.get('notify_parent') == 'keep_messages':
+                info = {'redirect_url': result.url}
+            else:
+                message_store = messages.get_messages(self.request)
+                info = {
+                    'redirect_url': result.url,
+                    'messages': [{'level': msg.level_tag, 'message': msg.message} for msg in message_store],
+                }
             if hasattr(self, 'object'):
                 info['object'] = self.object.pk
                 info['object_str'] = str(self.object)

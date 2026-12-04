@@ -345,6 +345,8 @@ class CategoryCreate(TellParentFormMixin, EventPermissionRequiredMixin, CreateVi
             kwargs['initial']['cross_selling_match_products'] = [str(i.pk) for i in self.copy_from.cross_selling_match_products.all()]
         else:
             kwargs['instance'] = ItemCategory(event=self.request.event)
+            if self.request.GET.get('category_type'):
+                kwargs['initial']['category_type'] = self.request.GET['category_type']
         return kwargs
 
     @transaction.atomic
