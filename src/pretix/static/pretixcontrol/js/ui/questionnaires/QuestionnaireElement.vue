@@ -139,7 +139,7 @@ const allAddressFields = computed(() => props.datafields.filter(df => addressFie
           <span class="pull-right" v-else-if="questionnaire.type === 'position_attendee'">
             <span class="label label-default">{{ gettext('Attendee link') }}</span>
           </span>
-          <span class="pull-right" v-else-if="questionnaire.type === 'position_hidden'">
+          <span class="pull-right" v-else-if="questionnaire.type === 'order_hidden' || questionnaire.type === 'position_hidden'">
             <span class="label label-default" data-toggle="tooltip" :title="gettext('Hidden question')">
               <span class="fa fa-eye-slash"></span>
               {{ gettext('Hidden') }}

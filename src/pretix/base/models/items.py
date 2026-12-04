@@ -2037,6 +2037,7 @@ class QuestionOption(models.Model):
 class Questionnaire(LoggedModel):
     class QuestionnaireType(models.TextChoices):
         ORDER_PURCHASE = "order_purchase", _("Order-wide, before purchase")
+        ORDER_HIDDEN = "order_hidden", _("Order-wide, hidden")
         POSITION_PURCHASE = "position_purchase", _("Per product, before purchase")
         POSITION_ATTENDEE_ONLY = "position_attendee", _("Per product, via attendee link")
         POSITION_CHECKIN = "position_checkin", _("Per product, at check-in")

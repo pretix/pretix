@@ -196,10 +196,18 @@ def migrate_questions_forward(apps, schema_editor):
             rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(questions.filter(hidden=True, ask_during_checkin=False))))
             create_questionnaires(event, rows, _('Hidden questions for '), "position_hidden", personalized_items)
 
-            # [O] get all order-level questions
+            # Questionnaire.QuestionnaireType.ORDER_PURCHASE == "order_purchase"
             questions = list(event.questions.filter(container_type='O', hidden=False).order_by('position'))
             if questions:
-                # create questionnaires and rows
+                questionnaire = Questionnaire.objects.create(
+                    event=event, type="order_purchase", position=0, all_sales_channels=True,
+                    internal_name=_('Per-order questions'),
+                )
+                create_rows(event, questionnaire, questions)
+
+            # Questionnaire.QuestionnaireType.ORDER_HIDDEN == "order_hidden"
+            questions = list(event.questions.filter(container_type='O', hidden=True).order_by('position'))
+            if questions:
                 questionnaire = Questionnaire.objects.create(
                     event=event, type="order_purchase", position=0, all_sales_channels=True,
                     internal_name=_('Per-order questions'),
