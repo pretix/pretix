@@ -211,8 +211,8 @@ def migrate_questions_forward(apps, schema_editor):
             questions = list(event.questions.filter(container_type='O', hidden=True).order_by('position'))
             if questions:
                 questionnaire = Questionnaire.objects.create(
-                    event=event, type="order_purchase", position=0, all_sales_channels=True,
-                    internal_name=_('Per-order questions'),
+                    event=event, type="order_hidden", position=0, all_sales_channels=True,
+                    internal_name=_('Hidden per-order questions'),
                 )
                 create_rows(event, questionnaire, questions)
 
