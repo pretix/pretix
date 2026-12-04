@@ -13,6 +13,8 @@ import NativeDialog from "./NativeDialog.vue";
 import QuestionnaireEditForm from "./QuestionnaireEditForm.vue";
 import ErrorMessageElement from "./ErrorMessageElement.vue";
 import InvoiceAddressPreview from "@/pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue";
+import EmailAndPhoneNumberPreview
+  from "@/pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue";
 
 const grouped_items = inject('pretix:env:event:grouped_items')
 const all_items = inject('pretix:env:event:items')
@@ -160,18 +162,10 @@ const preview_mode = ref(false)
         <strong>{{ gettext('Contact information') }}</strong> <em>{{ gettext('(once per order)') }}</em>
 			</h2>
 		</div>
-		<div class="questionnaires-list settings-reference-list panel-body">
-			<div class="settings-reference editor-row">
-				<div class="editor-preview-area">
-					{{ gettext('Email and phone number') }}
-				</div>
-				<div class="editor-action-area">
-					<a @click="dlgSettings.open(fromJsonScript('ordercontact_settings_url') + '?notify_parent=true')" class="btn btn-default">
-						<span class="fa fa-wrench"></span>
-					</a>
-				</div>
-			</div>
-		</div>
+		<div class="questionnaires-list panel-body">
+      <EmailAndPhoneNumberPreview/>
+      <InvoiceAddressPreview v-if="!event_settings.invoice_address_asked"/>
+    </div>
 		<div class="questionnaires-list panel-body">
 			<SlickList axis="y" v-model:list="order_questionnaires" useDragHandle helperClass="drag-helper" appendTo="#orderQuestionnaireListParent" id="orderQuestionnaireListParent" @update:list="saveData()">
 				<SlickItem v-for="(questionnaire, index) in order_questionnaires" :key="questionnaire.id || questionnaire._new_id" :index="index">
@@ -196,7 +190,7 @@ const preview_mode = ref(false)
 		</div>
 	</div>
 
-	<div class="questionnaires-editor panel panel-default" v-if="!preview_mode">
+	<div class="questionnaires-editor panel panel-default" v-if="event_settings.invoice_address_asked && !preview_mode">
 		<div class="panel-heading">
 			<h2 class="panel-title">
         <strong>{{ gettext('Invoice information') }}
@@ -204,10 +198,8 @@ const preview_mode = ref(false)
         </strong> <em>{{ gettext('(once per order)') }}</em>
 			</h2>
 		</div>
-		<div class="questionnaires-list settings-reference-list panel-body">
+		<div class="questionnaires-list panel-body">
       <InvoiceAddressPreview/>
-      <!--div class="editor-action-row">
-      </div-->
     </div>
 	</div>
 
