@@ -176,13 +176,13 @@ const isBusiness = ref('business')
             </div>
           </div>
 
-          <div class="editor-row" v-if="event_settings.invoice_address_custom_field">
+          <div class="editor-row" v-if="event_settings.invoice_address_custom_field && localize_string(event_settings.invoice_address_custom_field)">
             <div class="editor-preview-area">
               <div class="form-group">
                   <label class="col-md-3 control-label" for="name">
                     {{ localize_string(event_settings.invoice_address_custom_field) }}
                   </label>
-                  <div class="col-md-9">
+                  <div class="col-md-9" v-if="event_settings.invoice_address_custom_field_helptext && localize_string(event_settings.invoice_address_custom_field_helptext)">
                     <input type="text" class="form-control" />
                     <p class="help-block">{{ localize_string(event_settings.invoice_address_custom_field_helptext) }}</p>
                   </div>
