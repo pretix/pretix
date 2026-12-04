@@ -51,6 +51,12 @@ def get_fake_questions(settings):
     return fq
 
 
+qrow_candidate = namedtuple('qrow_candidate', ['item_info', 'question_id', 'question'])
+dummy_item = namedtuple('dummy_item', ['id', 'internal_name', 'name', 'personalized'])
+DUMMY_UNASSIGNED = dummy_item('dummy_unassigned', '(no products assigned)', None, False)
+DUMMY_PERSONALIZED = dummy_item('dummy_personalized', '(no products assigned)', None, True)
+
+
 def migrate_questions_forward(apps, schema_editor):
     from django.utils.translation import (
         get_supported_language_variant, gettext as _,
@@ -63,25 +69,27 @@ def migrate_questions_forward(apps, schema_editor):
     QuestionnaireRow = apps.get_model("pretixbase", "QuestionnaireRow")
     EventSettingsStore = apps.get_model('pretixbase', 'Event_SettingsStore')
 
-    qc_candidate = namedtuple('qc_candidate', ['item_info', 'question_id', 'question'])
-
-    def create_grouped_item_questionnaires(event, qc_candidates_iter, label_prefix, questionnaire_type, personalized_items):
+    def group_item_questionnaires(qrow_candidates_iter):
         # group by item, creating a unique questionnaire per item  ->  iter[tuple[list[Question], item_info]]
         item_questionnaires = (
             ([c.question for c in group], item_info)
             for item_info, group in sort_groupby(
-                qc_candidates_iter,
+                qrow_candidates_iter,
                 group_key=lambda c: c.item_info,
                 inner_sort_key=lambda c: c.question.position,
             )
         )
 
-        # group again, combining all questionnaires containing an identical set of questions (by means of grouping by a list of item-ids)
+        # group again, combining all questionnaires containing an identical set of questions (by means of grouping by a list of question-ids)
         merged_questionnaires = sort_groupby_exp(item_questionnaires, group_key=lambda questions, item_info: [str(q.id) for q in questions])
         for _unused, grouped_data in merged_questionnaires:
             questions = grouped_data[0][0]
             item_infos = [item_info for _c, item_info in grouped_data if item_info is not None]
 
+            yield questions, item_infos
+
+    def create_questionnaires(event, qrow_candidates_iter, label_prefix, questionnaire_type, personalized_items):
+        for questions, item_infos in group_item_questionnaires(qrow_candidates_iter):
             internal_name = label_prefix + ', '.join(str(ii.internal_name or ii.name) for ii in item_infos)
             compat_personalization = False
             if all(ii.personalized for ii in item_infos) and len(item_infos) == len(personalized_items):
@@ -100,7 +108,8 @@ def migrate_questions_forward(apps, schema_editor):
                 event=event, type=questionnaire_type, position=0, all_sales_channels=True,
                 internal_name=internal_name, compat_personalization=compat_personalization
             )
-            questionnaire.items.set([ii.id for ii in item_infos])
+            if not (len(item_infos) == 1 and isinstance(item_infos[0], dummy_item)):
+                questionnaire.items.set([ii.id for ii in item_infos])
             valid_deps = {question.id for question in questions}
             new_rows = {}
             deps_to_add = []
@@ -147,47 +156,42 @@ def migrate_questions_forward(apps, schema_editor):
             questions = event.questions.filter(container_type='P')
 
             personalized_items = event.items.filter(personalized=True).values_list('id', 'internal_name', 'name', 'personalized', named=True)
+            personalized_items = list(event.items.filter(personalized=True).values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_PERSONALIZED]
+
 
             # [position_checkout] presale
-            rows = chain((
-                qc_candidate(item, 0, q)
+            rows = group_item_questionnaires(chain((
+                qrow_candidate(item, 0, q)
                 for q in get_fake_questions(settings)
                 for item in personalized_items
             ), (
-                qc_candidate(item, q.id, q)
+                qrow_candidate(item, q.id, q)
                 for q in questions.filter(hidden=False, ask_during_checkin=False)
-                for item in q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)
-            ))
+                for item in list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
+            )))
 
             # Questionnaire.QuestionnaireType.POSITION_PURCHASE == "position_purchase"
-            create_grouped_item_questionnaires(event, rows, '', "position_purchase", personalized_items)
+            create_questionnaires(event, rows, '', "position_purchase", personalized_items)
 
             # [position_checkin] checkin
-            rows = chain((
-                qc_candidate(item, q.id, q)
+            rows = group_item_questionnaires(chain((
+                qrow_candidate(item, q.id, q)
                 for q in questions.filter(ask_during_checkin=True)
-                for item in q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)
-            ))
+                for item in list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
+            )))
 
             # Questionnaire.QuestionnaireType.POSITION_CHECKIN == "position_checkin"
-            create_grouped_item_questionnaires(event, rows, _('Check-in questions for '), "position_checkin", personalized_items)
+            create_questionnaires(event, rows, _('Check-in questions for '), "position_checkin", personalized_items)
 
             # [position_hidden] hidden
-            rows = chain((
-                qc_candidate(item, q.id, q)
+            rows = group_item_questionnaires(chain((
+                qrow_candidate(item, q.id, q)
                 for q in questions.filter(hidden=True, ask_during_checkin=False)
-                for item in q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)
-            ))
+                for item in list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
+            )))
 
             # Questionnaire.QuestionnaireType.POSITION_HIDDEN == "position_hidden"
-            create_grouped_item_questionnaires(event, rows, _('Hidden questions for '), "position_hidden", personalized_items)
-
-            if len(personalized_items) == 0:
-                rows = chain((
-                    qc_candidate(None, 0, q)
-                    for q in get_fake_questions(settings)
-                ))
-                create_grouped_item_questionnaires(event, rows, '', "position_purchase", personalized_items)
+            create_questionnaires(event, rows, _('Hidden questions for '), "position_hidden", personalized_items)
 
             # [O] get all order-level questions
             questions = list(event.questions.filter(container_type='O', hidden=False).order_by('position'))
