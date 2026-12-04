@@ -5,8 +5,8 @@ msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-12-01 17:00+0000\n"
-"Last-Translator: Raphael Michel <michel@rami.io>\n"
+"PO-Revision-Date: 2026-12-04 18:00+0000\n"
+"Last-Translator: Phin Wolkwitz <wolkwitz@pretix.eu>\n"
 "Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/"
 "de/>\n"
 "Language: de\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12\n"
 "X-Poedit-Bookmarks: -1,-1,904,-1,-1,-1,-1,-1,-1,-1\n"
 
 #: pretix/_base_settings.py
@@ -6639,7 +6639,7 @@ msgstr "Die Datei ist kein gültiger Sitzplan. Fehlermeldung: {}"
 #: pretix/base/models/seating.py
 #, python-brace-format
 msgid "Seat with zone {zone}, row {row}, and number {number} has no seat ID."
-msgstr "Sitz mit Zone {zone}, Reihe {row} und Nummer {number} hat keine ID."
+msgstr "Sitz mit Bereich {zone}, Reihe {row} und Nummer {number} hat keine ID."
 
 #: pretix/base/models/seating.py
 #, python-brace-format
