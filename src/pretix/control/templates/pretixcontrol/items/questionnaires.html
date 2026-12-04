@@ -64,8 +64,8 @@
     {% url "control:event.settings.namescheme" organizer=request.event.organizer.slug event=request.event.slug as namescheme_settings_url %}
     {{ namescheme_settings_url|json_script:"namescheme_settings_url" }}
 
-    {% url "control:event.settings.invoice" organizer=request.event.organizer.slug event=request.event.slug as invoicing_settings_url %}
-    {{ invoicing_settings_url|json_script:"invoicing_settings_url" }}
+    {% url "control:event.settings.invoice.address" organizer=request.event.organizer.slug event=request.event.slug as invoiceaddress_settings_url %}
+    {{ invoiceaddress_settings_url|json_script:"invoiceaddress_settings_url" }}
 
     <div id="questionnaires-editor">
         <!-- Vue app mount point -->

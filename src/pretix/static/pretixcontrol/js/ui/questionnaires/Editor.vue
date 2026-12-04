@@ -12,6 +12,7 @@ import DjangoDialog from "./DjangoDialog.vue";
 import NativeDialog from "./NativeDialog.vue";
 import QuestionnaireEditForm from "./QuestionnaireEditForm.vue";
 import ErrorMessageElement from "./ErrorMessageElement.vue";
+import InvoiceAddressPreview from "@/pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue";
 
 const grouped_items = inject('pretix:env:event:grouped_items')
 const all_items = inject('pretix:env:event:items')
@@ -22,11 +23,10 @@ const position_questionnaires = ref<QuestionnaireMaybeUnsaved[]>();
 const order_datafields = ref<Datafield[]>([]);
 const position_datafields = ref<Datafield[]>([]);
 const event_settings = ref({});
-const dlgOrderContactSettings = ref<DjangoDialog>();
-const dlgNameSchemeSettings = ref<DjangoDialog>();
+const dlgSettings = ref<DjangoDialog>();
 
 provide('pretix:env:event:settings', event_settings)
-provide('pretix:dialogs:nameschemesettings', dlgNameSchemeSettings)
+provide('pretix:dialogs:eventsettings', dlgSettings)
 
 const dlgCreateQuestionnaire = ref();
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>();
@@ -166,7 +166,7 @@ const preview_mode = ref(false)
 					{{ gettext('Email and phone number') }}
 				</div>
 				<div class="editor-action-area">
-					<a @click="dlgOrderContactSettings.open(fromJsonScript('ordercontact_settings_url') + '?notify_parent=true')" class="btn btn-default">
+					<a @click="dlgSettings.open(fromJsonScript('ordercontact_settings_url') + '?notify_parent=true')" class="btn btn-default">
 						<span class="fa fa-wrench"></span>
 					</a>
 				</div>
@@ -204,30 +204,11 @@ const preview_mode = ref(false)
         </strong> <em>{{ gettext('(once per order)') }}</em>
 			</h2>
 		</div>
-
 		<div class="questionnaires-list settings-reference-list panel-body">
-			<div class="settings-reference editor-row" v-if="localize_string(event_settings.invoice_address_explanation_text || '')">
-				<div class="editor-preview-area">
-          {{ localize_string(event_settings.invoice_address_explanation_text || '') }}
-				</div>
-			</div>
-			<div class="settings-reference editor-row">
-				<div class="editor-preview-area">
-					{{ gettext('Name and invoice address') }}
-				</div>
-				<div class="editor-action-area">
-          <div class="btn-group">
-            <button class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <span class="fa fa-wrench"></span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-right">
-              <li><a :href="fromJsonScript('invoicing_settings_url') + '#tab-0-1-open'">{{ gettext('Configure invoice address form') }}</a></li>
-              <li><a href="javascript:" @click="dlgNameSchemeSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')">{{ gettext('Configure name format') }}</a></li>
-            </ul>
-          </div>
-				</div>
-			</div>
-		</div>
+      <InvoiceAddressPreview/>
+      <!--div class="editor-action-row">
+      </div-->
+    </div>
 	</div>
 
 	<div :class="`questionnaires-editor panel panel-default ${selected_product ? 'product-selected':''} ${preview_mode ? 'preview-mode':''}`">
@@ -309,6 +290,5 @@ const preview_mode = ref(false)
     </p>
   </NativeDialog>
 
-  <DjangoDialog ref="dlgOrderContactSettings" max-width="992px"></DjangoDialog>
-  <DjangoDialog ref="dlgNameSchemeSettings" @confirm="refreshEventSettings()" max-width="992px"></DjangoDialog>
+  <DjangoDialog ref="dlgSettings" @confirm="refreshEventSettings()" max-width="992px"></DjangoDialog>
 </template>

@@ -86,7 +86,7 @@ from pretix.base.signals import get_defining_app, register_ticket_outputs
 from pretix.base.templatetags.rich_text import markdown_compile_email
 from pretix.control.forms.event import (
     CancelSettingsForm, CommentForm, ConfirmTextFormset,
-    OrderContactForm, EventDeleteForm, EventFooterLinkFormset,
+    InvoiceAddressSettingsForm, OrderContactForm, EventDeleteForm, EventFooterLinkFormset,
     EventMetaValueForm, EventSettingsForm, EventUpdateForm,
     InvoiceSettingsForm, ItemMetaPropertyForm, MailSettingsForm,
     PaymentSettingsForm, ProviderForm, NameSchemeSettingsForm, QuickSetupForm,
@@ -742,6 +742,19 @@ class InvoiceSettings(WritePermissionMixin, EventSettingsViewMixin, EventSetting
                 'event': self.request.event.slug
             })
         return reverse('control:event.settings.invoice', kwargs={
+            'organizer': self.request.event.organizer.slug,
+            'event': self.request.event.slug
+        })
+
+
+class InvoiceAddressSettings(TellParentFormMixin, EventSettingsViewMixin, EventSettingsFormView):
+    model = Event
+    form_class = InvoiceAddressSettingsForm
+    template_name = 'pretixcontrol/event/dialog_settings_invoiceaddress.html'
+    permission = AnyPermissionOf('event.settings.invoicing:write', 'event.settings.general:write')
+
+    def get_success_url(self) -> str:
+        return reverse('control:event.settings.invoice.address', kwargs={
             'organizer': self.request.event.organizer.slug,
             'event': self.request.event.slug
         })

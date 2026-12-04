@@ -28,6 +28,8 @@
     .form-group {
       margin-bottom: 0;
 
+      + .form-group { margin-top: 15px; }
+
       // "required" labels as they are shown in pretix.presale:
       .label-required {
         color: $text-muted;

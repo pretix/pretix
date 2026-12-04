@@ -1,0 +1,32 @@
+{% extends "pretixcontrol/event/base.html" %}
+{% load i18n %}
+{% load bootstrap3 %}
+{% load static %}
+{% load hierarkey_form %}
+{% load formset_tags %}
+{% load icon %}
+{% block title %}{% trans "Invoice address form" %}{% endblock %}
+{% block content %}
+    <h1>{% trans "Invoice address form" %}</h1>
+
+    <form action="" method="post" class="form-horizontal" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% bootstrap_form_errors form %}
+        {% bootstrap_field form.invoice_name_required layout="control" %}
+        {% bootstrap_field form.invoice_address_asked layout="control" %}
+        {% bootstrap_field form.invoice_address_required layout="control" %}
+        {% bootstrap_field form.invoice_address_company_required layout="control" %}
+        {% bootstrap_field form.invoice_address_vatid layout="control" %}
+        {% bootstrap_field form.invoice_address_vatid_required_countries layout="control" %}
+        {% bootstrap_field form.invoice_address_beneficiary layout="control" %}
+        {% bootstrap_field form.invoice_address_not_asked_free layout="control" %}
+        {% bootstrap_field form.invoice_address_custom_field layout="control" %}
+        {% bootstrap_field form.invoice_address_custom_field_helptext layout="control" %}
+        {% bootstrap_field form.invoice_address_explanation_text layout="control" %}
+        <div class="form-group submit-group">
+            <button type="submit" class="btn btn-primary btn-save">
+                {% trans "Save" %}
+            </button>
+        </div>
+    </form>
+{% endblock %}

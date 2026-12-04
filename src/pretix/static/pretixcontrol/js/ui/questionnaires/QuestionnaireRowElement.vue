@@ -22,7 +22,7 @@ const gettext = (window as any).gettext;
 const question = ref(props.question);
 
 const dlgEditDatafield = ref()
-const dlgNameSchemeSettings = inject('pretix:dialogs:nameschemesettings')
+const dlgEventSettings = inject('pretix:dialogs:eventsettings')
 
 const df = computed(() => question.value.datafield === null ?
     null :
@@ -150,7 +150,7 @@ onMounted(() => {
                 <a class="btn btn-sm btn-default" :href="getDatafieldViewUrl(df.id)" target="_blank"><span class="fa fa-external-link"></span> {{ gettext('View answers') }}</a>
               </div>
               <div v-else-if="question.datafield === '@attendee_name_parts'">
-                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgNameSchemeSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')"><span class="fa fa-wrench"></span> {{ gettext('Configure name format') }}</a>
+                <a class="btn btn-sm btn-default" href="javascript:" @click="dlgEventSettings.open(fromJsonScript('namescheme_settings_url') + '?notify_parent=true')"><span class="fa fa-wrench"></span> {{ gettext('Configure name format') }}</a>
               </div>
 						</div>
           </div>

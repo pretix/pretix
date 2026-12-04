@@ -1027,16 +1027,6 @@ class ProviderForm(SettingsForm):
 class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
 
     auto_fields = [
-        'invoice_address_asked',
-        'invoice_address_required',
-        'invoice_address_vatid',
-        'invoice_address_vatid_required_countries',
-        'invoice_address_company_required',
-        'invoice_address_beneficiary',
-        'invoice_address_custom_field',
-        'invoice_address_custom_field_helptext',
-        'invoice_name_required',
-        'invoice_address_not_asked_free',
         'invoice_include_free',
         'invoice_show_payments',
         'invoice_reissue_after_modify',
@@ -1050,7 +1040,6 @@ class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
         'invoice_numbers_prefix',
         'invoice_numbers_prefix_cancellations',
         'invoice_numbers_counter_length',
-        'invoice_address_explanation_text',
         'invoice_email_attachment',
         'invoice_email_organizer',
         'invoice_address_from_name',
@@ -1155,6 +1144,23 @@ class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
             del self.data['invoice_address_from_state']
         self.fields['invoice_address_from_state'].choices = c
         self.fields['invoice_address_from_state'].label = state_label
+
+
+class InvoiceAddressSettingsForm(EventSettingsValidationMixin, SettingsForm):
+
+    auto_fields = [
+        'invoice_name_required',
+        'invoice_address_asked',
+        'invoice_address_required',
+        'invoice_address_company_required',
+        'invoice_address_vatid',
+        'invoice_address_vatid_required_countries',
+        'invoice_address_beneficiary',
+        'invoice_address_not_asked_free',
+        'invoice_address_custom_field',
+        'invoice_address_custom_field_helptext',
+        'invoice_address_explanation_text',
+    ]
 
 
 class OrderContactForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, SettingsForm):
