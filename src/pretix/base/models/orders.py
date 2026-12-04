@@ -2675,10 +2675,10 @@ class OrderPosition(AbstractPosition):
 
     @property
     def generate_ticket(self):
-        if self.item.generate_tickets is not None:
-            return self.item.generate_tickets
         if self.blocked:
             return False
+        if self.item.generate_tickets is not None:
+            return self.item.generate_tickets
         return (
             (self.order.event.settings.ticket_download_addons or not self.addon_to_id) and
             (self.event.settings.ticket_download_nonadm or self.item.admission)
