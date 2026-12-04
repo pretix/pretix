@@ -1,10 +1,9 @@
 <script setup lang="ts">
-
-import {fromJsonScript, QUESTION_TYPE} from "@/pretix/static/pretixcontrol/js/ui/questionnaires/helper";
-import {computed, inject, ref} from "vue";
-import NamePartsFormField from "@/pretix/static/pretixcontrol/js/ui/questionnaires/NamePartsFormField.vue";
+import {fromJsonScript} from "@/pretix/static/pretixcontrol/js/ui/questionnaires/helper";
+import {inject} from "vue";
 import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
-import { gettext } from "./gettextstub";
+import {gettext} from "./gettextstub";
+import PhoneNumberFormField from "@/pretix/static/pretixcontrol/js/ui/questionnaires/PhoneNumberFormField.vue";
 
 const event_settings = inject('pretix:env:event:settings') as Record<string, any>
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
@@ -63,7 +62,7 @@ const dlgEventSettings = inject('pretix:dialogs:eventsettings')
                   <i class="label-required" v-if="event_settings.order_phone_required">{{ gettext('required') }}</i>
                 </label>
                 <div class="col-md-9">
-                  <input type="email" class="form-control" />
+                  <PhoneNumberFormField />
                   <p class="help-block" v-if="event_settings.checkout_phone_helptext">{{ localize_string(event_settings.checkout_phone_helptext) }}</p>
                 </div>
             </div>

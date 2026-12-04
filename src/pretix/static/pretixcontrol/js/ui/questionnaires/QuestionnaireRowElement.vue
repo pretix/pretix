@@ -12,6 +12,7 @@ import {getDatafieldEditUrl, getDatafieldViewUrl, getEventLocales} from "./api";
 import DjangoDialog from "./DjangoDialog.vue";
 import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
 import NamePartsFormField from "@/pretix/static/pretixcontrol/js/ui/questionnaires/NamePartsFormField.vue";
+import PhoneNumberFormField from "@/pretix/static/pretixcontrol/js/ui/questionnaires/PhoneNumberFormField.vue";
 
 const locales = getEventLocales();
 
@@ -87,12 +88,7 @@ onMounted(() => {
 								<input :id="`${id}-${index}`" type="checkbox"> {{ localize_string(opt.answer) }}
 							</label>
 						</div>
-            <div class="nameparts-form-group" v-if="df.type === QUESTION_TYPE.PHONENUMBER" :id="id">
-              <select autocomplete="section-1458 tel-country-code" class="form-control">
-                <option :value="value" v-for="[value, text] in fromJsonScript('phone_prefix_choices')">{{ text }}</option>
-              </select>
-              <input type="text" autocomplete="section-1458 tel-national" class="form-control">
-            </div>
+            <PhoneNumberFormField v-if="df.type === QUESTION_TYPE.PHONENUMBER" :id="id"/>
 						<div class="help-block" v-html="question.rendered_help_text" v-if="question.rendered_help_text"></div>
 					</div>
 				</template>
