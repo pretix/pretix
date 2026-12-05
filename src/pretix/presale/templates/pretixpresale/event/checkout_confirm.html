@@ -162,7 +162,7 @@
                         {% endfor %}
                     </div>
                 </div>
-                {% if checkout_session.answers.all %}
+                {% if checkout_session.rendered_questions or checkout_session.rendered_questions.leftovers %}
                     <div class="panel panel-default panel-contact">
                         <div class="panel-heading">
                             <h3 class="panel-title">
@@ -174,9 +174,19 @@
                         </div>
                         <div class="panel-body">
                             <dl class="dl-horizontal">
-                                {% for ans in checkout_session.answers.all %}
-                                    <dt>{{ ans.question.internal_name }}</dt>   TODO(questionnaires) - nicht internal_name, sondern QuestionnaireRow.label
-                                    <dd>{% include "pretixpresale/event/fragment_question_answer.html" with request=request question=ans.question answer=ans %}</dd>
+                                {% for q in checkout_session.rendered_questions %}
+                                    <dt>{{ q.label }}</dt>
+                                    <dd>{% include "pretixpresale/event/fragment_question_answer.html" with request=request question=q answer=q.answer %}</dd>
+                                {% endfor %}
+                                {% for q in checkout_session.rendered_questions.leftovers %}
+                                    <dt class="text-muted">
+                                        {{ q.label }}
+                                        <span class="fa fa-question-circle text-muted"
+                                                data-toggle="tooltip"
+                                                title="{% trans "This data field is not asked for this product, but an answer exists anyway." %}"
+                                        ></span>
+                                    </dt>
+                                    <dd class="text-muted">{% include "pretixpresale/event/fragment_question_answer.html" with request=request question=ans.question answer=ans %}</dd>
                                 {% endfor %}
                             </dl>
                         </div>
