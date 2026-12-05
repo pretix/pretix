@@ -524,26 +524,27 @@ class EventOrderFilterForm(OrderFilterForm):
 
         if fdata.get('question') and fdata.get('answer') is not None:
             q = fdata.get('question')
+            ref = {'orderposition__order_id': OuterRef('pk')} if q.container_type == Question.ContainerType.ORDERPOSITION else {'order_id': OuterRef('pk')}
 
             if q.type == Question.TYPE_FILE:
                 answers = QuestionAnswer.objects.filter(
-                    orderposition__order_id=OuterRef('pk'),
                     question_id=q.pk,
-                    file__isnull=False
+                    file__isnull=False,
+                    **ref,
                 )
                 qs = qs.annotate(has_answer=Exists(answers)).filter(has_answer=True)
             elif q.type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE) and fdata.get('answer'):
                 answers = QuestionAnswer.objects.filter(
                     question_id=q.pk,
-                    orderposition__order_id=OuterRef('pk'),
-                    options__pk=fdata.get('answer')
+                    options__pk=fdata.get('answer'),
+                    **ref,
                 )
                 qs = qs.annotate(has_answer=Exists(answers)).filter(has_answer=True)
             else:
                 answers = QuestionAnswer.objects.filter(
                     question_id=q.pk,
-                    orderposition__order_id=OuterRef('pk'),
-                    answer__exact=fdata.get('answer')
+                    answer__exact=fdata.get('answer'),
+                    **ref,
                 )
                 qs = qs.annotate(has_answer=Exists(answers)).filter(has_answer=True)
 
