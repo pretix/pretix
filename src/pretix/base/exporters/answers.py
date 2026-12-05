@@ -38,11 +38,13 @@ from collections import OrderedDict
 from zipfile import ZipFile
 
 from django import forms
+from django.db.models import Exists, OuterRef, Q
 from django.dispatch import receiver
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from pretix.base.models import QuestionAnswer
+from pretix.base.models.orders import OrderPosition
 
 from ...control.forms.widgets import Select2
 from ..exporter import BaseExporter
@@ -93,10 +95,13 @@ class AnswerFilesExporter(BaseExporter):
 
     def render(self, form_data: dict):
         qs = QuestionAnswer.objects.filter(
-            orderposition__order__event=self.event,
+            Q(orderposition__order__event=self.event) | Q(order__event=self.event),
         ).select_related('orderposition', 'orderposition__order', 'question')
         if form_data.get('subevent'):
-            qs = qs.filter(orderposition__subevent=form_data.get('subevent'))
+            qs = qs.filter(
+                Q(orderposition__subevent=form_data['subevent']) |
+                Q(Exists(OrderPosition.objects.filter(order=OuterRef('order'), subevent=form_data['subevent'])))
+            )
         if form_data.get('questions'):
             qs = qs.filter(question__in=form_data['questions'])
         with tempfile.TemporaryDirectory() as d:
@@ -107,8 +112,8 @@ class AnswerFilesExporter(BaseExporter):
                         i.file.open('rb')
                         fname = '{}-{}-{}-q{}-{}'.format(
                             self.event.slug.upper(),
-                            i.orderposition.order.code,
-                            i.orderposition.positionid,
+                            i.orderposition.order.code if i.orderposition else i.order.code,
+                            i.orderposition.positionid if i.orderposition else 'order',
                             i.question.pk,
                             os.path.basename(i.file.name).split('.', 1)[1]
                         )

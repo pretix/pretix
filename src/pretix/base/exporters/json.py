@@ -84,7 +84,6 @@ class JSONExporter(BaseExporter):
                         'tax_rate': item.tax_rule.rate if item.tax_rule else Decimal('0.00'),
                         'tax_name': str(item.tax_rule.name) if item.tax_rule else None,
                         'admission': item.admission,
-                        'personalized': item.personalized,
                         'active': item.active,
                         'sales_channels': [c.identifier for c in (all_sales_channels if item.all_sales_channels else item.limit_sales_channels.all())],
                         'description': str(item.description),
@@ -149,13 +148,26 @@ class JSONExporter(BaseExporter):
                         'id': question.id,
                         'identifier': question.identifier,
                         'required': question.required,
-                        'question': str(question.question),
+                        'question': str(question.internal_name),
                         'position': question.position,
-                        'hidden': question.hidden,
-                        'ask_during_checkin': question.ask_during_checkin,
+                        'show_during_checkin': question.show_during_checkin,
+                        'print_on_invoice': question.print_on_invoice,
                         'help_text': str(question.help_text),
                         'type': question.type
-                    } for question in self.event.questions.all()
+                    } for question in self.event.positiondatafields
+                ],
+                'orderdatafields': [
+                    {
+                        'id': question.id,
+                        'identifier': question.identifier,
+                        'required': question.required,
+                        'question': str(question.internal_name),
+                        'position': question.position,
+                        'show_during_checkin': question.show_during_checkin,
+                        'print_on_invoice': question.print_on_invoice,
+                        'help_text': str(question.help_text),
+                        'type': question.type
+                    } for question in self.event.orderdatafields
                 ],
                 'orders': [
                     {

@@ -1,0 +1,31 @@
+// Global progress bar for page
+@keyframes progress-bar-slide {
+  0% {
+    width: 20%;
+  }
+  30% {
+    width: 50%;
+  }
+  100% {
+    width: 60%;
+  }
+}
+
+.global-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000000;
+  pointer-events: none;
+
+  .global-progress-bar-progress {
+    height: 5px;
+    background: $brand-info;
+
+    &.indeterminate {
+      width: 30%;
+      animation: progress-bar-slide 5s forwards;
+    }
+  }
+}

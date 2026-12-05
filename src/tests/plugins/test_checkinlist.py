@@ -42,7 +42,6 @@ def event():
             date_from=now(),
             plugins='pretix.plugins.checkinlists,tests.testdummy',
         )
-        event.settings.set('attendee_names_asked', True)
         event.settings.set('name_scheme', 'title_given_middle_family')
         event.settings.set('locales', ['en', 'de'])
         event.checkin_lists.create(name="Default", all_products=True)

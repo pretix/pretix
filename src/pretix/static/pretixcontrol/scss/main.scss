@@ -14,6 +14,8 @@
 @import "_orders.scss";
 @import "_dashboard.scss";
 @import "_mail_preview.scss";
+@import "_questionnaires.scss";
+@import "_globalprogress.scss";
 @import "../../pretixbase/scss/webfont.scss";
 @import "../../fileupload/jquery.fileupload.scss";
 @import "../../leaflet/leaflet.scss";
@@ -818,6 +820,12 @@ tbody[data-dnd-url] {
 .sortable-sorting tbody:not(.sortable-dragarea) {
     opacity: .4;
 }
+.drag-handle {
+    cursor: grab;
+}
+body:has(.drag-helper) {
+    cursor: grabbing;
+}
 .font-normal {
     font-style: normal;
     font-weight: normal;
@@ -896,6 +904,16 @@ tbody th {
 .fa-like-image {
     width: 1.28571em;
     height: auto;
+}
+
+/* For pages displayed inside iframe dialog. The class is set by setup_dialog_frame_events */
+html.in-iframe body { background: white }
+.in-iframe #wrapper > nav.navbar, .in-iframe #page-wrapper > div > footer { display: none; }
+.in-iframe #page-wrapper { padding: 0 15px; min-height: 568px; border-left: 0; margin: 0; }
+.in-iframe .container-fluid .submit-group {
+  @extend .submit-group-sticky;
+  margin-left: -30px !important;
+  margin-right: -30px !important;
 }
 
 @import "../../pretixbase/scss/_rtl.scss";

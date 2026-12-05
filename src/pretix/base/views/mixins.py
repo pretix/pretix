@@ -27,7 +27,7 @@ from decimal import Decimal
 from django import forms
 from django.core.files.uploadedfile import UploadedFile
 from django.db import IntegrityError
-from django.db.models import Prefetch, QuerySet
+from django.db.models import Prefetch, Q, QuerySet
 from django.utils.functional import cached_property
 from django.utils.timezone import make_aware
 
@@ -37,17 +37,19 @@ from pretix.base.forms.questions import (
 )
 from pretix.base.models import (
     CartPosition, InvoiceAddress, OrderPosition, Question, QuestionAnswer,
-    QuestionOption,
+    Questionnaire, QuestionnaireRow, QuestionOption,
 )
 from pretix.base.models.customers import AttendeeProfile
 from pretix.base.models.orders import CheckoutSession, Order
 from pretix.presale.signals import contact_form_fields_overrides
+from pretix.presale.views import prefetch_relevant_questionnaires
 
 
 class BaseQuestionsViewMixin:
     order_form_class = OrderLevelQuestionsForm
     orderposition_form_class = TicketLevelQuestionsForm
     all_optional = False
+    only_user_visible = False
 
     @cached_property
     def _positions_for_questions(self):
@@ -101,26 +103,23 @@ class BaseQuestionsViewMixin:
                 cartpos=cartpos,
                 orderpos=orderpos,
                 all_optional=self.all_optional,
+                only_user_visible=self.only_user_visible,
                 data=(self.request.POST if self.request.method == 'POST' else None),
                 files=(self.request.FILES if self.request.method == 'POST' else None),
                 **kwargs
             )
             form.pos = cartpos or orderpos
             form.show_copy_answers_to_addon_button = form.pos.addon_to and (
-                set(form.pos.addon_to.item.questions.all()) & set(form.pos.item.questions.all()) or
-                (form.pos.addon_to.item.ask_attendee_data and form.pos.item.ask_attendee_data and (
-                    self.request.event.settings.attendee_names_asked or
-                    self.request.event.settings.attendee_emails_asked or
-                    self.request.event.settings.attendee_company_asked or
-                    self.request.event.settings.attendee_addresses_asked
-                ))
+                # TODO(questionnaires)  -  prefetch this
+                set(qc.form_field_name for qc in form.pos.addon_to.item.get_asked_questions(questionnaire_type=Questionnaire.QuestionnaireType.POSITION_PURCHASE))
+                & set(qc.form_field_name for qc in form.pos.item.get_asked_questions(questionnaire_type=Questionnaire.QuestionnaireType.POSITION_PURCHASE))
             )
 
             override_sets = self.get_question_override_sets(cr, idx)
             for overrides in override_sets:
                 for question_name, question_field in form.fields.items():
-                    if hasattr(question_field, 'question'):
-                        src = overrides.get(question_field.question.identifier)
+                    if hasattr(question_field, 'datafield'):
+                        src = overrides.get(question_field.datafield.identifier)
                     else:
                         src = overrides.get(question_name)
                     if not src:
@@ -168,23 +167,23 @@ class BaseQuestionsViewMixin:
                 for k, v in self.order_questions_form.cleaned_data.items():
                     if k.startswith('question_'):
                         field = self.order_questions_form.fields[k]
-                        if hasattr(field, 'answer'):
+                        if hasattr(field, 'answer_object'):
                             # We already have a cached answer object, so we don't
                             # have to create a new one
                             if v == '' or v is None or (isinstance(field, forms.FileField) and v is False) \
                                     or (isinstance(v, QuerySet) and not v.exists()):
-                                if field.answer.file:
-                                    field.answer.file.delete()
-                                field.answer.delete()
+                                if field.answer_object.file:
+                                    field.answer_object.file.delete()
+                                field.answer_object.delete()
                             else:
-                                self._save_to_answer(field, field.answer, v)
-                                field.answer.save()
+                                self._save_to_answer(field, field.answer_object, v)
+                                field.answer_object.save()
                         elif v != '' and v is not None:
                             self._upsert_answer(
                                 field, v,
                                 checkoutsession=checkoutsession,
                                 order=order,
-                                question=field.question,
+                                question=field.datafield,
                             )
 
         for form in self.forms:
@@ -227,26 +226,26 @@ class BaseQuestionsViewMixin:
                             form.pos.requested_valid_from = None
                     elif k.startswith('question_'):
                         field = form.fields[k]
-                        if hasattr(field, 'answer'):
+                        if hasattr(field, 'answer_object'):
                             # We already have a cached answer object, so we don't
                             # have to create a new one
                             if v == '' or v is None or (isinstance(field, forms.FileField) and v is False) \
                                     or (isinstance(v, QuerySet) and not v.exists()):
-                                if field.answer.file:
-                                    field.answer.file.delete()
-                                field.answer.delete()
+                                if field.answer_object.file:
+                                    field.answer_object.file.delete()
+                                field.answer_object.delete()
                             else:
-                                self._save_to_answer(field, field.answer, v)
-                                field.answer.save()
+                                self._save_to_answer(field, field.answer_object, v)
+                                field.answer_object.save()
 
-                                answer_dict = self._build_answer_dict(field, field.answer, k)
+                                answer_dict = self._build_answer_dict(field, field.answer_object, k)
                                 prof.store_answer(answer_dict)
                         elif v != '' and v is not None:
                             answer = self._upsert_answer(
                                 field, v,
                                 cartposition=cartposition,
                                 orderposition=orderposition,
-                                question=field.question,
+                                question=field.datafield,
                             )
 
                             answer_dict = self._build_answer_dict(field, answer, k)
@@ -286,7 +285,7 @@ class BaseQuestionsViewMixin:
             self._save_to_answer(field, answer, v)
             answer.save()
         except IntegrityError:
-            # Since we prefill ``field.answer`` at form creation time, there's a possible race condition
+            # Since we prefill ``field.answer_object`` at form creation time, there's a possible race condition
             # here if the users submits their save request a second time while the first one is still running,
             # thus leading to duplicate QuestionAnswer objects. Since Django doesn't support UPSERT, the "proper"
             # fix would be a transaction with select_for_update(), or at least fetching using get_or_create here
@@ -315,8 +314,7 @@ class BaseQuestionsViewMixin:
             answer.answer = value.answer
         elif isinstance(field, forms.FileField):
             if isinstance(value, UploadedFile):
-                answer.file.save(value.name, value)
-                answer.answer = 'file://' + value.name
+                answer.set_file(value)
         else:
             answer.answer = value
 
@@ -331,8 +329,8 @@ class BaseQuestionsViewMixin:
             'field_name': k,
             'field_label': str(field.label),
             'value': answer_value,
-            'question_type': field.question.type,
-            'question_identifier': field.question.identifier,
+            'question_type': field.datafield.type,
+            'question_identifier': field.datafield.identifier,
         }
 
 
@@ -348,27 +346,17 @@ class OrderQuestionsViewMixin(BaseQuestionsViewMixin):
 
     @cached_property
     def positions(self):
-        qqs = self.request.event.questions.all()
         if self.only_user_visible:
-            qqs = qqs.filter(ask_during_checkin=False, hidden=False, container_type=Question.ContainerType.ORDERPOSITION)
+            type = Questionnaire.QuestionnaireType.POSITION_PURCHASE
+        else:
+            type = None
         return list(self.order.positions.select_related(
             'item', 'variation'
         ).prefetch_related(
             Prefetch('answers',
                      QuestionAnswer.objects.prefetch_related('options'),
                      to_attr='answerlist'),
-            Prefetch('item__questions',
-                     qqs.prefetch_related(
-                         Prefetch('options', QuestionOption.objects.prefetch_related(Prefetch(
-                             # This prefetch statement is utter bullshit, but it actually prevents Django from doing
-                             # a lot of queries since ModelChoiceIterator stops trying to be clever once we have
-                             # a prefetch lookup on this query...
-                             'question',
-                             Question.objects.none(),
-                             to_attr='dummy'
-                         )))
-                     ).select_related('dependency_question'),
-                     to_attr='questions_to_ask')
+            prefetch_relevant_questionnaires(self.order.sales_channel.identifier, type, questionnaire_lookup='item__questionnaires'),
         ))
 
     @cached_property

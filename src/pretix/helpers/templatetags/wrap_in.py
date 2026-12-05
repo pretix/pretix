@@ -31,3 +31,18 @@ logger = logging.getLogger(__name__)
 @register.filter
 def wrap_in(content, tag_name):
     return format_html(f'<{tag_name}>{{}}</{tag_name}>', content)
+
+
+@register.filter
+def wrap_in_link(content, link_url):
+    return format_html('<a href="{}">{}</a>', link_url, content)
+
+
+@register.filter
+def begin_link(href):
+    return format_html('<a href="{}">', href)
+
+
+@register.filter
+def begin_link_new_tab(href):
+    return format_html('<a href="{}" target="_blank">', href)

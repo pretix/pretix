@@ -381,99 +381,12 @@ DEFAULTS = {
 
         )
     },
-    'system_question_order': {
-        'default': {},
-        'type': dict,
-        'serializer_class': serializers.DictField,
-        'serializer_kwargs': lambda: dict(read_only=True, allow_empty=True),
-    },
-    'attendee_names_asked': {
-        'default': 'True',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Ask for attendee names"),
-            help_text=_("Ask for a name for all personalized tickets."),
-        )
-    },
-    'attendee_names_required': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Require attendee names"),
-            help_text=_("Require customers to fill in the names of all attendees."),
-            widget=forms.CheckboxInput(attrs={'data-checkbox-dependency': '#id_settings-attendee_names_asked'}),
-        )
-    },
-    'attendee_emails_asked': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Ask for email addresses per ticket"),
-            help_text=_("Normally, pretix asks for one email address per order and the order confirmation will be sent "
-                        "only to that email address. If you enable this option, the system will additionally ask for "
-                        "individual email addresses for every personalized ticket. This might be useful if you want to "
-                        "obtain individual addresses for every attendee even in case of group orders. However, "
-                        "pretix will send the order confirmation by default only to the one primary email address, not to "
-                        "the per-attendee addresses. You can however enable this in the email settings."),
-        )
-    },
-    'attendee_emails_required': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Require email addresses per ticket"),
-            help_text=_("Require customers to fill in individual email addresses for all personalized tickets. See the "
-                        "above option for more details. One email address for the order confirmation will always be "
-                        "required regardless of this setting."),
-            widget=forms.CheckboxInput(attrs={'data-checkbox-dependency': '#id_settings-attendee_emails_asked'}),
-        )
-    },
-    'attendee_company_asked': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Ask for company per ticket"),
-        )
-    },
-    'attendee_company_required': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Require company per ticket"),
-            widget=forms.CheckboxInput(attrs={'data-checkbox-dependency': '#id_settings-attendee_company_asked'}),
-        )
-    },
-    'attendee_addresses_asked': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Ask for postal addresses per ticket"),
-        )
-    },
-    'attendee_addresses_required': {
-        'default': 'False',
-        'type': bool,
-        'form_class': forms.BooleanField,
-        'serializer_class': serializers.BooleanField,
-        'form_kwargs': dict(
-            label=_("Require postal addresses per ticket"),
-            widget=forms.CheckboxInput(attrs={'data-checkbox-dependency': '#id_settings-attendee_addresses_asked'}),
-        )
-    },
+    # 'system_question_order': {  # TODO(questionnaires) - remove this
+    #     'default': {},
+    #     'type': dict,
+    #     'serializer_class': serializers.DictField,
+    #     'serializer_kwargs': lambda: dict(read_only=True, allow_empty=True),
+    # },
     'order_email_asked_twice': {
         'default': 'False',
         'type': bool,
@@ -3441,19 +3354,6 @@ Your {organizer} team"""))  # noqa: W291
                         "how to obtain a voucher code.")
         )
     },
-    'attendee_data_explanation_text': {
-        'default': '',
-        'type': LazyI18nString,
-        'serializer_class': I18nField,
-        'form_class': I18nFormField,
-        'form_kwargs': dict(
-            label=_("Attendee data explanation"),
-            widget=I18nMarkdownTextarea,
-            widget_kwargs={'attrs': {'rows': '2'}},
-            help_text=_("This text will be shown above the questions asked for every personalized product. You can use it e.g. to explain "
-                        "why you need information from them.")
-        )
-    },
     'checkout_success_text': {
         'default': '',
         'type': LazyI18nString,
@@ -3625,6 +3525,12 @@ Your {organizer} team"""))  # noqa: W291
     },
     'name_scheme': {
         'default': 'full',  # default for new events is 'given_family'
+        'type': str,
+        'serializer_class': serializers.ChoiceField,
+        'serializer_kwargs': {},
+    },
+    'name_scheme_titles': {
+        'default': '',
         'type': str,
         'serializer_class': serializers.ChoiceField,
         'serializer_kwargs': {},
@@ -4059,9 +3965,11 @@ PERSON_NAME_SCHEMES = OrderedDict([
             '_scheme': 'salutation_title_given_family_degree',
         },
     }),
+    # If new schemes add new fields, update QuestionnaireRow._name_schemes_all_fields
 ])
 
 DEFAULTS['name_scheme']['serializer_kwargs']['choices'] = ((k, k) for k in PERSON_NAME_SCHEMES)
+DEFAULTS['name_scheme_titles']['serializer_kwargs']['choices'] = ((k, k) for k in PERSON_NAME_TITLE_GROUPS)
 
 COUNTRIES_WITH_STATE_IN_ADDRESS = {
     # Source: http://www.bitboost.com/ref/international-address-formats.html
@@ -4174,14 +4082,6 @@ def validate_event_settings(event, settings_dict):
     if 'locales' in settings_dict and settings_dict['locale'] not in settings_dict['locales']:
         raise ValidationError({
             'locale': _('Your default locale must also be enabled for your event (see box above).')
-        })
-    if settings_dict.get('attendee_names_required') and not settings_dict.get('attendee_names_asked'):
-        raise ValidationError({
-            'attendee_names_required': _('You cannot require specifying attendee names if you do not ask for them.')
-        })
-    if settings_dict.get('attendee_emails_required') and not settings_dict.get('attendee_emails_asked'):
-        raise ValidationError({
-            'attendee_emails_required': _('You have to ask for attendee emails if you want to make them required.')
         })
     if settings_dict.get('invoice_address_required') and not settings_dict.get('invoice_address_asked'):
         raise ValidationError({

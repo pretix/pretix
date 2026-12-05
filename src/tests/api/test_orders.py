@@ -30,11 +30,14 @@ from django.core import mail as djmail
 from django.utils.timezone import now
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
+from i18nfield.strings import LazyI18nString
 from stripe import error
 from tests.plugins.stripe.test_checkout import apple_domain_create
 from tests.plugins.stripe.test_provider import MockedCharge
 
-from pretix.base.models import InvoiceAddress, Order, OrderPosition, Team
+from pretix.base.models import (
+    InvoiceAddress, Order, OrderPosition, Question, QuestionnaireRow, Team,
+)
 from pretix.base.models.giftcards import GiftCard
 from pretix.base.models.orders import OrderFee, OrderPayment, OrderRefund
 from pretix.base.models.organizer import Organizer
@@ -56,17 +59,39 @@ def taxrule(event):
 
 
 @pytest.fixture
-def question(event, item):
-    q = event.questions.create(question="T-Shirt size", type="S", identifier="ABC")
-    q.items.add(item)
+def orderquestionnaire(event, item):
+    questionnaire = event.questionnaires.create(type='order_purchase', internal_name='Order questions')
+    return questionnaire
+
+
+@pytest.fixture
+def orderquestion(event, orderquestionnaire):
+    q = event.questions.create(container_type=Question.ContainerType.ORDER, internal_name="Order comment", type="S", identifier="COMMENT")
+    orderquestionnaire.rows.create(user_datafield=q, label=LazyI18nString('Order comment'), required=False)
+    return q
+
+
+@pytest.fixture
+def questionnaire(event, item):
+    questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Clothes questions')
+    questionnaire.items.add(item)
+    return questionnaire
+
+
+@pytest.fixture
+def question(event, questionnaire):
+    q = event.questions.create(internal_name="T-Shirt size", type="S", identifier="ABC")
     q.options.create(answer="XL", identifier="LVETRWVU")
+    questionnaire.rows.create(user_datafield=q, label=LazyI18nString('T-Shirt size'), required=True)
     return q
 
 
 @pytest.fixture
 def question2(event2, item2):
-    q = event2.questions.create(question="T-Shirt size", type="S", identifier="ABC")
-    q.items.add(item2)
+    q = event2.questions.create(internal_name="T-Shirt size", type="S", identifier="ABC")
+    questionnaire = event2.questionnaires.create(type='position_checkin', internal_name='Clothes questions')
+    questionnaire.rows.create(user_datafield=q, label=LazyI18nString('T-Shirt size'), required=True)
+    questionnaire.items.add(item2)
     return q
 
 
@@ -78,7 +103,7 @@ def quota(event, item):
 
 
 @pytest.fixture
-def order(event, item, device, taxrule, question):
+def order(event, item, device, taxrule, question, orderquestion):
     testtime = datetime.datetime(2017, 12, 1, 10, 0, 0, tzinfo=datetime.timezone.utc)
     event.plugins += ",pretix.plugins.stripe"
     event.save()
@@ -118,6 +143,7 @@ def order(event, item, device, taxrule, question):
                       tax_value=Decimal('0.05'), tax_rule=taxrule, tax_code=taxrule.code, canceled=True)
         InvoiceAddress.objects.create(order=o, company="Sample company", country=Country('NZ'),
                                       vat_id="DE123", vat_id_validated=True, custom_field="Custom info")
+        o.answers.create(question=orderquestion, answer='A comment for the whole order')
         op = OrderPosition.objects.create(
             order=o,
             item=item,
@@ -259,12 +285,13 @@ TEST_ORDERPOSITION_RES = {
     "blocked": None,
     "answers": [
         {
+            "datafield": "ABC",
             "question": 1,
             "answer": "S",
             "question_identifier": "ABC",
             "options": [],
             "option_identifiers": []
-        }
+        },
     ],
     "subevent": None,
     "canceled": False,
@@ -370,11 +397,17 @@ TEST_ORDER_RES = {
     "refunds": TEST_REFUNDS_RES,
     "cancellation_date": None,
     "plugin_data": {},
+    "answers": [{
+        "datafield": "COMMENT",
+        "answer": "A comment for the whole order",
+        "options": [],
+        "option_identifiers": [],
+    }],
 }
 
 
 @pytest.mark.django_db
-def test_order_list_filter_subevent_date(token_client, device, organizer, event, order, item, taxrule, subevent, question):
+def test_order_list_filter_subevent_date(token_client, device, organizer, event, order, item, taxrule, subevent, question, questionnaire):
     res = copy.deepcopy(TEST_ORDER_RES)
     with scopes_disabled():
         res["positions"][0]["id"] = order.positions.first().pk
@@ -435,7 +468,7 @@ def test_order_list_filter_subevent_date(token_client, device, organizer, event,
 
 
 @pytest.mark.django_db
-def test_order_list(token_client, organizer, event, order, item, taxrule, question, device):
+def test_order_list(token_client, organizer, event, order, item, taxrule, question, questionnaire, device):
     res = dict(TEST_ORDER_RES)
     with scopes_disabled():
         res["positions"][0]["id"] = order.positions.first().pk
@@ -551,7 +584,7 @@ def test_order_list(token_client, organizer, event, order, item, taxrule, questi
 
 
 @pytest.mark.django_db
-def test_order_detail(token_client, organizer, event, order, item, taxrule, question):
+def test_order_detail(token_client, organizer, event, order, item, taxrule, question, questionnaire):
     res = dict(TEST_ORDER_RES)
     with scopes_disabled():
         res["positions"][0]["id"] = order.positions.first().pk
@@ -1110,7 +1143,7 @@ def test_refund_cancel(token_client, organizer, event, order):
 )
 @pytest.mark.django_db
 def test_orderposition_list_limited_read(
-        endpoint_template, response_code, limited_token_client, organizer, device, event, order, item, subevent, subevent2, question
+        endpoint_template, response_code, limited_token_client, organizer, device, event, order, item, subevent, subevent2, question, questionnaire
 ):
     endpoint = endpoint_template.format(organizer.slug, event.slug)
 
@@ -1158,6 +1191,7 @@ def test_orderposition_list(
         subevent,
         subevent2,
         question,
+        questionnaire,
         django_assert_num_queries
 ):
     endpoint = endpoint_template.format(organizer.slug, event.slug)
@@ -1278,8 +1312,8 @@ def test_orderposition_list(
 
 
 @pytest.mark.django_db
-def test_orderposition_detail(token_client, organizer, event, order, item, question):
-    res = dict(TEST_ORDERPOSITION_RES)
+def test_orderposition_detail(token_client, organizer, event, order, item, question, questionnaire):
+    res = copy.deepcopy(TEST_ORDERPOSITION_RES)
     with scopes_disabled():
         op = order.positions.first()
         res["print_logs"][0]["id"] = op.print_logs.first().pk
@@ -2160,7 +2194,7 @@ def test_blocked_secret_list(token_client, organizer, event):
 
 
 @pytest.mark.django_db(transaction=True)
-def test_pdf_data(token_client, organizer, event, order, django_assert_max_num_queries):
+def test_pdf_data(token_client, organizer, event, order, item, django_assert_num_queries):
     # order detail
     resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?pdf_data=true'.format(
         organizer.slug, event.slug, order.code
@@ -2176,7 +2210,7 @@ def test_pdf_data(token_client, organizer, event, order, django_assert_max_num_q
     assert not resp.data['positions'][0].get('pdf_data')
 
     # order list
-    with django_assert_max_num_queries(34):
+    with django_assert_num_queries(34):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
@@ -2190,8 +2224,19 @@ def test_pdf_data(token_client, organizer, event, order, django_assert_max_num_q
     assert resp.status_code == 200
     assert not resp.data['results'][0]['positions'][0].get('pdf_data')
 
+    with scopes_disabled():
+        df = event.questions.create(container_type='O', internal_name='Another order-level', type='S')
+        order.answers.create(question=df, answer='Hello')
+        order.positions.create(item=item, price=Decimal("23"), attendee_name_parts={"full_name": "Jane", "_scheme": "full"}, canceled=False, positionid=3)
+
+    with django_assert_num_queries(34):  # this number should stay the same as in the django_assert_num_queries above!
+        #                                # otherwise, we have probably created a N+1 queries situation
+        resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?pdf_data=true'.format(
+            organizer.slug, event.slug
+        ))
+
     # position list
-    with django_assert_max_num_queries(36):
+    with django_assert_num_queries(33):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orderpositions/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
@@ -2220,3 +2265,96 @@ def test_pdf_data(token_client, organizer, event, order, django_assert_max_num_q
     ))
     assert resp.status_code == 200
     assert not resp.data.get('pdf_data')
+
+
+@pytest.mark.django_db
+def test_order_compat_answers(device_client, token_client, organizer, event, order, item, taxrule, question, questionnaire, device):
+    res = copy.deepcopy(TEST_ORDER_RES)
+    with scopes_disabled():
+        device.software_brand = 'pretixPOS'
+        device.save()
+        res["positions"][0]["id"] = order.positions.first().pk
+        res["fees"][0]["id"] = order.fees.first().pk
+        res["positions"][0]["print_logs"][0]["id"] = order.positions.first().print_logs.first().pk
+        res["positions"][0]["print_logs"][0]["device_id"] = device.device_id
+    res["positions"][0]["item"] = item.pk
+    res["last_modified"] = order.last_modified.isoformat().replace('+00:00', 'Z')
+    res["fees"][0]["tax_rule"] = taxrule.pk
+    res["positions"][0]["answers"][0]["question"] = question.pk
+
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orders/?compat_answers=false'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert [res] == resp.data['results']
+
+    res["positions"][0]["answers"].append({
+        "datafield": "ABC",
+        "question": QuestionnaireRow.cook_id_from_parts(questionnaire.pk, question.pk, None),
+        "answer": "S",
+        "question_identifier": "ABC",
+        "options": [],
+        "option_identifiers": [],
+        "questionnaire_id": questionnaire.pk,
+    })
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?compat_answers=true'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert [res] == resp.data['results']
+
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orders/'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert [res] == resp.data['results']
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?compat_answers=true&code=FOO'.format(organizer.slug, event.slug))
+    assert [res] == resp.data['results']
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orders/?code=FOO'.format(organizer.slug, event.slug))
+    assert [res] == resp.data['results']
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?compat_answers=true&code=BAR'.format(organizer.slug, event.slug))
+    assert [] == resp.data['results']
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?compat_answers=true&include_canceled_positions=false'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert len(resp.data['results'][0]['positions']) == 1
+    assert [res] == resp.data['results']
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?compat_answers=true&include_canceled_positions=true'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert len(resp.data['results'][0]['positions']) == 2
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?compat_answers=true'.format(organizer.slug, event.slug, order.code))
+    assert resp.status_code == 200
+    assert json.loads(json.dumps(res)) == json.loads(json.dumps(resp.data))
+
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orders/{}/'.format(organizer.slug, event.slug, order.code))
+    assert resp.status_code == 200
+    assert json.loads(json.dumps(res)) == json.loads(json.dumps(resp.data))
+
+
+@pytest.mark.django_db
+def test_orderposition_compat_answers(device_client, device, organizer, event, order, item, question, questionnaire):
+    res = copy.deepcopy(TEST_ORDERPOSITION_RES)
+    with scopes_disabled():
+        device.software_brand = 'pretixPOS'
+        device.save()
+        op = order.positions.first()
+        res["print_logs"][0]["id"] = op.print_logs.first().pk
+    res["id"] = op.pk
+    res["item"] = item.pk
+    res["answers"][0]["question"] = question.pk
+    res["answers"].append({
+        "datafield": "ABC",
+        "question": QuestionnaireRow.cook_id_from_parts(questionnaire.pk, question.pk, None),
+        "answer": "S",
+        "question_identifier": "ABC",
+        "options": [],
+        "option_identifiers": [],
+        "questionnaire_id": questionnaire.pk,
+    })
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug, op.pk))
+    assert resp.status_code == 200
+    assert res == resp.data
+
+    order.status = 'p'
+    order.save()
+    event.settings.ticketoutput_pdf__enabled = True
+    resp = device_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug, op.pk))
+    assert len(resp.data['downloads']) == 1

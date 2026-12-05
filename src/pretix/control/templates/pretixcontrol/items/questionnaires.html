@@ -1,0 +1,84 @@
+{% extends "pretixcontrol/items/base.html" %}
+{% load i18n %}
+{% load bootstrap3 %}
+{% load static %}
+{% load icon %}
+{% load compress %}
+{% load vite %}
+
+{% block title %}
+    {% trans "Questionnaires" %}
+{% endblock %}
+{% block inside %}
+    <h1>
+        {% trans "Questionnaires" %}
+        <a href="{% url "control:event.items.questions" organizer=request.event.organizer.slug event=request.event.slug %}" class="btn btn-default pull-right">
+            {% icon "wrench" %} {% trans "Manage data fields" %}
+        </a>
+    </h1>
+    <p>
+        {% blocktrans trimmed %}
+            With questionnaires, you can collect additional information about complete orders or individual
+            order positions.
+        {% endblocktrans %}
+    </p>
+    <p>
+        {% blocktrans trimmed %}
+            For each questionnaire, you can assign related products for which the questions are asked and decide
+            when the questionnaire will be shown – at checkout, in the ticket details for each attendee
+            individually, or during check-in at the venue.
+        {% endblocktrans %}
+    </p>
+    <p>
+        {% blocktrans trimmed %}
+            You can create new questionnaires or manage custom and system data fields using the buttons below.
+        {% endblocktrans %}
+    </p>
+    <br>
+
+    {% csrf_token %}
+    {{ locales|json_script:"event_locales" }}
+    {{ questionnaire_type_choices|json_script:"questionnaire_type_choices" }}
+    {{ question_type_choices|json_script:"question_type_choices" }}
+    {{ system_question_choices|json_script:"system_question_choices" }}
+    {{ phone_prefix_choices|json_script:"phone_prefix_choices" }}
+    {{ person_name_schemes|json_script:"person_name_schemes" }}
+    {{ person_name_salutations|json_script:"person_name_salutations" }}
+    {{ person_name_title_groups|json_script:"person_name_title_groups" }}
+
+    {% url "control:event.items.questions.edit" organizer=request.event.organizer.slug event=request.event.slug question=0 as datafield_edit_url %}
+    {{ datafield_edit_url|json_script:"datafield_edit_url" }}
+
+    {% url "control:event.items.questions.show" organizer=request.event.organizer.slug event=request.event.slug question=0 as datafield_view_url %}
+    {{ datafield_view_url|json_script:"datafield_view_url" }}
+
+    {% url "control:event.items.questions.add" organizer=request.event.organizer.slug event=request.event.slug as datafield_create_url %}
+    {{ datafield_create_url|json_script:"datafield_create_url" }}
+
+    {% url "control:event.settings" organizer=request.event.organizer.slug event=request.event.slug as settings_url %}
+    {{ settings_url|json_script:"settings_url" }}
+
+    {% url "control:event.settings.ordercontact" organizer=request.event.organizer.slug event=request.event.slug as ordercontact_settings_url %}
+    {{ ordercontact_settings_url|json_script:"ordercontact_settings_url" }}
+
+    {% url "control:event.settings.namescheme" organizer=request.event.organizer.slug event=request.event.slug as namescheme_settings_url %}
+    {{ namescheme_settings_url|json_script:"namescheme_settings_url" }}
+
+    {% url "control:event.settings.invoice.address" organizer=request.event.organizer.slug event=request.event.slug as invoiceaddress_settings_url %}
+    {{ invoiceaddress_settings_url|json_script:"invoiceaddress_settings_url" }}
+
+    <div id="questionnaires-editor">
+        <!-- Vue app mount point -->
+        <div class="questionnaires-big-load-indicator text-center"><i class="fa fa-cog big-rotating-icon"></i></div>
+    </div>
+
+    <p class="help-block text-center">
+        {% comment %}Don't make people search for the save button they are used to.{% endcomment %}
+        {% blocktrans trimmed %}
+            Changes you make are saved instantly.
+        {% endblocktrans %}
+    </p>
+
+    {% vite_hmr %}
+    {% vite_asset "src/pretix/static/pretixcontrol/js/ui/questionnaires/index.ts" %}
+{% endblock %}

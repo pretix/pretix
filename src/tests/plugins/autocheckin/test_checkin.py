@@ -294,6 +294,7 @@ def test_order_create_via_api_placed(
     res = copy.deepcopy(ORDER_CREATE_PAYLOAD)
     res["positions"][0]["item"] = item.pk
     res["positions"][0]["answers"] = []
+    res["answers"] = []
     resp = token_client.post(
         "/api/v1/organizers/{}/events/{}/orders/".format(organizer.slug, event.slug),
         format="json",
@@ -322,6 +323,7 @@ def test_order_create_via_api_paid(token_client, organizer, event, item, checkin
     res["positions"][0]["answers"] = []
     res["status"] = "p"
     res["payment_provider"] = "manual"
+    res["answers"] = []
     resp = token_client.post(
         "/api/v1/organizers/{}/events/{}/orders/".format(organizer.slug, event.slug),
         format="json",

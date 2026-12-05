@@ -67,7 +67,7 @@ def dashboard_env():
 
     cl = event.checkin_lists.create(name="Default", all_products=True)
 
-    event.settings.set('attendee_names_asked', True)
+    event.get_or_create_default_questionnaire()
     event.settings.set('locales', ['en', 'de'])
 
     order_paid = Order.objects.create(
@@ -148,7 +148,6 @@ def checkin_list_env():
         date_from=now(), plugins='pretix.plugins.banktransfer,tests.testdummy'
     )
     event.settings.set('ticketoutput_testdummy__enabled', True)
-    event.settings.set('attendee_names_asked', True)
     event.settings.set('locales', ['en', 'de'])
     team.limit_events.add(event)
 
@@ -372,8 +371,8 @@ def checkin_list_with_addon_env():
         date_from=now(), plugins='pretix.plugins.banktransfer,tests.testdummy'
     )
     event.settings.set('ticketoutput_testdummy__enabled', True)
-    event.settings.set('attendee_names_asked', True)
     event.settings.set('locales', ['en', 'de'])
+    event.get_or_create_default_questionnaire()
     team.limit_events.add(event)
     cl = event.checkin_lists.create(name="Default", all_products=True)
 

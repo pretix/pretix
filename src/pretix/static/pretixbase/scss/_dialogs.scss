@@ -42,6 +42,9 @@ dialog.modal-card .modal-card-content {
 .modal-card-content>*:first-child {
   margin-top: 0;
 }
+.modal-card-content > h2:first-child {
+  margin-bottom: 20px;
+}
 
 .modal-card-confirm {
   margin-top: 2em;
@@ -49,9 +52,19 @@ dialog.modal-card .modal-card-content {
   justify-content: flex-end;
   gap: 1em;
   align-items: center;
+  // Move primary buttons to the right, but keep it first in sourcecode to be the HTML default action
+  .btn-primary {
+    order: 100;
+  }
+  .btn-danger {
+    order: 50;
+  }
 }
 .modal-card-confirm-spread {
   justify-content: space-between;
+  & > *:only-child {
+    margin-left: auto; // start from the right if there is only one button
+  }
 }
 
 dialog::backdrop {
@@ -87,7 +100,15 @@ dialog::backdrop {
   100% { transform: skewX(0deg); }
 }
 
+.modal-card.no-padding, .modal-card.no-padding .modal-card-content { padding: 0; }
+.modal-card.no-scroll { overflow: hidden; }
 
+.modal-django-dialog {
+    iframe {
+        width: 100%;
+        border: 0;
+    }
+}
 
 /* Legacy dialogs (still used for #ajaxerr and #popupmodal) */
 body.has-modal-dialog .container, body.has-modal-dialog #wrapper {

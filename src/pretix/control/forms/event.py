@@ -578,27 +578,84 @@ class EventSettingsValidationMixin:
                 del self.cleaned_data[field]
 
 
-class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, SettingsForm):
+class VirtualAskedRequiredMixin:
+
+    def _resolve_virtual_keys_input(self, data, prefix=''):
+        # set all dependants of virtual_keys and
+        # delete all virtual_fields to prevent them from being saved
+        for virtual_key in self.virtual_keys:
+            if prefix + virtual_key not in data:
+                continue
+            base_key = prefix + virtual_key.rsplit('_', 2)[0]
+            asked_key = base_key + '_asked'
+            required_key = base_key + '_required'
+
+            if data[prefix + virtual_key] == 'optional':
+                data[asked_key] = True
+                data[required_key] = False
+            elif data[prefix + virtual_key] == 'required':
+                data[asked_key] = True
+                data[required_key] = True
+            # Explicitly check for 'do_not_ask'.
+            # Do not overwrite as default-behaviour when no value for virtual field is transmitted!
+            elif data[prefix + virtual_key] == 'do_not_ask':
+                data[asked_key] = False
+                data[required_key] = False
+
+            # hierarkey.forms cannot handle non-existent keys in cleaned_data => do not delete, but set to None
+            if not prefix:
+                data[virtual_key] = None
+        return data
+
+    def clean(self):
+        self.cleaned_data = self._resolve_virtual_keys_input(self.cleaned_data)
+        data = super().clean()
+        return data
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # create "virtual" fields for better UX when editing <name>_asked and <name>_required fields
+        self.virtual_keys = []
+        for asked_key in [key for key in self.fields.keys() if key.endswith('_asked')]:
+            required_key = asked_key.rsplit('_', 1)[0] + '_required'
+            virtual_key = asked_key + '_required'
+            if required_key not in self.fields or virtual_key in self.fields:
+                # either no matching required key or
+                # there already is a field with virtual_key defined manually, so do not overwrite
+                continue
+
+            asked_field = self.fields[asked_key]
+
+            self.fields[virtual_key] = forms.ChoiceField(
+                label=asked_field.label,
+                help_text=asked_field.help_text,
+                required=True,
+                widget=forms.RadioSelect,
+                choices=[
+                    # default key needs a value other than '' because with '' it would also overwrite even if combi-field is not transmitted
+                    ('do_not_ask', _('Do not ask')),
+                    ('optional', _('Ask, but do not require input')),
+                    ('required', _('Ask and require input'))
+                ]
+            )
+            self.virtual_keys.append(virtual_key)
+
+            if self.initial[required_key]:
+                self.initial[virtual_key] = 'required'
+            elif self.initial[asked_key]:
+                self.initial[virtual_key] = 'optional'
+            else:
+                self.initial[virtual_key] = 'do_not_ask'
+
+
+class EventSettingsForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, FormPlaceholderMixin, SettingsForm):
     timezone = forms.ChoiceField(
         choices=((a, a) for a in common_timezones),
         label=_("Event timezone"),
     )
-    name_scheme = forms.ChoiceField(
-        label=_("Name format"),
-        help_text=_("This defines how pretix will ask for human names. Changing this after you already received "
-                    "orders might lead to unexpected behavior when sorting or changing names."),
-        required=True,
-    )
-    name_scheme_titles = forms.ChoiceField(
-        label=_("Allowed titles"),
-        help_text=_("If the naming scheme you defined above allows users to input a title, you can use this to "
-                    "restrict the set of selectable titles."),
-        required=False,
-    )
 
     auto_fields = [
         'imprint_url',
-        'checkout_email_helptext',
         'presale_has_ended_text',
         'event_list_empty_text',
         'voucher_explanation_text',
@@ -639,21 +696,8 @@ class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, Sett
         'event_calendar_future_only',
         'frontpage_text',
         'event_info_text',
-        'attendee_names_asked',
-        'attendee_names_required',
-        'attendee_emails_asked',
-        'attendee_emails_required',
-        'attendee_company_asked',
-        'attendee_company_required',
-        'attendee_addresses_asked',
-        'attendee_addresses_required',
-        'attendee_data_explanation_text',
-        'order_phone_asked',
-        'order_phone_required',
-        'checkout_phone_helptext',
         'banner_text',
         'banner_text_bottom',
-        'order_email_asked_twice',
         'allow_modifications',
         'last_order_modification_date',
         'allow_modifications_after_checkin',
@@ -680,55 +724,9 @@ class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, Sett
         'event_info_text': ['event'],
     }
 
-    def _resolve_virtual_keys_input(self, data, prefix=''):
-        # set all dependants of virtual_keys and
-        # delete all virtual_fields to prevent them from being saved
-        for virtual_key in self.virtual_keys:
-            if prefix + virtual_key not in data:
-                continue
-            base_key = prefix + virtual_key.rsplit('_', 2)[0]
-            asked_key = base_key + '_asked'
-            required_key = base_key + '_required'
-
-            if data[prefix + virtual_key] == 'optional':
-                data[asked_key] = True
-                data[required_key] = False
-            elif data[prefix + virtual_key] == 'required':
-                data[asked_key] = True
-                data[required_key] = True
-            # Explicitly check for 'do_not_ask'.
-            # Do not overwrite as default-behaviour when no value for virtual field is transmitted!
-            elif data[prefix + virtual_key] == 'do_not_ask':
-                data[asked_key] = False
-                data[required_key] = False
-
-            # hierarkey.forms cannot handle non-existent keys in cleaned_data => do not delete, but set to None
-            if not prefix:
-                data[virtual_key] = None
-        return data
-
-    def clean(self):
-        self.cleaned_data = self._resolve_virtual_keys_input(self.cleaned_data)
-        data = super().clean()
-        return data
-
     def __init__(self, *args, **kwargs):
         self.event = kwargs['obj']
         super().__init__(*args, **kwargs)
-        self.fields['name_scheme'].choices = (
-            (k, _('Ask for {fields}, display like {example}').format(
-                fields=' + '.join(str(vv[1]) for vv in v['fields']),
-                example=v['concatenation'](v['sample'])
-            ))
-            for k, v in PERSON_NAME_SCHEMES.items()
-        )
-        self.fields['name_scheme_titles'].choices = [('', _('Free text input'))] + [
-            (k, '{scheme}: {samples}'.format(
-                scheme=v[0],
-                samples=', '.join(v[1])
-            ) if v[0] != ', '.join(v[1]) else v[0])
-            for k, v in PERSON_NAME_TITLE_GROUPS.items()
-        ]
         if not self.event.has_subevents:
             del self.fields['frontpage_subevent_ordering']
             del self.fields['event_list_type']
@@ -739,39 +737,6 @@ class EventSettingsForm(EventSettingsValidationMixin, FormPlaceholderMixin, Sett
         self.fields['primary_font'].choices = [('Open Sans', 'Open Sans')] + sorted([
             (a, FontSelect.FontOption(title=a, data=v)) for a, v in get_fonts(self.event, pdf_support_required=False).items()
         ], key=lambda a: a[0])
-
-        # create "virtual" fields for better UX when editing <name>_asked and <name>_required fields
-        self.virtual_keys = []
-        for asked_key in [key for key in self.fields.keys() if key.endswith('_asked')]:
-            required_key = asked_key.rsplit('_', 1)[0] + '_required'
-            virtual_key = asked_key + '_required'
-            if required_key not in self.fields or virtual_key in self.fields:
-                # either no matching required key or
-                # there already is a field with virtual_key defined manually, so do not overwrite
-                continue
-
-            asked_field = self.fields[asked_key]
-
-            self.fields[virtual_key] = forms.ChoiceField(
-                label=asked_field.label,
-                help_text=asked_field.help_text,
-                required=True,
-                widget=forms.RadioSelect,
-                choices=[
-                    # default key needs a value other than '' because with '' it would also overwrite even if combi-field is not transmitted
-                    ('do_not_ask', _('Do not ask')),
-                    ('optional', _('Ask, but do not require input')),
-                    ('required', _('Ask and require input'))
-                ]
-            )
-            self.virtual_keys.append(virtual_key)
-
-            if self.initial[required_key]:
-                self.initial[virtual_key] = 'required'
-            elif self.initial[asked_key]:
-                self.initial[virtual_key] = 'optional'
-            else:
-                self.initial[virtual_key] = 'do_not_ask'
 
         for k, v in self.base_context.items():
             self._set_field_placeholders(k, v)
@@ -1062,16 +1027,6 @@ class ProviderForm(SettingsForm):
 class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
 
     auto_fields = [
-        'invoice_address_asked',
-        'invoice_address_required',
-        'invoice_address_vatid',
-        'invoice_address_vatid_required_countries',
-        'invoice_address_company_required',
-        'invoice_address_beneficiary',
-        'invoice_address_custom_field',
-        'invoice_address_custom_field_helptext',
-        'invoice_name_required',
-        'invoice_address_not_asked_free',
         'invoice_include_free',
         'invoice_show_payments',
         'invoice_reissue_after_modify',
@@ -1085,7 +1040,6 @@ class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
         'invoice_numbers_prefix',
         'invoice_numbers_prefix_cancellations',
         'invoice_numbers_counter_length',
-        'invoice_address_explanation_text',
         'invoice_email_attachment',
         'invoice_email_organizer',
         'invoice_address_from_name',
@@ -1190,6 +1144,67 @@ class InvoiceSettingsForm(EventSettingsValidationMixin, SettingsForm):
             del self.data['invoice_address_from_state']
         self.fields['invoice_address_from_state'].choices = c
         self.fields['invoice_address_from_state'].label = state_label
+
+
+class InvoiceAddressSettingsForm(EventSettingsValidationMixin, SettingsForm):
+
+    auto_fields = [
+        'invoice_name_required',
+        'invoice_address_asked',
+        'invoice_address_required',
+        'invoice_address_company_required',
+        'invoice_address_vatid',
+        'invoice_address_vatid_required_countries',
+        'invoice_address_beneficiary',
+        'invoice_address_not_asked_free',
+        'invoice_address_custom_field',
+        'invoice_address_custom_field_helptext',
+        'invoice_address_explanation_text',
+    ]
+
+
+class OrderContactForm(VirtualAskedRequiredMixin, EventSettingsValidationMixin, SettingsForm):
+
+    auto_fields = [
+        'order_email_asked_twice',
+        'order_phone_asked',
+        'order_phone_required',
+        'checkout_email_helptext',
+        'checkout_phone_helptext',
+    ]
+
+
+class NameSchemeSettingsForm(EventSettingsValidationMixin, SettingsForm):
+
+    name_scheme = forms.ChoiceField(
+        label=_("Name format"),
+        help_text=_("This defines how pretix will ask for human names. Changing this after you already received "
+                    "orders might lead to unexpected behavior when sorting or changing names."),
+        required=True,
+    )
+    name_scheme_titles = forms.ChoiceField(
+        label=_("Allowed titles"),
+        help_text=_("If the naming scheme you defined above allows users to input a title, you can use this to "
+                    "restrict the set of selectable titles."),
+        required=False,
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['name_scheme'].choices = (
+            (k, _('Ask for {fields}, display like {example}').format(
+                fields=' + '.join(str(vv[1]) for vv in v['fields']),
+                example=v['concatenation'](v['sample'])
+            ))
+            for k, v in PERSON_NAME_SCHEMES.items()
+        )
+        self.fields['name_scheme_titles'].choices = [('', _('Free text input'))] + [
+            (k, '{scheme}: {samples}'.format(
+                scheme=v[0],
+                samples=', '.join(v[1])
+            ) if v[0] != ', '.join(v[1]) else v[0])
+            for k, v in PERSON_NAME_TITLE_GROUPS.items()
+        ]
 
 
 def contains_web_channel_validate(val):
@@ -1972,8 +1987,8 @@ class QuickSetupForm(I18nForm):
     )
     attendee_names_required = forms.BooleanField(
         label=_("Require all attendees to fill in their names"),
-        help_text=_("By default, we will ask for names but not require them. You can turn this off completely in the "
-                    "settings."),
+        help_text=_("By default, we will ask for names but not require them. You can turn this off completely by changing "
+                    "the attendee data questionnaire."),
         required=False
     )
     imprint_url = forms.URLField(

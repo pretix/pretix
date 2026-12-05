@@ -19,7 +19,8 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
-
+import copy
+import logging
 # This file is based on an earlier version of pretix which was released under the Apache License 2.0. The full text of
 # the Apache License 2.0 can be obtained at <http://www.apache.org/licenses/LICENSE-2.0>.
 #
@@ -33,26 +34,47 @@
 # License for the specific language governing permissions and limitations under the License.
 import os.path
 from decimal import Decimal
+from itertools import zip_longest
 
+import rest_framework
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import models, transaction
 from django.db.models import QuerySet
 from django.utils.functional import cached_property, lazy
 from django.utils.translation import gettext_lazy as _
+from i18nfield.rest_framework import I18nField
+from i18nfield.strings import LazyI18nString
 from rest_framework import serializers
+from rest_framework.exceptions import ValidationError as DrfValidationError
+from rest_framework.serializers import as_serializer_error
 
+from pretix.api.compat import MergeField
 from pretix.api.serializers import (
     CompatDecimalField, SalesChannelMigrationMixin,
 )
 from pretix.api.serializers.event import MetaDataField
-from pretix.api.serializers.fields import UploadedFileField
+from pretix.api.serializers.fields import (
+    PrimaryKeyScopedRelatedField, UploadedFileField,
+    WritableSerializerMethodField,
+)
 from pretix.api.serializers.i18n import I18nAwareModelSerializer
+from pretix.base.forms.questions import REQUIRED_NAME_PARTS
 from pretix.base.models import (
     Item, ItemAddOn, ItemBundle, ItemCategory, ItemMetaValue, ItemProgramTime,
-    ItemVariation, ItemVariationMetaValue, Question, QuestionOption, Quota,
-    SalesChannel,
+    ItemVariation, ItemVariationMetaValue, Question, QuestionAnswer,
+    QuestionOption, Quota, SalesChannel,
 )
+from pretix.base.models.items import Questionnaire, QuestionnaireRow
+from pretix.base.settings import (
+    PERSON_NAME_SALUTATIONS, PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS,
+    LazyI18nStringList,
+)
+from pretix.base.templatetags.rich_text import rich_text
+from pretix.helpers.i18n import i18n_all_from_gettext
+from pretix.helpers.models import is_prefetched
+
+logger = logging.getLogger(__name__)
 
 
 class InlineItemVariationSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
@@ -295,6 +317,9 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
     program_times = InlineItemProgramTimeSerializer(many=True, required=False)
     tax_rate = ItemTaxRateField(source='*', read_only=True, max_digits=7, decimal_places=4)
     meta_data = MetaDataField(required=False, source='*')
+    personalized = WritableSerializerMethodField(required=False)
+    questionnaires = PrimaryKeyScopedRelatedField(many=True, allow_null=True, required=False,
+                                                  queryset=lambda event, **kw: event.questionnaires.filter(type__startswith='position_'))
     picture = UploadedFileField(required=False, allow_null=True, allowed_types=(
         'image/png', 'image/jpeg', 'image/gif'
     ), max_size=settings.FILE_UPLOAD_MAX_SIZE_IMAGE)
@@ -322,7 +347,7 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
                   'grant_membership_duration_months', 'validity_mode', 'validity_fixed_from', 'validity_fixed_until',
                   'validity_dynamic_duration_minutes', 'validity_dynamic_duration_hours', 'validity_dynamic_duration_days',
                   'validity_dynamic_duration_months', 'validity_dynamic_start_choice', 'validity_dynamic_start_choice_day_limit',
-                  'media_policy', 'media_type')
+                  'media_policy', 'media_type', 'questionnaires')
         read_only_fields = ('has_variations',)
 
     def __init__(self, *args, **kwargs):
@@ -335,6 +360,36 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
             self.fields['limit_sales_channels'].child_relation.queryset = self.context['event'].organizer.sales_channels.all()
             self.fields['variations'].child.fields['limit_sales_channels'].child_relation.queryset = self.context['event'].organizer.sales_channels.all()
 
+    def get_personalized(self, item):
+        if is_prefetched(item.questionnaires):
+            if all(hasattr(q, 'has_attendee_data') for q in item.questionnaires.all()):
+                return any(q.has_attendee_data for q in item.questionnaires.all())
+
+        return QuestionnaireRow.objects.filter(questionnaire__items=item, system_datafield__in=('@attendee_name_parts', '@attendee_email')).exists()
+
+    def put_personalized(self, item, new_value):
+        if item and new_value != self.get_personalized(item):
+            raise ValidationError({'personalized': 'Deprecated field "personalized" can not be updated.'})
+        if new_value and not item:
+            try:
+                return {'questionnaires': [self._get_or_create_compat_personalization_questionnaire()]}
+            except Questionnaire.DoesNotExist:
+                raise ValidationError({'personalized': 'To create new products with personalized=True, a questionnaire named "Attendee data" must exist.'})
+        return {}
+
+    def _get_or_create_compat_personalization_questionnaire(self):
+        event = self.context['request'].event
+        try:
+            return event.questionnaires.get(type=Questionnaire.QuestionnaireType.POSITION_PURCHASE, compat_personalization=True)
+        except Questionnaire.DoesNotExist:
+            q = event.questionnaires.create(internal_name=str(_('Attendee data')), type=Questionnaire.QuestionnaireType.POSITION_PURCHASE, position=0, compat_personalization=True)
+            system_datafields_asked = {df: (label, helptext, required) for df, label, helptext, required in QuestionnaireRow.objects.filter(
+                questionnaire__event=event, system_datafield__isnull=False, questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE
+            ).values_list('system_datafield', 'label', 'help_text', 'required')}
+            for i, (df, (label, helptext, required)) in enumerate(system_datafields_asked.items()):
+                q.rows.create(label=label, help_text=helptext, required=required, system_datafield=df, position=i)
+            return q
+
     def validate(self, data):
         data = super().validate(data)
         if self.instance and ('addons' in data or 'variations' in data or 'bundles' in data or 'program_times' in data):
@@ -344,15 +399,6 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
         Item.clean_per_order(data.get('min_per_order'), data.get('max_per_order'))
         Item.clean_available(data.get('available_from'), data.get('available_until'))
         Item.clean_media_settings(self.context['event'], data.get('media_policy'), data.get('media_type'), data.get('issue_giftcard'))
-
-        if data.get('personalized') and not data.get('admission'):
-            raise ValidationError(_('Only admission products can currently be personalized.'))
-
-        if data.get('admission') and 'personalized' not in data and not self.instance:
-            # Backwards compatibility
-            data['personalized'] = True
-        elif 'admission' in data and not data['admission']:
-            data['personalized'] = False
 
         if data.get('issue_giftcard'):
             if data.get('tax_rule') and data.get('tax_rule').rate > 0:
@@ -420,9 +466,11 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
         picture = validated_data.pop('picture', None)
         require_membership_types = validated_data.pop('require_membership_types', [])
         limit_sales_channels = validated_data.pop('limit_sales_channels', [])
+        questionnaires = validated_data.pop('questionnaires', [])
         item = Item.objects.create(**validated_data)
         if limit_sales_channels and not validated_data.get('all_sales_channels'):
             item.limit_sales_channels.add(*limit_sales_channels)
+        item.questionnaires.add(*questionnaires)
         if picture:
             item.picture.save(os.path.basename(picture.name), picture)
         if require_membership_types:
@@ -461,6 +509,7 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
                     value=value,
                     item=item
                 )
+
         return item
 
     def update(self, instance, validated_data):
@@ -533,27 +582,150 @@ class InlineQuestionOptionSerializer(I18nAwareModelSerializer):
         fields = ('id', 'identifier', 'answer', 'position')
 
 
+class DatafieldRelatedField(serializers.SlugRelatedField):
+    default_error_messages = {
+        'invalid_choice': _('"{input}" is not a valid choice.')
+    }
+    def __init__(self, *args, **kwargs):
+        super().__init__(slug_field='identifier', **kwargs)
+
+    def get_queryset(self):
+        return self.context['event'].questions.all()
+
+    def to_representation(self, qc):
+        if not qc:
+            return None
+        elif qc.system_datafield:
+            return qc.system_datafield
+        elif qc.user_datafield_id:
+            return qc.user_datafield.identifier
+        else:
+            return None
+
+    def to_internal_value(self, data):
+        if data is None:
+            return {'user_datafield': None, 'system_datafield': None}
+        elif type(data) == str and data.startswith('@'):
+            if data not in QuestionnaireRow.SystemDatafield.values:
+                self.fail("invalid_choice", input=data)
+            return {'user_datafield': None, 'system_datafield': data}
+        elif type(data) == str:
+            return {'user_datafield': super().to_internal_value(data), 'system_datafield': None}
+        else:
+            self.fail('incorrect_type', data_type=type(data).__name__)
+
+    def use_pk_only_optimization(self):
+        return self.source == '*'
+
+
 class LegacyDependencyValueField(serializers.CharField):
 
     def to_representation(self, obj):
         return obj[0] if obj else None
 
-    def to_internal_value(self, data):
-        return [data] if data else []
+
+class QuestionFormSerializer(I18nAwareModelSerializer):
+    datafield = DatafieldRelatedField(allow_null=True, source='*')
+    question = I18nField(source='label', allow_null=True)
+    type = serializers.CharField(source='user_datafield.type', allow_null=True, default=Question.FieldType.STRING)
+    identifier = serializers.SerializerMethodField(read_only=True)
+    show_during_checkin = serializers.BooleanField(source='user_datafield.show_during_checkin', allow_null=True, default=False)
+
+    print_on_invoice = serializers.BooleanField(source='user_datafield.print_on_invoice', allow_null=True, default=False)
+    valid_number_min = serializers.IntegerField(source='user_datafield.valid_number_min', allow_null=True)
+    valid_number_max = serializers.IntegerField(source='user_datafield.valid_number_max', allow_null=True)
+    valid_date_min = serializers.DateField(source='user_datafield.valid_date_min', allow_null=True)
+    valid_date_max = serializers.DateField(source='user_datafield.valid_date_max', allow_null=True)
+    valid_datetime_min = serializers.DateTimeField(source='user_datafield.valid_datetime_min', allow_null=True)
+    valid_datetime_max = serializers.DateTimeField(source='user_datafield.valid_datetime_max', allow_null=True)
+    valid_string_length_max = serializers.IntegerField(source='user_datafield.valid_string_length_max', allow_null=True)
+    valid_string_length_min = serializers.IntegerField(source='user_datafield.valid_string_length_min', allow_null=True)
+    valid_file_portrait = serializers.BooleanField(source='user_datafield.valid_file_portrait', allow_null=True)
+
+    dependency_question = DatafieldRelatedField(allow_null=True, required=False)
+    items = serializers.PrimaryKeyRelatedField(source='questionnaire.items', many=True, queryset=Item.objects.none(), allow_null=True, required=False)
+    questionnaire_id = serializers.IntegerField(source='questionnaire.id', read_only=True)
+
+    options = InlineQuestionOptionSerializer(source='user_datafield.options', many=True, required=False, default=[])
+
+    class Meta:
+        model = QuestionnaireRow
+        fields = ('datafield', 'label', 'type', 'required', 'help_text', 'items', 'options', 'position',
+                  'show_during_checkin', 'identifier', 'dependency_question', 'dependency_values',
+                  'print_on_invoice', 'valid_number_min',
+                  'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
+                  'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait', 'questionnaire_id')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['items'].child_relation.queryset = self.context['event'].items.all() if 'event' in self.context else Item.objects.none()
+
+    def get_attribute(self, instance):
+        if isinstance(instance, QuestionAnswer):
+            position = instance.cartposition if instance.cartposition_id else instance.orderposition
+            qcs = list(QuestionnaireRow.objects.filter(user_datafield_id=instance.question_id, questionnaire__items__in=[position.item_id]))
+            return next((qc for qc in qcs if qc.questionnaire.type == self.context.get('preferred_questionnaire_type', Questionnaire.QuestionnaireType.POSITION_PURCHASE)), qcs[0])
+
+        return super().get_attribute(instance)
+
+    def cook_dependency_question_id(self, qc):
+        if qc.dependency_question:
+            return qc.dependency_question.cooked_id
+        else:
+            return None
+
+    def get_identifier(self, qc):
+        return qc.user_datafield.identifier if qc.user_datafield else qc.system_datafield
+
+    @property
+    def data(self):
+        results = super().data
+        mangled_results = []
+        pos_offset = 0
+        for row in results:
+            row['position'] += pos_offset
+            if row['identifier'] == '@attendee_name_parts' and self.context.get('expand_attendee_name'):
+                settings = self.context['event'].settings
+                for k, v, w, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
+                    part = dict(row)
+                    part["identifier"] += ":" + k
+                    part["question"] = i18n_all_from_gettext(v, settings.locales)
+                    if k == "title" and settings.name_scheme_titles:
+                        part["type"] = Question.FieldType.CHOICE
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1} for idx, k in
+                                           enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
+                    elif k == "salutation":
+                        part["type"] = Question.FieldType.CHOICE
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1} for idx, (k, v) in
+                                           enumerate(PERSON_NAME_SALUTATIONS)]
+                    part["id"] = QuestionnaireRow.cook_id_from_parts(row['questionnaire_id'], None, part["identifier"])
+                    part["required"] = part["required"] and k in REQUIRED_NAME_PARTS
+                    mangled_results.append(part)
+                    pos_offset += 1
+                    row["position"] += 1
+            else:
+                if row['identifier'] == '@country':
+                    row['type'] = Question.FieldType.COUNTRYCODE
+                mangled_results.append(row)
+        return mangled_results
 
 
-class QuestionSerializer(I18nAwareModelSerializer):
+class DatafieldSerializer(I18nAwareModelSerializer):
     options = InlineQuestionOptionSerializer(many=True, required=False)
     identifier = serializers.CharField(allow_null=True)
-    dependency_value = LegacyDependencyValueField(source='dependency_values', required=False, allow_null=True)
+
+    #referenced_by_questionnaires = MergeField('referenced_by', serializers.IntegerField(source='questionnaire.id'), mode='list')
+    #questionnaire_types = MergeField('referenced_by', serializers.CharField(source='questionnaire.type'), mode='list')
 
     class Meta:
         model = Question
-        fields = ('id', 'question', 'type', 'required', 'items', 'options', 'position',
-                  'ask_during_checkin', 'show_during_checkin', 'identifier', 'dependency_question', 'dependency_values',
-                  'hidden', 'dependency_value', 'print_on_invoice', 'help_text', 'valid_number_min',
+        fields = ('id', 'internal_name', 'identifier', 'type',
+                  'show_during_checkin',
+                  'print_on_invoice', 'print_on_invoice_label', 'valid_number_min',
                   'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
-                  'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait')
+                  'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait',
+                  #'referenced_by_questionnaires', 'questionnaire_types',
+                  'options')
 
     def validate_identifier(self, value):
         Question._clean_identifier(self.context['event'], value, self.instance)
@@ -562,14 +734,6 @@ class QuestionSerializer(I18nAwareModelSerializer):
     def validate_type(self, value):
         if self.instance:
             self.instance.clean_type_change(self.instance.type, value)
-        return value
-
-    def validate_dependency_question(self, value):
-        if value:
-            if value.type not in (Question.TYPE_CHOICE, Question.TYPE_BOOLEAN, Question.TYPE_CHOICE_MULTIPLE):
-                raise ValidationError('Question dependencies can only be set to boolean or choice questions.')
-            if value == self.instance:
-                raise ValidationError('A question cannot depend on itself.')
         return value
 
     def validate(self, data):
@@ -582,24 +746,6 @@ class QuestionSerializer(I18nAwareModelSerializer):
 
         full_data = self.to_internal_value(self.to_representation(self.instance)) if self.instance else {}
         full_data.update(data)
-
-        if full_data.get('ask_during_checkin') and full_data.get('dependency_question'):
-            raise ValidationError('Dependencies are not supported during check-in.')
-
-        dep = full_data.get('dependency_question')
-        if dep:
-            if dep.ask_during_checkin:
-                raise ValidationError(_('Question cannot depend on a question asked during check-in.'))
-
-            seen_ids = {self.instance.pk} if self.instance else set()
-            while dep:
-                if dep.pk in seen_ids:
-                    raise ValidationError(_('Circular dependency between questions detected.'))
-                seen_ids.add(dep.pk)
-                dep = dep.dependency_question
-
-        if full_data.get('ask_during_checkin') and full_data.get('type') in Question.ASK_DURING_CHECKIN_UNSUPPORTED:
-            raise ValidationError(_('This type of question cannot be asked during check-in.'))
 
         if full_data.get('show_during_checkin') and full_data.get('type') in Question.SHOW_DURING_CHECKIN_UNSUPPORTED:
             raise ValidationError(_('This type of question cannot be shown during check-in.'))
@@ -620,13 +766,379 @@ class QuestionSerializer(I18nAwareModelSerializer):
     @transaction.atomic
     def create(self, validated_data):
         options_data = validated_data.pop('options') if 'options' in validated_data else []
-        items = validated_data.pop('items', [])
 
-        question = Question.objects.create(**validated_data, container_type=Question.ContainerType.ORDERPOSITION)
-        question.items.set(items)
+        question = Question.objects.create(**validated_data, container_type=self.context['container_type'])
         for opt_data in options_data:
             QuestionOption.objects.create(question=question, **opt_data)
         return question
+
+
+class CompatQuestionSerializer(DatafieldSerializer):
+    question = MergeField('referenced_by', I18nField(source='label'), mode='consensus')
+    required = MergeField('referenced_by', serializers.BooleanField(), mode='consensus')
+    items = MergeField('referenced_by', serializers.PrimaryKeyRelatedField(source='questionnaire.items', many=True, queryset=Item.objects.none(), allow_null=True, required=False), mode='union')
+    position = serializers.IntegerField(required=False, read_only=True, default=0)
+    ask_during_checkin = MergeField('referenced_by', serializers.BooleanField(source='questionnaire.ask_during_checkin'), mode='bool_or')
+    hidden = MergeField('referenced_by', serializers.BooleanField(source='questionnaire.hidden'), mode='bool_or')
+
+    dependency_question = MergeField('referenced_by', serializers.IntegerField(source='dependency_question.user_datafield_id', required=False, default=None, allow_null=True), mode='consensus')
+    dependency_values = MergeField('referenced_by', serializers.JSONField(), mode='consensus')
+    dependency_value = MergeField('referenced_by', LegacyDependencyValueField(source='dependency_values'), mode='consensus')
+    help_text = MergeField('referenced_by', I18nField(), mode='consensus')
+
+    class Meta:
+        model = Question
+        fields = (
+            'id', 'question', 'type', 'required', 'items', 'options', 'position',
+            'ask_during_checkin', 'show_during_checkin', 'identifier', 'dependency_question', 'dependency_values',
+            'hidden', 'dependency_value', 'print_on_invoice', 'help_text', 'valid_number_min',
+            'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
+            'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait',
+            # new
+            #'internal_name', 'referenced_by_questionnaires', 'questionnaire_types',
+        )
+
+    def __init__(self, *args, **kwargs):
+        self.fields['items'].inner_field.child_relation.queryset = kwargs['context']['event'].items.all()
+        super().__init__(*args, **kwargs)
+
+
+class POSCompatQuestionSerializer(QuestionFormSerializer):
+    id = serializers.IntegerField(source='cooked_id', read_only=True)
+    question = I18nField(source='label', allow_null=True)
+    type = serializers.CharField(source='user_datafield.type', allow_null=True, default=Question.FieldType.STRING)
+    identifier = serializers.SerializerMethodField(read_only=True)
+    show_during_checkin = serializers.BooleanField(source='user_datafield.show_during_checkin', allow_null=True, default=False)
+    ask_during_checkin = serializers.BooleanField(source='questionnaire.ask_during_checkin')
+    hidden = serializers.BooleanField(source='questionnaire.hidden')
+    print_on_invoice = serializers.BooleanField(source='user_datafield.print_on_invoice', allow_null=True, default=False)
+    valid_number_min = serializers.IntegerField(source='user_datafield.valid_number_min', allow_null=True)
+    valid_number_max = serializers.IntegerField(source='user_datafield.valid_number_max', allow_null=True)
+    valid_date_min = serializers.DateField(source='user_datafield.valid_date_min', allow_null=True)
+    valid_date_max = serializers.DateField(source='user_datafield.valid_date_max', allow_null=True)
+    valid_datetime_min = serializers.DateTimeField(source='user_datafield.valid_datetime_min', allow_null=True)
+    valid_datetime_max = serializers.DateTimeField(source='user_datafield.valid_datetime_max', allow_null=True)
+    valid_string_length_max = serializers.IntegerField(source='user_datafield.valid_string_length_max', allow_null=True)
+    valid_string_length_min = serializers.IntegerField(source='user_datafield.valid_string_length_min', allow_null=True)
+    valid_file_portrait = serializers.BooleanField(source='user_datafield.valid_file_portrait', allow_null=True, default=False)
+    dependency_question = serializers.SerializerMethodField('cook_dependency_question_id', read_only=True)
+    dependency_value = serializers.SerializerMethodField('empty', read_only=True)
+    position = serializers.SerializerMethodField(read_only=True)
+    items = serializers.PrimaryKeyRelatedField(source='questionnaire.items', many=True, queryset=Item.objects.none(), allow_null=True, required=False)
+    questionnaire_id = serializers.IntegerField(source='questionnaire.id', read_only=True)
+
+    options = InlineQuestionOptionSerializer(source='user_datafield.options', many=True, required=False, default=[])
+
+    class Meta:
+        model = QuestionnaireRow
+        fields = ('id', 'question', 'type', 'required', 'items', 'options', 'position',
+                  'ask_during_checkin', 'show_during_checkin', 'identifier', 'dependency_question', 'dependency_values',
+                  'hidden', 'dependency_value', 'print_on_invoice', 'help_text', 'valid_number_min',
+                  'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
+                  'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait', 'questionnaire_id')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['items'].child_relation.queryset = self.context['event'].items.all() if 'event' in self.context else Item.objects.none()
+
+    def get_attribute(self, instance):
+        if isinstance(instance, QuestionAnswer):
+            position = instance.cartposition if instance.cartposition_id else instance.orderposition
+            print('searching ', repr(instance), repr(position), repr(instance.question), instance.pk, position.item_id, self.context)   # TODO remove print
+            qcs = list(QuestionnaireRow.objects.filter(user_datafield_id=instance.question_id, questionnaire__items__in=[position.item_id]))
+            return next((qc for qc in qcs if qc.questionnaire.type == self.context.get('preferred_questionnaire_type', Questionnaire.QuestionnaireType.POSITION_PURCHASE)), qcs[0])
+
+        return super().get_attribute(instance)
+
+    def cook_dependency_question_id(self, qc):
+        if qc.dependency_question:
+            return qc.dependency_question.cooked_id
+        else:
+            return None
+
+    def get_identifier(self, qc):
+        return qc.user_datafield.identifier if qc.user_datafield else qc.system_datafield
+
+    def empty(self, qc):
+        return None
+
+    def get_position(self, qc):
+        return qc.questionnaire.position * 1000000000 + qc.position
+
+    @staticmethod
+    def mangle_results(event, results):
+        mangled_results = []
+        pos_offset = 0
+        for row in results:
+            row['position'] += pos_offset
+            if row['identifier'] == '@attendee_name_parts':
+                settings = event.settings
+                for k, v, w, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
+                    part = dict(row)
+                    part["identifier"] += ":" + k
+                    part["question"] = i18n_all_from_gettext(v, settings.locales)
+                    if k == "title" and settings.name_scheme_titles:
+                        part["type"] = Question.FieldType.CHOICE
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1} for idx, k in
+                                           enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
+                    elif k == "salutation":
+                        part["type"] = Question.FieldType.CHOICE
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1} for idx, (k, v) in
+                                           enumerate(PERSON_NAME_SALUTATIONS)]
+                    part["id"] = QuestionnaireRow.cook_id_from_parts(row['questionnaire_id'], None, part["identifier"])
+                    part["required"] = part["required"] and k in REQUIRED_NAME_PARTS
+                    mangled_results.append(part)
+                    pos_offset += 1
+                    row["position"] += 1
+            else:
+                if row['identifier'] == '@country':
+                    row['type'] = Question.FieldType.COUNTRYCODE
+                mangled_results.append(row)
+        return mangled_results
+
+
+class RenderedMarkdownField(serializers.CharField):
+    def to_representation(self, value):
+        return rich_text(value)
+
+
+class InlineUserDatafieldSerializer(I18nAwareModelSerializer):
+    options = InlineQuestionOptionSerializer(many=True, required=False)
+    identifier = serializers.CharField(allow_null=True)
+
+    class Meta:
+        model = Question
+        fields = ('id', 'internal_name', 'identifier', 'type',
+                  'show_during_checkin',
+                  'print_on_invoice', 'print_on_invoice_label', 'valid_number_min',
+                  'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
+                  'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait', 'options')
+
+
+class InlineDatafieldField(serializers.Field):
+    def to_representation(self, value):
+        if value.user_datafield:
+            return DatafieldSerializer().to_representation(instance=value.user_datafield)
+        elif value.system_datafield:
+            part = {
+                'show_during_checkin': False,
+                'print_on_invoice': False,
+                'print_on_invoice_label': {},
+                'valid_number_min': None,
+                'valid_number_max': None,
+                'valid_date_min': None,
+                'valid_date_max': None,
+                'valid_datetime_min': None,
+                'valid_datetime_max': None,
+                'valid_string_length_max': None,
+                'valid_string_length_min': None,
+                'valid_file_portrait': False,
+                'options': []
+            }
+            if value.system_datafield.startswith('@attendee_name_parts:'):
+                settings = self.context['event'].settings
+                part["type"] = "S"
+                for fieldname, label, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
+                    if fieldname != value.system_datafield.split(":")[1]:
+                        continue
+                    part["internal_name"] = str(QuestionnaireRow.SystemDatafield(value.system_datafield.split(":")[0]).label) + ": " + str(label)
+                    if fieldname == "title" and settings.name_scheme_titles:
+                        part["type"] = Question.FieldType.CHOICE
+                        part["options"] = [
+                            {"id": None, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales),
+                             "position": idx + 1} for idx, k in
+                            enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])
+                        ]
+                    elif fieldname == "salutation":
+                        part["type"] = Question.FieldType.CHOICE
+                        part["options"] = [
+                            {"id": None, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales),
+                             "position": idx + 1} for idx, (k, v) in
+                            enumerate(PERSON_NAME_SALUTATIONS)
+                        ]
+                return {
+                    'id': None,
+                    'identifier': value.system_datafield,
+                    **part,
+                }
+            else:
+                return {
+                    'id': None,
+                    'internal_name': str(QuestionnaireRow.SystemDatafield(value.system_datafield).label),
+                    'identifier': value.system_datafield,
+                    'type': QuestionnaireRow.SYSTEM_DATAFIELD_TYPES[value.system_datafield],
+                    **part,
+                }
+
+
+class InlineQuestionnaireRowListSerializer(serializers.ListSerializer):
+    def expanded_rows(self, data):
+        for r in data:
+            if r.system_datafield == '@attendee_name_parts':
+                settings = self.context['event'].settings
+                for k, v, w, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
+                    copied = copy.copy(r)
+                    copied.system_datafield = r.system_datafield + ":" + k
+                    labels = LazyI18nString.from_gettext(v).data
+                    copied.label = LazyI18nString({
+                        locale: r.label.localize(locale) + ": " + labels[locale] for locale in r.label.data
+                    })
+                    copied.required = r.required and k in REQUIRED_NAME_PARTS
+                    yield copied
+            else:
+                yield r
+
+    def to_representation(self, data):
+        iterable = data.all() if isinstance(data, models.manager.BaseManager) else data
+        if self.context.get("expand_name_fields"):
+            iterable = self.expanded_rows(iterable)
+
+        return [
+            self.child.to_representation(item) for item in iterable
+        ]
+
+
+class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
+    datafield = DatafieldRelatedField(allow_null=True, source='*')
+    dependency_datafield = DatafieldRelatedField(allow_null=True, required=False, source='dependency_question')
+    rendered_help_text = RenderedMarkdownField(read_only=True, source='help_text')
+    cooked_id = serializers.IntegerField(read_only=True, allow_null=True)
+
+    class Meta:
+        model = QuestionnaireRow
+        fields = ('datafield', 'required', 'label', 'help_text', 'dependency_datafield', 'dependency_values', 'rendered_help_text', 'cooked_id')
+        list_serializer_class = InlineQuestionnaireRowListSerializer
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if "rows.datafield" in self.context.get("expand", {}):
+            self.fields["datafield"] = InlineDatafieldField(read_only=True, source='*')
+
+    def validate_dependency_question(self, value):
+        if value:
+            if value['user_datafield']:
+                if value['user_datafield'].type not in Question.TYPES_ALLOWED_AS_DEPENDENCIES:
+                    raise ValidationError('Question dependencies can only be set to boolean or choice questions.')
+        return value
+
+    def validate(self, data):
+        data = super().validate(data)
+        if data and data.get('dependency_question') and data.get('dependency_values') and data['dependency_question']['user_datafield']:
+            if data['dependency_question']['user_datafield'].type == Question.TYPE_BOOLEAN:
+                if any(v not in ('True', 'False') for v in data['dependency_values']):
+                    raise ValidationError({'dependency_values': 'Dependency values for boolean questions must be "True" and/or "False".'})
+            if data['dependency_question']['user_datafield'].type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE):
+                allowed_identifiers = list(data['dependency_question']['user_datafield'].options.values_list('identifier', flat=True))
+                if any(v not in allowed_identifiers for v in data['dependency_values']):
+                    raise ValidationError({'dependency_values': f'Dependency values must be any of {", ".join(allowed_identifiers)}.'})
+        return data
+
+
+class QuestionnaireSerializer(I18nAwareModelSerializer):
+    items = serializers.PrimaryKeyRelatedField(many=True, queryset=Item.objects.none(), allow_null=True, required=False)
+    limit_sales_channels = serializers.SlugRelatedField(
+        slug_field="identifier",
+        queryset=SalesChannel.objects.none(),
+        required=False,
+        allow_empty=True,
+        many=True,
+    )
+
+    class Meta:
+        model = Questionnaire
+        fields = ('id', 'type', 'internal_name', 'items', 'position', 'all_sales_channels', 'limit_sales_channels', 'compat_personalization', 'rows')
+        read_only_fields = ('compat_personalization', )
+
+    def __init__(self, *args, **kwargs):
+        self.fields['items'].child_relation.queryset = kwargs['context']['event'].items.all()
+        self.fields['limit_sales_channels'].child_relation.queryset = kwargs['context']['event'].organizer.sales_channels.all()
+        super().__init__(*args, **kwargs)
+        self.fields['rows'] = InlineQuestionnaireRowSerializer(
+            many=True, required=True, context=kwargs['context'], partial=False
+        )
+
+    def validate(self, data):
+        data = super().validate(data)
+
+        if self.context.get('expand_name_fields'):
+           raise ValidationError("Expanding of name fields is not supported on write.")
+
+        try:
+            full_data = self.to_internal_value(self.to_representation(self.instance)) if self.instance else {}
+            full_data.update(data)
+        except rest_framework.exceptions.ValidationError as e:
+            # we already have invalid state in the database, what should we do? hope it gets better after saving?
+            logger.exception("Invalid state in database, ignoring some validations!")
+        else:
+            if full_data.get('type') == Questionnaire.QuestionnaireType.POSITION_CHECKIN:
+                if any(c.get('dependency_question') for c in full_data['rows']):
+                    raise ValidationError('Dependencies are not supported during check-in.')
+                if any(c.get('user_datafield') and c.get('user_datafield').type in Question.ASK_DURING_CHECKIN_UNSUPPORTED for c in full_data['rows']):
+                    raise ValidationError(_('This type of question cannot be asked during check-in.'))
+
+            if (not full_data.get('type').startswith('position_')
+                    and any(c['system_datafield'] for c in full_data['rows'])):
+                raise ValidationError('System data fields are only supported on order positions.')
+
+            system_fields = set(c['system_datafield'] for c in full_data['rows'])
+            if ('@zipcode' in system_fields or '@state' in system_fields or '@street' in system_fields or '@city' in system_fields) and '@country' not in system_fields:
+                raise ValidationError('The system data fields "street", "zip code", "city", and "state" can only be used in combination with the "country" field.')
+
+        return data
+
+    @transaction.atomic
+    def create(self, validated_data):
+        rows_data = validated_data.pop('rows') if 'rows' in validated_data else []
+        questionnaire = super().create(validated_data)
+        self.set_rows(questionnaire, rows_data)
+        try:
+            Questionnaire.check_constraints(questionnaire.event)
+        except ValidationError as e:
+            raise DrfValidationError(as_serializer_error(e))
+        return questionnaire
+
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        rows_data = validated_data.pop('rows', None)
+        questionnaire = super().update(instance, validated_data)
+        try:
+            if rows_data is not None:
+                self.set_rows(questionnaire, rows_data)
+            Questionnaire.check_constraints(questionnaire.event)
+        except ValidationError as e:
+            raise DrfValidationError(as_serializer_error(e))
+        return questionnaire
+
+    def set_rows(self, questionnaire, new_data):
+        result = {}
+        child_serializer = self.fields['rows'].child
+        existing_rows = questionnaire.rows.all()
+        def q(qc):
+            return qc['user_datafield'] or qc['system_datafield']
+        for i, d in enumerate(new_data):
+            d['questionnaire'] = questionnaire
+            d['position'] = i + 1
+            d.setdefault('required', False)
+            d.setdefault('help_text', None)
+            d.setdefault('dependency_question', None)
+            d.setdefault('dependency_values', None)
+        for existing, update_data in zip_longest(existing_rows, new_data):
+            if update_data:
+                if update_data.get('dependency_question'):
+                    try:
+                        update_data['dependency_question'] = result[q(update_data['dependency_question'])]
+                    except KeyError:
+                        raise ValidationError('A question can only depend on a previous question from the same questionnaire.')
+                    if update_data['dependency_question'].datafield_type not in Question.TYPES_ALLOWED_AS_DEPENDENCIES:
+                        raise ValidationError('A question can only depend on a boolean or choice question.')
+                if existing:
+                    result[q(update_data)] = child_serializer.update(existing, update_data)
+                else:
+                    result[q(update_data)] = child_serializer.create(update_data)
+            else:
+                existing.delete()
+        return result
 
 
 class QuotaSerializer(I18nAwareModelSerializer):

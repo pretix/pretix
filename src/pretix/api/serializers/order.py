@@ -21,14 +21,14 @@
 #
 import json
 import logging
-import os
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 from datetime import timedelta
 from decimal import Decimal
 
 import pycountry
 from django.conf import settings
-from django.core.files import File
+from django.core.exceptions import ValidationError as BaseValidationError
 from django.db import models
 from django.db.models import F, Q
 from django.utils.encoding import force_str
@@ -38,16 +38,21 @@ from django_countries.fields import Country
 from django_scopes import scopes_disabled
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
+from rest_framework.fields import get_attribute
 from rest_framework.relations import SlugRelatedField
 from rest_framework.reverse import reverse
+from rest_framework.serializers import ListSerializer
 
 from pretix.api.auth.utils import get_session_key_for_api_request
 from pretix.api.serializers import CompatDecimalField, CompatibleJSONField
 from pretix.api.serializers.event import SubEventSerializer
+from pretix.api.serializers.fields import (
+    PrimaryKeyScopedRelatedField, SlugScopedRelatedField,
+)
 from pretix.api.serializers.forms import form_field_to_serializer_field
 from pretix.api.serializers.i18n import I18nAwareModelSerializer
 from pretix.api.serializers.item import (
-    InlineItemVariationSerializer, ItemSerializer, QuestionSerializer,
+    InlineItemVariationSerializer, ItemSerializer, POSCompatQuestionSerializer,
 )
 from pretix.api.signals import order_api_details, orderposition_api_details
 from pretix.base.decimal import round_decimal
@@ -57,8 +62,8 @@ from pretix.base.media import MEDIA_TYPES
 from pretix.base.models import (
     CachedFile, Checkin, Customer, Device, GiftCard, Invoice, InvoiceAddress,
     InvoiceLine, Item, ItemVariation, Order, OrderPosition, Question,
-    QuestionAnswer, ReusableMedium, SalesChannel, Seat, SubEvent, TaxRule,
-    Voucher,
+    QuestionAnswer, QuestionnaireRow, ReusableMedium, SalesChannel, Seat,
+    SubEvent, TaxRule, Voucher,
 )
 from pretix.base.models.orders import (
     BlockedTicketSecret, CartPosition, OrderFee, OrderPayment, OrderRefund,
@@ -74,11 +79,13 @@ from pretix.base.services.pricing import (
 )
 from pretix.base.services.quotas import QuotaAvailability
 from pretix.base.settings import (
-    COUNTRIES_WITH_STATE_IN_ADDRESS, ROUNDING_MODES,
+    COUNTRIES_WITH_STATE_IN_ADDRESS, PERSON_NAME_SALUTATIONS,
+    PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS, ROUNDING_MODES,
 )
 from pretix.base.signals import register_ticket_outputs
 from pretix.helpers.countries import CachedCountries
 from pretix.multidomain.urlreverse import eventreverse_absolute
+from pretix.testutils.queries import assert_num_queries
 
 logger = logging.getLogger(__name__)
 
@@ -174,7 +181,7 @@ class InvoiceAddressSerializer(I18nAwareModelSerializer):
                             "transmission_type": "The selected transmission type is not available for this country or address type."
                         })
 
-                    ts = TransmissionInfoSerializer(transmission_type=t, data=data.get("transmission_info", {}))
+                    ts = TransmissionInfoSerializer(transmission_type=t, data=data.get("transmission_info") or {})
                     try:
                         ts.is_valid(raise_exception=True)
                     except ValidationError as e:
@@ -211,16 +218,22 @@ class InvoiceAddressSerializer(I18nAwareModelSerializer):
         return data
 
 
-class AnswerQuestionIdentifierField(serializers.Field):
-    def to_representation(self, instance: QuestionAnswer):
-        return instance.question.identifier
-
-
 class AnswerQuestionOptionsIdentifierField(serializers.Field):
+    default_error_messages = {
+        'invalid_choice': gettext_lazy('"{input}" is not a valid choice.')
+    }
+
     def to_representation(self, instance: QuestionAnswer):
         if isinstance(instance, WrappedModel) or instance.pk:
             return [o.identifier for o in instance.options.all()]
         return []
+
+    def to_internal_value(self, data):
+        if not isinstance(data, list):
+            self.fail('invalid_choice', input=data)
+        if not all(isinstance(i, str) for i in data):
+            self.fail('invalid_choice', input=data)
+        return {self.field_name: data}
 
 
 class InlineSeatSerializer(I18nAwareModelSerializer):
@@ -230,9 +243,169 @@ class InlineSeatSerializer(I18nAwareModelSerializer):
         fields = ('id', 'name', 'seat_guid', 'zone_name', 'row_name', 'row_label', 'seat_label', 'seat_number')
 
 
+class MixedAnswerListSerializer(ListSerializer):
+    def __init__(self, instance=None, *args, **kwargs):
+        super().__init__(instance.answers if instance else None, *args, **kwargs)
+
+    def get_value(self, dictionary):
+        return dictionary
+
+    def to_representation(self, data):
+        try:
+            answers_qs = get_attribute(data, ['answers'])
+        except (KeyError, AttributeError):
+            return None
+        answers = super().to_representation(answers_qs)
+        if self.is_compat_request():
+            self.add_compat_answers(answers, data)
+        return answers
+
+    def is_compat_request(self):
+        if request := self.context.get('request'):
+            if 'compat_answers' in request.query_params:
+                return request.query_params.get('compat_answers').lower() == 'true'
+            return (isinstance(request.auth, Device) and (request.auth.software_brand or '').startswith('pretixPOS'))
+
+    def add_compat_answers(self, answers, container_obj):
+        answers_dict = {answer["question"]: answer for answer in answers}
+        for qc in getattr(container_obj, 'relevant_questionnaires', QuestionnaireRow.objects.filter(
+                Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+                questionnaire__items__id=container_obj.item_id
+        )):
+            if qc.user_datafield_id:
+                if answer := answers_dict.get(qc.user_datafield_id):
+                    answer = dict(answer)
+                    answer["question"] = qc.cooked_id
+                    answer["questionnaire_id"] = qc.questionnaire_id
+                    answers.append(answer)
+            elif qc.system_datafield and (sys_answer := container_obj.system_answers[qc.system_datafield]) is not None:
+                if qc.system_datafield == QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS:
+                    name_parts = container_obj.attendee_name_parts
+                    if 'event' in self.context:
+                        settings = self.context['event'].settings
+                    elif isinstance(container_obj, Order):
+                        settings = container_obj.event.settings
+                    elif isinstance(container_obj, OrderPosition):
+                        settings = container_obj.order.event.settings
+                    else:
+                        raise ValidationError("Unknown container object")
+                    for k, v, w, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
+                        if k in name_parts:
+                            options = []
+                            options_ident = []
+                            try:
+                                if k == "salutation":
+                                    salutation_keys = [key for key, value in PERSON_NAME_SALUTATIONS]
+                                    options = [salutation_keys.index(name_parts[k]) + 1]
+                                    options_ident = [name_parts[k]]
+                                elif k == "title" and settings.name_scheme_titles:
+                                    options = [PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1].index(name_parts[k]) + 1]
+                                    options_ident = [name_parts[k]]
+                            except ValueError:
+                                pass
+                            answers.append({
+                                "question": QuestionnaireRow.cook_id_from_parts(qc.questionnaire_id, None, f'{qc.system_datafield}:{k}'),
+                                "answer": name_parts[k],
+                                "question_identifier": f'{qc.system_datafield}:{k}',
+                                "datafield": f'{qc.system_datafield}:{k}',
+                                "options": options,
+                                "option_identifiers": options_ident,
+                                "questionnaire_id": qc.questionnaire_id,
+                            })
+                else:
+                    answers.append({
+                        "question": qc.cooked_id,
+                        "answer": sys_answer,
+                        "question_identifier": f'{qc.system_datafield}',
+                        "datafield": f'{qc.system_datafield}',
+                        "options": [],
+                        "option_identifiers": [],
+                        "questionnaire_id": qc.questionnaire_id,
+                    })
+
+    def to_internal_value(self, data):
+        result = {}
+        if 'answers' in data:
+            answers = super().to_internal_value(data['answers'])
+            result['answers'] = []
+            for answer in answers:
+                if type(answer) is tuple:
+                    k, v = answer
+                    if k == 'attendee_name_parts':
+                        result.setdefault(k, {}).update(v)  # merge dicts
+                    else:
+                        result[k] = v
+                else:
+                    result['answers'].append(answer)
+        return result
+
+    def run_child_validation(self, data):
+        answer = data
+        if "question" in answer:
+            try:
+                qid, dfid, sys_df = QuestionnaireRow.uncook_id(answer["question"])
+            except (ValueError, KeyError):
+                raise ValidationError({"question": "Invalid question ID"})
+        elif "datafield" in answer and answer["datafield"] in QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS:
+            qid, dfid, sys_df = None, None, answer["datafield"]
+        else:
+            return super().run_child_validation(answer)
+
+        if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):   # TODO maybe move this into the to_internal_value loop
+            raise ValidationError(f"Unexpected data field {dfid or sys_df}")
+        if dfid is not None:
+            answer["question"] = dfid
+            return super().run_child_validation(answer)
+        else:
+            return self.parse_system_datafield_answer(sys_df, answer)
+
+    def parse_system_datafield_answer(self, sys_df, answer):
+        settings = self.context['event'].settings
+        if sys_df == "@country":
+            country = Country(answer["answer"])
+            if not country.name:
+                raise ValidationError({"answer": "Data field @country needs a valid country code."})
+            return ('country', country)
+        elif sys_df == "@attendee_name_parts:salutation":
+            valid_salutations = dict(PERSON_NAME_SALUTATIONS)
+            if "options" in answer and len(answer["options"]) == 1 and answer["options"][0] <= len(PERSON_NAME_SALUTATIONS):
+                salutation = PERSON_NAME_SALUTATIONS[answer["options"][0] - 1][0]
+            elif "option_identifiers" in answer and len(answer["option_identifiers"]) == 1 and answer["option_identifiers"][0] in valid_salutations:
+                salutation = answer["option_identifiers"][0]
+            else:
+                raise ValidationError("Data field @attendee_name_parts:salutation requires valid options")
+            return ('attendee_name_parts', {'salutation': salutation})
+        elif sys_df == "@attendee_name_parts:title" and settings.name_scheme_titles:
+            valid_titles = PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1]
+            if "options" in answer and len(answer["options"]) == 1 and answer["options"][0] <= len(valid_titles):
+                title = valid_titles[answer["options"][0] - 1]
+            elif "option_identifiers" in answer and len(answer["option_identifiers"]) == 1 and answer["option_identifiers"][0] in valid_titles:
+                title = answer["option_identifiers"][0]
+            else:
+                raise ValidationError("Data field @attendee_name_parts:title requires valid options")
+            return ('attendee_name_parts', {'title': title})
+        elif sys_df.startswith("@attendee_name_parts:"):
+            return ('attendee_name_parts', {sys_df[len("@attendee_name_parts:"):]: answer["answer"]})
+        elif sys_df == "@attendee_name_parts":
+            raise ValidationError('Unexpected data field @attendee_name_parts, use parts instead ("@attendee_name_parts:{part}")')
+        else:
+            return (sys_df[1:], answer["answer"])
+
+
+class OrderAnswerListSerializer(ListSerializer):
+
+    def update(self, instance, validated_data):
+        instance.set_answers(validated_data)
+
+
 class AnswerSerializer(I18nAwareModelSerializer):
-    question_identifier = AnswerQuestionIdentifierField(source='*', read_only=True)
-    option_identifiers = AnswerQuestionOptionsIdentifierField(source='*', read_only=True)
+    question = PrimaryKeyScopedRelatedField(queryset=lambda event, **kw: event.positiondatafields, required=False)
+    datafield = SlugScopedRelatedField(slug_field='identifier', source='question', queryset=lambda event, **kw: event.positiondatafields, required=False)
+    question_identifier = serializers.SlugRelatedField(slug_field='identifier', source='question', read_only=True)
+    option_identifiers = AnswerQuestionOptionsIdentifierField(source='*', required=False)
+
+    ignore_extraneous_options_field = False
+    allow_empty = False
 
     def to_representation(self, instance):
         r = super().to_representation(instance)
@@ -243,22 +416,36 @@ class AnswerSerializer(I18nAwareModelSerializer):
                 'pk': instance.orderposition.pk,
                 'question': instance.question_id,
             }, request=self.context['request'])
+        elif r['answer'].startswith('file://') and instance.order:
+            r['answer'] = reverse('api-v1:order-answer', kwargs={
+                'organizer': instance.order.event.organizer.slug,
+                'event': instance.order.event.slug,
+                'code': instance.order.code,
+                'question': instance.question_id,
+            }, request=self.context['request'])
         return r
 
     class Meta:
         model = QuestionAnswer
-        fields = ('question', 'answer', 'question_identifier', 'options', 'option_identifiers')
-
-    def validate_question(self, q):
-        if q.event != self.context['event']:
-            raise ValidationError(
-                'The specified question does not belong to this event.'
-            )
-        return q
+        fields = ('datafield', 'answer', 'options', 'option_identifiers', 'question', 'question_identifier')
 
     def _handle_file_upload(self, data):
+        data['options'] = []
+        data.pop('option_identifiers', None)
+        if self.allow_empty and not data['answer']:
+            return data
         if data['answer'] == 'file:keep':
             return data
+
+        # Instead of file:keep, clients can also mirror the current value so they don't need to know about question types
+        if data['answer'].startswith('http') and self.parent and self.parent.parent and self.parent.parent.instance:
+            try:
+                a = self.parent.parent.instance.answers.get(question=data['question'])
+                if data['answer'] == self.to_representation(a)['answer']:
+                    return {**data, 'answer': 'file:keep'}
+            except QuestionAnswer.DoesNotExist:
+                pass
+
         try:
             cf = CachedFile.objects.get(
                 file__isnull=False,
@@ -271,7 +458,7 @@ class AnswerSerializer(I18nAwareModelSerializer):
                 pass
             elif cf.session_key != get_session_key_for_api_request(self.context["request"]):
                 raise ValidationError('The submitted file ID "{fid}" was not found.'.format(fid=data['answer']))
-        except (ValidationError, IndexError):  # invalid uuid
+        except (ValidationError, BaseValidationError, IndexError):  # invalid uuid
             raise ValidationError('The submitted file ID "{fid}" was not found.'.format(fid=data['answer']))
         except CachedFile.DoesNotExist:
             raise ValidationError('The submitted file ID "{fid}" was not found.'.format(fid=data['answer']))
@@ -284,36 +471,52 @@ class AnswerSerializer(I18nAwareModelSerializer):
         if cf.file.size > settings.FILE_UPLOAD_MAX_SIZE_OTHER:
             raise ValidationError('The submitted file "{fid}" is too large to be used in this field.'.format(fid=data))
 
-        data['options'] = []
         data['answer'] = cf.file
         return data
 
     def validate(self, data):
         if not data.get('question'):
-            raise ValidationError('Question not specified.')
+            raise ValidationError('Data field not specified.')
         elif data.get('question').type == Question.TYPE_FILE:
             return self._handle_file_upload(data)
         elif data.get('question').type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE):
-            if not data.get('options'):
-                raise ValidationError(
-                    'You need to specify options if the question is of a choice type.'
-                )
-            if data.get('question').type == Question.TYPE_CHOICE and len(data.get('options')) > 1:
-                raise ValidationError(
-                    'You can specify at most one option for this question.'
-                )
-            for o in data.get('options'):
-                if o.question_id != data.get('question').pk:
+            if not data.get('options') and not data.get("option_identifiers"):
+                if self.allow_empty:
+                    data['answer'] = None
+                    return data
+                else:
                     raise ValidationError(
-                        'The specified option does not belong to this question.'
+                        'You need to specify either options or option_identifiers if the data field is of a choice type.'
                     )
-
-            data['answer'] = ", ".join([str(o) for o in data.get('options')])
-
-        else:
-            if data.get('options'):
+            if 'options' in data and "option_identifiers" in data:
                 raise ValidationError(
-                    'You should not specify options if the question is not of a choice type.'
+                    'You need to specify either options or option_identifiers, not both.'
+                )
+            if data.get('question').type == Question.TYPE_CHOICE and len(data.get('options') or data.get('option_identifiers')) > 1:
+                raise ValidationError(
+                    'You can specify at most one option for this data field.'
+                )
+            if 'options' in data:
+                for o in data.get('options'):
+                    if o.question_id != data.get('question').pk:
+                        raise ValidationError({
+                            'options': 'The specified option {opt} does not belong to this data field.'.format(opt=o.pk)
+                        })
+                data['answer'] = ", ".join([str(o) for o in data['options']])
+            elif 'option_identifiers' in data:
+                opt_cache = {o.identifier: o for o in data['question'].options.filter(identifier__in=data.get('option_identifiers'))}
+                for o in data.get('option_identifiers'):
+                    if o not in opt_cache:
+                        raise ValidationError({
+                            'option_identifiers': 'The specified option "{opt}" does not belong to this data field.'.format(opt=o)
+                        })
+                data['options'] = list(opt_cache.values())
+                del data['option_identifiers']
+                data['answer'] = ", ".join([str(o) for o in data['options']])
+        else:
+            if (data.get('options') or data.get('option_identifiers')) and not self.ignore_extraneous_options_field:
+                raise ValidationError(
+                    'You should not specify options if the data field is not of a choice type.'
                 )
 
             if data.get('question').type == Question.TYPE_BOOLEAN:
@@ -323,7 +526,7 @@ class AnswerSerializer(I18nAwareModelSerializer):
                     data['answer'] = 'False'
                 else:
                     raise ValidationError(
-                        'Please specify "true" or "false" for boolean questions.'
+                        'Please specify "true" or "false" for boolean data fields.'
                     )
             elif data.get('question').type == Question.TYPE_NUMBER:
                 serializers.DecimalField(
@@ -336,7 +539,32 @@ class AnswerSerializer(I18nAwareModelSerializer):
                 data['answer'] = serializers.TimeField().to_internal_value(data.get('answer'))
             elif data.get('question').type == Question.TYPE_DATETIME:
                 data['answer'] = serializers.DateTimeField().to_internal_value(data.get('answer'))
+
+        data.pop('option_identifiers', None)
         return data
+
+
+class OptionalAnswerSerializer(AnswerSerializer):
+    answer = serializers.CharField(required=False, allow_null=True, allow_blank=True)
+    allow_empty = True
+
+
+class NewAnswerSerializer(AnswerSerializer):
+    question = None
+    question_identifier = None
+
+    class Meta:
+        model = QuestionAnswer
+        fields = ('datafield', 'answer', 'options', 'option_identifiers')
+
+
+class NewOptionalAnswerSerializer(AnswerSerializer):
+    answer = serializers.CharField(required=False, allow_null=True, allow_blank=True)
+    allow_empty = True
+
+
+class OrderAnswerSerializer(NewAnswerSerializer):
+    datafield = SlugScopedRelatedField(slug_field='identifier', source='question', queryset=lambda event, **kw: event.orderdatafields, required=False)
 
 
 class InlineCheckinSerializer(I18nAwareModelSerializer):
@@ -473,7 +701,10 @@ class PdfDataSerializer(serializers.Field):
             return {}
 
         ev = instance.subevent or instance.order.event
-        with language(instance.order.locale, instance.order.event.settings.region):
+        with (
+            language(instance.order.locale, instance.order.event.settings.region),
+            assert_num_queries(0) if settings.DEBUG else nullcontext(),  # PDF vars should not introduce additional queries per-order / per-position!
+        ):
             # This needs to have some extra performance improvements to avoid creating hundreds of queries when
             # we serialize a list.
 
@@ -592,7 +823,7 @@ class OrderPositionPluginDataField(serializers.Field):
 class OrderPositionSerializer(I18nAwareModelSerializer):
     checkins = InlineCheckinSerializer(many=True, read_only=True)
     print_logs = PrintLogSerializer(many=True, read_only=True)
-    answers = AnswerSerializer(many=True)
+    answers = MixedAnswerListSerializer(child=AnswerSerializer(), source='*')
     downloads = PositionDownloadsField(source='*', read_only=True)
     order = serializers.SlugRelatedField(slug_field='code', read_only=True)
     pdf_data = PdfDataSerializer(source='*', read_only=True)
@@ -692,6 +923,7 @@ class AttendeeNamePartsField(serializers.Field):
 
 class CheckinListOrderPositionSerializer(OrderPositionSerializer):
     require_attention = RequireAttentionField(source='*')
+    answers = AnswerSerializer(many=True)
     attendee_name = AttendeeNameField(source='*')
     attendee_name_parts = AttendeeNamePartsField(source='*')
     order__status = serializers.SlugRelatedField(read_only=True, slug_field='status', source='order')
@@ -721,7 +953,7 @@ class CheckinListOrderPositionSerializer(OrderPositionSerializer):
             self.fields['variation'] = InlineItemVariationSerializer(read_only=True, context=self.context)
 
         if 'answers.question' in self.context['expand']:
-            self.fields['answers'].child.fields['question'] = QuestionSerializer(read_only=True)
+            self.fields['answers'].child.fields['question'] = POSCompatQuestionSerializer(read_only=True)   # TODO(questionnaires)
 
         if 'addons' in self.context['expand']:
             # Experimental feature, undocumented on purpose for now in case we need to remove it again
@@ -875,12 +1107,13 @@ class OrderSerializer(I18nAwareModelSerializer):
     payment_provider = OrderPaymentTypeField(source='*', read_only=True)
     url = OrderURLField(source='*', read_only=True)
     customer = serializers.SlugRelatedField(slug_field='identifier', read_only=True)
-    sales_channel = serializers.SlugRelatedField(
+    sales_channel = SlugScopedRelatedField(
         slug_field='identifier',
-        queryset=SalesChannel.objects.none(),
+        queryset=lambda **context: context["organizer"].sales_channels.all() if "organizer" in context else context["event"].organizer.sales_channels.all(),
         required=False,
     )
     plugin_data = OrderPluginDataField(source='*', allow_null=True, read_only=True)
+    answers = OrderAnswerListSerializer(child=OrderAnswerSerializer())
 
     class Meta:
         model = Order
@@ -890,7 +1123,7 @@ class OrderSerializer(I18nAwareModelSerializer):
             'payment_provider', 'fees', 'total', 'tax_rounding_mode', 'comment', 'custom_followup_at', 'invoice_address',
             'positions', 'downloads', 'checkin_attention', 'checkin_text', 'last_modified', 'payments', 'refunds',
             'require_approval', 'sales_channel', 'url', 'customer', 'valid_if_pending', 'api_meta', 'cancellation_date',
-            'plugin_data',
+            'plugin_data', 'answers',
         )
         read_only_fields = (
             'code', 'status', 'testmode', 'secret', 'datetime', 'expires', 'payment_date',
@@ -900,10 +1133,6 @@ class OrderSerializer(I18nAwareModelSerializer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if "organizer" in self.context:
-            self.fields["sales_channel"].queryset = self.context["organizer"].sales_channels.all()
-        else:
-            self.fields["sales_channel"].queryset = self.context["event"].organizer.sales_channels.all()
         if not self.context['pdf_data']:
             self.fields['positions'].child.fields.pop('pdf_data', None)
 
@@ -974,6 +1203,10 @@ class OrderSerializer(I18nAwareModelSerializer):
                 except InvoiceAddress.DoesNotExist:
                     InvoiceAddress.objects.create(order=instance, **iadata)
 
+        order_answers = validated_data.pop('answers', None)
+        if order_answers is not None:
+            self.fields['answers'].update(instance, order_answers)
+
         for attr, value in validated_data.items():
             if attr in update_fields:
                 setattr(instance, attr, value)
@@ -997,6 +1230,7 @@ class SimulatedOrderPositionSerializer(OrderPositionSerializer):
 
 
 class SimulatedOrderSerializer(OrderSerializer):
+    answers = SimulatedAnswerSerializer(many=True)
     positions = SimulatedOrderPositionSerializer(many=True, read_only=True)
 
 
@@ -1079,7 +1313,7 @@ class OrderFeeCreateSerializer(I18nAwareModelSerializer):
 
 
 class OrderPositionCreateSerializer(I18nAwareModelSerializer):
-    answers = AnswerCreateSerializer(many=True, required=False)
+    answers = MixedAnswerListSerializer(child=AnswerCreateSerializer(required=False), source='*', required=False)
     addon_to = serializers.IntegerField(required=False, allow_null=True)
     secret = serializers.CharField(required=False)
     attendee_name = serializers.CharField(required=False, allow_null=True)
@@ -1286,6 +1520,7 @@ class OrderCreateSerializer(I18nAwareModelSerializer):
     tax_rounding_mode = serializers.ChoiceField(choices=ROUNDING_MODES, allow_null=True, required=False,)
     locale = serializers.ChoiceField(choices=[], required=False, allow_null=True)
     use_gift_cards = serializers.ListField(child=serializers.CharField(required=False), required=False)
+    answers = OrderAnswerListSerializer(child=OrderAnswerSerializer(required=False), required=False)
     total = serializers.DecimalField(required=False, decimal_places=2, max_digits=13)
 
     def __init__(self, *args, **kwargs):
@@ -1302,7 +1537,8 @@ class OrderCreateSerializer(I18nAwareModelSerializer):
         fields = ('code', 'status', 'testmode', 'email', 'phone', 'locale', 'payment_provider', 'fees', 'comment', 'sales_channel',
                   'invoice_address', 'positions', 'checkin_attention', 'checkin_text', 'payment_info', 'payment_date',
                   'consume_carts', 'force', 'send_email', 'simulate', 'customer', 'custom_followup_at', 'total',
-                  'require_approval', 'valid_if_pending', 'expires', 'api_meta', 'tax_rounding_mode', 'use_gift_cards')
+                  'require_approval', 'valid_if_pending', 'expires', 'api_meta', 'tax_rounding_mode', 'use_gift_cards',
+                  'answers',)
 
     def validate_payment_provider(self, pp):
         if pp is None:
@@ -1401,6 +1637,7 @@ class OrderCreateSerializer(I18nAwareModelSerializer):
         force = validated_data.pop('force', False)
         simulate = validated_data.pop('simulate', False)
         gift_card_secrets = validated_data.pop('use_gift_cards') if 'use_gift_cards' in validated_data else []
+        order_answers = validated_data.pop('answers', None)
 
         if (payment_provider is not None or payment_info != '{}') and len(gift_card_secrets) > 0:
             raise ValidationError({"use_gift_cards": ['The attribute use_gift_cards is not compatible with payment_provider or payment_info']})
@@ -1664,6 +1901,17 @@ class OrderCreateSerializer(I18nAwareModelSerializer):
                 order.invoice_address = ia
                 ia.last_modified = now()
 
+        if simulate:
+            answers = []
+            for answ_data in (order_answers or []):
+                options = answ_data.pop('options', [])
+                answ = WrappedModel(QuestionAnswer(**answ_data))
+                answ.options = WrappedList(options)
+                answers.append(answ)
+            order.answers = answers
+        elif order_answers is not None:
+            self.fields['answers'].update(order, order_answers)
+
         # Generate position objects
         pos_map = {}
         for pos_data in positions_data:
@@ -1785,24 +2033,12 @@ class OrderCreateSerializer(I18nAwareModelSerializer):
                 if pos.voucher:
                     Voucher.objects.filter(pk=pos.voucher.pk).update(redeemed=F('redeemed') + 1)
                 pos.save()
-                seen_answers = set()
-                for answ_data in answers_data:
-                    # Workaround for a pretixPOS bug :-(
-                    if answ_data.get('question') in seen_answers:
-                        continue
-                    seen_answers.add(answ_data.get('question'))
 
-                    options = answ_data.pop('options', [])
-
-                    if isinstance(answ_data['answer'], File):
-                        an = answ_data.pop('answer')
-                        answ = pos.answers.create(**answ_data, answer='')
-                        answ.file.save(os.path.basename(an.name), an, save=False)
-                        answ.answer = 'file://' + answ.file.name
-                        answ.save()
-                    else:
-                        answ = pos.answers.create(**answ_data)
-                        answ.options.add(*options)
+                pos.set_answers(
+                    answers_data,
+                    ignore_duplicates=True,  # Workaround for a pretixPOS bug :-(
+                    answercache=dict()
+                )
 
                 if use_reusable_medium:
                     if pos.item.media_policy not in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW):

@@ -28,8 +28,8 @@ from django.utils.timezone import now
 from tests.base import extract_form_fields
 
 from pretix.base.models import (
-    Event, Item, Organizer, ScheduledEventExport, ScheduledOrganizerExport,
-    Team, User,
+    Event, Organizer, ScheduledEventExport, ScheduledOrganizerExport, Team,
+    User,
 )
 
 
@@ -46,10 +46,8 @@ def env():
     t.members.add(user)
     t.limit_events.add(event)
 
-    Item.objects.create(
-        event=event, name="Early-bird ticket", category=None, default_price=23,
-        admission=True, personalized=True
-    )
+    item = event.items.create(name="Early-bird ticket", category=None, default_price=23, admission=True)
+    event.get_or_create_default_questionnaire().items.add(item)
     return event, user, t
 
 

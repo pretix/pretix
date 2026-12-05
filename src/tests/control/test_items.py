@@ -41,7 +41,7 @@ from tests.base import SoupTest, extract_form_fields
 
 from pretix.base.models import (
     Discount, Event, Item, ItemCategory, ItemVariation, Order, OrderPosition,
-    Organizer, Question, Quota, Team, User,
+    Organizer, Question, Questionnaire, Quota, Team, User,
 )
 
 
@@ -134,21 +134,35 @@ class CategoriesTest(ItemFormTest):
             assert not ItemCategory.objects.filter(id=c.id).exists()
 
 
-class QuestionsTest(ItemFormTest):
+class DatafieldsTest(ItemFormTest):
 
     def test_create(self):
         doc = self.get_doc('/control/event/%s/%s/questions/add' % (self.orga1.slug, self.event1.slug))
         form_data = extract_form_fields(doc.select('.container-fluid form')[0])
-        form_data['question_0'] = 'What is your shoe size?'
+        form_data['internal_name'] = 'What is your shoe size?'
         form_data['type'] = 'N'
-        form_data['items'] = self.item1.id
         doc = self.post_doc('/control/event/%s/%s/questions/add' % (self.orga1.slug, self.event1.slug), form_data)
         assert doc.select(".alert-success")
+        self.assertIn("shoe size", doc.select("#page-wrapper table")[1].text)
+        with scopes_disabled():
+            assert self.event1.questions.filter(internal_name='What is your shoe size?', type='N',
+                                                container_type=Question.ContainerType.ORDERPOSITION).exists()
+
+    def test_create_order(self):
+        doc = self.get_doc('/control/event/%s/%s/questions/add?container_type=O' % (self.orga1.slug, self.event1.slug))
+        form_data = extract_form_fields(doc.select('.container-fluid form')[0])
+        form_data['internal_name'] = 'What is your shoe size?'
+        form_data['type'] = 'N'
+        doc = self.post_doc('/control/event/%s/%s/questions/add?container_type=O' % (self.orga1.slug, self.event1.slug), form_data)
+        assert doc.select(".alert-success")
         self.assertIn("shoe size", doc.select("#page-wrapper table")[0].text)
+        with scopes_disabled():
+            assert self.event1.questions.filter(internal_name='What is your shoe size?', type='N',
+                                                container_type=Question.ContainerType.ORDER).exists()
 
     def test_update_choices(self):
         with scopes_disabled():
-            c = Question.objects.create(event=self.event1, question="What country are you from?", type="C", required=True)
+            c = Question.objects.create(event=self.event1, internal_name="What country are you from?", type="C")  # was required=True
             o1 = c.options.create(answer='Germany')
         doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id))
         form_data = extract_form_fields(doc.select('.container-fluid form')[0])
@@ -157,7 +171,6 @@ class QuestionsTest(ItemFormTest):
         form_data['form-MIN_NUM_FORMS'] = '0'
         form_data['form-MAX_NUM_FORMS'] = '1'
         form_data['form-0-id'] = o1.pk
-        form_data['items'] = self.item1.id
         form_data['form-0-answer_0'] = 'England'
         self.post_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id),
                       form_data)
@@ -168,7 +181,7 @@ class QuestionsTest(ItemFormTest):
 
     def test_delete_choices(self):
         with scopes_disabled():
-            c = Question.objects.create(event=self.event1, question="What country are you from?", type="C", required=True)
+            c = Question.objects.create(event=self.event1, internal_name="What country are you from?", type="C")  # was required=True
             o1 = c.options.create(answer='Germany')
         doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id))
         form_data = extract_form_fields(doc.select('.container-fluid form')[0])
@@ -176,7 +189,6 @@ class QuestionsTest(ItemFormTest):
         form_data['form-INITIAL_FORMS'] = '1'
         form_data['form-MIN_NUM_FORMS'] = '0'
         form_data['form-MAX_NUM_FORMS'] = '1'
-        form_data['items'] = self.item1.id
         form_data['form-0-id'] = o1.pk
         form_data['form-0-answer_0'] = 'England'
         form_data['form-0-DELETE'] = 'yes'
@@ -188,7 +200,7 @@ class QuestionsTest(ItemFormTest):
 
     def test_add_choices(self):
         with scopes_disabled():
-            c = Question.objects.create(event=self.event1, question="What country are you from?", type="N", required=True)
+            c = Question.objects.create(event=self.event1, internal_name="What country are you from?", type="N")  # was required=True
         doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id))
         form_data = extract_form_fields(doc.select('.container-fluid form')[0])
         form_data['type'] = 'C'
@@ -196,7 +208,6 @@ class QuestionsTest(ItemFormTest):
         form_data['form-INITIAL_FORMS'] = '0'
         form_data['form-MIN_NUM_FORMS'] = '0'
         form_data['form-MAX_NUM_FORMS'] = '1'
-        form_data['items'] = self.item1.id
         form_data['form-0-id'] = ''
         form_data['form-0-answer_0'] = 'Germany'
         self.post_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id),
@@ -208,23 +219,23 @@ class QuestionsTest(ItemFormTest):
 
     def test_update(self):
         with scopes_disabled():
-            c = Question.objects.create(event=self.event1, question="What is your shoe size?", type="N", required=True)
+            c = Question.objects.create(event=self.event1, internal_name="What is your shoe size?", type="N", show_during_checkin=True)  # was required=True
         doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id))
         form_data = extract_form_fields(doc.select('.container-fluid form')[0])
-        form_data['items'] = self.item1.id
-        form_data['question_0'] = 'How old are you?'
+        form_data['internal_name'] = 'How old are you?'
         doc = self.post_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, c.id),
                             form_data)
-        self.assertIn("How old", doc.select("#page-wrapper table")[0].text)
-        self.assertNotIn("shoe size", doc.select("#page-wrapper table")[0].text)
+        self.assertIn("How old", doc.select("#page-wrapper table")[1].text)
+        self.assertNotIn("shoe size", doc.select("#page-wrapper table")[1].text)
         with scopes_disabled():
             c = Question.objects.get(id=c.id)
-            self.assertTrue(c.required)
-            assert str(Question.objects.get(id=c.id).question) == 'How old are you?'
+            self.assertTrue(c.show_during_checkin)
+            self.assertFalse(c.print_on_invoice)
+            assert str(Question.objects.get(id=c.id).internal_name) == 'How old are you?'
 
     def test_delete(self):
         with scopes_disabled():
-            c = Question.objects.create(event=self.event1, question="What is your shoe size?", type="N", required=True)
+            c = Question.objects.create(event=self.event1, internal_name="What is your shoe size?", type="N")  # was required=True
         doc = self.get_doc('/control/event/%s/%s/questions/%s/delete' % (self.orga1.slug, self.event1.slug, c.id))
         form_data = extract_form_fields(doc.select('.container-fluid form')[0])
         doc = self.post_doc('/control/event/%s/%s/questions/%s/delete' % (self.orga1.slug, self.event1.slug, c.id),
@@ -236,7 +247,7 @@ class QuestionsTest(ItemFormTest):
 
     def test_question_view(self):
         with scopes_disabled():
-            c = Question.objects.create(event=self.event1, question="What is your shoe size?", type="N", required=True)
+            c = Question.objects.create(event=self.event1, internal_name="What is your shoe size?", type="N")
 
             item1 = Item.objects.create(event=self.event1, name="Standard", default_price=0, position=1)
             o = Order.objects.create(code='FOO', event=self.event1, email='dummy@dummy.test',
@@ -278,48 +289,45 @@ class QuestionsTest(ItemFormTest):
         assert not doc.select('.container-fluid table.table-bordered tbody')
         assert doc.select('.empty-collection')
 
-    def test_set_dependency(self):
+    def test_order_question_view(self):
         with scopes_disabled():
-            q1 = Question.objects.create(event=self.event1, question="What country are you from?", type="C", required=True)
-            q2 = Question.objects.create(event=self.event1, question="What city are you from?", type="T", required=True)
-            o1 = q1.options.create(answer='Germany')
-        doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, q2.id))
-        form_data = extract_form_fields(doc.select('.container-fluid form')[0])
-        form_data['items'] = self.item1.id
-        form_data['dependency_question'] = q1.pk
-        form_data['dependency_values'] = o1.identifier
-        doc = self.post_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, q2.id),
-                            form_data)
-        assert doc.select(".alert-success")
-        q2.refresh_from_db()
-        assert q2.dependency_question == q1
-        assert q2.dependency_values == [o1.identifier]
+            c = Question.objects.create(event=self.event1, internal_name="What is your shoe size?", type="N",
+                                        container_type="O")
 
-    def test_set_dependency_circular(self):
-        with scopes_disabled():
-            q1 = Question.objects.create(event=self.event1, question="What country are you from?", type="C", required=True)
-            o1 = q1.options.create(answer='Germany')
-            q2 = Question.objects.create(event=self.event1, question="What city are you from?", type="C", required=True,
-                                         dependency_question=q1, dependency_values=[o1.identifier])
-        doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, q1.id))
-        form_data = extract_form_fields(doc.select('.container-fluid form')[0])
-        form_data['dependency_question'] = q2.pk
-        form_data['dependency_values'] = '1'
-        doc = self.post_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, q1.id),
-                            form_data)
-        assert not doc.select(".alert-success")
+            item1 = Item.objects.create(event=self.event1, name="Standard", default_price=0, position=1)
+            o = Order.objects.create(code='FOO', event=self.event1, email='dummy@dummy.test',
+                                     status=Order.STATUS_PENDING, datetime=now(),
+                                     expires=now() + datetime.timedelta(days=10),
+                                     sales_channel=self.event1.organizer.sales_channels.get(identifier="web"),
+                                     total=14, locale='en')
+            OrderPosition.objects.create(order=o, item=item1, variation=None, price=Decimal("14"),
+                                         attendee_name_parts={'full_name': "Peter"})
+            OrderPosition.objects.create(order=o, item=item1, variation=None, price=Decimal("14"),
+                                         attendee_name_parts={'full_name': "Michael"})
+            o.answers.create(question=c, answer='42')
 
-    def test_set_dependency_to_non_choice(self):
-        with scopes_disabled():
-            q1 = Question.objects.create(event=self.event1, question="What country are you from?", type="N", required=True)
-            q2 = Question.objects.create(event=self.event1, question="What city are you from?", type="T", required=True)
-        doc = self.get_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, q2.id))
-        form_data = extract_form_fields(doc.select('.container-fluid form')[0])
-        form_data['dependency_question'] = q1.pk
-        form_data['dependency_values'] = '1'
-        doc = self.post_doc('/control/event/%s/%s/questions/%s/change' % (self.orga1.slug, self.event1.slug, q2.id),
-                            form_data)
-        assert not doc.select(".alert-success")
+        doc = self.get_doc('/control/event/%s/%s/questions/%s/' % (self.orga1.slug, self.event1.slug, c.id))
+        tbl = doc.select('.container-fluid table.table-bordered tbody')[0]
+        assert tbl.select('tr')[0].select('td')[0].text.strip() == '42'
+        assert tbl.select('tr')[0].select('td')[1].text.strip() == '1'
+
+        doc = self.get_doc('/control/event/%s/%s/questions/%s/?status=p' % (self.orga1.slug, self.event1.slug, c.id))
+        assert not doc.select('.container-fluid table.table-bordered tbody')
+
+        o.status = Order.STATUS_PAID
+        o.save()
+        doc = self.get_doc('/control/event/%s/%s/questions/%s/?status=p' % (self.orga1.slug, self.event1.slug, c.id))
+        tbl = doc.select('.container-fluid table.table-bordered tbody')[0]
+        assert tbl.select('tr')[0].select('td')[0].text.strip() == '42'
+        assert tbl.select('tr')[0].select('td')[1].text.strip() == '1'
+
+        # Test permission requirement
+        self.team.all_event_permissions = False
+        self.team.limit_event_permissions = {}
+        self.team.save()
+        doc = self.get_doc('/control/event/%s/%s/questions/%s/' % (self.orga1.slug, self.event1.slug, c.id))
+        assert not doc.select('.container-fluid table.table-bordered tbody')
+        assert doc.select('.empty-collection')
 
 
 class QuotaTest(ItemFormTest):
@@ -679,8 +687,8 @@ class ItemsTest(ItemFormTest):
 
     def test_create_copy(self):
         with scopes_disabled():
-            q = Question.objects.create(event=self.event1, question="Size", type="N")
-            q.items.add(self.item2)
+            qaire = Questionnaire.objects.create(event=self.event1, internal_name="My questions", type=Questionnaire.QuestionnaireType.POSITION_PURCHASE)
+            qaire.items.add(self.item2)
             self.item2.limit_sales_channels.set(self.orga1.sales_channels.filter(identifier__in=["web", "bar"]))
             self.item2.all_sales_channels = False
             self.item2.save()
@@ -720,7 +728,7 @@ class ItemsTest(ItemFormTest):
             assert set(i_new.limit_sales_channels.values_list("identifier", flat=True)) == {"web", "bar"}
             assert set(v2_new.limit_sales_channels.values_list("identifier", flat=True)) == {"web"}
             assert i_new.meta_data == i_old.meta_data == {"Foo": "Bar"}
-            assert set(i_new.questions.all()) == set(i_old.questions.all())
+            assert set(i_new.questionnaires.all()) == set(i_old.questionnaires.all())
             assert set([str(v.value) for v in i_new.variations.all()]) == set([str(v.value) for v in i_old.variations.all()])
             assert i_old.program_times.first().start == i_new.program_times.first().start
             assert i_old.program_times.first().end == i_new.program_times.first().end
