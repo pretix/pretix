@@ -34,11 +34,15 @@ const isBusiness = ref('business')
           <div class="editor-preview-area">
             <span class="text-muted">{{ gettext('(No customer name or invoice address asked)') }}</span>
           </div>
+          <div class="editor-action-area">
+          </div>
         </div>
 
         <div class="settings-reference editor-row" v-if="localize_string(event_settings.invoice_address_explanation_text || '') && (event_settings.invoice_address_asked || event_settings.invoice_name_required)">
           <div class="editor-preview-area">
             {{ localize_string(event_settings.invoice_address_explanation_text || '') }}
+          </div>
+          <div class="editor-action-area">
           </div>
         </div>
 

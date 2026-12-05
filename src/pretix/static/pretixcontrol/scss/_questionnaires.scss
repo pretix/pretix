@@ -125,8 +125,12 @@
      margin: 10px 15px 10px 30px
     }
 
+    .questionnaire-panel .questionnaire-panel-heading .editor-preview-area {
+      padding-left: 28px;
+    }
     .questionnaire-panel .questionnaire-panel-heading .editor-preview-area::before {
       margin-top: -.5em;
+      margin-left: -22px;
       @extend .fa;
       @extend .fa-fw;
       content: $fa-var-angle-down;
