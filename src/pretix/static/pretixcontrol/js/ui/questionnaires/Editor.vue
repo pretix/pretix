@@ -33,21 +33,23 @@ provide('pretix:dialogs:eventsettings', dlgSettings)
 const dlgCreateQuestionnaire = ref();
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>();
 
-let lastDataRefresh = 0
+let lastActionTimestamp = 0
 async function refreshQuestionnaireList () {
 	const all_questionnaires: QuestionnaireMaybeUnsaved[] = await api.getQuestionnaires();
 
 	order_questionnaires.value = all_questionnaires.filter(q => q.type.startsWith('order_'))
 	position_questionnaires.value = all_questionnaires.filter(q => q.type.startsWith('position_'))
-	lastDataRefresh = Date.now()
+	lastActionTimestamp = Date.now()
 }
 async function refreshDatafieldList () {
 	order_datafields.value = await api.getDatafields('order')
 	position_datafields.value = (await api.getDatafields('position')).concat(Object.values(SYSTEM_DATAFIELDS))
 	console.log('datafield list refreshed')
+  lastActionTimestamp = Date.now()
 }
 async function refreshEventSettings () {
 	event_settings.value = await api.getEventSettings()
+  lastActionTimestamp = Date.now()
 }
 await refreshQuestionnaireList();
 refreshDatafieldList();
@@ -80,6 +82,7 @@ function saveQuestionnaire(questionnaire) {
 		questionnaire._loading = false
 		return err;
 	})
+  lastActionTimestamp = Date.now()
 	return result;
 }
 function addPositionQuestionnaire () {
@@ -135,7 +138,7 @@ async function saveData () {
 }
 
 function windowFocused() {
-	if (Date.now() - lastDataRefresh > 30000) {
+	if (Date.now() - lastActionTimestamp > 180000) {
 		if (document.querySelector("dialog[open]")) {
 			// TODO this should not be skipped completely but handled in a more robust way
 			// currently dialogs are very flaky if the whole questionnaires list gets replaced underneath
@@ -145,6 +148,8 @@ function windowFocused() {
 		}
 		console.log('refreshing to avoid overwriting with older data on edit')
 		refreshQuestionnaireList()
+    refreshDatafieldList()
+    refreshEventSettings()
 	}
 }
 onMounted(() => window.addEventListener('focus', windowFocused))
