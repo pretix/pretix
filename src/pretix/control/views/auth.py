@@ -331,7 +331,7 @@ class Forgot(TemplateView):
                     raise RepeatedResetDenied()
 
             except User.DoesNotExist:
-                logger.warning('Backend password reset for unregistered e-mail \"' + email + '\" requested.')
+                logger.warning('Backend password reset for unregistered e-mail requested.')
 
             except RepeatedResetDenied:
                 pass
