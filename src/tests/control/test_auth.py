@@ -514,11 +514,14 @@ class PasswordRecoveryFormTest(TestCase):
     def test_unknown(self):
         djmail.outbox = []
 
-        response = self.client.post('/control/forgot', {
-            'email': 'dummy@dummy.dummy',
-        })
+        with self.assertLogs('pretix.control.views.auth', 'WARNING') as logs:
+            response = self.client.post('/control/forgot', {
+                'email': 'dummy@dummy.dummy',
+            })
         self.assertEqual(response.status_code, 302)
         assert len(djmail.outbox) == 0
+        assert 'unregistered e-mail' in logs.output[0]
+        assert 'dummy@dummy.dummy' not in logs.output[0]
 
     def test_email_sent(self):
         djmail.outbox = []
