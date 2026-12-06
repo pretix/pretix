@@ -319,17 +319,21 @@ class OrganizerOrderViewSet(OrderViewSetMixin, viewsets.ReadOnlyModelViewSet):
     def get_base_queryset(self):
         perm = "event.orders:read" if self.request.method in SAFE_METHODS else "event.orders:write"
         if isinstance(self.request.auth, (TeamAPIToken, Device)):
-            return Order.objects.filter(
+            qs = Order.objects.filter(
                 event__organizer=self.request.organizer,
                 event__in=self.request.auth.get_events_with_permission(perm, request=self.request)
             )
         elif self.request.user.is_authenticated:
-            return Order.objects.filter(
+            qs = Order.objects.filter(
                 event__organizer=self.request.organizer,
                 event__in=self.request.user.get_events_with_permission(perm, request=self.request)
             )
         else:
             raise PermissionDenied()
+        # Orders of the same event share one Event instance, so its settings and domain are loaded once per event
+        return qs.prefetch_related(
+            Prefetch('event', queryset=self.request.organizer.events.prefetch_related('_settings_objects'))
+        )
 
     def get_serializer_context(self):
         ctx = super().get_serializer_context()
@@ -1976,12 +1980,12 @@ class InvoiceViewSet(viewsets.ReadOnlyModelViewSet):
             qs = Invoice.objects.filter(
                 event__organizer=self.request.organizer,
                 event__in=self.request.auth.get_events_with_permission(perm, request=self.request)
-            )
+            ).select_related('event')
         elif self.request.user.is_authenticated:
             qs = Invoice.objects.filter(
                 event__organizer=self.request.organizer,
                 event__in=self.request.user.get_events_with_permission(perm, request=self.request)
-            )
+            ).select_related('event')
         return qs.prefetch_related('lines').select_related('order', 'refers').annotate(
             nr=Concat('prefix', 'invoice_no')
         )

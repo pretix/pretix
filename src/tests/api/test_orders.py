@@ -30,6 +30,7 @@ from django.core import mail as djmail
 from django.utils.timezone import now
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
+from hierarkey.proxy import dirty_cache_keys
 from stripe import error
 from tests.plugins.stripe.test_checkout import apple_domain_create
 from tests.plugins.stripe.test_provider import MockedCharge
@@ -628,6 +629,33 @@ def test_organizer_level(token_client, organizer, team, event, event2, order, or
 
     resp = token_client.get('/api/v1/organizers/{}/orders/BAR/'.format(organizer.slug))
     assert resp.status_code == 200
+
+
+@pytest.mark.django_db
+def test_organizer_level_query_count(token_client, organizer, team, event, event2, order, order2,
+                                     django_assert_num_queries):
+    url = '/api/v1/organizers/{}/orders/'.format(organizer.slug)
+    resp = token_client.get(url)  # the first request stores default settings of the payment providers
+    assert len(resp.data['results']) == 2
+    # settings written in a transaction are not cached until it is committed, which never happens in this test
+    dirty_cache_keys.set(set())
+
+    with django_assert_num_queries(25):
+        resp = token_client.get(url)
+    assert len(resp.data['results']) == 2
+
+    with scopes_disabled():
+        for i in range(3):
+            o = Order.objects.get(pk=order2.pk)
+            o.pk = None
+            o.code = 'BAR{}'.format(i)
+            o.secret = 'secret{}'.format(i)
+            o.save()
+
+    # orders of the same event share it, so more orders do not mean more queries
+    with django_assert_num_queries(25):
+        resp = token_client.get(url)
+    assert len(resp.data['results']) == 5
 
 
 @pytest.mark.django_db
