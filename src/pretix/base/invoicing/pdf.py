@@ -700,7 +700,7 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
             return [
                 ('description', pgettext('invoice', 'Description'), None),
                 ('quantity', pgettext('invoice', 'Qty'), .05),
-                ('single_net', pgettext('invoice', 'Unit price'), .15),
+                ('single_net', pgettext('invoice', 'Net price'), .15),
                 ('tax_rate', pgettext('invoice', 'Tax rate'), .15),
                 ('total_net', pgettext('invoice', 'Amount'), .15),
             ]
@@ -709,7 +709,7 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
             return [
                 ('description', pgettext('invoice', 'Description'), None),
                 ('quantity', pgettext('invoice', 'Qty'), .05),
-                ('single_gross', pgettext('invoice', 'Unit price'), .15),
+                ('single_gross', pgettext('invoice', 'Gross price'), .15),
                 ('tax_rate', pgettext('invoice', 'Tax rate'), .15),
                 ('total_gross', pgettext('invoice', 'Amount'), .15),
             ]
