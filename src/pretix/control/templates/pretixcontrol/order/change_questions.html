@@ -63,7 +63,7 @@
                     <div id="cp{{ pos.id }}">
                         <div class="panel-body">
                             {% for form in forms %}
-                                <div class="profile-scope">
+                                <div class="profile-scope" data-address-information-url="{% url "js_helpers.address_form" %}">
                                     {% if form.pos.item != pos.item %}
                                         {# Add-Ons #}
                                         <legend>+ {{ form.pos.item }}</legend>

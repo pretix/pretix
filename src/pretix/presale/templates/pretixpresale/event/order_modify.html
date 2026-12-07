@@ -77,13 +77,15 @@
                     <div id="cp{{ pos.id }}">
                         <div class="panel-body questions-form">
                             {% for form in forms %}
-                                {% if form.pos.item != pos.item %}
-                                    {# Add-Ons #}
-                                    <legend>+ {{ form.pos.item.name }}{% if form.pos.variation %}
-                                    – {{ form.pos.variation.value }}
-                                    {% endif %}</legend>
-                                {% endif %}
-                                {% bootstrap_form form layout="checkout" %}
+                                <div data-address-information-url="{% url "js_helpers.address_form" %}">
+                                    {% if form.pos.item != pos.item %}
+                                        {# Add-Ons #}
+                                        <legend>+ {{ form.pos.item.name }}{% if form.pos.variation %}
+                                        – {{ form.pos.variation.value }}
+                                        {% endif %}</legend>
+                                    {% endif %}
+                                    {% bootstrap_form form layout="checkout" %}
+                                </div>
                             {% endfor %}
                         </div>
                     </div>
