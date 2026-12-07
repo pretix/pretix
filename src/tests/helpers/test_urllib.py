@@ -36,17 +36,21 @@ def test_local_blocked():
         requests.get("https://localhost", timeout=0.1)
 
 
-def test_private_ip_blocked():
-    with pytest.raises(HTTPError, match="Request to private address.*"):
-        requests.get("http://10.0.0.1", timeout=0.1)
-    with pytest.raises(HTTPError, match="Request to private address.*"):
-        requests.get("https://10.0.0.1", timeout=0.1)
-    with pytest.raises(HTTPError, match="Request to private address.*"):
-        requests.get("https://[64:ff9b::c0a8:503]", timeout=0.1)
-    with pytest.raises(HTTPError, match="Request to RFC 6598 address.*"):
-        requests.get("https://100.100.100.100", timeout=0.1)
-    with pytest.raises(HTTPError, match="Request to RFC 6598 address.*"):
-        requests.get("https://[::ffff:100.64.0.1]", timeout=0.1)
+@pytest.mark.parametrize(
+    "address,exception",
+    [
+        ("10.0.0.1", "Request to private address.*"),
+        ("[64:ff9b::c0a8:503]", "Request to private address.*"),
+        ("[64:ff9b:1::0a00:1]", "Request to private address.*"),
+        ("100.100.100.100", "Request to RFC 6598 address.*"),
+        ("[::ffff:100.64.0.1]", "Request to RFC 6598 address.*"),
+    ],
+)
+def test_private_ip_blocked(address, exception):
+    with pytest.raises(HTTPError, match=exception):
+        requests.get(f"http://{address}", timeout=0.1)
+    with pytest.raises(HTTPError, match=exception):
+        requests.get(f"https://{address}", timeout=0.1)
 
 
 @pytest.mark.django_db
@@ -64,7 +68,7 @@ def test_private_ip_blocked():
     [(AF_INET6, SOCK_STREAM, 6, '', ('fc00::1', 443, 0, 0))],
     [(AF_INET6, SOCK_STREAM, 6, "", ("::ffff:100.64.0.1", 443, 0, 0))],
     [(AF_INET6, SOCK_STREAM, 6, '', ('64:ff9b::c0a8:503', 443, 0, 0))],
-
+    [(AF_INET6, SOCK_STREAM, 6, '', ('64:ff9b:1::0a00:1', 443, 0, 0))],
 ])
 def test_dns_resolving_to_local_blocked(res):
     with mock.patch('socket.getaddrinfo') as mock_addr:
