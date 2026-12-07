@@ -211,6 +211,22 @@ def apply_discounts(event: Event, sales_channel: Union[str, SalesChannel],
     return [new_prices.get(idx, (p[3], None)) for idx, p in enumerate(positions)]
 
 
+def get_final_rounding_mode(rounding_mode: Literal["line", "sum_by_net", "sum_by_net_only_business", "sum_by_net_keep_gross",
+                                                   "sum_by_gross", "sum_by_net_business_else_gross"],
+                            invoice_address_is_business: bool) -> str:
+    if rounding_mode == "sum_by_net_only_business":
+        if invoice_address_is_business:
+            return "sum_by_net"
+        else:
+            return "line"
+    elif rounding_mode == "sum_by_net_business_else_gross":
+        if invoice_address_is_business:
+            return "sum_by_net"
+        else:
+            return "sum_by_gross"
+    return rounding_mode
+
+
 def apply_rounding(rounding_mode: Literal["line", "sum_by_net", "sum_by_net_only_business", "sum_by_net_keep_gross",
                                           "sum_by_gross", "sum_by_net_business_else_gross"],
                    invoice_address: Optional[InvoiceAddress], currency: str,
@@ -238,16 +254,7 @@ def apply_rounding(rounding_mode: Literal["line", "sum_by_net", "sum_by_net_only
     :param lines: List of order/cart contents
     :return: Collection of ``lines`` members that have been changed and may need to be persisted to the database.
     """
-    if rounding_mode == "sum_by_net_only_business":
-        if invoice_address and invoice_address.is_business:
-            rounding_mode = "sum_by_net"
-        else:
-            rounding_mode = "line"
-    elif rounding_mode == "sum_by_net_business_else_gross":
-        if invoice_address and invoice_address.is_business:
-            rounding_mode = "sum_by_net"
-        else:
-            rounding_mode = "sum_by_gross"
+    rounding_mode = get_final_rounding_mode(rounding_mode, invoice_address and invoice_address.is_business)
 
     def _key(line):
         return (line.tax_rate, line.tax_code or "")
