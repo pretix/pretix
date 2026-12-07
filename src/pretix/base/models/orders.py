@@ -121,11 +121,33 @@ FakeQuestionnaireRow = namedtuple('FakeQuestionnaireRow', ('user_datafield', 'la
 
 
 class SystemDatafieldAnswer:
-    def __init__(self, answer):
-        self.answer = answer
+    def __init__(self, datafield, system_answers):
+        self.datafield = datafield
+        self.system_answers = system_answers
+        self.answer = self.system_answers.get(datafield)
 
     def to_dependency_values(self):
         return [self.answer]
+
+    def __bool__(self):
+        return bool(self.answer)
+
+    def to_string_i18n(self):
+        return self.to_string()
+
+    def to_string(self):
+        if self.datafield == "@country":
+            return Country(self.answer).name
+
+        elif self.datafield == "@state" and '@country' in self.system_answers and self.answer:
+            sd = pycountry.subdivisions.get(code='{}-{}'.format(self.system_answers['@country'], self.answer))
+            if sd:
+                return str(_(sd.name))
+
+        return self.answer
+
+    def __str__(self):
+        return self.to_string()
 
 
 class QuestionnaireRenderer:
@@ -186,7 +208,7 @@ class QuestionnaireRenderer:
         if qc.user_datafield_id:
             return self.answer_cache.get(qc.user_datafield_id)
         elif qc.system_datafield:
-            return SystemDatafieldAnswer(self.get_system_answer(qc.system_datafield))
+            return SystemDatafieldAnswer(datafield=qc.system_datafield, system_answers=self.system_answers)
         else:
             raise ValueError('Questionnaire child without datafield has no answer')
 
@@ -200,11 +222,7 @@ class QuestionnaireRenderer:
         for qrow in self.qrows:
             if not (qrow.user_datafield_id or qrow.system_datafield):
                 continue
-            try:
-                qrow.answer = self.answer_cache[qrow.user_datafield_id or qrow.system_datafield]
-                # TODO(questionnaires) - replace with `qrow.answer = self.get_answer_object(qrow)` ?
-            except KeyError:
-                pass
+            qrow.answer = self.get_answer_object(qrow)
             if self._row_is_visible(qrow):
                 question_data.append(qrow)
         return question_data
@@ -226,7 +244,11 @@ class QuestionnaireRenderer:
         questionnaire. These might either exist due to questionnaire changes after orders were already created,
         or due to programmatically adding answers via the API.
         """
-        return [FakeQuestionnaireRow(answer.question, answer.question.internal_name, answer) for answer in self.answerlist if answer.question.id not in self.asked_questions]
+        return [
+            FakeQuestionnaireRow(answer.question, answer.question.internal_name, answer)
+            for answer in self.answerlist
+            if answer.question.id not in self.asked_questions
+        ]
 
     @property
     def full_address_asked(self):
@@ -235,7 +257,6 @@ class QuestionnaireRenderer:
 
 
 class AnswerableMixin:
-
     def set_answers(self, answers_data: List[Dict], ignore_duplicates=False, close_files=False, delete_missing=True, answercache=None):
         questions_seen = set()
         if answercache is None:
@@ -261,7 +282,8 @@ class AnswerableMixin:
                 a_obj = answercache[question_id]
                 if isinstance(new_value, File):
                     a_obj.set_file(new_value)
-                    if close_files: new_value.close()
+                    if close_files:
+                        new_value.close()
                 elif a_obj.answer.startswith('file://') and new_value == "file:keep":
                     pass  # keep current file
                 else:
@@ -274,7 +296,8 @@ class AnswerableMixin:
                     a_obj = self.answers.create(**data, answer='')
                     a_obj.set_file(new_value)
                     a_obj.save()
-                    if close_files: new_value.close()
+                    if close_files:
+                        new_value.close()
                 else:
                     a_obj = self.answers.create(**data)
             a_obj.options.set(options)

@@ -18,12 +18,10 @@
                 <img src="{{ answer.backend_file_url }}?token={% answer_token request answer %}">
             </a>
         {% endif %}
-    {% elif question.type == "M" %}
-        {{ answer.to_string_i18n|rich_text_snippet }}
-    {% elif question.type %}
+    {% elif question.user_datafield.type == "M" %}
         {{ answer.to_string_i18n|rich_text_snippet }}
     {% else %}
-        {{ answer|linebreaksbr }}
+        {{ answer.to_string_i18n|linebreaksbr }}
     {% endif %}
 {% else %}
     <em>{% trans "not answered" %}</em>

@@ -15,10 +15,10 @@
                 <img src="{% answer_url request answer %}" alt="{% trans "The image you previously uploaded" %}">
             </a>
         {% endif %}
-    {% elif question.type == "M" %}
-        {{ answer|rich_text_snippet }}
+    {% elif question.user_datafield.type == "M" %}
+        {{ answer.to_string_i18n|rich_text_snippet }}
     {% else %}
-        {{ answer|linebreaksbr }}
+        {{ answer.to_string_i18n|linebreaksbr }}
     {% endif %}
 {% else %}
     <em class="text-muted">{% trans "not answered" %}</em>
