@@ -602,7 +602,7 @@ class OrderDetail(OrderView):
             'discount',
         ).prefetch_related(
             prefetch_relevant_questionnaires(None, None, questionnaire_lookup='item__questionnaires'),
-            #'item__questionnaires',
+            # 'item__questionnaires',
             'issued_gift_cards', 'owned_gift_cards', 'linked_media',  # TODO(questionnaires) : item__questions gibts nicht mehr
             Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options').select_related('question')),
             Prefetch('all_checkins', queryset=Checkin.all.select_related('list', 'gate').order_by('datetime')),
@@ -623,7 +623,7 @@ class OrderDetail(OrderView):
                             'question': value.label
                         })
 
-            p.has_questions = p.additional_fields or p.item.questionnaires.all()
+            p.has_questions = p.additional_fields or p.item.questionnaires.all() or p.answers.all()
             qrows = list(copy.copy(qc) for qq in p.item.relevant_questionnaires for qc in qq.rows.all())
             p.rendered_questions = QuestionnaireRenderer(qrows=qrows, system_answers=p.system_answers, answerlist=p.answers.all())
             p.order = self.order
