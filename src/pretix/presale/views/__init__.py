@@ -216,7 +216,7 @@ class CartMixin:
                 # Never group when we have a final order and a gift card code
                 (isinstance(pos, CartPosition) or not pos.item.issue_giftcard) and
                 # do not group if we have a reusable medium
-                not pos.linked_reusable_medium
+                (not isinstance(pos, CartPosition) or not pos.linked_reusable_medium)
             )
 
             if not grouping_allowed:
