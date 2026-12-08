@@ -45,6 +45,7 @@ at :ref:`plugin-docs`.
    carts
    teams
    devices
+   gates
    webhooks
    seatingplans
    exporters
@@ -64,3 +65,4 @@ at :ref:`plugin-docs`.
    shipping
    billing_invoices
    billing_var
+   scheduling

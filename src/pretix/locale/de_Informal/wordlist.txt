@@ -144,6 +144,7 @@ einzuchecken
 email
 E-Mail-App
 E-Mail-Renderer
+EN
 Enterprise-Lizenz
 Enterprise-Lizenzen
 Enterprise-Plugin
@@ -548,6 +549,7 @@ VIP-Bereiches
 Warenkorb-ID
 Warenkorb-Timeout
 WebAuthn
+WAY
 WebAuthn-Gerät
 WebAuthn-kompatibler
 WebAuthn-Token

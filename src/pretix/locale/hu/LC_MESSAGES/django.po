@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 10:48+0000\n"
+"POT-Creation-Date: 2026-11-30 09:53+0000\n"
 "PO-Revision-Date: 2026-09-30 17:00+0000\n"
 "Last-Translator: szurofkamarciidfbe08444ef04788 <szurofkamarcii@gmail.com>\n"
 "Language-Team: Hungarian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -3073,10 +3073,6 @@ msgid "Street"
 msgstr "Utca"
 
 #: pretix/base/forms/questions.py
-msgid "State"
-msgstr "Állam/tartomány"
-
-#: pretix/base/forms/questions.py
 #, python-brace-format
 msgid "Please enter a date between {min} and {max}."
 msgstr "Kérjük, adjon meg egy {min} és {max} közötti dátumot."
@@ -3591,6 +3587,10 @@ msgid "Event date: {date_range}"
 msgstr "Esemény dátuma: {date_range}"
 
 #: pretix/base/invoicing/peppol.py
+msgid "The Peppol participant ID is not registered on the Peppol network."
+msgstr "A Peppol résztvevő-azonosító nincs regisztrálva a Peppol hálózaton."
+
+#: pretix/base/invoicing/peppol.py
 msgid ""
 "A Peppol participant ID always starts with a prefix, followed by a colon (:)."
 msgstr ""
@@ -3615,10 +3615,6 @@ msgstr ""
 "A Peppol résztvevő-azonosító nem felel meg a(z) %(number)s előtaghoz tartozó "
 "ellenőrzési szabályoknak. Kérjük, vegye fel velünk a kapcsolatot, ha biztos "
 "abban, hogy ez az azonosító helyes."
-
-#: pretix/base/invoicing/peppol.py
-msgid "The Peppol participant ID is not registered on the Peppol network."
-msgstr "A Peppol résztvevő-azonosító nincs regisztrálva a Peppol hálózaton."
 
 #: pretix/base/invoicing/peppol.py
 msgid "Peppol participant ID"
@@ -4399,8 +4395,10 @@ msgstr "Rendszerhiba, manuális beavatkozás szükséges"
 msgid "Internal identifier"
 msgstr "Belső azonosító"
 
-#: pretix/base/models/devices.py pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
+#: pretix/base/models/devices.py
+#, fuzzy
+#| msgid "This identifier is already used for a different question."
+msgid "This identifier is already used for a different gate."
 msgstr "Ez az azonosító már egy másik kérdéshez van felhasználva."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
@@ -5271,9 +5269,14 @@ msgstr ""
 "amíg a hivatkozott termék összes jegye foglalt, de még nincs eladva."
 
 #: pretix/base/models/items.py
+#, fuzzy
+#| msgid ""
+#| "To buy this product, the user needs a voucher that applies to this "
+#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
-"either directly or via a quota."
+"either directly or via a quota. Please note that the waitinglist is not "
+"available for products requiring a voucher."
 msgstr ""
 "E termék megvásárlásához a felhasználónak olyan kuponra van szüksége, amely "
 "közvetlenül vagy egy kvótán keresztül érvényes erre a termékre."
@@ -5691,7 +5694,9 @@ msgstr ""
 "lennie."
 
 #: pretix/base/models/items.py
-msgid "The maximum count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The maximum count needs to be equal to or greater than zero."
+msgid "The maximum count needs to be greater than zero."
 msgstr ""
 "A maximális darabszámnak nullával egyenlőnek vagy annál nagyobbnak kell "
 "lennie."
@@ -5739,7 +5744,9 @@ msgid "The chosen variation does not belong to this item."
 msgstr "A kiválasztott változat nem ehhez a termékhez tartozik."
 
 #: pretix/base/models/items.py
-msgid "The count needs to be equal to or greater than zero."
+#, fuzzy
+#| msgid "The count needs to be equal to or greater than zero."
+msgid "The count needs to be greater than zero."
 msgstr "A darabszámnak nullával egyenlőnek vagy annál nagyobbnak kell lennie."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
@@ -5872,6 +5879,10 @@ msgid ""
 msgstr ""
 "Ha be van jelölve, a fájloknak 3:4 arányú képeknek kell lenniük. Ezt "
 "általában a kitűzőkre nyomtatott fotóknál használják."
+
+#: pretix/base/models/items.py
+msgid "This identifier is already used for a different question."
+msgstr "Ez az azonosító már egy másik kérdéshez van felhasználva."
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -8220,6 +8231,12 @@ msgstr "Ülésrendek"
 msgid "Outgoing emails"
 msgstr "Kimenő e-mailek"
 
+#: pretix/base/permissions.py
+msgid ""
+"View access includes the option to e.g. abort pending emails or retry failed "
+"emails."
+msgstr ""
+
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
 msgid "Features"
@@ -9747,9 +9764,19 @@ msgid "Compute taxes based on net total"
 msgstr "Adók kiszámítása a nettó végösszeg alapján"
 
 #: pretix/base/settings.py
+#, fuzzy
+#| msgid "Compute taxes based on net total"
+msgid "Compute taxes based on gross total"
+msgstr "Adók kiszámítása a nettó végösszeg alapján"
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgid ""
+#| "For business customers, compute taxes based on net total. For "
+#| "individuals, use line-based rounding"
 msgid ""
 "For business customers, compute taxes based on net total. For individuals, "
-"use line-based rounding"
+"compute taxes based on gross total."
 msgstr ""
 "Üzleti ügyfelek esetén az adók kiszámítása a nettó végösszeg alapján. "
 "Magánszemélyek esetén soronkénti kerekítés használata"
@@ -9757,6 +9784,14 @@ msgstr ""
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
 msgstr "Adók kiszámítása a nettó végösszeg alapján, stabil bruttó árakkal"
+
+#: pretix/base/settings.py
+msgid ""
+"For business customers, compute taxes based on net total. For individuals, "
+"use line-based rounding"
+msgstr ""
+"Üzleti ügyfelek esetén az adók kiszámítása a nettó végösszeg alapján. "
+"Magánszemélyek esetén soronkénti kerekítés használata"
 
 #: pretix/base/settings.py
 msgid "Allow usage of restricted plugins"
@@ -12338,7 +12373,7 @@ msgid ""
 "Hello,\n"
 "\n"
 "please find attached a new invoice for order {code} for {event}. This order "
-"has been placed by {order_email}.\n"
+"has been placed by: {order_email}\n"
 "\n"
 "Best regards,  \n"
 "\n"
@@ -14327,11 +14362,17 @@ msgid "Prices shown to customer"
 msgstr "Az ügyfélnek megjelenített árak"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended when e-invoicing is not required. Each product will be sold "
+#| "with the advertised net and gross price. However, in orders of more than "
+#| "one product, the total tax amount can differ from when it would be "
+#| "computed from the order total."
 msgid ""
-"Recommended when e-invoicing is not required. Each product will be sold with "
-"the advertised net and gross price. However, in orders of more than one "
-"product, the total tax amount can differ from when it would be computed from "
-"the order total."
+"Each product will be sold with the advertised net and gross price. Net and "
+"gross prices stay stable on order splits. However, in orders of more than "
+"one product, the total tax amount can differ from when it would be computed "
+"from the order total."
 msgstr ""
 "Akkor ajánlott, ha nincs szükség e-számlázásra. Minden terméket a "
 "meghirdetett nettó és bruttó áron értékesítünk. Egynél több terméket "
@@ -14339,11 +14380,19 @@ msgstr ""
 "mintha a rendelés végösszegéből számítanánk ki."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
 "Recommended for e-invoicing when you primarily sell to business customers "
-"and show prices to customers excluding tax. The gross price of some products "
-"may be changed to ensure correct rounding, while the net prices will be kept "
-"as configured. This may cause the actual payment amount to differ."
+"and show prices to customers excluding tax. Created e-invoices are fully "
+"compliant with EN 16931. The gross price of some products may be changed to "
+"ensure correct rounding, while the net prices will be kept as configured. "
+"This may cause the actual payment amount to differ."
 msgstr ""
 "E-számlázáshoz ajánlott, ha elsősorban üzleti ügyfeleknek értékesít, és az "
 "árakat adó nélkül jeleníti meg az ügyfeleknek. Egyes termékek bruttó ára "
@@ -14351,11 +14400,39 @@ msgstr ""
 "beállított értéken maradnak. Emiatt a ténylegesen fizetendő összeg eltérhet."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to business customers "
+#| "and show prices to customers excluding tax. The gross price of some "
+#| "products may be changed to ensure correct rounding, while the net prices "
+#| "will be kept as configured. This may cause the actual payment amount to "
+#| "differ."
 msgid ""
-"Same as above, but only applied to business customers. Line-based rounding "
-"will be used for consumers. Recommended when e-invoicing is only used for "
-"business customers and consumers do not receive invoices. This can cause the "
-"payment amount to change when the invoice address is changed."
+"Recommended for e-invoicing when you primarily sell to consumers or show "
+"prices to customers including tax. The net price of some products may be "
+"changed to ensure correct rounding, while the gross prices will be kept as "
+"configured. This actual payment amount always stays as expected. This is "
+"technically not compliant with European e-invoicing standards, but e.g. "
+"allowed within Germany at least until end of 2027."
+msgstr ""
+"E-számlázáshoz ajánlott, ha elsősorban üzleti ügyfeleknek értékesít, és az "
+"árakat adó nélkül jeleníti meg az ügyfeleknek. Egyes termékek bruttó ára "
+"megváltozhat a helyes kerekítés biztosítása érdekében, míg a nettó árak a "
+"beállított értéken maradnak. Emiatt a ténylegesen fizetendő összeg eltérhet."
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Same as above, but only applied to business customers. Line-based "
+#| "rounding will be used for consumers. Recommended when e-invoicing is only "
+#| "used for business customers and consumers do not receive invoices. This "
+#| "can cause the payment amount to change when the invoice address is "
+#| "changed."
+msgid ""
+"Recommended if you sell to business customers who care about e-invoices "
+"compliant to EN 16931 and to consumers who care about advertised prices at "
+"the same time. However, this can cause the payment amount to change when the "
+"invoice address is changed."
 msgstr ""
 "Ugyanaz, mint fent, de csak üzleti ügyfelekre alkalmazva. Magánszemélyek "
 "esetén tételalapú kerekítést használunk. Akkor ajánlott, ha e-számlázást "
@@ -14364,12 +14441,24 @@ msgstr ""
 "módosul."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid "Recommended"
+msgid "Not recommended"
+msgstr "Ajánlott"
+
+#: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "Recommended for e-invoicing when you primarily sell to consumers. The "
+#| "gross or net price of some products may be changed automatically to "
+#| "ensure correct rounding of the order total. The system attempts to keep "
+#| "gross prices as configured whenever possible. Gross prices may still "
+#| "change if they are impossible to derive from a rounded net price."
 msgid ""
-"Recommended for e-invoicing when you primarily sell to consumers. The gross "
-"or net price of some products may be changed automatically to ensure correct "
-"rounding of the order total. The system attempts to keep gross prices as "
-"configured whenever possible. Gross prices may still change if they are "
-"impossible to derive from a rounded net price."
+"The gross or net price of some products may be changed automatically to "
+"ensure correct rounding of the order total. The system attempts to keep "
+"gross prices as configured whenever possible. Gross prices may still change "
+"if they are impossible to derive from a rounded net price."
 msgstr ""
 "E-számlázáshoz ajánlott, ha elsősorban magánszemélyeknek értékesít. Egyes "
 "termékek bruttó vagy nettó ára automatikusan megváltozhat a rendelés "
@@ -16596,7 +16685,7 @@ msgstr "Már regisztrálva van egy fiók ezzel az ügyfél-azonosítóval."
 
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
-#: pretix/presale/forms/customer.py
+#: pretix/plugins/stripe/payment.py pretix/presale/forms/customer.py
 msgid "Phone"
 msgstr "Telefon"
 
@@ -26245,6 +26334,14 @@ msgid "Medium %(id)s"
 msgstr "%(id)s adathordozó"
 
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
+#, fuzzy
+#| msgctxt "reusable_medium"
+#| msgid "Claim token"
+msgctxt "reusable_media"
+msgid "Claim token"
+msgstr "Igénylési token"
+
+#: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgctxt "reusable_media"
 msgid "Medium history"
 msgstr "Kifizetett megrendelések"
@@ -26732,6 +26829,12 @@ msgid "Start editing"
 msgstr "Szerkesztés megkezdése"
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
+msgid ""
+"This layout does not contain a QR code that can be used to scan tickets at "
+"check-in."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Layout name"
 msgstr "Elrendezés neve"
 
@@ -27194,13 +27297,39 @@ msgstr ""
 "strong> <strong>az összes kiválasztott dátumról</strong>."
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different check-in list "
+#| "setups. You can therefore not change their check-in lists in bulk."
 msgid ""
 "You selected a set of dates that currently have different check-in list "
-"setups. You can therefore not change their check-in lists in bulk."
+"setups and already contain check-ins. You can therefore not change their "
+"check-in lists in bulk."
 msgstr ""
 "Olyan dátumokat választott ki, amelyek jelenleg eltérő beléptetésilista-"
 "beállításokkal rendelkeznek. Ezért nem módosíthatja tömegesen a beléptetési "
 "listáikat."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "You selected a set of dates that currently have different quota setups."
+msgid ""
+"You selected a set of dates that currently have different check-in list "
+"setups."
+msgstr "Nem választhatsz egy terméket ami egy másik eseményhez tartozik."
+
+#: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
+#, fuzzy
+#| msgid ""
+#| "Using this option will <strong>delete all current quotas</strong> from "
+#| "<strong>all selected dates</strong>."
+msgid ""
+"Using this option will <strong>delete all current check-in lists</strong> "
+"from <strong>all selected dates</strong>."
+msgstr ""
+"Ha ezt a beállítást használja, <strong>törlődik az összes jelenlegi kvóta</"
+"strong> <strong>az összes kiválasztott dátumról</strong>."
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Delete existing quotas"
@@ -29858,6 +29987,13 @@ msgid "All events (that I have access to)"
 msgstr "Minden rendezvény (amelyhez hozzáférek)"
 
 #: pretix/control/views/organizer.py
+msgid ""
+"This report runs with the permissions of a different user and you do not "
+"have access to all events, therefore you cannot change it to cover "
+"additional events."
+msgstr ""
+
+#: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
@@ -32177,6 +32313,12 @@ msgid "Split event series by date"
 msgstr "Eseménysorozat felosztása dátummal"
 
 #: pretix/plugins/reports/accountingreport.py
+#, fuzzy
+#| msgid "Order reactivated"
+msgid "first order received"
+msgstr "Rendelés újraaktiválva"
+
+#: pretix/plugins/reports/accountingreport.py
 msgid "Report includes test orders which may be deleted later!"
 msgstr ""
 "A jelentés tartalmaz olyan tesztrendeléseket, amelyeket később törölhetnek!"
@@ -33343,6 +33485,10 @@ msgid "Wero"
 msgstr ""
 
 #: pretix/plugins/stripe/payment.py
+msgid "MB WAY"
+msgstr ""
+
+#: pretix/plugins/stripe/payment.py
 msgid "Destination"
 msgstr "Cél"
 
@@ -33687,6 +33833,24 @@ msgstr ""
 "WERO tárca alkalmazáson keresztül. Kérjük, tartsa készenlétben az "
 "alkalmazását."
 
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid "WERO via Stripe"
+msgid "MB WAY via Stripe"
+msgstr "WERO a Stripe-on keresztül"
+
+#: pretix/plugins/stripe/payment.py
+#, fuzzy
+#| msgid ""
+#| "This payment method is available to users of the Swiss app TWINT. Please "
+#| "have your app ready."
+msgid ""
+"This payment method is available to users of the MB WAY App in Portugal. "
+"Please have your app ready."
+msgstr ""
+"Ez a fizetési mód a svájci TWINT alkalmazás felhasználói számára érhető el. "
+"Kérjük, tartsa készenlétben az alkalmazását."
+
 #: pretix/plugins/stripe/signals.py
 msgid "Charge succeeded."
 msgstr "A terhelés sikeres volt."
@@ -34002,22 +34166,6 @@ msgstr ""
 #: pretix/plugins/stripe/views.py
 msgid "Your Stripe account has been disconnected."
 msgstr "A Stripe-fiókja leválasztásra került."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"Sorry, there was an error in the payment process. Please check the link in "
-"your emails to continue."
-msgstr ""
-"Sajnáljuk, hiba történt a fizetési folyamat során. A folytatáshoz kérjük, "
-"ellenőrizze az e-mailjeiben található linket."
-
-#: pretix/plugins/stripe/views.py
-msgid ""
-"We had trouble authorizing your card payment. Please try again and get in "
-"touch with us if this problem persists."
-msgstr ""
-"Problémánk adódott a kártyás fizetésének jóváhagyása során. Kérjük, próbálja "
-"újra, és ha a probléma továbbra is fennáll, vegye fel velünk a kapcsolatot."
 
 #: pretix/plugins/stripe/views.py
 msgid "Sorry, there was an error in the payment process."
@@ -37349,6 +37497,24 @@ msgstr "Írási jog"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Koszovó"
+
+#~ msgid "State"
+#~ msgstr "Állam/tartomány"
+
+#~ msgid ""
+#~ "Sorry, there was an error in the payment process. Please check the link "
+#~ "in your emails to continue."
+#~ msgstr ""
+#~ "Sajnáljuk, hiba történt a fizetési folyamat során. A folytatáshoz kérjük, "
+#~ "ellenőrizze az e-mailjeiben található linket."
+
+#~ msgid ""
+#~ "We had trouble authorizing your card payment. Please try again and get in "
+#~ "touch with us if this problem persists."
+#~ msgstr ""
+#~ "Problémánk adódott a kártyás fizetésének jóváhagyása során. Kérjük, "
+#~ "próbálja újra, és ha a probléma továbbra is fennáll, vegye fel velünk a "
+#~ "kapcsolatot."
 
 #~ msgid "SSO provider:"
 #~ msgstr "SSO-szolgáltató:"
