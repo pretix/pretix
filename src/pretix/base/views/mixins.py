@@ -167,24 +167,7 @@ class BaseQuestionsViewMixin:
                 for k, v in self.order_questions_form.cleaned_data.items():
                     if k.startswith('question_'):
                         field = self.order_questions_form.fields[k]
-                        if hasattr(field, 'answer_object'):
-                            # We already have a cached answer object, so we don't
-                            # have to create a new one
-                            if v == '' or v is None or (isinstance(field, forms.FileField) and v is False) \
-                                    or (isinstance(v, QuerySet) and not v.exists()):
-                                if field.answer_object.file:
-                                    field.answer_object.file.delete()
-                                field.answer_object.delete()
-                            else:
-                                self._save_to_answer(field, field.answer_object, v)
-                                field.answer_object.save()
-                        elif v != '' and v is not None:
-                            self._upsert_answer(
-                                field, v,
-                                checkoutsession=checkoutsession,
-                                order=order,
-                                question=field.datafield,
-                            )
+                        self._save_answer_field(field, v, checkoutsession=checkoutsession, order=order)
 
         for form in self.forms:
             meta_info = form.pos.meta_info_data
@@ -226,28 +209,8 @@ class BaseQuestionsViewMixin:
                             form.pos.requested_valid_from = None
                     elif k.startswith('question_'):
                         field = form.fields[k]
-                        if hasattr(field, 'answer_object'):
-                            # We already have a cached answer object, so we don't
-                            # have to create a new one
-                            if v == '' or v is None or (isinstance(field, forms.FileField) and v is False) \
-                                    or (isinstance(v, QuerySet) and not v.exists()):
-                                if field.answer_object.file:
-                                    field.answer_object.file.delete()
-                                field.answer_object.delete()
-                            else:
-                                self._save_to_answer(field, field.answer_object, v)
-                                field.answer_object.save()
-
-                                answer_dict = self._build_answer_dict(field, field.answer_object, k)
-                                prof.store_answer(answer_dict)
-                        elif v != '' and v is not None:
-                            answer = self._upsert_answer(
-                                field, v,
-                                cartposition=cartposition,
-                                orderposition=orderposition,
-                                question=field.datafield,
-                            )
-
+                        answer = self._save_answer_field(field, v, cartposition=cartposition, orderposition=orderposition)
+                        if answer:
                             answer_dict = self._build_answer_dict(field, answer, k)
                             prof.store_answer(answer_dict)
 
@@ -279,11 +242,30 @@ class BaseQuestionsViewMixin:
 
         return not failed
 
+    def _save_answer_field(self, field, v, **answer_kwargs):
+        if hasattr(field, 'answer_object'):
+            # We already have a cached answer object, so we don't
+            # have to create a new one
+            if v == '' or v is None or (isinstance(field, forms.FileField) and v is False) \
+                    or (isinstance(v, QuerySet) and not v.exists()):
+                if field.answer_object.file:
+                    field.answer_object.file.delete()
+                field.answer_object.delete()
+            else:
+                self._save_to_answer(field, field.answer_object, v)
+                return field.answer_object
+        elif v != '' and v is not None:
+            return self._upsert_answer(
+                field, v,
+                question=field.datafield,
+                **answer_kwargs,
+            )
+        return None
+
     def _upsert_answer(self, field, v, **answer_kwargs):
         answer = QuestionAnswer(**answer_kwargs)
         try:
             self._save_to_answer(field, answer, v)
-            answer.save()
         except IntegrityError:
             # Since we prefill ``field.answer_object`` at form creation time, there's a possible race condition
             # here if the users submits their save request a second time while the first one is still running,
@@ -293,7 +275,6 @@ class BaseQuestionsViewMixin:
             # while the issue happens very very rarely. So we opt for just catching the error and retrying properly.
             answer = QuestionAnswer.objects.get(**answer_kwargs)
             self._save_to_answer(field, answer, v)
-            answer.save()
         return answer
 
     def _save_to_answer(self, field, answer, value):
@@ -317,6 +298,7 @@ class BaseQuestionsViewMixin:
                 answer.set_file(value)
         else:
             answer.answer = value
+        answer.save()
 
     def _build_answer_dict(self, field, answer, k):
         if isinstance(field, forms.ModelMultipleChoiceField) or isinstance(field, forms.ModelChoiceField):
