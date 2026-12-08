@@ -205,6 +205,14 @@
 
             <div class="panel panel-primary items">
                 <div class="panel-heading">
+                        <div class="pull-right flip">
+                            {% if 'event.orders:write' in request.eventpermset %}
+                                <a href="{% url "control:event.order.info" event=request.event.slug organizer=request.event.organizer.slug code=order.code %}">
+                                    <span class="fa fa-edit"></span>
+                                    {% trans "Change" %}
+                                </a>
+                            {% endif %}
+                        </div>
                     <h3 class="panel-title">
                         {% trans "Order details" %}
                     </h3>

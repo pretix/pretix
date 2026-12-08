@@ -458,6 +458,10 @@ details.details-open .panel-title::before {
     background-color: #eeeeee;
 }
 
+.panel-primary .panel-heading a {
+  color: white;
+}
+
 .panel-body {
     overflow-wrap: break-word;
     word-wrap: break-word;
