@@ -4825,13 +4825,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
             base_item=self.ticket,
             bundled_item=trans,
             designated_price=1.5,
-            count=1
-        )
-        ItemBundle.objects.create(
-            base_item=self.ticket,
-            bundled_item=trans,
-            designated_price=1.5,
-            count=1
+            count=2
         )
         ItemBundle.objects.create(
             base_item=self.ticket,

@@ -936,43 +936,44 @@ class CartManager:
                 else:
                     bundled_price = bundle.designated_price
 
-                blinked_reusable_medium = None
-                if bitem.media_policy and bitem.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
-                    # bitem takes a reusable medium if provided
-                    if isinstance(rm_stock, dict):
-                        if isinstance(rm_stock.get(bundle.bundled_item_id), list):
-                            blinked_reusable_medium = rm_stock[bundle.bundled_item_id].pop(0) if rm_stock[bundle.bundled_item_id] else None
-                        else:
-                            blinked_reusable_medium = rm_stock.pop(bundle.bundled_item_id, None)
-                    elif isinstance(rm_stock, list):
-                        blinked_reusable_medium = rm_stock.pop(0)
-                if isinstance(blinked_reusable_medium, int):
-                    try:
-                        blinked_reusable_medium = self.event.organizer.reusable_media.get(pk=blinked_reusable_medium)
-                    except ReusableMedium.DoesNotExist:
-                        raise CartError(error_messages['medium_not_found'])
-                if blinked_reusable_medium and not isinstance(blinked_reusable_medium, ReusableMedium):
-                    raise CartError(error_messages['medium_wrong_format'])
+                for _ in range(bundle.count):
+                    blinked_reusable_medium = None
+                    if bitem.media_policy and bitem.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
+                        # bitem takes a reusable medium if provided
+                        if isinstance(rm_stock, dict):
+                            if isinstance(rm_stock.get(bitem.pk), list):
+                                blinked_reusable_medium = rm_stock[bitem.pk].pop(0) if rm_stock[bitem.pk] else None
+                            else:
+                                blinked_reusable_medium = rm_stock.pop(bitem.pk, None)
+                        elif isinstance(rm_stock, list):
+                            blinked_reusable_medium = rm_stock.pop(0)
+                    if isinstance(blinked_reusable_medium, int):
+                        try:
+                            blinked_reusable_medium = self.event.organizer.reusable_media.get(pk=blinked_reusable_medium)
+                        except ReusableMedium.DoesNotExist:
+                            raise CartError(error_messages['medium_not_found'])
+                    if blinked_reusable_medium and not isinstance(blinked_reusable_medium, ReusableMedium):
+                        raise CartError(error_messages['medium_wrong_format'])
 
-                bop = self.AddOperation(
-                    count=bundle.count,
-                    item=bitem,
-                    variation=bvar,
-                    voucher=None,
-                    quotas=bundle_quotas,
-                    addon_to='FAKE',
-                    subevent=subevent,
-                    bundled=[],
-                    seat=None,
-                    listed_price=bundled_price,
-                    price_after_voucher=bundled_price,
-                    custom_price_input=None,
-                    custom_price_input_is_net=False,
-                    voucher_ignored=False,
-                    linked_reusable_medium=blinked_reusable_medium,
-                )
-                self._check_item_constraints(bop)
-                bundled.append(bop)
+                    bop = self.AddOperation(
+                        count=1,
+                        item=bitem,
+                        variation=bvar,
+                        voucher=None,
+                        quotas=bundle_quotas,
+                        addon_to='FAKE',
+                        subevent=subevent,
+                        bundled=[],
+                        seat=None,
+                        listed_price=bundled_price,
+                        price_after_voucher=bundled_price,
+                        custom_price_input=None,
+                        custom_price_input_is_net=False,
+                        voucher_ignored=False,
+                        linked_reusable_medium=blinked_reusable_medium,
+                    )
+                    self._check_item_constraints(bop)
+                    bundled.append(bop)
 
             # TODO: should we raise an error if not all privided linked_reusable_medium have been assigned/used?
 
