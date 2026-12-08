@@ -43,7 +43,7 @@
                 {% endif %}
                 {% if line.linked_reusable_medium %}
                     <div class="cart-icon-details">
-                        <dt class="sr-only">{{ line.linked_reusable_medium.type }}</dt>
+                        <dt class="sr-only">{% trans "Reusable medium" %}</dt>
                         <dd>
                             {% icon "key" %}
                             {{ line.linked_reusable_medium.identifier }}
