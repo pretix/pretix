@@ -385,7 +385,7 @@ class OrderQuestionsViewMixin(BaseQuestionsViewMixin):
         ):
             return True
 
-        if not self.only_user_visible and self.invoice_address:
+        if not self.only_user_visible and self.invoice_address and self.invoice_address.has_address:
             return True
 
         return False
