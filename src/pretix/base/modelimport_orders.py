@@ -138,7 +138,12 @@ class ItemColumn(ImportColumn):
 
     def static_choices(self):
         return [
-            (str(p.pk), str(p)) for p in self.items
+            (
+                str(p.pk),
+                str(p) + (
+                    " - " + _("Notice: Add-on import is currently unsupported, this will be added as a normal product")
+                    if p.category and p.category.is_addon else "")
+            ) for p in self.items
         ]
 
     def clean(self, value, previous_values):
