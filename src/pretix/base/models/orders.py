@@ -2794,9 +2794,15 @@ class OrderPosition(AbstractPosition):
                 })
 
             if medium := cartpos.linked_reusable_medium:
-                medium.linked_orderpositions.add(op)
+                medium_do_append = cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW)
+                if medium_do_append:
+                    medium.linked_orderpositions.add(op)
+                else:
+                    medium.linked_orderpositions.set([op])
                 medium.log_action(
-                    'pretix.reusable_medium.linked_orderposition.added',
+                    'pretix.reusable_medium.linked_orderposition.added'
+                    if medium_do_append
+                    else 'pretix.reusable_medium.linked_orderposition.changed',
                     data={
                         'by_order': order.code,
                         'linked_orderposition': op.id,

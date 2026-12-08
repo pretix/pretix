@@ -49,7 +49,7 @@ from tests.testdummy.signals import FoobarSalesChannel
 from pretix.base.decimal import round_decimal
 from pretix.base.models import (
     CartPosition, Discount, Event, InvoiceAddress, Item, ItemCategory,
-    ItemVariation, Organizer, Question, QuestionAnswer, Quota, ReusableMedium,
+    ItemVariation, Order, OrderPosition, Organizer, Question, QuestionAnswer, Quota, ReusableMedium,
     SeatingPlan, Voucher,
 )
 from pretix.base.models.items import (
@@ -4906,6 +4906,45 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         cp = CartPosition.objects.last()
         assert cp.item == self.ticket
         assert cp.linked_reusable_medium is None
+
+    @classscope(attr='orga')
+    def test_transform_cart_positions(self):
+        order = Order.objects.create(
+            status=Order.STATUS_PENDING,
+            event=self.event,
+            email='admin@localhost',
+            datetime=now() - datetime.timedelta(days=3),
+            expires=now() + datetime.timedelta(days=11),
+            total=Decimal("23"),
+            sales_channel=self.orga.sales_channels.get(identifier="web"),
+            locale='en'
+        )
+
+        self.cm.add_new_items([
+            {
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 1,
+                'linked_reusable_medium': self.reusable_medium.pk,
+            }
+        ])
+        # MEDIA_POLICY_APPEND
+        self.cm.commit()
+        positions = list(CartPosition.objects.all())
+        orderpositions = OrderPosition.transform_cart_positions(positions, order)
+        assert self.reusable_medium.linked_orderpositions.count() == 1
+
+        self.cm.commit()
+        positions = list(CartPosition.objects.all())
+        orderpositions = OrderPosition.transform_cart_positions(positions, order)
+        assert self.reusable_medium.linked_orderpositions.count() == 2
+
+        # MEDIA_POLICY_REUSE
+        self.cm.commit()
+        positions = list(CartPosition.objects.all())
+        positions[0].item.media_policy = Item.MEDIA_POLICY_REUSE
+        orderpositions = OrderPosition.transform_cart_positions(positions, order)
+        assert self.reusable_medium.linked_orderpositions.count() == 1
 
 
 class CartTimemachineTest(CartTestMixin, TimemachineTestMixin, TestCase):
