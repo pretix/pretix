@@ -213,7 +213,9 @@ class CartMixin:
                 (not answers or (not has_attendee_data and not bool(pos.item.get_asked_questions(
                     Questionnaire.QuestionnaireType.POSITION_PURCHASE, self.request.sales_channel)))) and
                 # Never group when we have a final order and a gift card code
-                (isinstance(pos, CartPosition) or not pos.item.issue_giftcard)
+                (isinstance(pos, CartPosition) or not pos.item.issue_giftcard) and
+                # do not group if we have a reusable medium
+                not pos.linked_reusable_medium
             )
 
             if not grouping_allowed:
