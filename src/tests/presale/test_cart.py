@@ -49,8 +49,8 @@ from tests.testdummy.signals import FoobarSalesChannel
 from pretix.base.decimal import round_decimal
 from pretix.base.models import (
     CartPosition, Discount, Event, InvoiceAddress, Item, ItemCategory,
-    ItemVariation, Order, OrderPosition, Organizer, Question, QuestionAnswer, Quota, ReusableMedium,
-    SeatingPlan, Voucher,
+    ItemVariation, Order, OrderPosition, Organizer, Question, QuestionAnswer,
+    Quota, ReusableMedium, SeatingPlan, Voucher,
 )
 from pretix.base.models.items import (
     ItemAddOn, ItemBundle, SubEventItem, SubEventItemVariation,
@@ -4931,19 +4931,19 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         # MEDIA_POLICY_APPEND
         self.cm.commit()
         positions = list(CartPosition.objects.all())
-        orderpositions = OrderPosition.transform_cart_positions(positions, order)
+        OrderPosition.transform_cart_positions(positions, order)
         assert self.reusable_medium.linked_orderpositions.count() == 1
 
         self.cm.commit()
         positions = list(CartPosition.objects.all())
-        orderpositions = OrderPosition.transform_cart_positions(positions, order)
+        OrderPosition.transform_cart_positions(positions, order)
         assert self.reusable_medium.linked_orderpositions.count() == 2
 
         # MEDIA_POLICY_REUSE
         self.cm.commit()
         positions = list(CartPosition.objects.all())
         positions[0].item.media_policy = Item.MEDIA_POLICY_REUSE
-        orderpositions = OrderPosition.transform_cart_positions(positions, order)
+        OrderPosition.transform_cart_positions(positions, order)
         assert self.reusable_medium.linked_orderpositions.count() == 1
 
 

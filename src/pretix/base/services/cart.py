@@ -936,7 +936,7 @@ class CartManager:
                 else:
                     bundled_price = bundle.designated_price
 
-                for _ in range(bundle.count):
+                for _i in range(bundle.count):
                     blinked_reusable_medium = None
                     if bitem.media_policy and bitem.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
                         # bitem takes a reusable medium if provided
