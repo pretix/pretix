@@ -224,7 +224,7 @@ error_messages = {
     'country_blocked': gettext_lazy('One of the selected products is not available in the selected country.'),
     'media_usage_not_implemented': gettext_lazy('The configuration of this product requires mapping to a physical '
                                                 'medium, which is currently not available online.'),
-    'medium_not_provided': gettext_lazy('The product expects a medium to be linked to.'),
+    'medium_not_provided': gettext_lazy('The product %(product)s expects a medium to be linked to, but no medium was provided.'),
     'medium_not_found': gettext_lazy('No medium found.'),
     'medium_organizer_mismatch': gettext_lazy('The medium is not known to the organizer of this event.'),
     'medium_wrong_format': gettext_lazy('Medium needs to be of type int or ReusableMedium.'),
@@ -300,7 +300,11 @@ def _check_position_constraints(
             if item.media_policy == Item.MEDIA_POLICY_NEW or not has_linked_reusable_medium:
                 raise CartPositionError(error_messages['media_usage_not_implemented'])
     elif item.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND) and not has_linked_reusable_medium:
-        raise CartPositionError(error_messages['medium_not_provided'])
+        raise CartPositionError(
+            error_messages['medium_not_provided'] % {
+                'product': str(item.name),
+            }
+        )
 
     # Item removed from sales channel
     if not item.all_sales_channels:
