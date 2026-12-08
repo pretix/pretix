@@ -1087,7 +1087,7 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
                     'The system data fields "street", "zip code", "city", and "state" can only be used in combination with the "country" field.'
                 )
 
-            required_system_fields = set(c['system_datafield'] for c in full_data['rows'] if c['required'])
+            required_system_fields = set(c['system_datafield'] for c in full_data['rows'] if c.get('required', False))
             if any(x in system_fields for x in country_dependent_system_fields) and '@country' not in required_system_fields:
                 raise ValidationError('To use the system data fields "street", "zip code", "city", or "state", the country field must be required.')
 

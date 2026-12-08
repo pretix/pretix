@@ -1008,9 +1008,7 @@ class OrderLevelQuestionsForm(BaseQuestionsForm):
 
 class TicketLevelQuestionsForm(BaseQuestionsForm):
     """
-    This form class is responsible for asking ticket-related questions. This includes
-    the attendee name for admission tickets, if the corresponding setting is enabled,
-    as well as additional questions defined by the organizer.
+    This form class is responsible for asking ticket-related questions.
     """
 
     def __init__(self, *args, **kwargs):

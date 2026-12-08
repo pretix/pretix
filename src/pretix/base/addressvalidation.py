@@ -120,7 +120,7 @@ def validate_address(address: dict, all_optional=False, *, validated_fields: dic
     if all_optional and validated_fields is not None:
         raise ValueError("Cannot set both `all_optional` and `requirements`")
 
-    if validated_fields is None and not address.get('street') and not address.get('zipcode') and not address.get('city'):
+    if not validated_fields and not address.get('street') and not address.get('zipcode') and not address.get('city'):
         # Legacy behaviour:
         # Consider the actual address part to be empty, no further validation necessary, if the
         # address should be required, it's the callers job to validate that at least one of these

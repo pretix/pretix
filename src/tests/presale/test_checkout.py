@@ -51,6 +51,7 @@ from pretix.base.models.items import (
     ItemAddOn, ItemBundle, ItemVariation, Questionnaire, QuestionnaireRow,
     SubEventItem, SubEventItemVariation,
 )
+from pretix.base.models.orders import CheckoutSession
 from pretix.base.services.cart import CartManager
 from pretix.base.services.orders import OrderError, _perform_order
 from pretix.base.services.tax import VATIDFinalError, VATIDTemporaryError
@@ -87,6 +88,14 @@ class BaseCheckoutTestCase:
 
         self.client.get('/%s/%s/' % (self.orga.slug, self.event.slug))
         self.session_key = get_cart_session_key(self.client, self.event)
+        CheckoutSession.objects.get_or_create(
+            event=self.event,
+            cart_id=self.session_key,
+            defaults={
+                "sales_channel": self.orga.sales_channels.get(identifier="web"),
+                "testmode": self.event.testmode,
+            },
+        )
         self._set_session('email', 'admin@localhost')
 
         self.workshopcat = ItemCategory.objects.create(name="Workshops", is_addon=True, event=self.event)
@@ -4616,10 +4625,13 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
         client = Client()
         with scopes_disabled():
             api_cid = "{}@api".format(get_random_string(48))
-            CartPosition.objects.create(
-                event=self.event, cart_id=api_cid, item=self.ticket,
-                price=23, expires=now() + timedelta(minutes=10)
-            )
+            cm = CartManager(event=self.event, cart_id=api_cid, sales_channel=self.orga.sales_channels.get(identifier="web"))
+            cm.add_new_items([{
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 1
+            }])
+            cm.commit()
 
         response = client.get('/%s/%s/w/1234567890abcdef/checkout/questions/' % (self.orga.slug, self.event.slug), query_params={"take_cart_id": api_cid})
         assert '€23.00' in response.content.decode()
