@@ -572,6 +572,63 @@ def test_approve(event):
 
 
 @pytest.mark.django_db
+def test_approve_no_autoselect_payment(event):
+    event.plugins = "pretix.plugins.stripe,pretix.plugins.banktransfer"
+    event.save()
+    event.settings.set('payment_stripe__enabled', True)
+    event.settings.set('payment_stripe_method_card', True)
+    event.settings.set('payment_banktransfer__enabled', True)
+    event.settings.invoice_generate = 'paid'
+    o1 = Order.objects.create(
+        code='FOO', event=event, email='dummy@dummy.test',
+        status=Order.STATUS_PENDING,
+        datetime=now(), expires=now() - timedelta(days=10),
+        total=10, require_approval=True, locale='en',
+        sales_channel=event.organizer.sales_channels.get(identifier="web"),
+    )
+    ticket = Item.objects.create(event=event, name='Early-bird ticket',
+                                 default_price=Decimal('23.00'), admission=True)
+    OrderPosition.objects.create(
+        order=o1, item=ticket, variation=None,
+        price=Decimal("23.00"), attendee_name_parts={'full_name': "Peter"}, positionid=1
+    )
+    approve_order(o1)
+    o1.refresh_from_db()
+    assert not o1.payments.exists()
+    assert not o1.invoices.exists()
+
+
+@pytest.mark.django_db
+def test_approve_autoselect_payment(event):
+    event.plugins = "pretix.plugins.stripe,pretix.plugins.banktransfer"
+    event.save()
+    event.settings.set('payment_stripe__enabled', False)
+    event.settings.set('payment_banktransfer__enabled', True)
+    event.settings.set('payment_banktransfer_invoice_immediately', True)
+    event.settings.invoice_generate = 'paid'
+    o1 = Order.objects.create(
+        code='FOO', event=event, email='dummy@dummy.test',
+        status=Order.STATUS_PENDING,
+        datetime=now(), expires=now() - timedelta(days=10),
+        total=10, require_approval=True, locale='en',
+        sales_channel=event.organizer.sales_channels.get(identifier="web"),
+    )
+    ticket = Item.objects.create(event=event, name='Early-bird ticket',
+                                 default_price=Decimal('23.00'), admission=True)
+    OrderPosition.objects.create(
+        order=o1, item=ticket, variation=None,
+        price=Decimal("23.00"), attendee_name_parts={'full_name': "Peter"}, positionid=1
+    )
+    approve_order(o1)
+    o1.refresh_from_db()
+    p = o1.payments.get()
+    assert p.provider == 'banktransfer'
+    assert p.amount == o1.total
+    assert p.state == OrderPayment.PAYMENT_STATE_CREATED
+    assert o1.invoices.exists()
+
+
+@pytest.mark.django_db
 def test_approve_send_to_attendees(event):
     djmail.outbox = []
     event.settings.invoice_generate = True
