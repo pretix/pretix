@@ -999,6 +999,7 @@ class CartManager:
 
                 custom_price = round_decimal(custom_price, currency=self.event.currency)
 
+            # TODO: assert not linked_reusable_medium or (linked_reusable_medium and i['count'] == 1)
             op = self.AddOperation(
                 count=i['count'],
                 item=item,
