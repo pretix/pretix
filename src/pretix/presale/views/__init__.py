@@ -214,7 +214,9 @@ class CartMixin:
                 # Never group if we have answers to show
                 (not answers or (not has_attendee_data and not bool(pos.item.questions.all()))) and  # do not use .exists() to re-use prefetch cache
                 # Never group when we have a final order and a gift card code
-                (isinstance(pos, CartPosition) or not pos.item.issue_giftcard)
+                (isinstance(pos, CartPosition) or not pos.item.issue_giftcard) and
+                # do not group if we have a reusable medium
+                not pos.linked_reusable_medium
             )
 
             if not grouping_allowed:
