@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-12-07 23:00+0000\n"
+"PO-Revision-Date: 2026-12-08 13:31+0000\n"
 "Last-Translator: Antti Nironen <aanirone@gmail.com>\n"
 "Language-Team: Finnish <https://translate.pretix.eu/projects/pretix/pretix/"
 "fi/>\n"
@@ -1789,10 +1789,8 @@ msgid "Payment providers"
 msgstr "Maksunvälittäjät"
 
 #: pretix/base/exporters/invoices.py pretix/base/models/orders.py
-#, fuzzy
-#| msgid "Transaction time"
 msgid "Transmission type"
-msgstr "Tapahtuma-aika"
+msgstr "Lähetystapa"
 
 #: pretix/base/exporters/invoices.py
 msgid "Transmission status"
@@ -3167,19 +3165,19 @@ msgstr ""
 msgid ""
 "The selected transmission type is not available in your country or for your "
 "type of address."
-msgstr "Valittu lähetystyyppi ei ole saatavilla maassasi tai osoitetyypillesi."
+msgstr "Valittu lähetystapa ei ole saatavilla maassasi tai osoitetyypillesi."
 
 #: pretix/base/forms/questions.py
 msgid ""
 "The selected type of invoice transmission requires a field that is currently "
 "not available, please reach out to the organizer."
 msgstr ""
-"Valittu laskun lähetystyyppi vaatii kentän, joka ei ole tällä hetkellä "
+"Valittu laskun lähetystapa vaatii kentän, joka ei ole tällä hetkellä "
 "käytettävissä. Ota yhteyttä järjestäjään."
 
 #: pretix/base/forms/questions.py
 msgid "This field is required for the selected type of invoice transmission."
-msgstr "Tämä kenttä on pakollinen valitulle laskun lähetystyypille."
+msgstr "Tämä kenttä on pakollinen valitulle laskun lähetystavalle."
 
 #: pretix/base/forms/user.py pretix/control/forms/organizer.py
 #: pretix/control/forms/users.py
@@ -4048,7 +4046,7 @@ msgstr "Pakota käyttäjä asettamaan uusi salasana"
 
 #: pretix/base/models/auth.py
 msgid "Two-factor authentication is required to log in"
-msgstr "Kahden tekijän tunnistautuminen on vaadittu sisäänkirjautumiseen"
+msgstr "Sisäänkirjautumiseen vaaditaan kaksivaiheinen tunnistautuminen"
 
 #: pretix/base/models/auth.py
 msgid "Receive notifications according to my settings below"
@@ -13567,7 +13565,7 @@ msgstr "luonut"
 
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "Contact:"
-msgstr "Kontakti:"
+msgstr "Yhteystiedot:"
 
 #: pretix/base/templates/pretixbase/email/order_details.html
 #, fuzzy, python-format
@@ -20070,6 +20068,9 @@ msgid ""
 "We've sent an email to %(recp)s with a confirmation code to verify that this "
 "email address is owned by you. Please enter the verification code below:"
 msgstr ""
+"Olemme lähettäneet vahvistuskoodin sähköpostilla osoitteeseen %(recp)s "
+"varmistaaksemme, että omistat tämän sähköpostiosoitteen. Syötä "
+"vahvistuskoodi alla:"
 
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 msgid "Verification code"
@@ -28853,10 +28854,8 @@ msgid ""
 msgstr ""
 
 #: pretix/control/views/user.py
-#, fuzzy
-#| msgid "We failed to process your authentication request, please try again."
 msgid "We were unable to verify your confirmation code. Please try again."
-msgstr "Emme pystyneet käsittelemään todennuspyyntöäsi, yritä uudelleen."
+msgstr "Emme pystyneet vahvistamaan vahvistuskoodiasi. Yritä uudelleen."
 
 #: pretix/control/views/user.py
 #, fuzzy
@@ -33056,10 +33055,8 @@ msgid "We have not found an account with this email address and password."
 msgstr "Emme ole löytäneet tiliä, jolla on tämä sähköpostiosoite ja salasana."
 
 #: pretix/presale/forms/customer.py
-#, fuzzy
-#| msgid "Please enter the same email address twice."
 msgid "Please verify that you entered the correct email address."
-msgstr "Anna sama sähköpostiosoite kahdesti."
+msgstr "Varmista, että syötit oikean sähköpostiosoitteen."
 
 #: pretix/presale/forms/customer.py
 #, fuzzy
@@ -33695,13 +33692,10 @@ msgstr[0] "Sinun tulee valita tasan yksi vaihtoehto tästä kategoriasta."
 msgstr[1] "Sinun tulee valita %(min_count)s vaihtoehtoa tästä kategoriasta."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
-#, fuzzy, python-format
-#| msgid "You can choose %(max_count)s option from this category."
-#| msgid_plural ""
-#| "You can choose up to %(max_count)s options from this category."
+#, python-format
 msgid "You can choose one option from this category."
 msgid_plural "You can choose up to %(max_count)s options from this category."
-msgstr[0] "Voit valita %(max_count)s vaihtoehtoa tästä kategoriasta."
+msgstr[0] "Voit valita yhden vaihtoehdon tästä kategoriasta."
 msgstr[1] "Voit valita enintään %(max_count)s vaihtoehtoa tästä kategoriasta."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html
