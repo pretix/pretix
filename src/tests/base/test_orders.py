@@ -1509,10 +1509,10 @@ class OrderCancelTests(TestCase):
 class BaseOrderChangeManagerTestCase:
     def setUp(self):
         super().setUp()
-        self.o = Organizer.objects.create(name='Dummy', slug='dummy', plugins='pretix.plugins.banktransfer')
+        self.o = Organizer.objects.create(name='Dummy', slug='dummy', plugins='pretix.plugins.banktransfer,pretix.plugins.stripe')
         with scope(organizer=self.o):
             self.event = Event.objects.create(organizer=self.o, name='Dummy', slug='dummy', date_from=now(),
-                                              plugins='pretix.plugins.banktransfer')
+                                              plugins='pretix.plugins.banktransfer,pretix.plugins.stripe')
             self.event.settings.invoice_generate = "True"
             self.event.settings.invoice_email_attachment = True
             self.order = Order.objects.create(
@@ -3098,14 +3098,35 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
     def test_change_price_of_pending_order_with_payment(self):
         self.order.status = Order.STATUS_PENDING
         self.order.save()
-        assert self.order.payments.last().state == OrderPayment.PAYMENT_STATE_CREATED
-        assert self.order.payments.last().amount == Decimal('46.00')
+        p1 = self.order.payments.last()
+        p1.provider = "stripe"
+        p1.save()
+        assert p1.state == OrderPayment.PAYMENT_STATE_CREATED
+        assert p1.amount == Decimal('46.00')
 
         self.ocm.change_price(self.op1, Decimal('27.00'))
         self.ocm.commit()
 
-        assert self.order.payments.last().state == OrderPayment.PAYMENT_STATE_CANCELED
-        assert self.order.payments.last().amount == Decimal('46.00')
+        assert self.order.payments.count() == 1
+        p1.refresh_from_db()
+        assert p1.state == OrderPayment.PAYMENT_STATE_CANCELED
+        assert p1.amount == Decimal('46.00')
+
+    @classscope(attr='o')
+    def test_change_price_of_pending_order_with_restartable_payment(self):
+        self.order.status = Order.STATUS_PENDING
+        self.order.save()
+        p1 = self.order.payments.last()
+        assert p1.state == OrderPayment.PAYMENT_STATE_CREATED
+        assert p1.amount == Decimal('46.00')
+
+        self.ocm.change_price(self.op1, Decimal('27.00'))
+        self.ocm.commit()
+
+        p2 = self.order.payments.last()
+        assert p2.state == OrderPayment.PAYMENT_STATE_CREATED
+        assert p2.amount == Decimal('54.00')
+        assert p2.pk != p1.pk
 
     @classscope(attr='o')
     def test_split_reverse_charge(self):
@@ -3220,7 +3241,7 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
 
         self.order.status = Order.STATUS_PAID
         self.order.save()
-        payment = self.order.payments.first()
+        payment = self.order.payments.last()
         payment.state = OrderPayment.PAYMENT_STATE_CONFIRMED
         payment.save()
 
@@ -3231,12 +3252,12 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
         self.op2.refresh_from_db()
 
         # First order
-        assert self.order.total == Decimal('24.92')
         fee = self.order.fees.get(fee_type=OrderFee.FEE_TYPE_PAYMENT)
         assert fee.value == Decimal('1.92')
         assert fee.tax_rate == Decimal('19.00')
         assert self.order.positions.count() == 1
         assert self.order.fees.count() == 1
+        assert self.order.total == Decimal('24.92')
 
         # New order
         assert self.op2.order != self.order

@@ -2330,6 +2330,8 @@ class OrderChangeManager:
                         user=self.user,
                         auth=self.auth
                     )
+                else:
+                    self._check_reopen_payment(self.order.total + totaldiff)
         elif self.order.status in (Order.STATUS_PENDING, Order.STATUS_EXPIRED) and totaldiff > 0:
             if self.open_payment:
                 try:
@@ -2349,6 +2351,8 @@ class OrderChangeManager:
                         user=self.user,
                         auth=self.auth,
                     )
+                else:
+                    self._check_reopen_payment(self.order.total + totaldiff)
 
     def _check_paid_to_free(self, totaldiff):
         if self.event.currency == 'XXX' and self.order.total + totaldiff > Decimal("0.00"):
@@ -3143,6 +3147,33 @@ class OrderChangeManager:
         a guess since it does not account for (a) tax rounding or (b) payment fee changes.
         """
         return self._totaldiff_guesstimate
+
+    def _check_reopen_payment(self, total):
+        if not self.open_payment or self.open_payment.state != OrderPayment.PAYMENT_STATE_CANCELED:
+            return
+        if total <= self.completed_payment_sum:
+            return
+        payment_provider = self.open_payment.payment_provider
+        if payment_provider.prepare_payment_needed or payment_provider.prepare_payment_needed:
+            return
+        new_payment = self.order.payments.create(
+            state=OrderPayment.PAYMENT_STATE_CREATED,
+            provider=payment_provider.identifier,
+            amount=total - self.completed_payment_sum,
+            fee=self.open_payment.fee,
+        )
+        self.order.log_action(
+            'pretix.event.order.payment.started',
+            {
+                'provider': payment_provider.identifier,
+                'payment': new_payment.pk,
+                'local_id': new_payment.local_id,
+            },
+            user=self.user,
+            auth=self.auth,
+        )
+        payment_provider.execute_payment(None, new_payment)
+        self.open_payment = new_payment
 
     def commit(self, check_quotas=True):
         if self._committed:
