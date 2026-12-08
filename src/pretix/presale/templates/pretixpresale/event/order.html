@@ -286,7 +286,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">
                         {% trans "Your information" %}
-                        {% if invoice_address_asked or request.event.settings.invoice_name_required %}
+                        {% if invoice_address_asked or request.event.settings.invoice_name_required or order.rendered_questions %}
                             {% if order.can_modify_answers %}
                                 <a href="{% eventurl event "presale:event.order.modify" secret=order.secret order=order.code %}" aria-label="{% trans "Change your information" %}" class="h6">
                                     <span class="fa fa-edit" aria-hidden="true"></span>{% trans "Change details" %}
