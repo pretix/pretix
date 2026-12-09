@@ -19,7 +19,7 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
-
+import copy
 # This file is based on an earlier version of pretix which was released under the Apache License 2.0. The full text of
 # the Apache License 2.0 can be obtained at <http://www.apache.org/licenses/LICENSE-2.0>.
 #
@@ -242,7 +242,7 @@ def attendee_data_questionnaire(event):
     return questionnaire
 
 
-TEST_QUESTION_RES = {
+TEST_POSITION_DATAFIELD_RES = {
     "question": {"en": "T-Shirt size"},
     "type": "C",
     "required": True,
@@ -276,6 +276,24 @@ TEST_QUESTION_RES = {
     ]
 }
 
+TEST_ORDER_DATAFIELD_RES = {
+    'internal_name': 'Order comment',
+    'identifier': 'COMMENT',
+    'type': 'S',
+    'show_during_checkin': False,
+    'print_on_invoice': False,
+    'print_on_invoice_label': None,
+    'valid_number_min': None,
+    'valid_number_max': None,
+    'valid_date_min': None,
+    'valid_date_max': None,
+    'valid_datetime_min': None,
+    'valid_datetime_max': None,
+    'valid_string_length_max': None,
+    'valid_string_length_min': None,
+    'valid_file_portrait': False,
+    'options': [],
+}
 
 TEST_ATTENDEE_NAME_COMPAT_QUESTION_RES = {
     "question": {"en": "Name"},
@@ -334,7 +352,7 @@ TEST_DATAFIELD_RES = {
 
 @pytest.mark.django_db
 def test_question_list_public_compat(token_client, organizer, event, question, item):
-    res = dict(TEST_QUESTION_RES)
+    res = dict(TEST_POSITION_DATAFIELD_RES)
     res["id"] = question.pk
     res["items"] = [item.pk]
     res["options"][0]["id"] = question.options.first().pk
@@ -372,7 +390,7 @@ def test_question_list_public_compat(token_client, organizer, event, question, i
 
 @pytest.mark.django_db
 def test_question_detail_public_compat(token_client, organizer, event, question, item):
-    res = dict(TEST_QUESTION_RES)
+    res = dict(TEST_POSITION_DATAFIELD_RES)
 
     res["id"] = question.pk
     res["items"] = [item.pk]
@@ -400,7 +418,7 @@ def test_question_list_pretixpos_compat(
     compat_res["questionnaire_id"] = attendee_data_questionnaire.pk
     compat_res["items"] = [personalized_item.pk]
 
-    res = dict(TEST_QUESTION_RES)
+    res = dict(TEST_POSITION_DATAFIELD_RES)
     res["id"] = QuestionnaireRow.cook_id_from_parts(questionnaire.pk, question.pk, None)
     res["questionnaire_id"] = questionnaire.pk
     res["items"] = [item.pk, personalized_item.pk]
@@ -431,6 +449,98 @@ def test_question_list_pretixpos_compat(
 
 
 @pytest.mark.django_db
+def test_order_datafield_list(token_client, organizer, event, orderquestion, item):
+    res = copy.copy(TEST_ORDER_DATAFIELD_RES)
+    res['id'] = orderquestion.pk
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/datafields/order/'.format(organizer.slug, event.slug))
+    assert resp.status_code == 200
+    assert [res] == resp.data['results']
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/datafields/order/?identifier=COMMENT'.format(
+        organizer.slug, event.slug
+    ))
+    assert [res] == resp.data['results']
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/datafields/order/?identifier=DEF'.format(
+        organizer.slug, event.slug
+    ))
+    assert [] == resp.data['results']
+
+
+@pytest.mark.django_db
+def test_order_datafield_update_by_identifier(token_client, organizer, event, orderquestion):
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/datafields/order/{}/'.format(organizer.slug, event.slug, orderquestion.identifier),
+        {
+            "internal_name": "What's your shoe size?",
+            "type": "N",
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    with scopes_disabled():
+        orderquestion = Question.objects.get(pk=resp.data['id'])
+    assert orderquestion.internal_name == "What's your shoe size?"
+    assert orderquestion.type == "N"
+
+
+@pytest.mark.parametrize(
+    "container_urlpart,container_type",
+    [
+        ('order', 'O'),
+        ('position', 'P'),
+    ]
+)
+@pytest.mark.django_db
+def test_datafield_create(token_client, organizer, event, event2, item, container_urlpart, container_type):
+    resp = token_client.post(
+        '/api/v1/organizers/{}/events/{}/datafields/{}/'.format(organizer.slug, event.slug, container_urlpart),
+        {
+            "internal_name": "What's your name?",
+            "type": "S",
+            "identifier": None
+        },
+        format='json'
+    )
+    assert resp.status_code == 201
+    with scopes_disabled():
+        question = Question.objects.get(pk=resp.data['id'])
+        assert question.container_type == container_type
+        assert question.internal_name == "What's your name?"
+        assert question.type == "S"
+        assert question.identifier is not None
+
+    resp = token_client.post(
+        '/api/v1/organizers/{}/events/{}/datafields/{}/'.format(organizer.slug, event.slug, container_urlpart),
+        {
+            "internal_name": "What's your name?",
+            "type": "S",
+            "identifier": question.identifier
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.content.decode() == '{"identifier":["This identifier is already used for a different question."]}'
+
+    resp = token_client.post(
+        '/api/v1/organizers/{}/events/{}/datafields/{}/'.format(organizer.slug, event.slug, container_urlpart),
+        {
+            "internal_name": "What's your name?",
+            "type": "S",
+            "identifier": None,
+        },
+        format='json'
+    )
+    assert resp.status_code == 201
+    with scopes_disabled():
+        question = Question.objects.get(pk=resp.data['id'])
+        assert question.container_type == container_type
+        assert question.internal_name == "What's your name?"
+        assert question.type == "S"
+        assert question.identifier is not None
+
+
+@pytest.mark.django_db
 def test_position_datafield_list(token_client, organizer, event, question, item):
     res = dict(TEST_DATAFIELD_RES)
     res["id"] = question.pk
@@ -448,89 +558,6 @@ def test_position_datafield_list(token_client, organizer, event, question, item)
         organizer.slug, event.slug
     ))
     assert [] == resp.data['results']
-
-
-@pytest.mark.django_db
-def test_order_datafield_list(token_client, organizer, event, orderquestion, item):
-    res = {
-        'id': orderquestion.pk,
-        'internal_name': 'Order comment',
-        'identifier': 'COMMENT',
-        'type': 'S',
-        'show_during_checkin': False,
-        'print_on_invoice': False,
-        'print_on_invoice_label': None,
-        'valid_number_min': None,
-        'valid_number_max': None,
-        'valid_date_min': None,
-        'valid_date_max': None,
-        'valid_datetime_min': None,
-        'valid_datetime_max': None,
-        'valid_string_length_max': None,
-        'valid_string_length_min': None,
-        'valid_file_portrait': False,
-        'options': [],
-    }
-
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/datafields/order/'.format(organizer.slug, event.slug))
-    assert resp.status_code == 200
-    assert [res] == resp.data['results']
-
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/datafields/order/?identifier=COMMENT'.format(
-        organizer.slug, event.slug
-    ))
-    assert [res] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/datafields/order/?identifier=DEF'.format(
-        organizer.slug, event.slug
-    ))
-    assert [] == resp.data['results']
-
-
-@pytest.mark.django_db
-def test_position_datafield_create(token_client, organizer, event, event2, item):
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/datafields/position/'.format(organizer.slug, event.slug),
-        {
-            "internal_name": "What's your name?",
-            "type": "S",
-            "identifier": None
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        question = Question.objects.get(pk=resp.data['id'])
-        assert question.internal_name == "What's your name?"
-        assert question.type == "S"
-        assert question.identifier is not None
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/datafields/position/'.format(organizer.slug, event.slug),
-        {
-            "internal_name": "What's your name?",
-            "type": "S",
-            "identifier": question.identifier
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"identifier":["This identifier is already used for a different question."]}'
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/datafields/position/'.format(organizer.slug, event.slug),
-        {
-            "internal_name": "What's your name?",
-            "type": "S",
-            "identifier": None,
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        question = Question.objects.get(pk=resp.data['id'])
-        assert question.internal_name == "What's your name?"
-        assert question.type == "S"
-        assert question.identifier is not None
 
 
 @pytest.mark.django_db
