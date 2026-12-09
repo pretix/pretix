@@ -19,10 +19,17 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
+import base64
+import json
+import time
+from urllib.parse import quote
+
 import pytest
+from django.utils.crypto import get_random_string
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
 
+from pretix.api.models import OAuthApplication
 from pretix.base.models import Device
 
 
@@ -135,3 +142,72 @@ def test_device_delete(token_client, organizer, event, device):
     assert resp.status_code == 405
     with scopes_disabled():
         assert organizer.devices.count() == 1
+
+
+@pytest.mark.django_db
+def test_cannot_see_tokens_without_team_permission(token_client, organizer, event, device, team):
+    team.all_organizer_permissions = False
+    team.limit_organizer_permissions = {'organizer.devices:read': True}
+    team.save()
+    resp = token_client.get('/api/v1/organizers/{}/devices/{}/'.format(organizer.slug, device.device_id))
+    assert resp.status_code == 200
+    assert 'initialization_token' not in resp.data
+
+
+def _get_oauth_token(client, organizer, user):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    session = client.session
+    session['pretix_auth_login_time'] = int(time.time())
+    session.save()
+    secret = get_random_string(32)
+    application = OAuthApplication.objects.create(
+        name="pretalx",
+        redirect_uris="https://pretalx.com",
+        client_type='confidential',
+        client_secret=secret,
+        authorization_grant_type='authorization-code',
+        user=user,
+    )
+    application._cached_secret = secret
+    application.save()
+    resp = client.get('/api/v1/oauth/authorize?client_id=%s&redirect_uri=%s&response_type=code' % (
+        application.client_id, quote(application.redirect_uris)
+    ))
+    assert resp.status_code == 200
+    resp = client.post('/api/v1/oauth/authorize', data={
+        'organizers': str(organizer.pk),
+        'redirect_uri': application.redirect_uris,
+        'scope': 'read',
+        'client_id': application.client_id,
+        'response_type': 'code',
+        'allow': 'Authorize',
+    })
+    assert resp.status_code == 302, resp.content
+    assert resp['Location'].startswith('https://pretalx.com?code=')
+    code = resp['Location'].split("=")[1]
+    client.logout()
+    resp = client.post('/api/v1/oauth/token', data={
+        'code': code,
+        'redirect_uri': application.redirect_uris,
+        'grant_type': 'authorization_code',
+    }, HTTP_AUTHORIZATION='Basic ' + base64.b64encode(
+        ('%s:%s' % (application.client_id, application._cached_secret)).encode()).decode())
+    assert resp.status_code == 200
+    data = json.loads(resp.content.decode())
+    return data['access_token']
+
+
+@pytest.mark.django_db
+def test_cannot_see_tokens_without_oauth_write(client, organizer, event, device, team, user):
+    team.members.add(user)
+    team.all_organizer_permissions = True
+    team.save()
+    access_token = _get_oauth_token(client, organizer, user)
+
+    client.logout()
+    resp = client.get(
+        '/api/v1/organizers/{}/devices/{}/'.format(organizer.slug, device.device_id),
+        HTTP_AUTHORIZATION='Bearer %s' % access_token
+    )
+    assert resp.status_code == 200
+    assert 'initialization_token' not in resp.data
