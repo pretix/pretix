@@ -187,6 +187,20 @@ def test_team_remove_user(event, admin_user, admin_team, client):
     assert admin_user.email in resp.content.decode()
     with scopes_disabled():
         assert u not in admin_team.members.all()
+    assert admin_team.all_logentries().count() == 1
+
+
+@pytest.mark.django_db
+def test_team_remove_unknown_user(event, admin_user, admin_team, client):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+
+    u = User.objects.create_user('dummy2@dummy.dummy', 'dummy')
+
+    resp = client.post('/control/organizer/dummy/team/{}/'.format(admin_team.pk), {
+        'remove-member': u.pk
+    }, follow=True)
+    assert 'Admin team' in resp.content.decode()
+    assert admin_team.all_logentries().count() == 0
 
 
 @pytest.mark.django_db
