@@ -36,7 +36,7 @@
                     – {{ line.variation }}
                 {% endif %}
                 </p>
-                {% if line.seat or line.voucher or line.subevent or line.used_membership or line.blocked or line.valid_from or line.valid_until or line.linked_reusable_medium %}
+                {% if line.seat or line.voucher or line.subevent or line.used_membership or line.blocked or line.valid_from or line.valid_until or line.linked_reusable_medium or line.linked_active_media %}
                     <dl class="dl-inline">
                 {% elif event.settings.show_checkin_number_user and line.checkin_count %}
                     <dl class="dl-inline">
@@ -50,6 +50,15 @@
                         </dd>
                     </div>
                 {% endif %}
+                {% for linked_reusable_medium in line.linked_active_media %}
+                    <div class="cart-icon-details">
+                        <dt class="sr-only">{% trans "Reusable medium" %}</dt>
+                        <dd>
+                            {% icon "key" %}
+                            {{ linked_reusable_medium.identifier }}
+                        </dd>
+                    </div>
+                {% endfor %}
                 {% if line.seat %}
                     <div class="cart-icon-details">
                         <dt class="sr-only">{% trans "Seat:" %}</dt>
@@ -149,7 +158,7 @@
                         </dd>
                     </div>
                 {% endif %}
-                {% if line.seat or line.voucher or line.subevent or line.used_membership or line.blocked or line.valid_from or line.valid_until %}
+                {% if line.seat or line.voucher or line.subevent or line.used_membership or line.blocked or line.valid_from or line.valid_until or line.linked_reusable_medium or line.linked_active_media %}
                     </dl>
                 {% elif event.settings.show_checkin_number_user and line.checkin_count %}
                     </dl>
