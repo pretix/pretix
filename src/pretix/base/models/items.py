@@ -2124,7 +2124,7 @@ class Questionnaire(LoggedModel):
             if len(fields) > 1:
                 sales_channel, type, item_id, sdf, udf, q, item = fields[0]
                 questionnaires = set(q for sc, type, item, sdf, udf, q, item in fields)
-                df_label = _('System data field') + f' "{sdf}"' if sdf else _('User-defined data field') + f' "{str(udf)}"'
+                df_label = _('System data field') + f' "{sdf}"' if sdf else _('User-defined data field') + f' "{Question.objects.get(pk=udf).internal_name}"'
                 if len(questionnaires) == 1:
                     errors.add(_('{datafield} added twice to questionnaire "{questionnaire}"').format(
                         datafield=df_label, questionnaire=next(str(q) for q in questionnaires)
