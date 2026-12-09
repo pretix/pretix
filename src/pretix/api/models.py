@@ -23,6 +23,7 @@ from datetime import timedelta
 
 from django.db import models
 from django.urls import reverse
+from django.utils.functional import cached_property
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
 from oauth2_provider.generators import (
@@ -104,6 +105,10 @@ class OAuthAccessToken(AbstractAccessToken):
     def is_valid(self, scopes=None):
         # Can maybe be removed after upgrading django-oauth-toolkit to 3.4.1
         return super().is_valid(scopes) and self.application.is_usable(None)
+
+    @cached_property
+    def organizer_ids(self):
+        return set(self.organizers.values_list("pk", flat=True))
 
 
 class OAuthRefreshToken(AbstractRefreshToken):
