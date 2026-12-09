@@ -217,7 +217,7 @@ def migrate_questions_forward(apps, schema_editor):
                 create_rows(event, questionnaire, questions)
 
             for question in event.questions.all():
-                question.internal_name = str(question.question)
+                question.internal_name = str(question.question)[:255]
                 if question.print_on_invoice:
                     question.print_on_invoice_label = question.question
                 question.save()
