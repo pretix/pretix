@@ -169,7 +169,10 @@ def migrate_questions_forward(apps, schema_editor):
                 questionnaire.items.set([ii.id for ii in item_infos])
             create_rows(event, questionnaire, questions)
 
-    for event in Event.objects.iterator():
+    total = Event.objects.count()
+    for i, event in enumerate(Event.objects.iterator()):
+        if i % 1000 == 0:
+            print("Converted", i, "of", total, "events")
         questionnaire_position = 0
         # get relevant settings
         settings = {
