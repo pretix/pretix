@@ -2106,7 +2106,7 @@ class Questionnaire(LoggedModel):
 
     @property
     def hidden(self):
-        return self.type == Questionnaire.QuestionnaireType.POSITION_HIDDEN
+        return self.type in (Questionnaire.QuestionnaireType.ORDER_HIDDEN, Questionnaire.QuestionnaireType.POSITION_HIDDEN)
 
     @staticmethod
     def check_constraints(event):

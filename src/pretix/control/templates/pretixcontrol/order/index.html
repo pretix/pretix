@@ -437,14 +437,22 @@
                             </dd>
                         {% endif %}
 
-                        {% if order.rendered_questions or order.rendered_questions.leftovers %}
+                        {% if order.rendered_questions_admin or order.rendered_questions_admin.leftovers %}
                             <hr>
                         {% endif %}
-                        {% for q in order.rendered_questions %}
-                            <dt>{{ q.label }}</dt>
+                        {% for q in order.rendered_questions_admin %}
+                            <dt>
+                                {{ q.label }}
+                                {% if q.questionnaire.hidden %}
+                                    <span class="fa fa-eye-slash text-muted"
+                                            data-toggle="tooltip"
+                                            title="{% trans "Hidden question" %}"
+                                    ></span>
+                                {% endif %}
+                            </dt>
                             <dd>{% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=q answer=q.answer %}</dd>
                         {% endfor %}
-                        {% for q in order.rendered_questions.leftovers %}
+                        {% for q in order.rendered_questions_admin.leftovers %}
                             <dt class="text-muted">
                                 {{ q.label }}
                                 <span class="fa fa-question-circle text-muted"
@@ -453,7 +461,7 @@
                                 ></span>
                             </dt>
                             <dd class="text-muted">{% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=ans.question answer=ans %}</dd>
-                            <!-- add a edit or delete button? -->
+                            <!-- add an edit or delete button? -->
                         {% endfor %}
                     </dl>
                 </div>

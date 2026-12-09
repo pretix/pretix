@@ -310,15 +310,25 @@ class AnswerableMixin:
 
 class OrderLevelAnswerableMixin(AnswerableMixin):
 
-    @cached_property
-    def rendered_questions(self):
+    def _get_questionnaire_renderer(self, only_user_visible):
         qrows = QuestionnaireRow.objects.filter(
             Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
             Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.sales_channel),
             questionnaire__event=self.event,
-            questionnaire__type=Questionnaire.QuestionnaireType.ORDER_PURCHASE,
         )
+        if only_user_visible:
+            qrows = qrows.filter(questionnaire__type=Questionnaire.QuestionnaireType.ORDER_PURCHASE)
+        else:
+            qrows = qrows.filter(questionnaire__type__startswith='order_')
         return QuestionnaireRenderer(qrows=qrows, system_answers={}, answerlist=self.answers.all())
+
+    @cached_property
+    def rendered_questions(self):
+        return self._get_questionnaire_renderer(only_user_visible=True)
+
+    @cached_property
+    def rendered_questions_admin(self):
+        return self._get_questionnaire_renderer(only_user_visible=False)
 
 
 class OrderQuerySet(models.QuerySet):

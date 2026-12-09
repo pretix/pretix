@@ -77,6 +77,7 @@ class BaseQuestionsViewMixin:
             request=self.request,
             container=container,
             all_optional=self.all_optional,
+            only_user_visible=self.only_user_visible,
             data=(self.request.POST if self.request.method == 'POST' else None),
             files=(self.request.FILES if self.request.method == 'POST' else None),
             **kwargs

@@ -958,7 +958,7 @@ class BaseQuestionsForm(forms.Form):
 
 
 class OrderLevelQuestionsForm(BaseQuestionsForm):
-    def __init__(self, container, *args, **kwargs):
+    def __init__(self, container, only_user_visible, *args, **kwargs):
         """
         Takes two additional keyword arguments:
 
@@ -973,7 +973,7 @@ class OrderLevelQuestionsForm(BaseQuestionsForm):
 
         questionnaires = Questionnaire.objects.filter(
             Q(all_sales_channels=True) | Q(limit_sales_channels__identifier=container.sales_channel.identifier),
-            event=event, type=Questionnaire.QuestionnaireType.ORDER_PURCHASE,  # TODO(questionnaires)   Hidden Order Level Questions im Backend bearbeiten
+            event=event,
         ).order_by('position').prefetch_related(
             Prefetch('rows', QuestionnaireRow.objects.prefetch_related(
                 Prefetch('user_datafield', Question.objects.prefetch_related(
@@ -988,6 +988,10 @@ class OrderLevelQuestionsForm(BaseQuestionsForm):
                 ))
             ))
         )
+        if only_user_visible:
+            questionnaires = questionnaires.filter(type=Questionnaire.QuestionnaireType.ORDER_PURCHASE)
+        else:
+            questionnaires = questionnaires.filter(type__startswith='order_')
         answerlist = container.answers.prefetch_related('options')
 
         idx = 0
