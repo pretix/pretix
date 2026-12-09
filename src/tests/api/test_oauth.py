@@ -38,6 +38,8 @@ import time
 from urllib.parse import quote
 
 import pytest
+from django.conf import settings
+from django.test import Client
 from django.utils.crypto import get_random_string
 
 from pretix.api.models import (
@@ -437,6 +439,17 @@ def test_use_token_for_access_one_organizer(client, admin_user, organizer, appli
     assert resp.status_code == 200
     data = json.loads(resp.content.decode())
     access_token = data['access_token']
+
+    # OAuth API requests without browser cookies must not create sessions.
+    for _ in range(3):
+        api_client = Client()
+        resp = api_client.get(
+            '/api/v1/organizers/dummy/events/',
+            HTTP_AUTHORIZATION='Bearer %s' % access_token,
+        )
+        assert resp.status_code == 200
+        assert settings.SESSION_COOKIE_NAME not in resp.cookies
+
     resp = client.get('/api/v1/organizers/', HTTP_AUTHORIZATION='Bearer %s' % access_token)
     assert resp.status_code == 200
     data = json.loads(resp.content.decode())

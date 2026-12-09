@@ -42,7 +42,7 @@ from pretix.base.models.auth import (
 from pretix.base.models.organizer import TeamAPIToken
 from pretix.helpers.security import (
     Session2FASetupRequired, SessionInvalid, SessionPasswordChangeRequired,
-    SessionReauthRequired, assert_session_valid,
+    SessionReauthRequired, assert_session_valid, assert_user_security_requirements,
 )
 
 
@@ -63,8 +63,11 @@ class EventPermission(BasePermission):
 
         if request.user.is_authenticated:
             try:
-                # If this logic is updated, make sure to also update the logic in pretix/control/middleware.py
-                assert_session_valid(request)
+                if isinstance(request.auth, OAuthAccessToken):
+                    assert_user_security_requirements(request.user)
+                else:
+                    # If this logic is updated, make sure to also update the logic in pretix/control/middleware.py
+                    assert_session_valid(request)
             except SessionInvalid:
                 return False
             except SessionReauthRequired:
@@ -145,8 +148,11 @@ class ProfilePermission(BasePermission):
 
         if request.user.is_authenticated:
             try:
-                # If this logic is updated, make sure to also update the logic in pretix/control/middleware.py
-                assert_session_valid(request)
+                if isinstance(request.auth, OAuthAccessToken):
+                    assert_user_security_requirements(request.user)
+                else:
+                    # If this logic is updated, make sure to also update the logic in pretix/control/middleware.py
+                    assert_session_valid(request)
             except SessionInvalid:
                 return False
             except SessionReauthRequired:
@@ -171,8 +177,11 @@ class AnyAuthenticatedClientPermission(BasePermission):
 
         if request.user.is_authenticated:
             try:
-                # If this logic is updated, make sure to also update the logic in pretix/control/middleware.py
-                assert_session_valid(request)
+                if isinstance(request.auth, OAuthAccessToken):
+                    assert_user_security_requirements(request.user)
+                else:
+                    # If this logic is updated, make sure to also update the logic in pretix/control/middleware.py
+                    assert_session_valid(request)
             except SessionInvalid:
                 return False
             except SessionReauthRequired:
