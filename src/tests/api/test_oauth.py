@@ -35,15 +35,19 @@
 import base64
 import json
 import time
+from datetime import timedelta
+from decimal import Decimal
 from urllib.parse import quote
 
 import pytest
 from django.utils.crypto import get_random_string
+from django.utils.timezone import now
+from django_scopes import scopes_disabled
 
 from pretix.api.models import (
     OAuthAccessToken, OAuthApplication, OAuthGrant, OAuthRefreshToken,
 )
-from pretix.base.models import Organizer, Team, User
+from pretix.base.models import Order, Organizer, Team, User
 
 
 @pytest.fixture
@@ -863,3 +867,109 @@ def test_reject_other_response_types(client, admin_user, organizer, application:
     ))
     assert resp.status_code == 302
     assert 'error=unsupported_response_type' in resp['Location']
+
+
+def _setup_one_org(client, admin_user, organizer, application):
+    o2 = Organizer.objects.create(name='A', slug='a')
+    t2 = Team.objects.create(organizer=o2, all_organizer_permissions=True, name='Admin team', all_events=True,
+                             all_event_permissions=True)
+    t2.members.add(admin_user)
+
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    session = client.session
+    session['pretix_auth_login_time'] = int(time.time())
+    session.save()
+    resp = client.get('/api/v1/oauth/authorize?client_id=%s&redirect_uri=%s&response_type=code' % (
+        application.client_id, quote(application.redirect_uris)
+    ))
+    assert resp.status_code == 200
+    resp = client.post('/api/v1/oauth/authorize', data={
+        'organizers': str(organizer.pk),
+        'redirect_uri': application.redirect_uris,
+        'scope': 'read write',
+        'client_id': application.client_id,
+        'response_type': 'code',
+        'allow': 'Authorize',
+    })
+    assert resp.status_code == 302
+    assert resp['Location'].startswith('https://pretalx.com?code=')
+    code = resp['Location'].split("=")[1]
+    client.logout()
+    resp = client.post('/api/v1/oauth/token', data={
+        'code': code,
+        'redirect_uri': application.redirect_uris,
+        'grant_type': 'authorization_code',
+    }, HTTP_AUTHORIZATION='Basic ' + base64.b64encode(
+        ('%s:%s' % (application.client_id, application._cached_secret)).encode()).decode())
+    assert resp.status_code == 200
+    data = json.loads(resp.content.decode())
+    access_token = data['access_token']
+    return o2, access_token
+
+
+@pytest.mark.django_db
+def test_organizer_leak_through_event_copy(client, admin_user, organizer, application: OAuthApplication):
+    o2, access_token = _setup_one_org(client, admin_user, organizer, application)
+    with scopes_disabled():
+        event = o2.events.create(
+            name='Dummy', slug='dummy', date_from=now(), plugins='pretix.plugins.banktransfer',
+        )
+
+    resp = client.post(
+        '/api/v1/organizers/{}/events/?clone_from={}/{}'.format(organizer.slug, o2.slug, event.slug),
+        {
+            "name": {
+                "de": "Demo Konference 2020 Test",
+                "en": "Demo Conference 2020 Test"
+            },
+            "live": False,
+            "testmode": True,
+            "currency": "EUR",
+            "date_from": "2018-12-27T10:00:00Z",
+            "date_to": "2018-12-28T10:00:00Z",
+            "date_admission": None,
+            "is_public": False,
+            "presale_start": None,
+            "presale_end": None,
+            "location": None,
+            "slug": "2030",
+            "plugins": [
+                "pretix.plugins.ticketoutputpdf"
+            ],
+            "timezone": "Europe/Vienna"
+        },
+        format='json', HTTP_AUTHORIZATION='Bearer %s' % access_token
+    )
+    assert resp.status_code == 400, resp.data
+    assert resp.data == ["Event to copy from was not found"]
+
+
+@pytest.mark.django_db
+def test_organizer_leak_through_giftcard(client, admin_user, organizer, application: OAuthApplication):
+    o2, access_token = _setup_one_org(client, admin_user, organizer, application)
+    with scopes_disabled():
+        event = o2.events.create(
+            name='Dummy', slug='dummy', date_from=now(), plugins='pretix.plugins.banktransfer',
+        )
+        o = event.orders.create(
+            code='FOO', event=event, email='dummy@dummy.test',
+            status=Order.STATUS_PENDING, datetime=now(), expires=now() + timedelta(days=10),
+            sales_channel=event.organizer.sales_channels.get(identifier="web"),
+            total=14, locale='en'
+        )
+        ticket = event.items.create(name='Early-bird ticket', category=None, default_price=23, admission=True,
+                                    personalized=True)
+        op = o.positions.create(item=ticket, price=Decimal("14"))
+        gc = o2.issued_gift_cards.create(secret="ABCDEF", currency="EUR", owner_ticket=op)
+        gc.transactions.create(value=Decimal('23.00'), acceptor=organizer)
+        organizer.gift_card_issuer_acceptance.create(issuer=o2)
+
+    resp = client.get(
+        '/api/v1/organizers/{}/giftcards/{}/?include_accepted=true&expand=owner_ticket'.format(organizer.slug, gc.pk),
+        HTTP_AUTHORIZATION='Bearer %s' % access_token
+
+    )
+    assert resp.status_code == 200
+    assert resp.data["owner_ticket"] == {
+        "id": op.pk,
+    }
