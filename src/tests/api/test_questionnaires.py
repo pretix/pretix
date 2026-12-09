@@ -720,6 +720,33 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         assert not questionnaire.all_sales_channels
         assert questionnaire.limit_sales_channels.get().identifier == "web"
 
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "ABC"},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.content == {"rows": [{"label": ["This field is required."]}]}
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "ABC", "label": {"en": "abc"}},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    with scopes_disabled():
+        row = questionnaire.rows.get()
+        assert row.label == {"en": "abc"}
+        assert row.help_text is None
+
 
 @pytest.mark.django_db
 def test_questionnaire_update_circular_dependency(token_client, organizer, event, question, questionnaire):
