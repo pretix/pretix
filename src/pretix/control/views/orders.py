@@ -602,8 +602,7 @@ class OrderDetail(OrderView):
             'discount',
         ).prefetch_related(
             prefetch_relevant_questionnaires(None, None, questionnaire_lookup='item__questionnaires'),
-            # 'item__questionnaires',
-            'issued_gift_cards', 'owned_gift_cards', 'linked_media',  # TODO(questionnaires) : item__questions gibts nicht mehr
+            'issued_gift_cards', 'owned_gift_cards', 'linked_media',
             Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options').select_related('question')),
             Prefetch('all_checkins', queryset=Checkin.all.select_related('list', 'gate').order_by('datetime')),
             Prefetch('print_logs', queryset=PrintLog.objects.select_related('device').order_by('datetime')),
