@@ -128,7 +128,7 @@ def item(event):
 
 @pytest.fixture
 def item2(event):
-    return event.items.create(name="Budget Ticket", default_price=23)
+    return event.items.create(name="Expensive Ticket", default_price=230)
 
 
 @pytest.fixture
@@ -823,19 +823,85 @@ def test_questionnaire_update_dependency_values_bool(token_client, organizer, ev
 
 
 @pytest.mark.django_db
-def test_questionnaire_forbid_field_twice(token_client, organizer, event, question, questionnaire):
+def test_questionnaire_forbid_unknown_field(token_client, organizer, event, question, questionnaire):
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "FOO"},
                 {"datafield": "FOO"},
             ],
         },
         format='json'
     )
     assert resp.status_code == 400
+    assert resp.data == {'rows': [{'datafield': ['Object with identifier=FOO does not exist.']}]}
 
+
+@pytest.mark.django_db
+def test_questionnaire_forbid_field_twice(token_client, organizer, event, question, questionnaire):
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"datafield": "ABC"},
+                {"datafield": "ABC"},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert any('twice' in s for s in resp.data['non_field_errors'])
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('questionnaires,expect_code,expect_message', [
+    ([('position_purchase', True, ['A', 'B'], ['FOO', 'BAR'])], 201, ''),
+    ([('position_purchase', True, ['A'], ['FOO']), ('position_purchase', True, ['B'], ['FOO'])], 201, ''),
+    ([('position_purchase', True, ['A', 'B'], ['NOPE'])], 400, 'Object with identifier=NOPE does not exist.'),
+
+    # prevent same question on same products
+    ([('position_purchase', True, ['A', 'B'], ['FOO', 'FOO'])], 400, 'added twice'),
+    ([('position_purchase', True, ['A', 'B'], ['FOO']), ('position_purchase', True, ['B'], ['FOO'])], 400, 'added twice'),
+
+    # allow same question on same products if different questionnaire type
+    ([('position_purchase', True, ['A', 'B'], ['FOO']), ('position_checkin', True, ['B'], ['FOO'])], 201, ''),
+
+    # allow same question on same products if sales channels are non-overlapping
+    ([('position_purchase', ['web'], ['A', 'B'], ['FOO']), ('position_purchase', ['api.testsc'], ['B'], ['FOO'])], 201, ''),
+    ([('position_purchase', ['web'], ['A', 'B'], ['FOO']), ('position_purchase', ['api.testsc', 'web'], ['B'], ['FOO'])], 400, 'added twice'),
+])
+def test_questionnaire_combinations(token_client, organizer, event, question, questionnaires, expect_code, expect_message):
+    with scopes_disabled():
+        my_items = {
+            "A": event.items.create(name="A", default_price='1.00'),
+            "B": event.items.create(name="B", default_price='2.00'),
+        }
+        event.questions.create(internal_name='FOO', identifier='FOO', type='S')
+        event.questions.create(internal_name='BAR', identifier='BAR', type='S')
+        organizer.sales_channels.create(identifier='api.testsc', type='api', label='testsc')
+    responses = []
+    for q_type, sales_channels, items, questions in questionnaires:
+        all_sales_channels = sales_channels is True
+        limit_sales_channels = [] if sales_channels is True else sales_channels
+        resp = token_client.post(
+            '/api/v1/organizers/{}/events/{}/questionnaires/'.format(organizer.slug, event.slug),
+            {
+                "type": q_type,
+                "internal_name": "meow",
+                "all_sales_channels": all_sales_channels,
+                "limit_sales_channels": limit_sales_channels,
+                "items": [my_items[key].pk for key in items],
+                "rows": [{"datafield": ident, "label": "beep"} for ident in questions],
+            },
+            format='json'
+        )
+        responses.append(resp)
+        print(resp.status_code, resp.text)
+    assert any(expect_message in resp.text for resp in responses)
+    if 200 <= expect_code <= 299:
+        assert all(resp.status_code == expect_code for resp in responses)
+    else:
+        assert any(resp.status_code == expect_code for resp in responses)
 
 @pytest.mark.django_db
 def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event, question, questionnaire):
