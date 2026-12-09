@@ -103,8 +103,8 @@ class OAuthAccessToken(AbstractAccessToken):
         self.save(update_fields=['expires'])
 
     def is_valid(self, scopes=None):
-        # Can maybe be removed after upgrading django-oauth-toolkit to 3.4.1
-        return super().is_valid(scopes) and self.application.is_usable(None)
+        # Parts can maybe be removed after upgrading django-oauth-toolkit to 3.4.1
+        return super().is_valid(scopes) and self.application.is_usable(None) and self.user.is_active
 
     @cached_property
     def organizer_ids(self):
