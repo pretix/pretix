@@ -921,7 +921,11 @@ class BasePaymentProvider:
                 if str(ia.country) != '' and str(ia.country) not in restricted_countries:
                     return False
 
-        if order.sales_channel.identifier not in self.settings.get('_restrict_to_sales_channels', as_type=list, default=['web']):
+        if request and hasattr(request, 'sales_channel') and not self.event.settings.payment_choice_based_on_order_channel:
+            sales_channel = request.sales_channel.identifier
+        else:
+            sales_channel = order.sales_channel.identifier
+        if sales_channel not in self.settings.get('_restrict_to_sales_channels', as_type=list, default=['web']):
             return False
 
         return self._is_available_by_time(order=order)

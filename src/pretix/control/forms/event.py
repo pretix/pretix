@@ -823,6 +823,7 @@ class PaymentSettingsForm(EventSettingsValidationMixin, SettingsForm):
         'payment_explanation',
         'payment_choice_postpone_allowed_channels',
         'tax_rule_payment',
+        'payment_choice_based_on_order_channel',
     ]
 
     def __init__(self, *args, **kwargs):

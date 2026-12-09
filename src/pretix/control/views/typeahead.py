@@ -151,7 +151,7 @@ def event_list(request):
         else:
             qs = request.user.get_events_with_any_permission(request)
 
-    name_slug_q = Q(name__icontains=i18ncomp(query)) | Q(slug__icontains=query)
+    name_slug_q = Q(name__icontains=i18ncomp(query)) | Q(slug__icontains=query) | Q(pk__icontains=query)
     organizer = request.GET.get('organizer')
     if organizer:
         qs = qs.filter(organizer__slug=organizer)
@@ -430,7 +430,7 @@ def subevent_select2(request, **kwargs):
     except ValueError:
         page = 1
 
-    qf = Q(name__icontains=i18ncomp(query)) | Q(location__icontains=query)
+    qf = Q(name__icontains=i18ncomp(query)) | Q(location__icontains=query) | Q(pk__icontains=query)
     tz = request.event.timezone
 
     dt = parse_date_localized(query)

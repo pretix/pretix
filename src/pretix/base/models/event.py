@@ -747,6 +747,7 @@ class Event(EventMixin, LoggedModel):
         self.settings.mail_send_order_approved_attendee = True
         self.settings.mail_send_order_approved_free_attendee = True
         self.settings.mail_send_download_reminder_attendee = True
+        self.settings.payment_choice_based_on_order_channel = False
         self.get_or_create_default_questionnaire()
 
     def get_or_create_default_questionnaire(self):

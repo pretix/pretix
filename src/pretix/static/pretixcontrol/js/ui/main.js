@@ -665,6 +665,11 @@ let form_handlers = function (el) {
 						).append(' ').append(res.date_range)
 					)
 				}
+				if (res.id) {
+					$ret.append(
+						$('<span>').addClass('secondary').append("#" + res.id)
+					)
+				}
 				return $ret
 			},
 		}).on('select2:select', function () {

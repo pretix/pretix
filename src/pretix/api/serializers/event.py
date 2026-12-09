@@ -789,6 +789,7 @@ class EventSettingsSerializer(SettingsSerializer):
         'payment_explanation',
         'payment_pending_hidden',
         'payment_giftcard__enabled',
+        'payment_choice_based_on_order_channel',
         'mail_days_order_expire_warning',
         'ticket_download',
         'ticket_download_date',

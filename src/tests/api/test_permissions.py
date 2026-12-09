@@ -612,6 +612,8 @@ def test_update_session_activity(user_client, team, organizer, event):
 def test_device_subresource_permission_check(device_client, device, organizer, event, urlset):
     if urlset == ('get', 'event.settings.general:write', 'settings/', 200):
         return
+    if urlset == ('post', 'event.orders:read', 'exporters/invoicedata/run/', 400):
+        return  # Not supported on device tokens right now
     resp = getattr(device_client, urlset[0])('/api/v1/organizers/{}/events/{}/{}'.format(
         organizer.slug, event.slug, urlset[2]))
     if urlset[1] is None or urlset[1] in device._event_permission_set():

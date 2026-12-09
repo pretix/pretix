@@ -59,24 +59,24 @@ class ResendLinkView(EventViewMixin, TemplateView):
             messages.error(self.request, _('We had difficulties processing your input.'))
             return self.get(request, *args, **kwargs)
 
-        user = self.link_form.cleaned_data.get('email')
+        email = self.link_form.cleaned_data.get('email')
 
-        if rate_limit("order_resend", self.request.event.pk, user, max_num=1, expire_time=3600 * 24):
+        if rate_limit("order_resend", self.request.event.pk, email.lower(), max_num=1, expire_time=3600 * 24):
             messages.error(request, _('If the email address you entered is valid and associated with a ticket, we have '
                                       'already sent you an email with a link to your ticket in the past {number} hours. '
                                       'If the email did not arrive, please check your spam folder and also double check '
                                       'that you used the correct email address.').format(number=24))
             return redirect_to_url(eventreverse(self.request.event, 'presale:event.resend_link'))
 
-        orders = self.request.event.orders.filter(email__iexact=user)
+        orders = self.request.event.orders.filter(email__iexact=email)
 
         if not orders:
-            user = INVALID_ADDRESS
+            email = INVALID_ADDRESS
 
         subject = self.request.event.settings.mail_subject_resend_all_links
         template = self.request.event.settings.mail_text_resend_all_links
         context = get_email_context(event=self.request.event, orders=orders)
-        mail(user, subject, template, context, event=self.request.event, locale=self.request.LANGUAGE_CODE)
+        mail(email, subject, template, context, event=self.request.event, locale=self.request.LANGUAGE_CODE)
 
         messages.success(self.request, _('If there were any orders by this user, they will receive an email with their order codes.'))
         return redirect_to_url(eventreverse(self.request.event, 'presale:event.index'))

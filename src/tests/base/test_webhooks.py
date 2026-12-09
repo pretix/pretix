@@ -217,3 +217,20 @@ def test_webhook_disable_gone(event, order, webhook, django_capture_on_commit_ca
     assert len(responses.calls) == 1
     webhook.refresh_from_db()
     assert not webhook.enabled
+
+
+@pytest.mark.django_db
+def test_webhook_ssrf_protection(event, order, webhook, django_capture_on_commit_callbacks):
+    webhook.target_url = "https://localhost"
+    webhook.save()
+    with django_capture_on_commit_callbacks(execute=True):
+        order.log_action('pretix.event.order.paid', {})
+    with scopes_disabled():
+        first = webhook.calls.last()
+
+    assert first.webhook == webhook
+    assert first.target_url == 'https://localhost'
+    assert first.action_type == 'pretix.event.order.paid'
+    assert not first.is_retry
+    assert first.return_code == 0
+    assert first.response_body.startswith("Request to local address")
