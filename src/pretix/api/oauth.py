@@ -67,3 +67,9 @@ class Validator(OAuth2Validator):
         if token['scope'] != 'profile':
             access_token.organizers.add(*orgs)
         return access_token
+
+    def validate_refresh_token(self, refresh_token, client, request, *args, **kwargs):
+        result = super().validate_refresh_token(refresh_token, client, request, *args, **kwargs)
+        if request.user and not request.user.is_active:
+            return False
+        return result
