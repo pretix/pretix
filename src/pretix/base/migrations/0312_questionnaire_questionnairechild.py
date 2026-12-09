@@ -109,7 +109,9 @@ def migrate_questions_forward(apps, schema_editor):
     EventSettingsStore = apps.get_model('pretixbase', 'Event_SettingsStore')
 
     def create_rows(event, questionnaire, questions):
-        valid_deps = {question.id for question in questions}
+        valid_deps = {question.id: question.dependency_question_id for question in questions if not isinstance(question, FakeQuestion)}
+        def check_deps(id):
+            return (not id) or (id in valid_deps and check_deps(valid_deps[id]))
         new_rows = {}
         deps_to_add = []
         for position, question in enumerate(questions):
@@ -123,7 +125,7 @@ def migrate_questions_forward(apps, schema_editor):
                     help_text=question.help_text,
                 )
             else:
-                if question.dependency_question_id and question.dependency_question_id not in valid_deps:
+                if not check_deps(question.dependency_question_id):
                     logger.warning('Question with invalid dependency ignored %s/%s/%d', event.organizer.slug, event.slug, question.id)
                     continue
                 new_rows[question.id] = QuestionnaireRow.objects.create(
