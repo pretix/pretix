@@ -1116,6 +1116,13 @@ def test_organizer_edit_restrictions_event_expansion(client, event, organizer, u
         format='json',
     )
     assert response.status_code == 403
+    response = user1_client.patch(
+        # Missing event spec is treated as all events during execution
+        '/api/v1/organizers/{}/scheduled_exports/{}/'.format("dummy", s1.pk),
+        data={"export_form_data": {"_format": "xlsx", "date_range": "year_this", "items": []}},
+        format='json',
+    )
+    assert response.status_code == 403
     # User 2 can expand
     response = user2_client.patch(
         '/api/v1/organizers/{}/scheduled_exports/{}/'.format("dummy", s1.pk),
