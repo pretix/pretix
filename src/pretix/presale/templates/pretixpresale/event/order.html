@@ -345,7 +345,7 @@
 
                     {% if order.rendered_questions %}
                         <hr>
-                        <dl class="dl-horizontal">
+                        <dl class="dl-indented">
                             {% for q in order.rendered_questions %}
                                 <dt>{{ q.label }}</dt>
                                 <dd>{% include "pretixpresale/event/fragment_question_answer.html" with request=request question=q answer=q.answer %}</dd>
