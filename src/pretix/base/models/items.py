@@ -1952,12 +1952,6 @@ class Question(LoggedModel):  # TODO(questionnaires)  -  rename to Datafield ?
 
         return answer
 
-    @staticmethod
-    def clean_items(event, items):  # TODO(questionnaires) : remove method / move to qc
-        for item in items:
-            if event != item.event:
-                raise ValidationError(_('One or more items do not belong to this event.'))
-
     def clean(self):
         if self.valid_date_max and self.valid_date_min and self.valid_date_min > self.valid_date_max:
             raise ValidationError(_("The maximum date must not be before the minimum value."))
