@@ -41,7 +41,7 @@
                 {% elif event.settings.show_checkin_number_user and line.checkin_count %}
                     <dl class="dl-inline">
                 {% endif %}
-                {% if line.linked_reusable_medium or line.linked_active_media %}
+                {% if line.linked_reusable_medium or line.has_linked_media %}
                     <div class="cart-icon-details">
                         <dt class="sr-only">{% trans "Reusable medium" %}</dt>
                         <dd>

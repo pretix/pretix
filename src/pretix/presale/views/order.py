@@ -311,13 +311,14 @@ class OrderDetails(EventViewMixin, OrderDetailMixin, CartMixin, TicketPageMixin,
             self.order.positions.prefetch_related(
                 'issued_gift_cards',
                 'owned_gift_cards',
-                Prefetch(
-                    "linked_media",
-                    queryset=ReusableMedium.objects.active(),
-                    to_attr="linked_active_media"
-                )
             ).select_related(
                 'tax_rule'
+            ).annotate(
+                has_linked_media=Exists(
+                    ReusableMedium.objects.active().filter(
+                        linked_orderpositions__pk=OuterRef('pk')
+                    )
+                )
             )
         )
         ctx = super().get_context_data(**kwargs)
