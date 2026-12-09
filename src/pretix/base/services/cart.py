@@ -793,6 +793,7 @@ class CartManager:
         operations = []
 
         for i in items:
+            assert i['count'] > 0
             if self.event.has_subevents:
                 if not i.get('subevent') or int(i.get('subevent')) not in self._subevents_cache:
                     raise CartError(error_messages['subevent_required'])
@@ -1003,6 +1004,7 @@ class CartManager:
 
         # Create operations, perform various checks
         for a in addons:
+            assert a.get('count', 1) >= 0
             # Check whether the specified items are part of what we just fetched from the database
             # If they are not, the user supplied item IDs which either do not exist or belong to
             # a different event
