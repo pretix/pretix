@@ -42,7 +42,7 @@ from i18nfield.strings import LazyI18nString
 
 from pretix.base.models import (
     CartPosition, InvoiceAddress, Order, OrderPosition, Question,
-    QuestionnaireRow, QuestionOption,
+    Questionnaire, QuestionnaireRow, QuestionOption,
 )
 from pretix.base.models.orders import OrderFee
 
@@ -878,6 +878,16 @@ def test_questionnaire_forbid_container_type_change(token_client, organizer, eve
         format='json'
     )
     assert resp.status_code == 200
+
+
+@pytest.mark.django_db
+def test_questionnaire_delete(token_client, organizer, event, question, questionnaire):
+    resp = token_client.delete(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+    )
+    assert resp.status_code == 204
+    with scopes_disabled():
+        assert not Questionnaire.objects.filter(pk=questionnaire.pk).exists()
 
 
 @pytest.fixture
