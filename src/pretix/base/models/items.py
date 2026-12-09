@@ -2081,6 +2081,8 @@ class Questionnaire(LoggedModel):
     )
     compat_personalization = models.BooleanField(default=False)
 
+    objects = ScopedManager(organizer='event__organizer')
+
     class Meta:
         ordering = ('position', 'id')
 
@@ -2211,6 +2213,8 @@ class QuestionnaireRow(LoggedModel):
         'QuestionnaireRow', null=True, blank=True, on_delete=models.SET_NULL, related_name='dependent_questions'
     )
     dependency_values = MultiStringField(default=[])
+
+    objects = ScopedManager(organizer='questionnaire__event__organizer')
 
     class Meta:
         ordering = ('position', 'id')
