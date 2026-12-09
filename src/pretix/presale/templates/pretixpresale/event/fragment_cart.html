@@ -41,24 +41,19 @@
                 {% elif event.settings.show_checkin_number_user and line.checkin_count %}
                     <dl class="dl-inline">
                 {% endif %}
-                {% if line.linked_reusable_medium %}
+                {% if line.linked_reusable_medium or line.linked_active_media %}
                     <div class="cart-icon-details">
                         <dt class="sr-only">{% trans "Reusable medium" %}</dt>
                         <dd>
                             {% icon "key" %}
-                            {{ line.linked_reusable_medium.identifier }}
+                            {% if line.linked_reusable_medium %}
+                                {{ line.linked_reusable_medium.identifier }}
+                            {% else %}
+                                {% trans "linked to a reusable medium" %}
+                            {% endif %}
                         </dd>
                     </div>
                 {% endif %}
-                {% for linked_reusable_medium in line.linked_active_media %}
-                    <div class="cart-icon-details">
-                        <dt class="sr-only">{% trans "Reusable medium" %}</dt>
-                        <dd>
-                            {% icon "key" %}
-                            {{ linked_reusable_medium.identifier }}
-                        </dd>
-                    </div>
-                {% endfor %}
                 {% if line.seat %}
                     <div class="cart-icon-details">
                         <dt class="sr-only">{% trans "Seat:" %}</dt>
