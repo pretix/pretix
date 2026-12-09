@@ -2,12 +2,14 @@
 import json
 import logging
 from collections import namedtuple
-from itertools import chain, groupby
+from datetime import datetime
 
 import django.db.models.deletion
 import i18nfield.fields
+from django.conf import settings
 from django.db import migrations, models
 from django.db.models import F
+from django.db.models.query import Prefetch
 from django.utils.translation import pgettext_lazy
 from i18nfield.strings import LazyI18nString
 
@@ -22,6 +24,7 @@ FakeQuestion = namedtuple(
     'FakeQuestion', 'id question position required help_text items_list'
 )
 
+iteminfo = namedtuple('iteminfo', ['id', 'internal_name', 'name', 'personalized'])
 qrow_candidate = namedtuple(
     'qrow_candidate', ['item_info', 'question']
 )
@@ -32,38 +35,53 @@ DUMMY_UNASSIGNED = dummy_item(-1, '(no products assigned)', None, False)
 DUMMY_PERSONALIZED = dummy_item(-2, '(no products assigned)', None, True)
 
 
+def i18n_to_json(value):
+    return json.dumps({lng: value.data[lng] for lng, lngname in settings.LANGUAGES if value.data[lng]}, sort_keys=True)
+
+
+_ = LazyI18nString.from_gettext
+i18n_strings = {
+    '@attendee_name_parts': i18n_to_json(_('Attendee name')),
+    '@attendee_email': i18n_to_json(_('Attendee email')),
+    '@company': i18n_to_json(_('Company')),
+    '@street': i18n_to_json(_('Street')),
+    '@zipcode': i18n_to_json(_('ZIP code')),
+    '@city': i18n_to_json(_('City')),
+    '@state': i18n_to_json(_(pgettext_lazy("address", "State"))),
+    '@country': i18n_to_json(_('Country')),
+}
+
 def get_fake_questions(settings, items_list):
     def b(s):
         return s == 'True'
     fq = []
     sqo = json.loads(settings.get('system_question_order', '{}'))
-    _ = LazyI18nString.from_gettext
 
     if LazyI18nString(settings.get('attendee_data_explanation_text', '')):
         fq.append(FakeQuestion(None, '', -1, False, settings.get('attendee_data_explanation_text', ''), items_list))
 
     if b(settings.get('attendee_names_asked', 'True')):
-        fq.append(FakeQuestion('@attendee_name_parts', _('Attendee name'), sqo.get('attendee_name_parts', 0), b(settings.get('attendee_names_required')), None, items_list))
+        fq.append(FakeQuestion('@attendee_name_parts', i18n_strings['@attendee_name_parts'], sqo.get('attendee_name_parts', 0), b(settings.get('attendee_names_required')), None, items_list))
 
     if b(settings.get('attendee_emails_asked')):
-        fq.append(FakeQuestion('@attendee_email', _('Attendee email'), sqo.get('attendee_email', 0), b(settings.get('attendee_emails_required')), None, items_list))
+        fq.append(FakeQuestion('@attendee_email', i18n_strings['@attendee_email'], sqo.get('attendee_email', 0), b(settings.get('attendee_emails_required')), None, items_list))
 
     if b(settings.get('attendee_company_asked')):
-        fq.append(FakeQuestion('@company', _('Company'), sqo.get('company', 0), b(settings.get('attendee_company_required')), None, items_list))
+        fq.append(FakeQuestion('@company', i18n_strings['@company'], sqo.get('company', 0), b(settings.get('attendee_company_required')), None, items_list))
 
     if b(settings.get('attendee_addresses_asked')):
-        fq.append(FakeQuestion('@street', _('Street'), sqo.get('street', 0), b(settings.get('attendee_addresses_required')), None, items_list))
-        fq.append(FakeQuestion('@zipcode', _('ZIP code'), sqo.get('zipcode', 0), b(settings.get('attendee_addresses_required')), None, items_list))
-        fq.append(FakeQuestion('@city', _('City'), sqo.get('city', 0), b(settings.get('attendee_addresses_required')), None, items_list))
-        fq.append(FakeQuestion('@state', _(pgettext_lazy("address", "State")), sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None, items_list))
-        fq.append(FakeQuestion('@country', _('Country'), sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@street', i18n_strings['@street'], sqo.get('street', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@zipcode', i18n_strings['@zipcode'], sqo.get('zipcode', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@city', i18n_strings['@city'], sqo.get('city', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@state', i18n_strings['@state'], sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None, items_list))
+        fq.append(FakeQuestion('@country', i18n_strings['@country'], sqo.get('country', 0), b(settings.get('attendee_addresses_required')), None, items_list))
     return fq
 
 
 def annotate_questions(qs):
     questions = list()
     for q in qs:
-        q.items_list = list(q.items.values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_UNASSIGNED]
+        q.items_list = [iteminfo(i.id, i.internal_name, i.name, i.personalized) for i in q.itemlist] if q.itemlist else [DUMMY_UNASSIGNED]
         questions.append(q)
     return questions
 
@@ -114,21 +132,22 @@ def migrate_questions_forward(apps, schema_editor):
             return (not id) or (id in valid_deps and check_deps(valid_deps[id]))
         new_rows = {}
         deps_to_add = []
+        objs_to_create = []
         for position, question in enumerate(questions):
             if isinstance(question, FakeQuestion):
-                QuestionnaireRow.objects.create(
+                objs_to_create.append(QuestionnaireRow(
                     questionnaire=questionnaire,
                     position=position + 1,
                     system_datafield=question.id,
                     required=question.required,
                     label=question.question,
                     help_text=question.help_text,
-                )
+                ))
             else:
                 if not check_deps(question.dependency_question_id):
                     logger.warning('Question with invalid dependency ignored %s/%s/%d', event.organizer.slug, event.slug, question.id)
                     continue
-                new_rows[question.id] = QuestionnaireRow.objects.create(
+                qrow = new_rows[question.id] = QuestionnaireRow(
                     questionnaire=questionnaire,
                     position=position + 1,
                     user_datafield=question,
@@ -137,11 +156,15 @@ def migrate_questions_forward(apps, schema_editor):
                     help_text=question.help_text,
                     dependency_values=question.dependency_values,
                 )
+                objs_to_create.append(qrow)
                 if question.dependency_question_id:
-                    deps_to_add.append((question.id, question.dependency_question_id))
-        for q, dep in deps_to_add:
-            new_rows[q].dependency_question = new_rows[dep]
-            new_rows[q].save()
+                    deps_to_add.append((qrow, question.dependency_question_id))
+        QuestionnaireRow.objects.bulk_create(objs_to_create)
+        objs_to_update = []
+        for qrow, dep in deps_to_add:
+            qrow.dependency_question = new_rows[dep]
+            objs_to_update.append(qrow)
+        QuestionnaireRow.objects.bulk_update(objs_to_update, ['dependency_question'])
 
     def create_questionnaires(event, questionnaires, label_prefix, questionnaire_type, personalized_items):
         nonlocal questionnaire_position
@@ -172,9 +195,10 @@ def migrate_questions_forward(apps, schema_editor):
             create_rows(event, questionnaire, questions)
 
     total = Event.objects.count()
+    starttime = datetime.now()
     for i, event in enumerate(Event.objects.iterator()):
-        if i % 1000 == 0:
-            print("Converted", i, "of", total, "events")
+        if i % 1000 == 1:
+            print("Converted", i, "of", total, "events", "elapsed:", datetime.now() - starttime, "ETA:", (datetime.now() - starttime) * total / i)
         questionnaire_position = 0
         # get relevant settings
         settings = {
@@ -186,46 +210,48 @@ def migrate_questions_forward(apps, schema_editor):
         }
         with language(get_supported_language_variant(settings.get('locale', 'en'))):
             # [P] get all ticket-level questions (user-defined and system provided), along with the products for which they're asked
-            questions = event.questions.filter(container_type='P')
+            allquestions = list(event.questions.order_by('position').prefetch_related(
+                Prefetch("items", Item.objects.only('id', 'internal_name', 'name', 'personalized'), to_attr='itemlist')
+            ))
 
             personalized_items = list(event.items.filter(personalized=True).values_list('id', 'internal_name', 'name', 'personalized', named=True)) or [DUMMY_PERSONALIZED]
 
             # Questionnaire.QuestionnaireType.POSITION_PURCHASE == "position_purchase"
-            annotated_questions = get_fake_questions(settings, personalized_items) + annotate_questions(questions.filter(hidden=False, ask_during_checkin=False))
+            annotated_questions = get_fake_questions(settings, personalized_items) + annotate_questions(q for q in allquestions if q.container_type == 'P' and not q.hidden and not q.ask_during_checkin)
             rows = group_item_questionnaires(build_qrow_candidates(annotated_questions))
             create_questionnaires(event, rows, '', "position_purchase", personalized_items)
 
             # Questionnaire.QuestionnaireType.POSITION_CHECKIN == "position_checkin"
-            rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(questions.filter(ask_during_checkin=True))))
+            rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(q for q in allquestions if q.container_type == 'P' and q.ask_during_checkin)))
             create_questionnaires(event, rows, _('Check-in questions for '), "position_checkin", personalized_items)
 
             # Questionnaire.QuestionnaireType.POSITION_HIDDEN == "position_hidden"
-            rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(questions.filter(hidden=True, ask_during_checkin=False))))
+            rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(q for q in allquestions if q.container_type == 'P' and q.hidden and not q.ask_during_checkin)))
             create_questionnaires(event, rows, _('Hidden questions for '), "position_hidden", personalized_items)
 
             # Questionnaire.QuestionnaireType.ORDER_PURCHASE == "order_purchase"
-            questions = list(event.questions.filter(container_type='O', hidden=False).order_by('position'))
-            if questions:
+            order_questions_nonhidden = [q for q in allquestions if q.container_type == 'O' and not q.hidden]
+            if order_questions_nonhidden:
                 questionnaire = Questionnaire.objects.create(
                     event=event, type="order_purchase", position=0, all_sales_channels=True,
                     internal_name=_('Per-order questions'),
                 )
-                create_rows(event, questionnaire, questions)
+                create_rows(event, questionnaire, order_questions_nonhidden)
 
             # Questionnaire.QuestionnaireType.ORDER_HIDDEN == "order_hidden"
-            questions = list(event.questions.filter(container_type='O', hidden=True).order_by('position'))
-            if questions:
+            order_questions_hidden = [q for q in allquestions if q.container_type == 'O' and q.hidden]
+            if order_questions_hidden:
                 questionnaire = Questionnaire.objects.create(
                     event=event, type="order_hidden", position=0, all_sales_channels=True,
                     internal_name=_('Hidden per-order questions'),
                 )
-                create_rows(event, questionnaire, questions)
+                create_rows(event, questionnaire, order_questions_hidden)
 
-            for question in event.questions.all():
+            for question in allquestions:
                 question.internal_name = str(question.question)[:255]
                 if question.print_on_invoice:
                     question.print_on_invoice_label = question.question
-                question.save()
+            Question.objects.bulk_update(allquestions, ['internal_name', 'print_on_invoice_label'])
 
 
 def migrate_questions_backward(apps, schema_editor):
