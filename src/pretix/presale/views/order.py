@@ -50,7 +50,7 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.files import File
 from django.db import transaction
-from django.db.models import Count, Exists, OuterRef, Q, Subquery, Sum
+from django.db.models import Count, Exists, OuterRef, Prefetch, Q, Subquery, Sum
 from django.http import (
     FileResponse, Http404, HttpResponseRedirect, JsonResponse,
 )
@@ -66,7 +66,7 @@ from django.views.generic import ListView, TemplateView, View
 from pretix.base.auth import has_event_access_permission
 from pretix.base.models import (
     CachedTicket, Checkin, GiftCard, Invoice, Order, OrderPosition, Quota,
-    TaxRule,
+    ReusableMedium, TaxRule,
 )
 from pretix.base.models.orders import (
     CachedCombinedTicket, InvoiceAddress, OrderFee, OrderPayment, OrderRefund,
@@ -306,7 +306,17 @@ class OrderDetails(EventViewMixin, OrderDetailMixin, CartMixin, TicketPageMixin,
 
     def get_context_data(self, **kwargs):
         self.context_query_set = (
-            self.order.positions.prefetch_related('issued_gift_cards', 'owned_gift_cards').select_related('tax_rule')
+            self.order.positions.prefetch_related(
+                'issued_gift_cards',
+                'owned_gift_cards',
+                Prefetch(
+                    "linked_media",
+                    queryset=ReusableMedium.objects.active(),
+                    to_attr="linked_active_media"
+                )
+            ).select_related(
+                'tax_rule'
+            )
         )
         ctx = super().get_context_data(**kwargs)
 
