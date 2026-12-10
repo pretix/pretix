@@ -2958,7 +2958,7 @@ class OrderPosition(AbstractPosition):
         if QuestionnaireRow.objects.filter(
             Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.order.sales_channel),
             Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
-            questionnaire__items__in=[cp.item.id for cp in positions if cp.item.id == self.item_id or cp.item.addon_to_id == self.item_id],
+            questionnaire__items__in=[cp.item.id for cp in positions if cp.item.id == self.item_id or cp.addon_to_id == self.id],
             questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE,
         ).exists():
             return True
