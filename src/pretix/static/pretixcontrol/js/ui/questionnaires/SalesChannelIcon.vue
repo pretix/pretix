@@ -1,9 +1,9 @@
 <script setup lang="ts">
 
-import {SalesChannel} from "./model";
-import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
+import { SalesChannel } from './model'
+import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
 
-const props = defineProps<{ salesChannel: SalesChannel, tooltip?: boolean }>();
+defineProps<{ salesChannel: SalesChannel, tooltip?: boolean }>()
 </script>
 
 <template>

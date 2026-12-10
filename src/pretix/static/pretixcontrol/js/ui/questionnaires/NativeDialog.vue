@@ -1,41 +1,41 @@
 <script setup lang="ts">
-import { ref, useId } from 'vue';
+import { ref, useId } from 'vue'
 
-const dialog = ref<HTMLDialogElement>();
+const dialog = ref<HTMLDialogElement>()
 
 const props = defineProps({
-  classes: {
-    type: String,
-    default: "",
-  },
-  title: {type: String, default: ''},
-	noPadding: {type: Boolean, default: false},
-	noScroll: {type: Boolean, default: true},
-	maxWidth: {type: String, default: '43em'},
-});
+	classes: {
+		type: String,
+		default: '',
+	},
+	title: { type: String, default: '' },
+	noPadding: { type: Boolean, default: false },
+	noScroll: { type: Boolean, default: true },
+	maxWidth: { type: String, default: '43em' },
+})
 
-const visible = ref(false);
+const visible = ref(false)
 
 const showModal = () => {
-  dialog.value?.showModal();
-  visible.value = true;
-};
+	dialog.value?.showModal()
+	visible.value = true
+}
 
 defineExpose({
-  show: showModal,
-  close: (returnVal?: string): void => dialog.value?.close(returnVal),
-  visible,
-});
-const id = useId();
+	show: showModal,
+	close: (returnVal?: string): void => dialog.value?.close(returnVal),
+	visible,
+})
+const id = useId()
 </script>
 
 <template>
   <dialog
     ref="dialog" :class="`modal-card ${props.noPadding ? 'no-padding' : ''} ${props.noPadding ? 'no-scroll' : ''}`"
-    @close="visible = false"
     closedby="any"
     :aria-labelledby="`${id}-title`"
-		:style="{maxWidth: props.maxWidth}"
+    :style="{maxWidth: props.maxWidth}"
+    @close="visible = false"
   >
     <form
       v-if="visible"
@@ -45,8 +45,8 @@ const id = useId();
       }"
     >
       <div class="modal-card-content">
-          <h2 :id="`${id}-title`" class="modal-card-title h3" v-if="title">{{ title }}</h2>
-          <slot />
+        <h2 v-if="title" :id="`${id}-title`" class="modal-card-title h3">{{ title }}</h2>
+        <slot />
       </div>
     </form>
   </dialog>

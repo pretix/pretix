@@ -1,6 +1,4 @@
-/* global gettext, pgettext */
-
-import {localize_string} from "@/pretix/static/pretixbase/js/i18n";
+import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
 
 function freezeRec (o) {
 	return Object.freeze(Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v && Object.getPrototypeOf(v) === Object.prototype ? freezeRec(v) : v])))
@@ -23,7 +21,7 @@ export function pick (key) {
 }
 export function sort (array, ...orderBy) {
 	array.sort(function (a, b) {
-		for (let comp of orderBy) {
+		for (const comp of orderBy) {
 			const result = comp(a, b)
 			if (result !== 0) {
 				return result
@@ -32,7 +30,7 @@ export function sort (array, ...orderBy) {
 		return 0
 	})
 }
-export function *groupBy<K,V> (array: V[], key: (v: V) => K): Generator<[K, V[]]> {
+export function *groupBy<K, V> (array: V[], key: (v: V) => K): Generator<[K, V[]]> {
 	let lastKey, lastArray
 	for (const x of array) {
 		const k = key(x)
@@ -40,7 +38,8 @@ export function *groupBy<K,V> (array: V[], key: (v: V) => K): Generator<[K, V[]]
 			if (lastArray) {
 				yield [lastKey, lastArray]
 			}
-			lastKey = k; lastArray = [x]
+			lastKey = k
+			lastArray = [x]
 		} else {
 			lastArray.push(x)
 		}
@@ -50,7 +49,7 @@ export function *groupBy<K,V> (array: V[], key: (v: V) => K): Generator<[K, V[]]
 	}
 }
 
-export function setListState(list, state, identifier) {
+export function setListState (list, state, identifier) {
 	const i = list.indexOf(identifier)
 	if (i === -1) {
 		if (state) list.push(identifier)
@@ -63,15 +62,15 @@ export function fromJsonScript (id) {
 	return JSON.parse(document.getElementById(id).textContent)
 }
 
-export const QUESTION_TYPE = Object.fromEntries(fromJsonScript('question_type_choices').map(([name, value, label]) => [name, value]))
-export const QUESTION_TYPE_LABEL = Object.fromEntries(fromJsonScript('question_type_choices').map(([name, value, label]) => [name, localize_string(label)]))
-export const QUESTION_TYPE_LABEL_FROM_VALUE = Object.fromEntries(fromJsonScript('question_type_choices').map(([name, value, label]) => [value, localize_string(label)]))
+export const QUESTION_TYPE = Object.fromEntries(fromJsonScript('question_type_choices').map(([name, value, _label]) => [name, value]))
+export const QUESTION_TYPE_LABEL = Object.fromEntries(fromJsonScript('question_type_choices').map(([name, _value, label]) => [name, localize_string(label)]))
+export const QUESTION_TYPE_LABEL_FROM_VALUE = Object.fromEntries(fromJsonScript('question_type_choices').map(([_name, value, label]) => [value, localize_string(label)]))
 
-export const SYSTEM_DATAFIELDS = freezeRec(Object.fromEntries(fromJsonScript('system_question_choices').map(([name, value, label]) => [
+export const SYSTEM_DATAFIELDS = freezeRec(Object.fromEntries(fromJsonScript('system_question_choices').map(([_name, value, label]) => [
 	value, { id: value, identifier: value, question: label, type: value === 'country' ? QUESTION_TYPE.COUNTRYCODE : QUESTION_TYPE.STRING }
 ])))
 
-export const QUESTIONNAIRE_TYPE = Object.fromEntries(fromJsonScript('questionnaire_type_choices').map(([name, value, label]) => [name, value]))
-export const QUESTIONNAIRE_TYPE_LABEL = Object.fromEntries(fromJsonScript('questionnaire_type_choices').map(([name, value, label]) => [name, localize_string(label)]))
+export const QUESTIONNAIRE_TYPE = Object.fromEntries(fromJsonScript('questionnaire_type_choices').map(([name, value, _label]) => [name, value]))
+export const QUESTIONNAIRE_TYPE_LABEL = Object.fromEntries(fromJsonScript('questionnaire_type_choices').map(([name, _value, label]) => [name, localize_string(label)]))
 
-export const TYPES_ALLOWED_AS_DEPENDENCIES = new Set([QUESTION_TYPE.BOOLEAN, QUESTION_TYPE.CHOICE, QUESTION_TYPE.CHOICE_MULTIPLE]);
+export const TYPES_ALLOWED_AS_DEPENDENCIES = new Set([QUESTION_TYPE.BOOLEAN, QUESTION_TYPE.CHOICE, QUESTION_TYPE.CHOICE_MULTIPLE])

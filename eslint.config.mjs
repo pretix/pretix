@@ -107,7 +107,6 @@ export default defineConfig([
 			'vue/multi-word-component-names': 0,
 			'vue/max-attributes-per-line': 0,
 			'vue/attribute-hyphenation': ['warn', 'never'],
-			'vue/v-on-event-hyphenation': ['warn', 'never'],
 			'import/first': 0,
 			'@typescript-eslint/ban-ts-comment': 0,
 			'@typescript-eslint/no-explicit-any': 0,

@@ -1,20 +1,18 @@
 <script setup lang="ts">
 
-import {fromJsonScript} from "@/pretix/static/pretixcontrol/js/ui/questionnaires/helper";
-import {computed, inject} from "vue";
+import { fromJsonScript } from '@/pretix/static/pretixcontrol/js/ui/questionnaires/helper'
+import { computed, inject } from 'vue'
 
 const event_settings = inject('pretix:env:event:settings')
 
 type NameScheme = {
-  fields: [string, string, number][],
-  sample: Record<string, string>,
-};
+	fields: [string, string, number][],
+	sample: Record<string, string>,
+}
 
-const schemes = fromJsonScript('person_name_schemes') as Record<string, NameScheme>;
-const title_groups = fromJsonScript('person_name_title_groups') as Record<string, [string, string[]]>;
-const salutations = fromJsonScript('person_name_salutations') as [string, string][];
-
-const model = defineModel()
+const schemes = fromJsonScript('person_name_schemes') as Record<string, NameScheme>
+const title_groups = fromJsonScript('person_name_title_groups') as Record<string, [string, string[]]>
+const salutations = fromJsonScript('person_name_salutations') as [string, string][]
 
 const fields = computed(() => schemes[event_settings.value.name_scheme || 'given_family'].fields)
 const titles = computed(() => title_groups[event_settings.value.name_scheme_titles]?.[1])

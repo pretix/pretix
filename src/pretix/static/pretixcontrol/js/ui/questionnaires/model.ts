@@ -1,4 +1,3 @@
-
 export type ApiListResponse<T> = {
 	count: number,
 	next: string | null,
@@ -7,17 +6,17 @@ export type ApiListResponse<T> = {
 }
 
 // from webcheckin/i18n.ts
-export type I18nString = string | Record<string, string> | null | undefined;
+export type I18nString = string | Record<string, string> | null | undefined
 
 export type Datafield = {
 	id: number,
 	// question: I18nString,
 	type: string,
 	required: boolean,
-	//items: number[],
+	// items: number[],
 	options: any[],
 	// position: number,
-	//ask_during_checkin: boolean,
+	// ask_during_checkin: boolean,
 	show_during_checkin: boolean,
 	identifier: string,
 	// dependency_question: string | null,
@@ -81,4 +80,4 @@ export type SalesChannel = {
 	icon_url: string | null,
 }
 
-export type GroupedItems = [Category, Item[]][];
+export type GroupedItems = [Category, Item[]][]

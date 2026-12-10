@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps(['err_mes'])
+defineProps(['err_mes'])
 
 const flatten_error = (err_json) => {
 	if (typeof err_json === 'string') {
@@ -12,7 +12,7 @@ const flatten_error = (err_json) => {
 }
 </script>
 <template>
-  <div class="alert alert-warning" v-if="err_mes">
+  <div v-if="err_mes" class="alert alert-warning">
     <ul v-if="err_mes.api_error">
       <li v-for="message in flatten_error(err_mes.api_error)">{{ message }}</li>
     </ul>
