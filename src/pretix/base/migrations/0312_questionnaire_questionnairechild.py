@@ -10,7 +10,7 @@ from django.conf import settings
 from django.db import migrations, models
 from django.db.models import F
 from django.db.models.query import Prefetch
-from django.utils.translation import pgettext_lazy
+from django.utils.translation import gettext, pgettext, override
 from i18nfield.strings import LazyI18nString
 
 import pretix.base.models.base
@@ -35,20 +35,30 @@ DUMMY_UNASSIGNED = dummy_item(-1, '(no products assigned)', None, False)
 DUMMY_PERSONALIZED = dummy_item(-2, '(no products assigned)', None, True)
 
 
-def i18n_to_json(value):
-    return json.dumps({lng: value.data[lng] for lng, lngname in settings.LANGUAGES if value.data[lng]}, sort_keys=True)
+def i18n_to_json(src_text, context=None):
+    data = {}
+    for l, _ in settings.LANGUAGES:
+        with override(l):
+            if context:
+                translated_text = pgettext(context, src_text)
+            else:
+                translated_text = gettext(src_text)
+        if translated_text and translated_text != src_text:
+            data[l] = translated_text
+    if "en" not in data or not data:
+        data["en"] = src_text
+    return json.dumps(data)
 
 
-_ = LazyI18nString.from_gettext
 i18n_strings = {
-    '@attendee_name_parts': i18n_to_json(_('Attendee name')),
-    '@attendee_email': i18n_to_json(_('Attendee email')),
-    '@company': i18n_to_json(_('Company')),
-    '@street': i18n_to_json(_('Street')),
-    '@zipcode': i18n_to_json(_('ZIP code')),
-    '@city': i18n_to_json(_('City')),
-    '@state': i18n_to_json(_(pgettext_lazy("address", "State"))),
-    '@country': i18n_to_json(_('Country')),
+    '@attendee_name_parts': i18n_to_json('Attendee name'),
+    '@attendee_email': i18n_to_json('Attendee email'),
+    '@company': i18n_to_json('Company'),
+    '@street': i18n_to_json('Street'),
+    '@zipcode': i18n_to_json('ZIP code'),
+    '@city': i18n_to_json('City'),
+    '@state': i18n_to_json('State', 'address'),
+    '@country': i18n_to_json('Country'),
 }
 
 def get_fake_questions(settings, items_list):
