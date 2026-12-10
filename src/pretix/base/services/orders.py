@@ -1865,8 +1865,11 @@ class OrderChangeManager:
         self._operations.append(self.ForceRecomputeOperation())
 
         for pos in chain(positions, fees):
-            if isinstance(pos,
-                          OrderFee) and pos.fee_type == pos.FEE_TYPE_PAYMENT and pos.payments.last() == self.open_payment:
+            if (
+                    isinstance(pos, OrderFee) and
+                    pos.fee_type == pos.FEE_TYPE_PAYMENT and
+                    pos.payments.last() == self.open_payment
+            ):
                 # payment fees for open payments are handled by self._recalculate_rounding_total_and_payment_fee()
                 continue
 
