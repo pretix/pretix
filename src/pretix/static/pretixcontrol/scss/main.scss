@@ -514,21 +514,21 @@ table td ul:last-child {
 .panel-default > .panel-heading.admin-only,
 .panel-default > legend > .panel-heading.admin-only {
     background-color: #f9ece1;
-    background-image: repeating-linear-gradient(135deg, 
+    background-image: repeating-linear-gradient(135deg,
         rgba(255, 255, 255, .5),
         rgba(255, 255, 255, .5) 10px,
         transparent 12px,
-        transparent 22px, 
+        transparent 22px,
         rgba(255, 255, 255, .5) 24px);
 }
 
 
 .danger.admin-only {
-    background-image: repeating-linear-gradient(135deg, 
+    background-image: repeating-linear-gradient(135deg,
         rgba(0, 0, 0, .1),
         rgba(0, 0, 0, .1) 10px,
         transparent 12px,
-        transparent 22px, 
+        transparent 22px,
         rgba(0, 0, 0, .1) 24px);
 }
 
@@ -923,3 +923,34 @@ html.in-iframe body { background: white }
 @import "../../pretixbase/scss/_rtl.scss";
 @import "../../bootstrap/scss/_rtl.scss";
 @import "_rtl.scss";
+
+.visible-xs-flex,
+.visible-sm-flex,
+.visible-md-flex,
+.visible-lg-flex {
+  display: none !important;
+}
+
+.visible-xs-flex {
+  @media (max-width: $screen-xs-max) {
+    display: flex !important;
+  }
+}
+
+.visible-sm-flex {
+  @media (min-width: $screen-sm-min) and (max-width: $screen-sm-max) {
+    display: flex !important;
+  }
+}
+
+.visible-md-flex {
+  @media (min-width: $screen-md-min) and (max-width: $screen-md-max) {
+    display: flex !important;
+  }
+}
+
+.visible-lg-flex {
+  @media (min-width: $screen-lg-min) {
+    display: flex !important;
+  }
+}

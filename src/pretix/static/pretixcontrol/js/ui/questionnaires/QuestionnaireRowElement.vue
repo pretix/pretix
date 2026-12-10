@@ -207,7 +207,7 @@ function removeSelfWithConfirm () {
         </div>
       </div>
 
-      <p class="modal-card-confirm modal-card-confirm-spread visible-flex-lg">
+      <p class="modal-card-confirm modal-card-confirm-spread visible-lg-flex">
         <button class="btn btn-primary btn-lg" @click="editor.close(); emit('update')"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
         <button class="btn btn-default btn-lg" @click="emit('removeSelf')">{{ gettext('Remove from questionnaire') }}</button>
       </p>
