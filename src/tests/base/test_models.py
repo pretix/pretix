@@ -91,7 +91,8 @@ class BaseQuotaTestCase(TestCase):
             date_from=now(), plugins='tests.testdummy'
         )
         self.quota = Quota.objects.create(name="Test", size=2, event=self.event)
-        self.attendee_data_questionnaire = self.event.get_or_create_default_questionnaire()
+        with scopes_disabled():
+            self.attendee_data_questionnaire = self.event.get_or_create_default_questionnaire()
         self.item1 = Item.objects.create(event=self.event, name="Ticket", default_price=23, admission=True)
         self.attendee_data_questionnaire.items.add(self.item1)
         self.item2 = Item.objects.create(event=self.event, name="T-Shirt", default_price=23)

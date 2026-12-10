@@ -1141,7 +1141,7 @@ class Order(OrderLevelAnswerableMixin, LoggedModel):
         positions = list(
             self.positions.all().annotate(
                 has_checkin=Exists(Checkin.objects.filter(position_id=OuterRef('pk'), list__consider_tickets_used=True))
-            ).select_related('item').prefetch_related('item__questionnaires')
+            )
         )
         if not self.event.settings.allow_modifications_after_checkin:
             for cp in positions:
@@ -1150,9 +1150,16 @@ class Order(OrderLevelAnswerableMixin, LoggedModel):
 
         if self.event.settings.get('invoice_address_asked', as_type=bool) or self.event.settings.get('invoice_name_required', as_type=bool):
             return True
-        for cp in positions:
-            if cp.item.get_asked_questions(questionnaire_type=Questionnaire.QuestionnaireType.POSITION_PURCHASE):  # TODO(questionnaires) : use prefetched data
-                return True
+
+        if QuestionnaireRow.objects.filter(
+            Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.sales_channel),
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            Q(
+                Q(questionnaire__items__in=[cp.item_id for cp in positions], questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE)
+                | Q(questionnaire__event=self.event, questionnaire__type=Questionnaire.QuestionnaireType.ORDER_PURCHASE)
+            )
+        ).exists():
+            return True
 
         return False  # nothing there to modify
 
@@ -2935,23 +2942,26 @@ class OrderPosition(AbstractPosition):
             return False
 
         modify_deadline = self.order.modify_deadline
-        if modify_deadline is not None and now() > modify_deadline:
+        if modify_deadline is not None and time_machine_now() > modify_deadline:
             return False
 
         positions = list(
             self.order.positions.all().annotate(
                 has_checkin=Exists(Checkin.objects.filter(position_id=OuterRef('pk'), list__consider_tickets_used=True))
-            ).select_related('item').prefetch_related('item__questionnaires')
+            ).select_related('item')
         )
         if not self.event.settings.allow_modifications_after_checkin:
             for cp in positions:
                 if cp.has_checkin:
                     return False
 
-        for cp in positions:
-            if cp.pk == self.pk or cp.addon_to_id == self.pk:
-                if cp.item.questionnaires.all():  # TODO(questionnaires) : filter to only QuestionnaireType.POSITION_PURCHASE
-                    return True
+        if QuestionnaireRow.objects.filter(
+            Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.order.sales_channel),
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            questionnaire__items__in=[cp.item.id for cp in positions if cp.item.id == self.item_id or cp.item.addon_to_id == self.item_id],
+            questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+        ).exists():
+            return True
 
         return False  # nothing there to modify
 
