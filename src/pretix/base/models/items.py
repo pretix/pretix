@@ -1603,12 +1603,12 @@ class ItemBundle(models.Model):
             raise ValidationError(_('The count needs to be greater than zero.'))
 
 
-class Question(LoggedModel):  # TODO(questionnaires)  -  rename to Datafield ?
+class Question(LoggedModel):
     """
-    A question is a data field that can be used to extend an order or a ticket by custom
-    information, e.g. "Attendee age". To be actually useful, questions need to be added to
-    one or multiple Questionnaires. The answers may be found in QuestionAnswers, attached
-    to Orders, OrderPositions or CartPositions.
+    This model is named Question for historical reasons. It represents a data field that can
+    be used to extend an order or a ticket by custom information, e.g. "Attendee age". To
+    be actually useful, questions need to be added to one or multiple Questionnaires. The
+    answers may be found in QuestionAnswers, attached to Orders, OrderPositions or CartPositions.
 
     A question can allow one of several input types, currently:
 
