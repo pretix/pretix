@@ -70,7 +70,7 @@ class BaseQuestionsViewMixin:
         container = self.order_question_container
         if container is None:
             return None
-        kwargs = {}  # self.question_form_kwargs(cr)
+        kwargs = {}
         form = self.order_form_class(
             event=self.request.event,
             prefix='order',
@@ -110,10 +110,10 @@ class BaseQuestionsViewMixin:
                 **kwargs
             )
             form.pos = cartpos or orderpos
+            questionnaire_type = Questionnaire.QuestionnaireType.POSITION_PURCHASE if self.only_user_visible else None
             form.show_copy_answers_to_addon_button = form.pos.addon_to and (
-                # TODO(questionnaires)  -  prefetch this
-                set(qc.form_field_name for qc in form.pos.addon_to.item.get_asked_questions(questionnaire_type=Questionnaire.QuestionnaireType.POSITION_PURCHASE))
-                & set(qc.form_field_name for qc in form.pos.item.get_asked_questions(questionnaire_type=Questionnaire.QuestionnaireType.POSITION_PURCHASE))
+                set(qc.form_field_name for qc in form.pos.addon_to.item.get_asked_questions(questionnaire_type=questionnaire_type))
+                & set(qc.form_field_name for qc in form.pos.item.get_asked_questions(questionnaire_type=questionnaire_type))
             )
 
             override_sets = self.get_question_override_sets(cr, idx)
@@ -340,6 +340,7 @@ class OrderQuestionsViewMixin(BaseQuestionsViewMixin):
                      QuestionAnswer.objects.prefetch_related('options'),
                      to_attr='answerlist'),
             prefetch_relevant_questionnaires(self.order.sales_channel.identifier, type, questionnaire_lookup='item__questionnaires'),
+            prefetch_relevant_questionnaires(self.order.sales_channel.identifier, type, questionnaire_lookup='addon_to__item__questionnaires'),
         ))
 
     @cached_property
