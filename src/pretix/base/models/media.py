@@ -134,55 +134,6 @@ class ReusableMedium(LoggedModel):
     def touch(self):
         self.save(update_fields=['updated'])
 
-    @staticmethod
-    def clean_medium_for_item(medium, item):
-        if item.media_policy:
-            if medium:
-                if item.media_policy == Item.MEDIA_POLICY_NEW:
-                    raise ValidationError(
-                        _("The configuration for the product '%(item)s' requires a new physical medium."),
-                        params={"item": str(item.name)}
-                    )
-
-                if item.media_type != medium.type:
-                    raise ValidationError(
-                        _("The configuration for the product '%(item)s' requires a physical medium of type '%(media_type)s'."),
-                        params={
-                            "item": str(item.name),
-                            "media_type": str(item.media_type),
-                        }
-                    )
-                if not medium.active:
-                    raise ValidationError(
-                        _("The physical medium for product '%(item)s' is disabled."),
-                        params={"item": str(item.name)}
-                    )
-                if medium.expires and medium.expires < time_machine_now():
-                    raise ValidationError(
-                        _("The physical medium for product '%(item)s' is expired."),
-                        params={"item": str(item.name)}
-                    )
-            else:
-                # mo medium provided
-                if cartpos.item.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
-                    raise ValidationError(
-                        _("The configuration for product '%(item)s' requires a physical medium."),
-                        params={"item": str(item.name)}
-                    )
-                if item.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
-                    mt = MEDIA_TYPES[item.media_type]
-                    if not mt.medium_created_by_server:
-                        raise ValidationError(
-                            _("The configuration for the product '%(item)s' requires a new physical medium, which currently is not supported online."),
-                            params={"item": str(item.name)}
-                        )
-        elif medium:
-            # no media_policy, but a medium provided
-            raise ValidationError(
-                _("The configuration for the product '%(item)s' does not allow a physical medium."),
-                params={"item": str(item.name)}
-            )
-
     class Meta:
         unique_together = (("identifier", "type", "organizer"),)
         indexes = [

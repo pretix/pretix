@@ -999,6 +999,34 @@ class Item(LoggedModel):
                                         'at the POS.'))
 
     @staticmethod
+    def clean_media_settings_for_medium(media_policy, media_type, medium):
+        if media_policy:
+            if medium:
+                if media_policy == Item.MEDIA_POLICY_NEW:
+                    raise ValidationError(_("The configuration for the product requires a new physical medium."))
+
+                if media_type != medium.type:
+                    raise ValidationError(
+                        _("The configuration requires a physical medium of type '%(media_type)s'."),
+                        params={"media_type": str(media_type)}
+                    )
+                if not medium.active:
+                    raise ValidationError(_("The physical medium is disabled."))
+                if medium.expires and medium.expires < time_machine_now():
+                    raise ValidationError(_("The physical medium is expired."))
+            else:
+                # mo medium provided
+                if media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
+                    raise ValidationError(_("The configuration requires a physical medium."))
+                if media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
+                    mt = MEDIA_TYPES[media_type]
+                    if not mt.medium_created_by_server:
+                        raise ValidationError(_("The configuration requires a new physical medium, which currently is not supported online."))
+        elif medium:
+            # no media_policy, but a medium provided
+            raise ValidationError(_("The configuration does not allow a physical medium."))
+
+    @staticmethod
     def clean_per_order(min_per_order, max_per_order):
         if min_per_order is not None and max_per_order is not None:
             if min_per_order > max_per_order:

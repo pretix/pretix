@@ -2794,18 +2794,18 @@ class OrderPosition(AbstractPosition):
                 })
 
             try:
-                ReusableMedium.clean_medium_for_item(cartpos.linked_reusable_medium, cartpos.item)
+                Item.clean_media_settings_for_medium(cartpos.item.media_policy, cartpos.item.media_type, cartpos.linked_reusable_medium)
             except ValidationError as e:
                 raise ValueError(str(e))
 
             if medium := cartpos.linked_reusable_medium:
                 if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW):
                     log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
-                    cartpos.linked_reusable_medium.linked_orderpositions.add(op)
+                    medium.linked_orderpositions.add(op)
                 else:
                     log_action_label = 'pretix.reusable_medium.linked_orderposition.changed'
-                    cartpos.linked_reusable_medium.linked_orderpositions.set([op])
-                cartpos.linked_reusable_medium.log_action(
+                    medium.linked_orderpositions.set([op])
+                medium.log_action(
                     log_action_label,
                     data={
                         'by_order': order.code,
