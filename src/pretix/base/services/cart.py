@@ -55,7 +55,6 @@ from django_scopes import scopes_disabled
 
 from pretix.base.decimal import round_decimal
 from pretix.base.i18n import language
-from pretix.base.media import MEDIA_TYPES
 from pretix.base.models import (
     CartPosition, Event, InvoiceAddress, Item, ItemVariation, ReusableMedium,
     SalesChannel, Seat, SeatCategoryMapping, Voucher,
