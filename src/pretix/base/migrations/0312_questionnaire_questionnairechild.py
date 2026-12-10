@@ -185,10 +185,10 @@ def migrate_questions_forward(apps, schema_editor):
                 if questionnaire_type == "position_purchase":
                     # if we have a questionnaire for exactly all personalized items, we just call it "Attendee data"
                     # (same as the default questionnaire for new events)
-                    internal_name = _('Attendee data')
+                    internal_name = gettext('Attendee data')
                     compat_personalization = True
                 else:
-                    internal_name = label_prefix + _('personalized products')
+                    internal_name = label_prefix + gettext('personalized products')
             if len(questions) < 3 and not compat_personalization:
                 internal_name = ', '.join(str(q.question) for q in questions) + ' — ' + internal_name
             if len(internal_name) > 255:
@@ -233,18 +233,18 @@ def migrate_questions_forward(apps, schema_editor):
 
             # Questionnaire.QuestionnaireType.POSITION_CHECKIN == "position_checkin"
             rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(q for q in allquestions if q.container_type == 'P' and q.ask_during_checkin)))
-            create_questionnaires(event, rows, _('Check-in questions for '), "position_checkin", personalized_items)
+            create_questionnaires(event, rows, gettext('Check-in questions for') + ' ', "position_checkin", personalized_items)
 
             # Questionnaire.QuestionnaireType.POSITION_HIDDEN == "position_hidden"
             rows = group_item_questionnaires(build_qrow_candidates(annotate_questions(q for q in allquestions if q.container_type == 'P' and q.hidden and not q.ask_during_checkin)))
-            create_questionnaires(event, rows, _('Hidden questions for '), "position_hidden", personalized_items)
+            create_questionnaires(event, rows, gettext('Hidden questions for') + ' ', "position_hidden", personalized_items)
 
             # Questionnaire.QuestionnaireType.ORDER_PURCHASE == "order_purchase"
             order_questions_nonhidden = [q for q in allquestions if q.container_type == 'O' and not q.hidden]
             if order_questions_nonhidden:
                 questionnaire = Questionnaire.objects.create(
                     event=event, type="order_purchase", position=0, all_sales_channels=True,
-                    internal_name=_('Per-order questions'),
+                    internal_name=gettext('Per-order questions'),
                 )
                 create_rows(event, questionnaire, order_questions_nonhidden)
 
@@ -253,7 +253,7 @@ def migrate_questions_forward(apps, schema_editor):
             if order_questions_hidden:
                 questionnaire = Questionnaire.objects.create(
                     event=event, type="order_hidden", position=0, all_sales_channels=True,
-                    internal_name=_('Hidden per-order questions'),
+                    internal_name=gettext('Hidden per-order questions'),
                 )
                 create_rows(event, questionnaire, order_questions_hidden)
 
