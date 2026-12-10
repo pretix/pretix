@@ -224,11 +224,9 @@ error_messages = {
     'country_blocked': gettext_lazy('One of the selected products is not available in the selected country.'),
     'media_usage_not_implemented': gettext_lazy('The configuration of this product requires mapping to a physical '
                                                 'medium, which is currently not available online.'),
-    'medium_not_provided': gettext_lazy('The product %(product)s expects a medium to be linked to, but no medium was provided.'),
-    'medium_not_found': gettext_lazy('No medium found.'),
-    'medium_organizer_mismatch': gettext_lazy('The medium is not known to the organizer of this event.'),
-    'medium_wrong_format': gettext_lazy('Medium needs to be of type int or ReusableMedium.'),
-    'medium_not_active': gettext_lazy('Medium is not valid.'),
+    'medium_not_found': gettext_lazy('No physical medium found.'),
+    'medium_organizer_mismatch': gettext_lazy('The physical medium is not known to the organizer of this event.'),
+    'medium_not_valid': gettext_lazy('The physical medium is not valid.'),
 }
 
 
@@ -274,7 +272,7 @@ def _get_voucher_availability(event, voucher_use_diff, now_dt, exclude_position_
 def _check_position_constraints(
     event: Event, item: Item, variation: ItemVariation, voucher: Voucher, subevent: SubEvent,
     seat: Seat, sales_channel: SalesChannel, already_in_cart: bool, cart_is_expired: bool, real_now_dt: datetime,
-    item_requires_seat: bool, is_addon: bool, is_bundled: bool, has_linked_reusable_medium: bool,
+    item_requires_seat: bool, is_addon: bool, is_bundled: bool, linked_reusable_medium: bool,
 ):
     """
     Checks if a cart position with the given constraints can still be sold. This checks configuration and time-based
@@ -293,18 +291,10 @@ def _check_position_constraints(
         raise CartPositionError(error_messages['unavailable'])
 
     # Invalid media policy for online sale
-    # TODO: what if a linked_reusable_medium get inactive while in cart? Check linked_reusable_medium instead of has_linked_reusable_medium?
-    if item.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
-        mt = MEDIA_TYPES[item.media_type]
-        if not mt.medium_created_by_server:
-            if item.media_policy == Item.MEDIA_POLICY_NEW or not has_linked_reusable_medium:
-                raise CartPositionError(error_messages['media_usage_not_implemented'])
-    elif item.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND) and not has_linked_reusable_medium:
-        raise CartPositionError(
-            error_messages['medium_not_provided'] % {
-                'product': str(item.name),
-            }
-        )
+    try:
+        ReusableMedium.clean_medium_for_item(linked_reusable_medium, item)
+    except ValidationError as e:
+        raise CartPositionError(str(e))
 
     # Item removed from sales channel
     if not item.all_sales_channels:
@@ -609,16 +599,13 @@ class CartManager:
             if isinstance(op, self.AddOperation):
                 is_addon = op.addon_to
                 is_bundled = op.addon_to == "FAKE"
-                has_linked_reusable_medium = bool(op.linked_reusable_medium)
-                if has_linked_reusable_medium and op.linked_reusable_medium.organizer != self.event.organizer:
+                linked_reusable_medium = op.linked_reusable_medium
+                if linked_reusable_medium and op.linked_reusable_medium.organizer_id != self.event.organizer.pk:
                     raise CartPositionError(error_messages['medium_organizer_mismatch'])
             else:
                 is_addon = op.position.addon_to
                 is_bundled = op.position.is_bundled
-                has_linked_reusable_medium = bool(op.position.linked_reusable_medium)
-
-            if has_linked_reusable_medium and not (op.linked_reusable_medium or op.position.linked_reusable_medium).active:
-                raise CartPositionError(error_messages['medium_not_active'])
+                linked_reusable_medium = op.position.linked_reusable_medium
 
             try:
                 _check_position_constraints(
@@ -635,7 +622,7 @@ class CartManager:
                     item_requires_seat=self._is_seated(op.item, op.subevent),
                     is_addon=is_addon,
                     is_bundled=is_bundled,
-                    has_linked_reusable_medium=has_linked_reusable_medium,
+                    linked_reusable_medium=linked_reusable_medium,
                 )
                 # Quota, seat, and voucher availability is checked for in perform_operations
                 # Price changes are checked for in extend_expired_positions
@@ -900,7 +887,7 @@ class CartManager:
                     linked_reusable_medium = rm_stock
                     rm_stock = None
                 elif rm_stock:
-                    raise CartError(error_messages['medium_wrong_format'])
+                    raise CartError(error_messages['medium_not_valid'])
 
                 if isinstance(linked_reusable_medium, int):
                     try:
@@ -908,7 +895,7 @@ class CartManager:
                     except ReusableMedium.DoesNotExist:
                         raise CartError(error_messages['medium_not_found'])
                 if linked_reusable_medium and not isinstance(linked_reusable_medium, ReusableMedium):
-                    raise CartError(error_messages['medium_wrong_format'])
+                    raise CartError(error_messages['medium_not_valid'])
 
             # Fetch bundled items
             bundled = []
@@ -953,7 +940,7 @@ class CartManager:
                         except ReusableMedium.DoesNotExist:
                             raise CartError(error_messages['medium_not_found'])
                     if blinked_reusable_medium and not isinstance(blinked_reusable_medium, ReusableMedium):
-                        raise CartError(error_messages['medium_wrong_format'])
+                        raise CartError(error_messages['medium_not_valid'])
 
                     bop = self.AddOperation(
                         count=1,

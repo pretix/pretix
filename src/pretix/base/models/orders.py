@@ -2793,16 +2793,20 @@ class OrderPosition(AbstractPosition):
                     'order_code': order.code
                 })
 
-            if cartpos.item.media_policy and cartpos.linked_reusable_medium:
-                medium_do_append = cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW)
-                if medium_do_append:
+            try:
+                ReusableMedium.clean_medium_for_item(cartpos.linked_reusable_medium, cartpos.item)
+            except ValidationError as e:
+                raise ValueError(str(e))
+
+            if medium := cartpos.linked_reusable_medium:
+                if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW)
+                    log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
                     cartpos.linked_reusable_medium.linked_orderpositions.add(op)
                 else:
+                    log_action_label = 'pretix.reusable_medium.linked_orderposition.changed'
                     cartpos.linked_reusable_medium.linked_orderpositions.set([op])
                 cartpos.linked_reusable_medium.log_action(
-                    'pretix.reusable_medium.linked_orderposition.added'
-                    if medium_do_append
-                    else 'pretix.reusable_medium.linked_orderposition.changed',
+                    log_action_label,
                     data={
                         'by_order': order.code,
                         'linked_orderposition': op.id,
