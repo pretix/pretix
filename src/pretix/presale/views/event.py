@@ -362,6 +362,8 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
                 future_only=self.request.event.settings.event_calendar_future_only
             )
             context['any_events'] = any(ebd)
+            context['is_single'] = (len(ebd) == 1 and len(list(ebd.values())[0]) == 1
+                                    and not context['has_before'] and not context['has_after'])
         elif context['list_type'] == "week":
             self._set_week_year()
             tz = self.request.event.timezone
@@ -437,6 +439,8 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
                 future_only=self.request.event.settings.event_calendar_future_only
             )
             context['any_events'] = any(ebd)
+            context['is_single'] = (len(ebd) == 1 and len(list(ebd.values())[0]) == 1
+                                    and not context['has_before'] and not context['has_after'])
         else:
             subevents = self.request.event.subevents_sorted(
                 filter_qs_by_attr(
@@ -453,11 +457,6 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
                 if not should_hide_subevent(self.request.event.settings, se, voucher)
             ]
             context['visible_events'] = len(subevents) > 0
-
-        if ebd:
-            context['is_single'] = (len(ebd) == 1 and len(list(ebd.values())[0]) == 1
-                                    and not context['has_before'] and not context['has_after'])
-        else:
             context['is_single'] = len(subevents) == 1
 
         return context
