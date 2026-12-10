@@ -6,6 +6,7 @@ on:
     paths:
       - 'src/pretix/static/pretixpresale/widget/**'
       - 'src/pretix/static/pretixcontrol/js/ui/checkinrules/**'
+      - 'src/pretix/static/pretixcontrol/js/ui/questionnaires/**'
       - 'src/pretix/plugins/webcheckin/**'
       - 'eslint.config.mjs'
       - 'package.json'
@@ -15,6 +16,7 @@ on:
     paths:
       - 'src/pretix/static/pretixpresale/widget/**'
       - 'src/pretix/static/pretixcontrol/js/ui/checkinrules/**'
+      - 'src/pretix/static/pretixcontrol/js/ui/questionnaires/**'
       - 'src/pretix/plugins/webcheckin/**'
       - 'eslint.config.mjs'
       - 'package.json'
