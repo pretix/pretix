@@ -850,10 +850,13 @@ class Item(LoggedModel):
     def get_asked_questions(self,
                             questionnaire_type: "Questionnaire.QuestionnaireType | list[Questionnaire.QuestionnaireType] | None"=None,
                             sales_channel=None):
+        cache_key = 'relevant_questionnaires' + (f'_{questionnaire_type}' if questionnaire_type else '')
+        if (questionnaires := getattr(self, cache_key, None)) is not None:
+            return [row for q in questionnaires for row in q.rows.all() if row.system_datafield or row.user_datafield_id]
         qs = QuestionnaireRow.objects.filter(
             Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
             questionnaire__items=self,
-        )  # .prefetch_related('user_datafield')
+        )
         if isinstance(questionnaire_type, Questionnaire.QuestionnaireType):
             qs = qs.filter(questionnaire__type=questionnaire_type)
         elif isinstance(questionnaire_type, list):
