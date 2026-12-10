@@ -2799,7 +2799,7 @@ class OrderPosition(AbstractPosition):
                 raise ValueError(str(e))
 
             if medium := cartpos.linked_reusable_medium:
-                if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW)
+                if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW):
                     log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
                     cartpos.linked_reusable_medium.linked_orderpositions.add(op)
                 else:
