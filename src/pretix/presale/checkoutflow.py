@@ -85,7 +85,7 @@ from pretix.base.templatetags.rich_text import rich_text_snippet
 from pretix.base.timemachine import time_machine_now
 from pretix.base.views.tasks import AsyncAction
 from pretix.celery_app import app
-from pretix.helpers.http import redirect_to_url, filter_pass_through_params
+from pretix.helpers.http import filter_pass_through_params, redirect_to_url
 from pretix.multidomain.urlreverse import eventreverse
 from pretix.presale.forms.checkout import (
     ContactForm, InvoiceAddressForm, InvoiceNameForm, MembershipForm,
@@ -691,7 +691,7 @@ class AddOnsStep(CartMixin, AsyncAction, TemplateFlowStep):
                 url = redirect(self.get_prev_url(request))
             else:
                 url = self.get_next_url(request)
-                if params := filter_pass_through_params(self.request.GET)
+                if params := filter_pass_through_params(self.request.GET):
                     url += ('&' if '?' in url else '?') + urlencode(params)
             return redirect(url)
         return TemplateFlowStep.get(self, request)

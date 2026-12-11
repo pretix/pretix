@@ -48,6 +48,7 @@ def redirect_to_url(to, permanent=False):
     redirect_class = HttpResponsePermanentRedirect if permanent else HttpResponseRedirect
     return redirect_class(to)
 
+
 def filter_pass_through_params(params):
     # helper to keep campaign and other url-params for redirects
     return {k: v for k, v in params.items() if k in ("gclid", "_gl") or k.startswith("utm_") or k.startswith("mtm_")}

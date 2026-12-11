@@ -68,7 +68,7 @@ from pretix.helpers.compat import date_fromisocalendar
 from pretix.helpers.formats.en.formats import (
     SHORT_MONTH_DAY_FORMAT, WEEK_FORMAT,
 )
-from pretix.helpers.http import redirect_to_url, filter_pass_through_params
+from pretix.helpers.http import filter_pass_through_params, redirect_to_url
 from pretix.multidomain.urlreverse import eventreverse
 from pretix.presale.ical import get_public_ical
 from pretix.presale.productlist import (
