@@ -36,11 +36,29 @@ const dlgCreateQuestionnaire = ref()
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>()
 
 let lastActionTimestamp = 0
-async function refreshQuestionnaireList () {
-	const all_questionnaires: QuestionnaireMaybeUnsaved[] = await api.getQuestionnaires()
 
-	order_questionnaires.value = all_questionnaires.filter(q => q.type.startsWith('order_'))
-	position_questionnaires.value = all_questionnaires.filter(q => q.type.startsWith('position_'))
+function updateQuestionnairesKeepingUnsavedRows (newQuestionnaires: Questionnaire[], oldQuestionnaires: QuestionnaireMaybeUnsaved[] | undefined) {
+	if (!oldQuestionnaires) return newQuestionnaires
+	return newQuestionnaires.map(newQuestionnaire => {
+		const oldQuesionnaire = oldQuestionnaires.find(q => q.id === newQuestionnaire.id)
+		if (oldQuesionnaire) {
+			const unsavedRows = oldQuesionnaire.rows.filter(row => row._newly_added).filter(row => !newQuestionnaire.rows.find(x => row.datafield == x.datafield))
+			newQuestionnaire.rows = [...newQuestionnaire.rows, ...unsavedRows]
+		}
+		return newQuestionnaire
+	})
+}
+
+async function refreshQuestionnaireList () {
+	const all_questionnaires: Questionnaire[] = await api.getQuestionnaires()
+	console.log('questionnaire list refreshed')
+	order_questionnaires.value = updateQuestionnairesKeepingUnsavedRows(
+		all_questionnaires.filter(q => q.type.startsWith('order_')),
+		order_questionnaires.value)
+	position_questionnaires.value = updateQuestionnairesKeepingUnsavedRows(
+		all_questionnaires.filter(q => q.type.startsWith('position_')),
+		position_questionnaires.value)
+
 	lastActionTimestamp = Date.now()
 }
 async function refreshDatafieldList () {
@@ -279,8 +297,8 @@ const preview_mode = ref(false)
   </div>
 
   <NativeDialog
-    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" @submit.prevent="createQuestionnaireFromDialog()"
-    :title="gettext('Create questionnaire')"
+    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('Create questionnaire')"
+    @submit.prevent="createQuestionnaireFromDialog()"
   >
     <ErrorMessageElement :err_mes="new_questionnaire?._err_mes" />
     <QuestionnaireEditForm :questionnaire="new_questionnaire" :grouped_items="new_questionnaire.type.startsWith('position_') ? grouped_items : null" />

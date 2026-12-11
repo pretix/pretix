@@ -1,7 +1,7 @@
 <!-- TODO(questionnaires) -->
 <!-- eslint-disable vue/no-mutating-props -->
 <script setup lang="ts">
-import { useId, ref, computed, watch, Ref, inject } from 'vue'
+import { useId, ref, computed, watch, Ref, inject, onUnmounted } from 'vue'
 import QuestionnaireRowElement from './QuestionnaireRowElement.vue'
 import { setListState, TYPES_ALLOWED_AS_DEPENDENCIES } from './helper'
 import '@/pretix/static/pretixbase/js/gettextstub'
@@ -33,6 +33,8 @@ const id = useId()
 const props = defineProps(['questionnaire', 'datafields', 'selected_product', 'grouped_items', 'preview_mode', 'err_mes'])
 const emit = defineEmits(['update', 'invalidate:datafields', 'invalidate:questionnaires'])
 const sales_channels: Ref<SalesChannel[]> = inject('pretix:env:organizer:sales_channels')
+
+const open = ref<boolean>(props.questionnaire._open)
 
 const isHidden = computed(() => props.selected_product && props.questionnaire.items.indexOf(props.selected_product) === -1)
 const _isEditable = computed(() => props.selected_product && props.questionnaire.items.indexOf(props.selected_product) !== -1)

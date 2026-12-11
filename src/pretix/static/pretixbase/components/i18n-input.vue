@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
+import { localize_string } from '../js/i18n';
 
 defineOptions({
 	inheritAttrs: false,
@@ -15,16 +16,27 @@ const props = defineProps<{
 const modelValue = defineModel<Record<string, string> | string>({ default: () => ({}) })
 
 watchEffect(() => {
+	// Make sure modelValue is a LocalizableString in the "classic" form: a mapping from the locales in props.locales to strings
+	// If the key is just a string, construct a Record where all locales are pointed to that string
 	if (typeof modelValue.value === 'string') {
 		const oldVal = modelValue.value
 		modelValue.value = Object.fromEntries(
 			Object.keys(props.locales).map((x): [string, string] => [x, oldVal]),
 		)
 	}
-
-	const additionalLocales = new Set(Object.keys(modelValue.value)).difference(new Set(Object.keys(props.locales)))
-	for (const additionalLocale of additionalLocales) {
-		delete modelValue.value[additionalLocale]
+	// Remove any locales that we don't know. If that would leave us with no locales, construct a new modelValue with the locales in props.locales mapping to what they would currently show
+	const localeKeys = new Set(Object.keys(props.locales))
+	const additionalLocales = new Set(Object.keys(modelValue.value)).difference(localeKeys)
+	const hasRemainingLocales = Object.entries(modelValue.value).some(([k, v]) => localeKeys.has(k) && !!v)
+	if (!hasRemainingLocales) {
+		modelValue.value = Object.fromEntries(
+			// We do localize_string here for every locale so that switching between different variants of a locale (e.g. {de, en} to {de-informal, en}) keeps that of the closest locale instead of the default one
+			Object.keys(props.locales).map((locale): [string, string] => [locale, localize_string(modelValue.value, locale)]),
+		)
+	} else {
+		for (const additionalLocale of additionalLocales) {
+			delete modelValue.value[additionalLocale]
+		}
 	}
 })
 </script>
