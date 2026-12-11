@@ -220,7 +220,7 @@ def migrate_questions_forward(apps, schema_editor):
         }
         with language(get_supported_language_variant(settings.get('locale', 'en'))):
             # [P] get all ticket-level questions (user-defined and system provided), along with the products for which they're asked
-            allquestions = list(event.questions.order_by('position').prefetch_related(
+            allquestions = list(event.questions.order_by('position', 'pk').prefetch_related(
                 Prefetch("items", Item.objects.only('id', 'internal_name', 'name', 'personalized'), to_attr='itemlist')
             ))
 
