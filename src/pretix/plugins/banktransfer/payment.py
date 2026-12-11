@@ -61,6 +61,8 @@ class BankTransfer(BasePaymentProvider):
     identifier = 'banktransfer'
     verbose_name = _('Bank transfer')
     abort_pending_allowed = True
+    prepare_payment_needed = False
+    execute_payment_needs_user = False
 
     @staticmethod
     def form_fields():
