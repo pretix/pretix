@@ -1158,7 +1158,7 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
             )
         if qc.system_datafield == QuestionnaireRow.SystemDatafield.ZIPCODE:
             return forms.CharField(
-                required=False,
+                required=qc.required and not self.all_optional,
                 max_length=30,
                 label=self.make_label(qc),
                 help_text=rich_text(qc.help_text),
@@ -1169,7 +1169,7 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
             )
         if qc.system_datafield == QuestionnaireRow.SystemDatafield.CITY:
             return forms.CharField(
-                required=False,
+                required=qc.required and not self.all_optional,
                 label=self.make_label(qc),
                 help_text=rich_text(qc.help_text),
                 max_length=255,

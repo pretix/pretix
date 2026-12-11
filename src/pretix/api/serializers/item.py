@@ -556,7 +556,7 @@ class ItemCategorySerializer(I18nAwareModelSerializer):
         full_data.update(data)
 
         if full_data.get('is_addon') and full_data.get('cross_selling_mode'):
-            raise ValidationError('is_addon and cross_selling_mode are mutually exclusive')
+            raise ValidationError(_('is_addon and cross_selling_mode are mutually exclusive'))
 
         return data
 
@@ -1024,7 +1024,7 @@ class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
         if value:
             if value['user_datafield']:
                 if value['user_datafield'].type not in Question.TYPES_ALLOWED_AS_DEPENDENCIES:
-                    raise ValidationError('Question dependencies can only be set to boolean or choice questions.')
+                    raise ValidationError(_('Question dependencies can only be set to boolean or choice questions.'))
         return value
 
     def validate(self, data):
@@ -1069,35 +1069,37 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
         data = super().validate(data)
 
         if self.context.get('expand_name_fields'):
-           raise ValidationError("Expanding of name fields is not supported on write.")
+            raise ValidationError(_("Expanding of name fields is not supported on write."))
 
         try:
             full_data = self.to_internal_value(self.to_representation(self.instance)) if self.instance else {}
             full_data.update(data)
-        except rest_framework.exceptions.ValidationError as e:
+        except rest_framework.exceptions.ValidationError:
             # we already have invalid state in the database, what should we do? hope it gets better after saving?
             logger.exception("Invalid state in database, ignoring some validations!")
         else:
             if full_data.get('type') == Questionnaire.QuestionnaireType.POSITION_CHECKIN:
                 if any(c.get('dependency_question') for c in full_data['rows']):
-                    raise ValidationError('Dependencies are not supported during check-in.')
+                    raise ValidationError(_('Dependencies are not supported during check-in.'))
                 if any(c.get('user_datafield') and c.get('user_datafield').type in Question.ASK_DURING_CHECKIN_UNSUPPORTED for c in full_data['rows']):
                     raise ValidationError(_('This type of question cannot be asked during check-in.'))
 
             if (not full_data.get('type').startswith('position_')
                     and any(c['system_datafield'] for c in full_data['rows'])):
-                raise ValidationError('System data fields are only supported on order positions.')
+                raise ValidationError(_('System data fields are only supported on order positions.'))
 
             country_dependent_system_fields = ['@zipcode', '@state', '@street', '@city']
             system_fields = set(c['system_datafield'] for c in full_data['rows'])
             if any(x in system_fields for x in country_dependent_system_fields) and '@country' not in system_fields:
                 raise ValidationError(
-                    'The system data fields "street", "zip code", "city", and "state" can only be used in combination with the "country" field.'
+                    _('The system data fields "street", "zip code", "city", and "state" can only be used in combination with the "country" field.')
                 )
 
             required_system_fields = set(c['system_datafield'] for c in full_data['rows'] if c.get('required', False))
-            if any(x in system_fields for x in country_dependent_system_fields) and '@country' not in required_system_fields:
-                raise ValidationError('To use the system data fields "street", "zip code", "city", or "state", the country field must be required.')
+            if any(x in required_system_fields for x in country_dependent_system_fields) and '@country' not in required_system_fields:
+                raise ValidationError(
+                    _('The system data fields "street", "zip code", "city", or "state", can only be required if the "country" field is also required.')
+                )
 
         return data
 
@@ -1143,9 +1145,9 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
                     try:
                         update_data['dependency_question'] = result[q(update_data['dependency_question'])]
                     except KeyError:
-                        raise ValidationError('A question can only depend on a previous question from the same questionnaire.')
+                        raise ValidationError(_('A question can only depend on a previous question from the same questionnaire.'))
                     if update_data['dependency_question'].datafield_type not in Question.TYPES_ALLOWED_AS_DEPENDENCIES:
-                        raise ValidationError('A question can only depend on a boolean or choice question.')
+                        raise ValidationError(_('A question can only depend on a boolean or choice question.'))
                 if existing:
                     result[q(update_data)] = child_serializer.update(existing, update_data)
                 else:
