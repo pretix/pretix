@@ -27,7 +27,7 @@ defineProps<{
       {{ gettext('Internal name') }}
     </label>
     <div class="col-md-9">
-      <input v-model="questionnaire.internal_name" type="text" class="form-control" />
+      <input v-model="questionnaire.internal_name" type="text" class="form-control" required="required" />
     </div>
   </div>
   <div class="form-group">
