@@ -1069,7 +1069,7 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
         data = super().validate(data)
 
         if self.context.get('expand_name_fields'):
-            raise ValidationError(_("Expanding of name fields is not supported on write."))
+            raise ValidationError("Expanding of name fields is not supported on write.")
 
         try:
             full_data = self.to_internal_value(self.to_representation(self.instance)) if self.instance else {}
@@ -1080,13 +1080,13 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
         else:
             if full_data.get('type') == Questionnaire.QuestionnaireType.POSITION_CHECKIN:
                 if any(c.get('dependency_question') for c in full_data['rows']):
-                    raise ValidationError(_('Dependencies are not supported during check-in.'))
+                    raise ValidationError('Dependencies are not supported during check-in.')
                 if any(c.get('user_datafield') and c.get('user_datafield').type in Question.ASK_DURING_CHECKIN_UNSUPPORTED for c in full_data['rows']):
-                    raise ValidationError(_('This type of question cannot be asked during check-in.'))
+                    raise ValidationError('This type of question cannot be asked during check-in.')
 
             if (not full_data.get('type').startswith('position_')
                     and any(c['system_datafield'] for c in full_data['rows'])):
-                raise ValidationError(_('System data fields are only supported on order positions.'))
+                raise ValidationError('System data fields are only supported on order positions.')
 
             country_dependent_system_fields = ['@zipcode', '@state', '@street', '@city']
             system_fields = set(c['system_datafield'] for c in full_data['rows'])

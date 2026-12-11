@@ -120,17 +120,17 @@ def validate_address(address: dict, all_optional=False, *, validated_fields: dic
     if all_optional and validated_fields is not None:
         raise ValueError("Cannot set both `all_optional` and `requirements`")
 
+    any_field_set = address.get('street') or address.get('zipcode') or address.get('city') or address.get('state')
+    if not any_field_set and (
+        validated_fields is None or not any(r.get("required") for r in validated_fields.values())
+    ):
+        # If nothing is set and nothing is required, we don't need to process further (and skip the check for country)
+        return address
+
     if all_optional:
         validated_fields = {"street": {"required": False}, "zipcode": {"required": False}, "city": {"required": False}, "state": {"required": False}}
     elif validated_fields is None:
         validated_fields = {"street": {"required": True}, "zipcode": {"required": True}, "city": {"required": True}, "state": {"required": True}}
-
-    any_field_set = address.get('street') or address.get('zipcode') or address.get('city') or address.get('state')
-    any_field_required = any(r.get("required") for r in validated_fields.values())
-
-    if not any_field_set and not any_field_required:
-        # If nothing is set, we don't need to process further (and skip the check for country)
-        return address
 
     if not address.get('country'):
         raise ValidationError({'country': [_('This field is required.')]})
