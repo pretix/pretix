@@ -369,6 +369,23 @@ def test_organizer_level(token_client, organizer, team, event, event2, invoice, 
 
 
 @pytest.mark.django_db
+def test_organizer_level_query_count(token_client, organizer, team, event, event2, invoice, invoice2, order2,
+                                     django_assert_num_queries):
+    url = '/api/v1/organizers/{}/invoices/'.format(organizer.slug)
+    with django_assert_num_queries(6):
+        resp = token_client.get(url)
+    assert len(resp.data['results']) == 2
+
+    with scopes_disabled():
+        for i in range(3):
+            generate_invoice(order2)
+
+    with django_assert_num_queries(6):
+        resp = token_client.get(url)
+    assert len(resp.data['results']) == 5
+
+
+@pytest.mark.django_db
 def test_invoice_detail(token_client, organizer, event, item, invoice):
     res = dict(TEST_INVOICE_RES)
     res['lines'][0]['item'] = item.pk
