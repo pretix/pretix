@@ -499,6 +499,7 @@ def test_cartpos_create_answer_legacy(token_client, organizer, event, item, quot
 @pytest.mark.django_db
 def test_cartpos_create_answer_validation(token_client, organizer, event, item, quota, question, question2):
     res = copy.deepcopy(CARTPOS_CREATE_PAYLOAD)
+    res['item'] = item.pk
     res['answers'] = [{
         "datafield": "ABC",
         "answer": "S",

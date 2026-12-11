@@ -932,11 +932,15 @@ questiondata = namedtuple('questiondata', ['datafield', 'answers', 'qrow'])
 
 
 @pytest.fixture
-def question(event, item):
+def questionnaire(event):
+    return event.questionnaires.create(type='position_checkin', internal_name='Checkin questions', position=0)
+
+
+@pytest.fixture
+def question(event, item, questionnaire):
     q = event.questions.create(internal_name='Clothes Size', type='C')
-    a1 = q.options.create(answer=LazyI18nString("M"))
-    a2 = q.options.create(answer=LazyI18nString("L"))
-    questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Checkin questions')
+    a1 = q.options.create(answer=LazyI18nString("M"), position=0)
+    a2 = q.options.create(answer=LazyI18nString("L"), position=1)
     row = questionnaire.rows.create(user_datafield=q, label=LazyI18nString('Size'), required=True)
     questionnaire.items.add(item)
     return questiondata(q, [a1, a2], row)
@@ -958,9 +962,9 @@ def assert_questions_response_one(questions, df, qrow):
 
 @pytest.fixture
 def attendee_questionnaire(event, item):
-    attendee_questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Attendee data')
-    attendee_questionnaire.rows.create(system_datafield='@attendee_name_parts', required=True, label='Attendee name')
-    attendee_questionnaire.rows.create(system_datafield='@company', required=False, label='Attendee company name')
+    attendee_questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Attendee data', position=1)
+    attendee_questionnaire.rows.create(system_datafield='@attendee_name_parts', required=True, label='Attendee name', position=0)
+    attendee_questionnaire.rows.create(system_datafield='@company', required=False, label='Attendee company name', position=1)
     attendee_questionnaire.items.set([item])
     return attendee_questionnaire
 
@@ -1080,14 +1084,14 @@ COMPAT_QUESTION_DEFAULTS = {
 
 
 @pytest.mark.django_db
-def test_question_system(token_client, organizer, clist, event, order, question, attendee_questionnaire):
+def test_question_system(token_client, organizer, clist, event, order, question, questionnaire, item, attendee_questionnaire):
     with scopes_disabled():
         p = order.positions.first()
 
     cid_company = QuestionnaireRow.cook_id_from_parts(attendee_questionnaire.id, None, '@company')
     SYS_QUESTIONS_RES = [
-        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [1],
-         'options': [], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company',
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [item.pk],
+         'options': [], 'position': 1000000001, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company',
          'questionnaire_id': attendee_questionnaire.id}
     ]
 
@@ -1097,16 +1101,17 @@ def test_question_system(token_client, organizer, clist, event, order, question,
     with scopes_disabled():
         assert len(resp.data['questions']) == 2
         assert resp.data['questions'] == [
-            {**COMPAT_QUESTION_DEFAULTS, 'id': 1000000101, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [1], 'options': [
-                {'id': 1, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0},
-                {'id': 2, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 0}],
+            {**COMPAT_QUESTION_DEFAULTS, 'id': QuestionnaireRow.cook_id_from_parts(questionnaire.id, question.datafield.id, None),
+             'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [item.pk], 'options': [
+                {'id': question.answers[0].id, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0},
+                {'id': question.answers[1].id, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 1}],
              'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': question.datafield.identifier,
              'questionnaire_id': question.qrow.questionnaire_id},
             *SYS_QUESTIONS_RES,
         ]
 
     resp = _redeem(token_client, organizer, clist, p.pk, {'answers': {
-        '1000000101': question.answers[0].pk,
+        str(QuestionnaireRow.cook_id_from_parts(questionnaire.id, question.datafield.id, None)): question.answers[0].pk,
         str(cid_company): "VEB Eintrittskartenverkauf"
     }})
     assert resp.status_code == 201
@@ -1120,7 +1125,7 @@ def test_question_system(token_client, organizer, clist, event, order, question,
 
 
 @pytest.mark.django_db
-def test_question_system_name_fields(token_client, organizer, clist, event, order, question, attendee_questionnaire):
+def test_question_system_name_fields(token_client, organizer, clist, event, order, question, questionnaire, item, attendee_questionnaire):
     with scopes_disabled():
         p = order.positions.first()
         p.attendee_name_parts = None
@@ -1134,22 +1139,22 @@ def test_question_system_name_fields(token_client, organizer, clist, event, orde
     cid_company = QuestionnaireRow.cook_id_from_parts(attendee_questionnaire.id, None, '@company')
     SYS_QUESTIONS_RES = [
         {**COMPAT_QUESTION_DEFAULTS,
-         'id': cid_name_salutation, 'question': {'en': 'Salutation'}, 'type': Question.FieldType.CHOICE, 'required': True, 'items': [1],
+         'id': cid_name_salutation, 'question': {'en': 'Salutation'}, 'type': Question.FieldType.CHOICE, 'required': True, 'items': [item.pk],
          'options': [
              {'id': 1, 'identifier': 'Ms', 'answer': {'en': 'Ms'}, 'position': 1},
              {'id': 2, 'identifier': 'Mr', 'answer': {'en': 'Mr'}, 'position': 2},
              {'id': 3, 'identifier': 'Mx', 'answer': {'en': 'Mx'}, 'position': 3},
          ],
-         'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:salutation',
+         'position': 1000000000, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:salutation',
          'questionnaire_id': attendee_questionnaire.id},
-        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_name_given_name, 'question': {'en': 'Given name'}, 'type': 'S', 'required': True, 'items': [1],
-         'options': [], 'position': 1, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:given_name',
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_name_given_name, 'question': {'en': 'Given name'}, 'type': 'S', 'required': True, 'items': [item.pk],
+         'options': [], 'position': 1000000001, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:given_name',
          'questionnaire_id': attendee_questionnaire.id},
-        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_name_family_name, 'question': {'en': 'Family name'}, 'type': 'S', 'required': True, 'items': [1],
-         'options': [], 'position': 2, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:family_name',
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_name_family_name, 'question': {'en': 'Family name'}, 'type': 'S', 'required': True, 'items': [item.pk],
+         'options': [], 'position': 1000000002, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@attendee_name_parts:family_name',
          'questionnaire_id': attendee_questionnaire.id},
-        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [1],
-         'options': [], 'position': 3, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company',
+        {**COMPAT_QUESTION_DEFAULTS, 'id': cid_company, 'question': {'en': 'Attendee company name'}, 'type': 'S', 'required': False, 'items': [item.pk],
+         'options': [], 'position': 1000000004, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': '@company',
          'questionnaire_id': attendee_questionnaire.id}
     ]
 
@@ -1160,10 +1165,10 @@ def test_question_system_name_fields(token_client, organizer, clist, event, orde
         assert len(resp.data['questions']) == 5
         assert resp.data['questions'] == [
             {**COMPAT_QUESTION_DEFAULTS,
-             'id': cid_question, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [1],
+             'id': cid_question, 'question': {'en': 'Size'}, 'type': 'C', 'required': True, 'items': [item.pk],
              'options': [
-                 {'id': 1, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0},
-                 {'id': 2, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 0}
+                 {'id': question.answers[0].id, 'identifier': question.answers[0].identifier, 'answer': {'en': 'M'}, 'position': 0},
+                 {'id': question.answers[1].id, 'identifier': question.answers[1].identifier, 'answer': {'en': 'L'}, 'position': 1}
              ], 'position': 0, 'ask_during_checkin': True, 'show_during_checkin': False, 'identifier': question.datafield.identifier,
              'questionnaire_id': question.qrow.questionnaire_id},
             *SYS_QUESTIONS_RES,
