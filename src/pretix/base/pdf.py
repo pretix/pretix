@@ -592,6 +592,13 @@ def variables_from_questions(sender, *args, **kwargs):
         else:
             return a.to_string_i18n()
 
+    def get_order_answer(op, order, event, question_id):
+        a = find_first_with_cache(order.answers, question_id=question_id)
+        if not a:
+            return ""
+        else:
+            return a.to_string_i18n()
+
     d = {}
     for q in sender.positiondatafields:
         if q.type == Question.TYPE_FILE:
@@ -602,11 +609,19 @@ def variables_from_questions(sender, *args, **kwargs):
             'evaluate': partial(get_answer, question_id=q.pk),
             'migrate_from': 'question_{}'.format(q.pk)
         }
-        d['question_{}'.format(q.pk)] = {
+        d['question_{}'.format(q.pk)] = {  # For legacy reasons
             'label': _('Data field: {question}').format(question=q.internal_name),
             'editor_sample': _('<Answer: {question}>').format(question=q.internal_name),
             'evaluate': partial(get_answer, question_id=q.pk),
             'hidden': True,
+        }
+    for q in sender.orderdatafields:
+        if q.type == Question.TYPE_FILE:
+            continue
+        d['order_datafield_{}'.format(q.identifier)] = {
+            'label': _('Order data field: {question}').format(question=q.internal_name),
+            'editor_sample': _('<Answer: {question}>').format(question=q.internal_name),
+            'evaluate': partial(get_order_answer, question_id=q.pk),
         }
     return d
 

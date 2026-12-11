@@ -1166,6 +1166,7 @@ class OrderPositionViewSetMixin:
                 )),
                 'linked_media',
                 Prefetch('order', self.request.event.orders.select_related('invoice_address').prefetch_related(
+                    'answers', 'answers__options', 'answers__question',
                     Prefetch(
                         'positions',
                         qs.prefetch_related(

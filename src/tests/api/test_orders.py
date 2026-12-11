@@ -2194,7 +2194,7 @@ def test_blocked_secret_list(token_client, organizer, event):
 
 
 @pytest.mark.django_db(transaction=True)
-def test_pdf_data(token_client, organizer, event, order, item, django_assert_num_queries):
+def test_pdf_data(token_client, organizer, event, order, item, question, orderquestion, django_assert_num_queries):
     # order detail
     resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?pdf_data=true'.format(
         organizer.slug, event.slug, order.code
@@ -2218,6 +2218,7 @@ def test_pdf_data(token_client, organizer, event, order, item, django_assert_num
     assert resp.data['results'][0]['positions'][0].get('pdf_data')
     assert resp.data['results'][0]['positions'][0]['pdf_data']['positionid'] == '1'
     assert resp.data['results'][0]['positions'][0]['pdf_data']['order'] == order.code
+    assert resp.data['results'][0]['positions'][0]['pdf_data'][f'order_datafield_{orderquestion.identifier}'].startswith('A comment')
     resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/'.format(
         organizer.slug, event.slug
     ))
@@ -2236,7 +2237,7 @@ def test_pdf_data(token_client, organizer, event, order, item, django_assert_num
         ))
 
     # position list
-    with django_assert_num_queries(33):
+    with django_assert_num_queries(36):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orderpositions/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
