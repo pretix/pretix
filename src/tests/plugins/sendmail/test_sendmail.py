@@ -275,8 +275,9 @@ def test_sendmail_placeholder(logged_in_client, sendmail_url, event, order, pos)
 
 @pytest.mark.django_db
 def test_sendmail_attendee_mails(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
+    with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     p = pos
     p.attendee_email = 'attendee@dummy.test'
     p.save()
@@ -301,8 +302,9 @@ def test_sendmail_attendee_mails(logged_in_client, sendmail_url, event, order, p
 
 @pytest.mark.django_db
 def test_sendmail_both_mails(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
+    with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     p = pos
     p.attendee_email = 'attendee@dummy.test'
     p.save()
@@ -330,8 +332,9 @@ def test_sendmail_both_mails(logged_in_client, sendmail_url, event, order, pos):
 
 @pytest.mark.django_db
 def test_sendmail_both_but_same_address(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
+    with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     p = pos
     p.attendee_email = 'dummy@dummy.test'
     p.save()
@@ -356,8 +359,9 @@ def test_sendmail_both_but_same_address(logged_in_client, sendmail_url, event, o
 
 @pytest.mark.django_db
 def test_sendmail_attendee_fallback(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
+    with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     p = pos
     p.attendee_email = None
     p.save()
@@ -382,9 +386,9 @@ def test_sendmail_attendee_fallback(logged_in_client, sendmail_url, event, order
 
 @pytest.mark.django_db
 def test_sendmail_attendee_product_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         i2 = Item.objects.create(name='Test item', event=event, default_price=13)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
@@ -413,9 +417,9 @@ def test_sendmail_attendee_product_filter(logged_in_client, sendmail_url, event,
 
 @pytest.mark.django_db
 def test_sendmail_attendee_addon_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
@@ -444,9 +448,9 @@ def test_sendmail_attendee_addon_filter(logged_in_client, sendmail_url, event, o
 
 @pytest.mark.django_db
 def test_sendmail_attendee_ticket_and_addon_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
@@ -476,9 +480,9 @@ def test_sendmail_attendee_ticket_and_addon_filter(logged_in_client, sendmail_ur
 
 @pytest.mark.django_db
 def test_sendmail_attendee_ticket_and_same_addon_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
@@ -507,9 +511,9 @@ def test_sendmail_attendee_ticket_and_same_addon_filter(logged_in_client, sendma
 
 @pytest.mark.django_db
 def test_sendmail_attendee_addon_unpersonalized_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
@@ -538,9 +542,9 @@ def test_sendmail_attendee_addon_unpersonalized_filter(logged_in_client, sendmai
 
 @pytest.mark.django_db
 def test_sendmail_attendee_ticket_and_addon_unp_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
@@ -569,9 +573,9 @@ def test_sendmail_attendee_ticket_and_addon_unp_filter(logged_in_client, sendmai
 
 @pytest.mark.django_db
 def test_sendmail_attendee_ticket_unp_and_addon_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         order.positions.create(
             item=addon, price=0, attendee_email='add-on-attendee@dummy.test', addon_to=pos
@@ -603,9 +607,9 @@ def test_sendmail_attendee_ticket_unp_and_addon_filter(logged_in_client, sendmai
 
 @pytest.mark.django_db
 def test_sendmail_attendee_addon_unp_unp_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         order.positions.create(
             item=addon, price=0, addon_to=pos
@@ -631,9 +635,9 @@ def test_sendmail_attendee_addon_unp_unp_filter(logged_in_client, sendmail_url, 
 
 @pytest.mark.django_db
 def test_sendmail_attendee_and_addon_unp_unp_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         addon = Item.objects.create(name='Test addon', event=event, default_price=12)
         order.positions.create(
             item=addon, price=0, addon_to=pos
@@ -659,9 +663,9 @@ def test_sendmail_attendee_and_addon_unp_unp_filter(logged_in_client, sendmail_u
 
 @pytest.mark.django_db
 def test_sendmail_attendee_two_addons_one_unp_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
         p.save()
@@ -694,9 +698,9 @@ def test_sendmail_attendee_two_addons_one_unp_filter(logged_in_client, sendmail_
 
 @pytest.mark.django_db
 def test_sendmail_attendee_and_two_addons_one_unp_filter(logged_in_client, sendmail_url, event, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'
         p.save()
@@ -729,11 +733,11 @@ def test_sendmail_attendee_and_two_addons_one_unp_filter(logged_in_client, sendm
 
 @pytest.mark.django_db
 def test_sendmail_attendee_subevent_filter(logged_in_client, sendmail_url, event, item, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
-    event.has_subevents = True
-    event.save()
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
+        event.has_subevents = True
+        event.save()
         se1 = event.subevents.create(name='Subevent FOO', date_from=now())
         se2 = event.subevents.create(name='Bar', date_from=now())
         pos.attendee_email = 'attendee1@dummy.test'
@@ -765,11 +769,11 @@ def test_sendmail_attendee_subevent_filter(logged_in_client, sendmail_url, event
 
 @pytest.mark.django_db
 def test_sendmail_attendee_subevent_range_filter(logged_in_client, sendmail_url, event, item, order, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
-    event.has_subevents = True
-    event.save()
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
+        event.has_subevents = True
+        event.save()
         se1 = event.subevents.create(name='Subevent FOO', date_from=datetime.datetime(2023, 7, 6, 1, 2, 3, tzinfo=event.timezone))
         se2 = event.subevents.create(name='Bar', date_from=datetime.datetime(2023, 8, 9, 1, 2, 3, tzinfo=event.timezone))
         pos.attendee_email = 'attendee1@dummy.test'
@@ -804,9 +808,9 @@ def test_sendmail_attendee_subevent_range_filter(logged_in_client, sendmail_url,
 
 @pytest.mark.django_db
 def test_sendmail_attendee_checkin_filter(logged_in_client, sendmail_url, event, order, checkin_list, item, pos):
-    qaire = event.get_or_create_default_questionnaire()
-    qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
     with scopes_disabled():
+        qaire = event.get_or_create_default_questionnaire()
+        qaire.rows.create(label='Email', system_datafield='@attendee_email', required=False)
         chkl2 = event.checkin_lists.create(name="Test Checkinlist 2", all_products=True)
         p = pos
         p.attendee_email = 'attendee1@dummy.test'

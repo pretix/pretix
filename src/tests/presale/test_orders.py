@@ -262,8 +262,9 @@ class OrdersTest(BaseOrdersTest):
             assert self.order.status == Order.STATUS_CANCELED
 
     def test_orders_modify_attendee_optional(self):
-        qaire = self.event.get_or_create_default_questionnaire()
-        qaire.rows.filter(system_datafield="@attendee_name_parts").update(required=False)
+        with scopes_disabled():
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.filter(system_datafield="@attendee_name_parts").update(required=False)
 
         response = self.client.get(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret))
@@ -285,8 +286,9 @@ class OrdersTest(BaseOrdersTest):
         assert self.ticket_pos.attendee_name in (None, '')
 
     def test_orders_modify_attendee_required(self):
-        qaire = self.event.get_or_create_default_questionnaire()
-        qaire.rows.filter(system_datafield="@attendee_name_parts").update(required=True)
+        with scopes_disabled():
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.filter(system_datafield="@attendee_name_parts").update(required=True)
 
         response = self.client.get(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret))
@@ -316,8 +318,9 @@ class OrdersTest(BaseOrdersTest):
         assert self.ticket_pos.attendee_name == 'Peter'
 
     def test_orders_questions_optional(self):
-        qaire = self.event.get_or_create_default_questionnaire()
-        qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
+        with scopes_disabled():
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
 
         response = self.client.get(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret))
@@ -339,9 +342,10 @@ class OrdersTest(BaseOrdersTest):
             assert not self.ticket_pos.answers.filter(question=self.question).exists()
 
     def test_orders_questions_required(self):
-        qaire = self.event.get_or_create_default_questionnaire()
-        qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
-        qaire.rows.filter(user_datafield=self.question).update(required=True)
+        with scopes_disabled():
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
+            qaire.rows.filter(user_datafield=self.question).update(required=True)
 
         response = self.client.get('/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code,
                                                                   self.order.secret))

@@ -1091,8 +1091,8 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
             assert o.phone == '+49622199999'
 
     def test_attendee_email_required(self):
-        self.event.get_or_create_default_questionnaire().rows.create(system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_EMAIL, required=True)
         with scopes_disabled():
+            self.event.get_or_create_default_questionnaire().rows.create(system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_EMAIL, required=True)
             cr1 = CartPosition.objects.create(
                 event=self.event, cart_id=self.session_key, item=self.ticket,
                 price=23, expires=now() + timedelta(minutes=10)
@@ -1124,8 +1124,8 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
         self.assertEqual(cr1.attendee_email, 'foo@localhost')
 
     def test_attendee_company_required(self):
-        self.event.get_or_create_default_questionnaire().rows.create(system_datafield=QuestionnaireRow.SystemDatafield.COMPANY, required=True)
         with scopes_disabled():
+            self.event.get_or_create_default_questionnaire().rows.create(system_datafield=QuestionnaireRow.SystemDatafield.COMPANY, required=True)
             cr1 = CartPosition.objects.create(
                 event=self.event, cart_id=self.session_key, item=self.ticket,
                 price=23, expires=now() + timedelta(minutes=10)
@@ -1157,13 +1157,13 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
         self.assertEqual(cr1.company, 'foobar')
 
     def test_attendee_address_required(self):
-        qaire = self.event.get_or_create_default_questionnaire()
-        qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.STREET, required=True)
-        qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.ZIPCODE, required=True)
-        qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.CITY, required=True)
-        qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.STATE, required=True)
-        qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.COUNTRY, required=True)
         with scopes_disabled():
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.STREET, required=True)
+            qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.ZIPCODE, required=True)
+            qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.CITY, required=True)
+            qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.STATE, required=True)
+            qaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.COUNTRY, required=True)
             cr1 = CartPosition.objects.create(
                 event=self.event, cart_id=self.session_key, item=self.ticket,
                 price=23, expires=now() + timedelta(minutes=10)
@@ -1205,8 +1205,8 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
         self.assertEqual(cr1.country, 'DE')
 
     def test_attendee_name_required(self):
-        self.event.get_or_create_default_questionnaire().rows.update(required=True)
         with scopes_disabled():
+            self.event.get_or_create_default_questionnaire().rows.update(required=True)
             cr1 = CartPosition.objects.create(
                 event=self.event, cart_id=self.session_key, item=self.ticket,
                 price=23, expires=now() + timedelta(minutes=10)
@@ -1238,9 +1238,9 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
         self.assertEqual(cr1.attendee_name, 'Peter')
 
     def test_attendee_name_not_required_if_ticket_unpersonalized(self):
-        self.event.get_or_create_default_questionnaire().rows.update(required=True)
-        self.event.get_or_create_default_questionnaire().items.clear()
         with scopes_disabled():
+            self.event.get_or_create_default_questionnaire().rows.update(required=True)
+            self.event.get_or_create_default_questionnaire().items.clear()
             cr1 = CartPosition.objects.create(
                 event=self.event, cart_id=self.session_key, item=self.ticket,
                 price=23, expires=now() + timedelta(minutes=10)
@@ -1262,9 +1262,9 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
         self.assertEqual(cr1.attendee_name, None)
 
     def test_attendee_name_scheme(self):
-        self.event.get_or_create_default_questionnaire().rows.update(required=True)
-        self.event.settings.set('name_scheme', 'salutation_title_given_family')
         with scopes_disabled():
+            self.event.get_or_create_default_questionnaire().rows.update(required=True)
+            self.event.settings.set('name_scheme', 'salutation_title_given_family')
             cr1 = CartPosition.objects.create(
                 event=self.event, cart_id=self.session_key, item=self.ticket,
                 price=23, expires=now() + timedelta(minutes=10)
@@ -2541,7 +2541,8 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
 
         self._set_payment()
 
-        self.event.get_or_create_default_questionnaire().rows.update(required=True)  # make attendee_name required
+        with scopes_disabled():
+            self.event.get_or_create_default_questionnaire().rows.update(required=True)  # make attendee_name required
 
         response = self.client.get('/%s/%s/checkout/confirm/' % (self.orga.slug, self.event.slug), follow=True)
         self.assertRedirects(response, '/%s/%s/checkout/questions/' % (self.orga.slug, self.event.slug),

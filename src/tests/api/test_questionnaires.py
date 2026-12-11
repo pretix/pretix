@@ -699,7 +699,7 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         },
         format='json'
     )
-    assert resp.status_code == 200
+    assert resp.status_code == 200, resp.data
     with scopes_disabled():
         orderquestionnaire.refresh_from_db()
     assert orderquestionnaire.internal_name == "The new name 1"
@@ -713,7 +713,7 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         },
         format='json'
     )
-    assert resp.status_code == 200
+    assert resp.status_code == 200, resp.data
     with scopes_disabled():
         questionnaire.refresh_from_db()
         assert questionnaire.internal_name == "The new name 2"
@@ -729,7 +729,7 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         },
         format='json'
     )
-    assert resp.status_code == 400
+    assert resp.status_code == 400, resp.data
     assert resp.content == {"rows": [{"label": ["This field is required."]}]}
 
     resp = token_client.patch(
@@ -741,7 +741,7 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         },
         format='json'
     )
-    assert resp.status_code == 200
+    assert resp.status_code == 200, resp.data
     with scopes_disabled():
         row = questionnaire.rows.get()
         assert row.label == {"en": "abc"}
@@ -810,7 +810,8 @@ def test_questionnaire_update_dependency_values_choice(token_client, organizer, 
     )
     assert resp.status_code == 200
     question.refresh_from_db()
-    assert questionnaire.rows.get(user_datafield__identifier='Q2').dependency_values == ["LVETRWVU"]
+    with scopes_disabled():
+        assert questionnaire.rows.get(user_datafield__identifier='Q2').dependency_values == ["LVETRWVU"]
 
 
 @pytest.mark.django_db
@@ -845,8 +846,9 @@ def test_questionnaire_update_dependency_values_bool(token_client, organizer, ev
     )
     assert resp.status_code == 200
     question.refresh_from_db()
-    assert questionnaire.rows.get(user_datafield__identifier='Q2').dependency_values == ["True"]
-    assert questionnaire.rows.get(user_datafield__identifier='Q3').dependency_values == ["False"]
+    with scopes_disabled():
+        assert questionnaire.rows.get(user_datafield__identifier='Q2').dependency_values == ["True"]
+        assert questionnaire.rows.get(user_datafield__identifier='Q3').dependency_values == ["False"]
 
 
 @pytest.mark.django_db
