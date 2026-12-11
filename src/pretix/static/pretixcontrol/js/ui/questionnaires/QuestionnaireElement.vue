@@ -202,11 +202,12 @@ async function deleteQuestionnaire () {
     <NativeDialog
       ref="dlgEditor" class="modal-card questionnaire-edit-modal"
       :title="gettext('Edit questionnaire')"
+      @submit="dlgEditor.close(); emit('update')"
     >
       <QuestionnaireEditForm :questionnaire="questionnaire" :grouped_items="grouped_items" />
 
       <p class="modal-card-confirm modal-card-confirm-spread">
-        <button class="btn btn-primary btn-lg" @click="dlgEditor.close(); emit('update')"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+        <button class="btn btn-primary btn-lg" type="submit"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
         <button v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire"><span class="fa fa-trash"></span> {{ gettext('Delete') }}</button>
       </p>
     </NativeDialog>
@@ -214,6 +215,7 @@ async function deleteQuestionnaire () {
     <NativeDialog
       ref="dlgAddExisting" class="modal-card questionnaire-add-field-modal"
       :title="gettext('Add existing data field')"
+      @submit="addTextblock()"
     >
 
       <h4>{{ gettext('System fields') }}</h4>
@@ -289,7 +291,7 @@ async function deleteQuestionnaire () {
       </div>
 
       <p class="modal-card-confirm modal-card-confirm-spread">
-        <button class="btn btn-primary btn-lg" @click="addTextblock()"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+        <button class="btn btn-primary btn-lg" type="submit"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
         <button class="btn btn-default btn-lg" @click="dlgAddTextblock.close()">{{ gettext('Cancel') }}</button>
       </p>
     </NativeDialog>

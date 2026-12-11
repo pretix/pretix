@@ -40,6 +40,7 @@ const id = useId()
     <form
       v-if="visible"
       method="dialog" class="modal-card-inner form-horizontal"
+      @submit.prevent="$emit('submit')"
       :class="{
         [props.classes]: props.classes,
       }"

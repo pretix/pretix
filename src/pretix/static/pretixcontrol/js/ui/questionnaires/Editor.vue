@@ -279,14 +279,14 @@ const preview_mode = ref(false)
   </div>
 
   <NativeDialog
-    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal"
+    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" @submit.prevent="createQuestionnaireFromDialog()"
     :title="gettext('Create questionnaire')"
   >
     <ErrorMessageElement :err_mes="new_questionnaire?._err_mes" />
     <QuestionnaireEditForm :questionnaire="new_questionnaire" :grouped_items="new_questionnaire.type.startsWith('position_') ? grouped_items : null" />
 
     <p class="modal-card-confirm modal-card-confirm-spread">
-      <button class="btn btn-primary btn-lg" :disabled="new_questionnaire?._loading" @click.prevent="createQuestionnaireFromDialog()">
+      <button class="btn btn-primary btn-lg" :disabled="new_questionnaire?._loading" type="submit">
         <span v-if="!new_questionnaire?._loading" class="fa fa-check"></span>
         <span v-if="new_questionnaire?._loading" class="fa fa-cog fa-spin"></span>
         {{ gettext('Create') }}

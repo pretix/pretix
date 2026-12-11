@@ -121,6 +121,7 @@ function removeSelfWithConfirm () {
     <NativeDialog
       ref="editor" class="modal-card"
       :title="df ? gettext('Edit question') : gettext('Edit text block')"
+      @submit="editor.close(); emit('update')"
     >
       <div class="form-group">
         <label class="col-md-3 control-label">
@@ -208,7 +209,7 @@ function removeSelfWithConfirm () {
       </div>
 
       <p class="modal-card-confirm modal-card-confirm-spread visible-lg-flex">
-        <button class="btn btn-primary btn-lg" @click="editor.close(); emit('update')"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+        <button class="btn btn-primary btn-lg" type="submit"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
         <button class="btn btn-default btn-lg" @click="emit('removeSelf')">{{ gettext('Remove from questionnaire') }}</button>
       </p>
       <p class="hidden-lg">
