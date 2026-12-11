@@ -2199,7 +2199,8 @@ class QuestionnaireRow(LoggedModel):
         verbose_name=_("Required question")
     )
     label = I18nTextField(
-        verbose_name=_("Question")
+        verbose_name=_("Question"),
+        null=True, blank=True,  # may only be empty for rows without a data field
     )
     help_text = I18nTextField(
         verbose_name=_("Help text"),

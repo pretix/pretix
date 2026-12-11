@@ -305,7 +305,7 @@ class Migration(migrations.Migration):
                 ('position', models.PositiveIntegerField(default=0)),
                 ('system_datafield', models.CharField(max_length=25, null=True)),
                 ('required', models.BooleanField(default=False)),
-                ('label', i18nfield.fields.I18nTextField()),
+                ('label', i18nfield.fields.I18nTextField(null=True)),
                 ('help_text', i18nfield.fields.I18nTextField(null=True)),
                 ('dependency_values', pretix.base.models.fields.MultiStringField(default=[])),
                 ('dependency_question', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='dependent_questions', to='pretixbase.questionnairerow')),

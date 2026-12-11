@@ -720,6 +720,7 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         assert not questionnaire.all_sales_channels
         assert questionnaire.limit_sales_channels.get().identifier == "web"
 
+    # Only datafield is not OK, always requires a label
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
@@ -730,7 +731,20 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         format='json'
     )
     assert resp.status_code == 400, resp.data
-    assert resp.content == {"rows": [{"label": ["This field is required."]}]}
+    assert resp.data == {"rows": [{"label": ["This field is required."]}]}
+
+    # Only label is generally OK, but we want to see datafield=None explicitly so users do not mistake it as a partial update
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"label": {"en": "abc"}},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400, resp.data
+    assert resp.data == {"rows": [{"datafield": ["This field is required."]}]}
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
@@ -745,7 +759,55 @@ def test_questionnaire_update(token_client, organizer, event, question, question
     with scopes_disabled():
         row = questionnaire.rows.get()
         assert row.label == {"en": "abc"}
-        assert row.help_text is None
+        assert not row.help_text
+
+    # Only label is OK if datafield is set to None
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"label": {"en": "abc"}, "datafield": None},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 200, resp.data
+    with scopes_disabled():
+        row = questionnaire.rows.get()
+        assert row.label == {"en": "abc"}
+        assert row.user_datafield is None
+        assert row.system_datafield is None
+        assert not row.help_text
+
+    # Only help_text is generally OK, but we want to see datafield=None and label=None explicitly so users do not mistake it as a partial update
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"help_text": {"en": "abc"}},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 400, resp.data
+    assert resp.data == {"rows": [{"datafield": ["This field is required."], "label": ["This field is required."]}]}
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"help_text": {"en": "abc"}, "label": None, "datafield": None},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 200, resp.data
+    with scopes_disabled():
+        row = questionnaire.rows.get()
+        assert row.help_text == {"en": "abc"}
+        assert row.user_datafield is None
+        assert row.system_datafield is None
+        assert not row.label
 
 
 @pytest.mark.django_db
@@ -756,8 +818,8 @@ def test_questionnaire_update_circular_dependency(token_client, organizer, event
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "ABC", "dependency_datafield": "FOO"},
-                {"datafield": "FOO", "dependency_datafield": "ABC"},
+                {"datafield": "ABC", "dependency_datafield": "FOO", "label": {"en": "abc"}},
+                {"datafield": "FOO", "dependency_datafield": "ABC", "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -772,7 +834,7 @@ def test_questionnaire_self_dependency(token_client, organizer, event, question,
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "ABC", "dependency_datafield": "ABC"},
+                {"datafield": "ABC", "dependency_datafield": "ABC", "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -789,8 +851,8 @@ def test_questionnaire_update_dependency_values_choice(token_client, organizer, 
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "ABC"},
-                {"datafield": "Q2", "dependency_datafield": "ABC", "dependency_values": ["a"]},
+                {"datafield": "ABC", "label": {"en": "abc"}},
+                {"datafield": "Q2", "dependency_datafield": "ABC", "dependency_values": ["a"], "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -802,8 +864,8 @@ def test_questionnaire_update_dependency_values_choice(token_client, organizer, 
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "ABC"},
-                {"datafield": "Q2", "dependency_datafield": "ABC", "dependency_values": ["LVETRWVU"]},
+                {"datafield": "ABC", "label": {"en": "abc"}},
+                {"datafield": "Q2", "dependency_datafield": "ABC", "dependency_values": ["LVETRWVU"], "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -824,8 +886,8 @@ def test_questionnaire_update_dependency_values_bool(token_client, organizer, ev
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "Q1"},
-                {"datafield": "Q2", "dependency_datafield": "Q1", "dependency_values": ["a", "b"]},
+                {"datafield": "Q1", "label": {"en": "abc"}},
+                {"datafield": "Q2", "dependency_datafield": "Q1", "dependency_values": ["a", "b"], "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -837,9 +899,9 @@ def test_questionnaire_update_dependency_values_bool(token_client, organizer, ev
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "Q1"},
-                {"datafield": "Q2", "dependency_datafield": "Q1", "dependency_values": ["True"]},
-                {"datafield": "Q3", "dependency_datafield": "Q1", "dependency_values": ["False"]},
+                {"datafield": "Q1", "label": {"en": "abc"}},
+                {"datafield": "Q2", "dependency_datafield": "Q1", "dependency_values": ["True"], "label": {"en": "abc"}},
+                {"datafield": "Q3", "dependency_datafield": "Q1", "dependency_values": ["False"], "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -857,7 +919,7 @@ def test_questionnaire_forbid_unknown_field(token_client, organizer, event, ques
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "FOO"},
+                {"datafield": "FOO", "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -872,8 +934,8 @@ def test_questionnaire_forbid_field_twice(token_client, organizer, event, questi
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "ABC"},
-                {"datafield": "ABC"},
+                {"datafield": "ABC", "label": {"en": "abc"}},
+                {"datafield": "ABC", "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -942,8 +1004,8 @@ def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event,
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "ABC"},
-                {"datafield": "FOO", "dependency_datafield": "ABC", "dependency_values": ["LVETRWVU"]},
+                {"datafield": "ABC", "label": {"en": "abc"}},
+                {"datafield": "FOO", "dependency_datafield": "ABC", "dependency_values": ["LVETRWVU"], "label": {"en": "abc"}},
             ],
         },
         format='json'
@@ -960,8 +1022,8 @@ def test_questionnaire_unsupported_dependency_types(token_client, organizer, eve
         '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
         {
             "rows": [
-                {"datafield": "FOO"},
-                {"datafield": "ABC", "dependency_datafield": "FOO", "dependency_values": ["LVETRWVU"]},
+                {"datafield": "FOO", "label": {"en": "abc"}},
+                {"datafield": "ABC", "dependency_datafield": "FOO", "dependency_values": ["LVETRWVU"], "label": {"en": "abc"}},
             ],
         },
         format='json'

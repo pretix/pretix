@@ -997,10 +997,11 @@ class InlineQuestionnaireRowListSerializer(serializers.ListSerializer):
 
 
 class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
-    datafield = DatafieldRelatedField(allow_null=True, source='*')
+    datafield = DatafieldRelatedField(allow_null=True, source='*', required=True)
     dependency_datafield = DatafieldRelatedField(allow_null=True, required=False, source='dependency_question')
     rendered_help_text = RenderedMarkdownField(read_only=True, source='help_text')
     cooked_id = serializers.IntegerField(read_only=True, allow_null=True)
+    label = I18nField(allow_null=True, required=True)
 
     class Meta:
         model = QuestionnaireRow
@@ -1009,9 +1010,15 @@ class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
         if "rows.datafield" in self.context.get("expand", {}):
             self.fields["datafield"] = InlineDatafieldField(read_only=True, source='*')
+
+    def bind(self, field_name, parent):
+        # This is an ugly hack because django-rest-framework has trouble considering a child serializer
+        # partial=False when the parent is partial=True since it always checks .partial on the root serializer
+        # See also https://github.com/encode/django-rest-framework/issues/3847#issuecomment-200290948
+        super().bind(field_name, parent)
+        self.parent = None
 
     def validate_dependency_question(self, value):
         if value:
@@ -1022,6 +1029,8 @@ class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
 
     def validate(self, data):
         data = super().validate(data)
+        if (data.get('system_datafield') or data.get('user_datafield')) and not data.get('label'):
+            raise ValidationError({'label': ['This field is required.']})
         if data and data.get('dependency_question') and data.get('dependency_values') and data['dependency_question']['user_datafield']:
             if data['dependency_question']['user_datafield'].type == Question.TYPE_BOOLEAN:
                 if any(v not in ('True', 'False') for v in data['dependency_values']):
@@ -1079,7 +1088,7 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
                     and any(c['system_datafield'] for c in full_data['rows'])):
                 raise ValidationError('System data fields are only supported on order positions.')
 
-            country_dependent_system_fields = ['zipcode', 'state', 'street', 'city']
+            country_dependent_system_fields = ['@zipcode', '@state', '@street', '@city']
             system_fields = set(c['system_datafield'] for c in full_data['rows'])
             if any(x in system_fields for x in country_dependent_system_fields) and '@country' not in system_fields:
                 raise ValidationError(
