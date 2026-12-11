@@ -380,9 +380,15 @@ class OrderQuestionsViewMixin(BaseQuestionsViewMixin):
 
     @cached_property
     def address_asked(self):
-        return self.request.event.settings.invoice_address_asked and (
+        if self.request.event.settings.invoice_address_asked and (
             self.order.total != Decimal('0.00') or not self.request.event.settings.invoice_address_not_asked_free
-        )
+        ):
+            return True
+
+        if not self.only_user_visible and self.invoice_address and self.invoice_address.has_address:
+            return True
+
+        return False
 
     @cached_property
     def _contact_override_sets(self):
