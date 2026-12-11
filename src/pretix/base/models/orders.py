@@ -2794,6 +2794,26 @@ class OrderPosition(AbstractPosition):
                     'order_code': order.code
                 })
 
+            try:
+                Item.clean_media_settings_for_medium(cartpos.item.media_policy, cartpos.item.media_type, cartpos.linked_reusable_medium)
+            except ValidationError as e:
+                raise ValueError(str(e))
+
+            if medium := cartpos.linked_reusable_medium:
+                if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW):
+                    log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
+                    medium.linked_orderpositions.add(op)
+                else:
+                    log_action_label = 'pretix.reusable_medium.linked_orderposition.changed'
+                    medium.linked_orderpositions.set([op])
+                medium.log_action(
+                    log_action_label,
+                    data={
+                        'by_order': order.code,
+                        'linked_orderposition': op.id,
+                    }
+                )
+
         # Delete afterwards. Deleting in between might cause deletion of things related to add-ons
         # due to the deletion cascade.
         for cartpos in cp:
@@ -3258,6 +3278,12 @@ class CartPosition(AbstractPosition):
     )
     requested_valid_from = models.DateTimeField(
         null=True,
+    )
+    linked_reusable_medium = models.ForeignKey(
+        "ReusableMedium",
+        verbose_name=_('Linked reusable medium'),
+        null=True,
+        on_delete=models.CASCADE,
     )
 
     objects = ScopedManager(organizer='event__organizer')

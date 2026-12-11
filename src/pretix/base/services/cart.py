@@ -55,10 +55,9 @@ from django_scopes import scopes_disabled
 
 from pretix.base.decimal import round_decimal
 from pretix.base.i18n import language
-from pretix.base.media import MEDIA_TYPES
 from pretix.base.models import (
-    CartPosition, Event, InvoiceAddress, Item, ItemVariation, SalesChannel,
-    Seat, SeatCategoryMapping, Voucher,
+    CartPosition, Event, InvoiceAddress, Item, ItemVariation, ReusableMedium,
+    SalesChannel, Seat, SeatCategoryMapping, Voucher,
 )
 from pretix.base.models.event import SubEvent
 from pretix.base.models.orders import CheckoutSession, OrderFee
@@ -224,6 +223,10 @@ error_messages = {
     'country_blocked': gettext_lazy('One of the selected products is not available in the selected country.'),
     'media_usage_not_implemented': gettext_lazy('The configuration of this product requires mapping to a physical '
                                                 'medium, which is currently not available online.'),
+    'medium_not_found': gettext_lazy('No physical medium found.'),
+    'medium_organizer_mismatch': gettext_lazy('The physical medium is not known to the organizer of this event.'),
+    'medium_not_valid': gettext_lazy('The physical medium is not valid.'),
+    'medium_too_many_provided': gettext_lazy('Too many physical media were provided.'),
 }
 
 
@@ -269,7 +272,7 @@ def _get_voucher_availability(event, voucher_use_diff, now_dt, exclude_position_
 def _check_position_constraints(
     event: Event, item: Item, variation: ItemVariation, voucher: Voucher, subevent: SubEvent,
     seat: Seat, sales_channel: SalesChannel, already_in_cart: bool, cart_is_expired: bool, real_now_dt: datetime,
-    item_requires_seat: bool, is_addon: bool, is_bundled: bool,
+    item_requires_seat: bool, is_addon: bool, is_bundled: bool, linked_reusable_medium: bool,
 ):
     """
     Checks if a cart position with the given constraints can still be sold. This checks configuration and time-based
@@ -288,12 +291,10 @@ def _check_position_constraints(
         raise CartPositionError(error_messages['unavailable'])
 
     # Invalid media policy for online sale
-    if item.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
-        mt = MEDIA_TYPES[item.media_type]
-        if not mt.medium_created_by_server:
-            raise CartPositionError(error_messages['media_usage_not_implemented'])
-    elif item.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
-        raise CartPositionError(error_messages['media_usage_not_implemented'])
+    try:
+        Item.clean_media_settings_for_medium(item.media_policy, item.media_type, linked_reusable_medium)
+    except ValidationError as e:
+        raise CartPositionError(str(e))
 
     # Item removed from sales channel
     if not item.all_sales_channels:
@@ -403,7 +404,7 @@ class CartManager:
     AddOperation = namedtuple('AddOperation', ('count', 'item', 'variation', 'voucher', 'quotas',
                                                'addon_to', 'subevent', 'bundled', 'seat', 'listed_price',
                                                'price_after_voucher', 'custom_price_input',
-                                               'custom_price_input_is_net', 'voucher_ignored'))
+                                               'custom_price_input_is_net', 'voucher_ignored', 'linked_reusable_medium'))
     RemoveOperation = namedtuple('RemoveOperation', ('position',))
     VoucherOperation = namedtuple('VoucherOperation', ('position', 'voucher', 'price_after_voucher'))
     ExtendOperation = namedtuple('ExtendOperation', ('position', 'count', 'item', 'variation', 'voucher',
@@ -598,9 +599,13 @@ class CartManager:
             if isinstance(op, self.AddOperation):
                 is_addon = op.addon_to
                 is_bundled = op.addon_to == "FAKE"
+                linked_reusable_medium = op.linked_reusable_medium
+                if linked_reusable_medium and op.linked_reusable_medium.organizer_id != self.event.organizer.pk:
+                    raise CartPositionError(error_messages['medium_organizer_mismatch'])
             else:
                 is_addon = op.position.addon_to
                 is_bundled = op.position.is_bundled
+                linked_reusable_medium = op.position.linked_reusable_medium
 
             try:
                 _check_position_constraints(
@@ -617,6 +622,7 @@ class CartManager:
                     item_requires_seat=self._is_seated(op.item, op.subevent),
                     is_addon=is_addon,
                     is_bundled=is_bundled,
+                    linked_reusable_medium=linked_reusable_medium,
                 )
                 # Quota, seat, and voucher availability is checked for in perform_operations
                 # Price changes are checked for in extend_expired_positions
@@ -863,6 +869,38 @@ class CartManager:
             else:
                 quotas = []
 
+            # get best matching linked_reusable_medium for item
+            rm_stock = i.get('linked_reusable_medium') or None  # always normalize to None
+            if isinstance(rm_stock, dict):
+                # convert keys from JSON-dict-strings to int
+                rm_stock = {int(k): v for k, v in rm_stock.items() if v}
+            linked_reusable_medium = None
+            if item.media_policy and item.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
+                # item takes a reusable medium if provided
+                if isinstance(rm_stock, dict):
+                    if isinstance(rm_stock.get(i['item']), list):
+                        linked_reusable_medium = rm_stock[i['item']].pop(0)
+                        if not rm_stock[i['item']]:
+                            # remove empty list from stock, so we can easier check if all stock is used
+                            del rm_stock[i['item']]
+                    else:
+                        linked_reusable_medium = rm_stock.pop(i['item'], None)
+                elif isinstance(rm_stock, list):
+                    linked_reusable_medium = rm_stock.pop(0)
+                elif isinstance(rm_stock, int):
+                    linked_reusable_medium = rm_stock
+                    rm_stock = None
+                elif rm_stock:
+                    raise CartError(error_messages['medium_not_valid'])
+
+                if isinstance(linked_reusable_medium, int):
+                    try:
+                        linked_reusable_medium = self.event.organizer.reusable_media.get(pk=linked_reusable_medium)
+                    except ReusableMedium.DoesNotExist:
+                        raise CartError(error_messages['medium_not_found'])
+                if linked_reusable_medium and not isinstance(linked_reusable_medium, ReusableMedium):
+                    raise CartError(error_messages['medium_not_valid'])
+
             # Fetch bundled items
             bundled = []
             db_bundles = list(item.bundles.all())
@@ -889,24 +927,50 @@ class CartManager:
                 else:
                     bundled_price = bundle.designated_price
 
-                bop = self.AddOperation(
-                    count=bundle.count,
-                    item=bitem,
-                    variation=bvar,
-                    voucher=None,
-                    quotas=bundle_quotas,
-                    addon_to='FAKE',
-                    subevent=subevent,
-                    bundled=[],
-                    seat=None,
-                    listed_price=bundled_price,
-                    price_after_voucher=bundled_price,
-                    custom_price_input=None,
-                    custom_price_input_is_net=False,
-                    voucher_ignored=False,
-                )
-                self._check_item_constraints(bop)
-                bundled.append(bop)
+                for _i in range(bundle.count):
+                    blinked_reusable_medium = None
+                    if bitem.media_policy and bitem.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
+                        # bitem takes a reusable medium if provided
+                        if isinstance(rm_stock, dict):
+                            if isinstance(rm_stock.get(bitem.pk), list):
+                                blinked_reusable_medium = rm_stock[bitem.pk].pop(0)
+                                if not rm_stock[bitem.pk]:
+                                    # remove empty list from stock, so we can easier check if all stock is used
+                                    del rm_stock[bitem.pk]
+                            else:
+                                blinked_reusable_medium = rm_stock.pop(bitem.pk, None)
+                        elif isinstance(rm_stock, list):
+                            blinked_reusable_medium = rm_stock.pop(0)
+                    if isinstance(blinked_reusable_medium, int):
+                        try:
+                            blinked_reusable_medium = self.event.organizer.reusable_media.get(pk=blinked_reusable_medium)
+                        except ReusableMedium.DoesNotExist:
+                            raise CartError(error_messages['medium_not_found'])
+                    if blinked_reusable_medium and not isinstance(blinked_reusable_medium, ReusableMedium):
+                        raise CartError(error_messages['medium_not_valid'])
+
+                    bop = self.AddOperation(
+                        count=1,
+                        item=bitem,
+                        variation=bvar,
+                        voucher=None,
+                        quotas=bundle_quotas,
+                        addon_to='FAKE',
+                        subevent=subevent,
+                        bundled=[],
+                        seat=None,
+                        listed_price=bundled_price,
+                        price_after_voucher=bundled_price,
+                        custom_price_input=None,
+                        custom_price_input_is_net=False,
+                        voucher_ignored=False,
+                        linked_reusable_medium=blinked_reusable_medium,
+                    )
+                    self._check_item_constraints(bop)
+                    bundled.append(bop)
+
+            if rm_stock:
+                raise CartError(error_messages['medium_too_many_provided'])
 
             listed_price = get_listed_price(item, variation, subevent)
             if voucher:
@@ -930,6 +994,7 @@ class CartManager:
 
                 custom_price = round_decimal(custom_price, currency=self.event.currency)
 
+            # TODO: assert not linked_reusable_medium or (linked_reusable_medium and i['count'] == 1)
             op = self.AddOperation(
                 count=i['count'],
                 item=item,
@@ -945,6 +1010,7 @@ class CartManager:
                 custom_price_input=custom_price,
                 custom_price_input_is_net=self.event.settings.display_net_prices,
                 voucher_ignored=voucher_ignored,
+                linked_reusable_medium=linked_reusable_medium,
             )
             self._check_item_constraints(op)
             operations.append(op)
@@ -1087,6 +1153,7 @@ class CartManager:
                     custom_price_input=custom_price,
                     custom_price_input_is_net=self.event.settings.display_net_prices,
                     voucher_ignored=False,
+                    linked_reusable_medium=None,
                 )
                 self._check_item_constraints(op)
                 operations.append(op)
@@ -1394,6 +1461,7 @@ class CartManager:
                             line_price_gross=line_price.gross,
                             tax_rate=line_price.rate,
                             price=line_price.gross,
+                            linked_reusable_medium=op.linked_reusable_medium,
                         )
                         if self.event.settings.attendee_names_asked:
                             scheme = PERSON_NAME_SCHEMES.get(self.event.settings.name_scheme)
@@ -1443,7 +1511,8 @@ class CartManager:
                                         line_price_gross=bline_price.gross,
                                         tax_rate=bline_price.rate,
                                         price=bline_price.gross,
-                                        is_bundled=True
+                                        is_bundled=True,
+                                        linked_reusable_medium=b.linked_reusable_medium,
                                     ))
 
                         new_cart_positions.append(cp)
@@ -1718,7 +1787,7 @@ def add_items_to_cart(self, event: int, items: List[dict], cart_id: str=None, lo
     """
     Adds a list of items to a user's cart.
     :param event: The event ID in question
-    :param items: A list of dicts with the keys item, variation, count, custom_price, voucher, seat ID
+    :param items: A list of dicts with the keys item, variation, count, custom_price, voucher, seat ID, reusable_media
     :param cart_id: Session ID of a guest
     :raises CartError: On any error that occurred
     """

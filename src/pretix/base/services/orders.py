@@ -767,6 +767,7 @@ def _check_positions(event: Event, now_dt: datetime, time_machine_now_dt: dateti
                 item_requires_seat=cp.requires_seat,
                 is_addon=bool(cp.addon_to_id),
                 is_bundled=bool(cp.addon_to_id) and cp.is_bundled,
+                linked_reusable_medium=cp.linked_reusable_medium,
             )
             # Quota, seat, and voucher availability is checked for below
             # Prices are checked for below
