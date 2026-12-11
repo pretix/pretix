@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-12-07 05:00+0000\n"
+"PO-Revision-Date: 2026-12-11 10:21+0000\n"
 "Last-Translator: Sungjoon Moon <sumoon@seoulsaram.org>\n"
 "Language-Team: Korean <https://translate.pretix.eu/projects/pretix/pretix/"
 "ko/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -8141,14 +8141,14 @@ msgid ""
 "you selected. The following products are affected and have not been added to "
 "your cart: %s"
 msgstr ""
-"선택하신 상품 중 일부가 선택하신 수량만큼 남아있지 않습니다. 다음 상품들이 "
-"영향을 받아 장바구가니에 추가되지 않았습니다: %s"
+"선택하신 상품 중 일부가 요청하신 수량만큼 남아 있지 않습니다. 다음 상품은 "
+"장바구니에 추가되지 않았습니다: %s"
 
 #: pretix/base/services/cart.py pretix/base/services/orders.py
 #, python-format
 msgid "You cannot select more than %s item per order."
 msgid_plural "You cannot select more than %s items per order."
-msgstr[0] "주문당 %s개 이상의 항목을 선택할 수 없습니다."
+msgstr[0] "주문당 최대 %s개까지만 선택할 수 있습니다."
 
 #: pretix/base/services/cart.py pretix/base/services/orders.py
 #, python-format
@@ -19099,7 +19099,7 @@ msgstr[0] "<strong>%(count)s건의 체크인</strong> 기록이 영구적으로 
 msgid "Additionally, <strong>1 print log</strong> will be deleted."
 msgid_plural ""
 "Additionally, <strong>%(count)s print logs</strong> will be deleted."
-msgstr[0] "추가로 <strong>%(count)s 건의 출력 로그</strong>가 삭제됩니다."
+msgstr[0] "추가로 <strong>%(count)s건의 출력 로그</strong>가 삭제됩니다."
 
 #: pretix/control/templates/pretixcontrol/checkin/reset.html
 msgid "This cannot be reverted!"
@@ -28831,7 +28831,7 @@ msgstr "선택한 세부 행사 일정을 삭제하거나 비활성화했습니�
 
 #: pretix/control/views/subevents.py
 msgid "Please do not create more than 100.000 dates at once."
-msgstr "한 번에 100,000개 이상의 일정을 생성하지 마세요."
+msgstr "한 번에 100,000개를 초과하는 일정을 생성하지 마세요."
 
 #: pretix/control/views/subevents.py
 msgid "All dates would be skipped because they conflict with existing dates."
@@ -31340,13 +31340,13 @@ msgstr[0] "행사 종료 %(count)d일 전 %(time)s에"
 #, python-format
 msgid "%(count)d day after event start at %(time)s"
 msgid_plural "%(count)d days after event start at %(time)s"
-msgstr[0] "%(time)s 행사 시작 %(count)d일 후"
+msgstr[0] "행사 시작 %(count)d일 후 %(time)s에"
 
 #: pretix/plugins/sendmail/models.py
 #, python-format
 msgid "%(count)d day before event start at %(time)s"
 msgid_plural "%(count)d days before event start at %(time)s"
-msgstr[0] "%(time)s에 행사 시작 %(count)d일 전"
+msgstr[0] "행사 시작 %(count)d일 전 %(time)s에"
 
 #: pretix/plugins/sendmail/signals.py
 msgid "Scheduled emails"
