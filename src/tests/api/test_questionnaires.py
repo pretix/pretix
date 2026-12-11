@@ -222,8 +222,9 @@ def orderquestion(event, orderquestionnaire):
 
 @pytest.fixture
 def questionnaire(event, item):
-    questionnaire = event.questionnaires.create(type='position_purchase', internal_name='Clothes questions')
-    questionnaire.items.add(item)
+    with scopes_disabled():
+        questionnaire = event.questionnaires.create(type='position_purchase', internal_name='Clothes questions')
+        questionnaire.items.add(item)
     return questionnaire
 
 
