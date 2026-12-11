@@ -38,7 +38,7 @@ import logging
 import re
 from collections import namedtuple
 from datetime import timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from io import BytesIO
 from zoneinfo import ZoneInfo
 
@@ -708,12 +708,20 @@ class BaseQuestionsForm(forms.Form):
                 initial=initialbool, widget=widget,
             )
         elif q.type == Question.TYPE_NUMBER:
+            initialnumber = initial.answer if initial else None
+            if initialnumber:
+                # The answer is stored as text, but DecimalField.has_changed() compares the initial value
+                # with a Decimal, so a text initial value would always be reported as changed.
+                try:
+                    initialnumber = Decimal(initialnumber)
+                except InvalidOperation:
+                    pass
             field = forms.DecimalField(
                 label=escape(q.question), required=required,
                 min_value=q.valid_number_min or Decimal('0.00'),
                 max_value=q.valid_number_max,
                 help_text=rich_text(q.help_text),
-                initial=initial.answer if initial else None,
+                initial=initialnumber,
             )
         elif q.type == Question.TYPE_STRING:
             field = forms.CharField(
