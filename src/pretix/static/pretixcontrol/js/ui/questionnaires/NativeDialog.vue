@@ -43,9 +43,7 @@ const id = useId()
       v-if="visible"
       method="dialog" class="modal-card-inner form-horizontal"
       @submit.prevent="$emit('submit'); dialog.close()"
-      :class="{
-        [props.classes]: props.classes,
-      }"
+      :class="props.classes"
     >
       <div class="modal-card-content">
         <h2 v-if="title" :id="`${id}-title`" class="modal-card-title h3">{{ title }}</h2>

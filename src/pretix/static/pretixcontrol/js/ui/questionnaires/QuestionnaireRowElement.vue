@@ -7,7 +7,7 @@ import {
 } from './helper'
 import NativeDialog from './NativeDialog.vue'
 import I18nInput from '@/pretix/static/pretixbase/components/i18n-input.vue'
-import { useId, ref, computed, onMounted, inject, watchEffect } from 'vue'
+import { useId, ref, computed, onMounted, inject } from 'vue'
 import { getDatafieldEditUrl, getDatafieldViewUrl, getEventLocales } from './api'
 import DjangoDialog from './DjangoDialog.vue'
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
@@ -22,29 +22,30 @@ const locales = getEventLocales()
 const id = useId()
 const props = defineProps(['question', 'datafields', 'editable', 'possible_dependencies'])
 const emit = defineEmits(['removeSelf', 'update', 'invalidate:datafields'])
-const question = ref(props.question)
 
 const dlgEditDatafield = ref()
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
 
-const df = computed(() => question.value.datafield === null
+const df = computed(() => props.question.datafield === null
 	? null
-	: question.value.datafield.startsWith('@')
-		? SYSTEM_DATAFIELDS[question.value.datafield]
-		: props.datafields.find(el => el.identifier === question.value.datafield)
+	: props.question.datafield.startsWith('@')
+		? SYSTEM_DATAFIELDS[props.question.datafield]
+		: props.datafields.find(el => el.identifier === props.question.datafield)
 )
 
 const dependency_values_options = computed(() => {
-	const dependency = props.datafields.find(el => el.identifier === question.value.dependency_datafield)
+	const dependency = props.datafields.find(el => el.identifier === props.question.dependency_datafield)
 	if (dependency?.type === 'B') return [{ identifier: 'True', answer: { _: gettext('Yes') } }, { identifier: 'False', answer: { _: gettext('No') } }]
 	else return dependency?.options
 })
-const dependency_values_resolved = computed(() => question.value.dependency_values.map(ident => localize_string(dependency_values_options.value.find(opt => opt.identifier === ident)?.answer) ?? ident))
+const dependency_values_resolved = computed(() => props.question.dependency_values.map(ident => localize_string(dependency_values_options.value.find(opt => opt.identifier === ident)?.answer) ?? ident))
 
-watchEffect(() => {
-	if (!question.value.label) question.value.label = {}
-	if (!question.value.help_text) question.value.help_text = {}
-})
+// TODO(questionnaires)
+// eslint-disable-next-line vue/no-mutating-props
+if (!props.question.label) props.question.label = {}
+// TODO(questionnaires)
+// eslint-disable-next-line vue/no-mutating-props
+if (!props.question.help_text) props.question.help_text = {}
 
 const editor = ref()
 
@@ -129,7 +130,7 @@ function onDialogClose () {
     <NativeDialog
       ref="editor" class="modal-card"
       :title="df ? gettext('Edit question') : gettext('Edit text block')"
-      @submit="editor.close(); emit('update')"
+      @submit="emit('update')"
     >
       <div class="form-group">
         <label class="col-md-3 control-label">
