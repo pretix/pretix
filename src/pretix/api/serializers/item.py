@@ -1114,7 +1114,6 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
 
     @transaction.atomic
     def update(self, instance, validated_data):
-        # TODO(questionnaires)  prevent partial updates of rows
         rows_data = validated_data.pop('rows', None)
         questionnaire = super().update(instance, validated_data)
         try:
