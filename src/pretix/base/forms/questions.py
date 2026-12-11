@@ -1157,8 +1157,8 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
                 initial=pos.street,
             )
         if qc.system_datafield == QuestionnaireRow.SystemDatafield.ZIPCODE:
-            return forms.CharField(
-                required=qc.required and not self.all_optional,
+            field = forms.CharField(
+                required=False,
                 max_length=30,
                 label=self.make_label(qc),
                 help_text=rich_text(qc.help_text),
@@ -1167,9 +1167,12 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
                     'autocomplete': 'postal-code',
                 }),
             )
+            field._show_required = qc.required and not self.all_optional
+            field.widget.is_required = qc.required and not self.all_optional
+            return field
         if qc.system_datafield == QuestionnaireRow.SystemDatafield.CITY:
-            return forms.CharField(
-                required=qc.required and not self.all_optional,
+            field = forms.CharField(
+                required=False,
                 label=self.make_label(qc),
                 help_text=rich_text(qc.help_text),
                 max_length=255,
@@ -1178,6 +1181,9 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
                     'autocomplete': 'address-level2',
                 }),
             )
+            field._show_required = qc.required and not self.all_optional
+            field.widget.is_required = qc.required and not self.all_optional
+            return field
         if qc.system_datafield == QuestionnaireRow.SystemDatafield.COUNTRY:
             country = pos.country or guess_country_from_request(request, event)
             return CountryField(
@@ -1222,7 +1228,7 @@ class TicketLevelQuestionsForm(BaseQuestionsForm):
                 }),
             )
             field._show_required = qc.required and not self.all_optional
-            field.widget.is_required = True
+            field.widget.is_required = qc.required and not self.all_optional
             return field
 
     def clean(self):
