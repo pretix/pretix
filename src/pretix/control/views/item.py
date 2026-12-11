@@ -691,7 +691,7 @@ class QuestionUpdate(TellParentFormMixin, EventPermissionRequiredMixin, Question
 
         if form.has_changed():
             self.object.log_action(
-                'pretix.event.question.reordered', user=self.request.user, data={
+                'pretix.event.question.changed', user=self.request.user, data={
                     k: form.cleaned_data.get(k) for k in form.changed_data
                 }
             )
