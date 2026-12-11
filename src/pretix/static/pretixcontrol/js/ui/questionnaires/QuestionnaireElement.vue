@@ -123,9 +123,9 @@ async function deleteQuestionnaire () {
   <!-- TODO(questionnaires) -->
   <!-- eslint-disable vue/no-mutating-props -->
   <details
-    class="questionnaire-panel" :open="preview_mode || open"
+    class="questionnaire-panel" :open="props.preview_mode || open"
     :class="{ 'hidden-questionnaire': isHidden }"
-    @toggle="open = ($event.target as HTMLDetailsElement).open"
+    @toggle.prevent="($event.target as HTMLDetailsElement).open = open = ($event.target as HTMLDetailsElement).open && !isHidden"
   >
     <summary class="questionnaire-panel-heading">
       <div class="editor-row">
