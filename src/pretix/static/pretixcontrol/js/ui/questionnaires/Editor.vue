@@ -298,7 +298,7 @@ const preview_mode = ref(false)
 
   <NativeDialog
     ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('Create questionnaire')"
-    @submit.prevent="createQuestionnaireFromDialog()"
+    @submit="createQuestionnaireFromDialog()"
   >
     <ErrorMessageElement :err_mes="new_questionnaire?._err_mes" />
     <QuestionnaireEditForm :questionnaire="new_questionnaire" :grouped_items="new_questionnaire.type.startsWith('position_') ? grouped_items : null" />
