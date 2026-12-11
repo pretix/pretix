@@ -4919,21 +4919,18 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
             ])
 
     @classscope(attr='orga')
-    def test_ignore_medium(self):
+    def test_medium_disallowed(self):
         self.ticket.media_policy = Item.MEDIA_POLICY_NEW
         self.ticket.save()
-        self.cm.add_new_items([
-            {
-                'item': self.ticket.pk,
-                'variation': None,
-                'count': 1,
-                'linked_reusable_medium': self.reusable_medium.pk,
-            }
-        ])
-        self.cm.commit()
-        cp = CartPosition.objects.last()
-        assert cp.item == self.ticket
-        assert cp.linked_reusable_medium is None
+        with self.assertRaises(CartError):
+            self.cm.add_new_items([
+                {
+                    'item': self.ticket.pk,
+                    'variation': None,
+                    'count': 1,
+                    'linked_reusable_medium': self.reusable_medium.pk,
+                }
+            ])
 
     @classscope(attr='orga')
     def test_transform_cart_positions(self):

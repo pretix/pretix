@@ -226,6 +226,7 @@ error_messages = {
     'medium_not_found': gettext_lazy('No physical medium found.'),
     'medium_organizer_mismatch': gettext_lazy('The physical medium is not known to the organizer of this event.'),
     'medium_not_valid': gettext_lazy('The physical medium is not valid.'),
+    'medium_too_many_provided': gettext_lazy('Too many physical media were provided.'),
 }
 
 
@@ -871,13 +872,16 @@ class CartManager:
             rm_stock = i.get('linked_reusable_medium') or None  # always normalize to None
             if isinstance(rm_stock, dict):
                 # convert keys from JSON-dict-strings to int
-                rm_stock = {int(k): v for k, v in rm_stock.items()}
+                rm_stock = {int(k): v for k, v in rm_stock.items() if v}
             linked_reusable_medium = None
             if item.media_policy and item.media_policy != Item.MEDIA_POLICY_NEW and rm_stock:
                 # item takes a reusable medium if provided
                 if isinstance(rm_stock, dict):
                     if isinstance(rm_stock.get(i['item']), list):
-                        linked_reusable_medium = rm_stock[i['item']].pop(0) if rm_stock[i['item']] else None
+                        linked_reusable_medium = rm_stock[i['item']].pop(0)
+                        if not rm_stock[i['item']]:
+                            # remove empty list from stock, so we can easier check if all stock is used
+                            del rm_stock[i['item']]
                     else:
                         linked_reusable_medium = rm_stock.pop(i['item'], None)
                 elif isinstance(rm_stock, list):
@@ -928,7 +932,10 @@ class CartManager:
                         # bitem takes a reusable medium if provided
                         if isinstance(rm_stock, dict):
                             if isinstance(rm_stock.get(bitem.pk), list):
-                                blinked_reusable_medium = rm_stock[bitem.pk].pop(0) if rm_stock[bitem.pk] else None
+                                blinked_reusable_medium = rm_stock[bitem.pk].pop(0)
+                                if not rm_stock[bitem.pk]:
+                                    # remove empty list from stock, so we can easier check if all stock is used
+                                    del rm_stock[bitem.pk]
                             else:
                                 blinked_reusable_medium = rm_stock.pop(bitem.pk, None)
                         elif isinstance(rm_stock, list):
@@ -961,7 +968,8 @@ class CartManager:
                     self._check_item_constraints(bop)
                     bundled.append(bop)
 
-            # TODO: should we raise an error if not all privided linked_reusable_medium have been assigned/used?
+            if rm_stock:
+                raise CartError(error_messages['medium_too_many_provided'])
 
             listed_price = get_listed_price(item, variation, subevent)
             if voucher:
