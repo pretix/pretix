@@ -26,13 +26,16 @@ watchEffect(() => {
 	}
 	// Remove any locales that we don't know. If that would leave us with no locales, construct a new modelValue with the locales in props.locales mapping to what they would currently show
 	const localeKeys = new Set(Object.keys(props.locales))
-	const additionalLocales = new Set(Object.keys(modelValue.value)).difference(localeKeys)
+	const modelKeys = new Set(Object.keys(modelValue.value))
+	const additionalLocales = modelKeys.difference(localeKeys)
+	const hasAnyLocale = Object.values(modelValue.value).some(v => !!v)
 	const hasRemainingLocales = Object.entries(modelValue.value).some(([k, v]) => localeKeys.has(k) && !!v)
-	if (!hasRemainingLocales) {
-		modelValue.value = Object.fromEntries(
+	if (hasAnyLocale && !hasRemainingLocales) {
+		const newVal = Object.fromEntries(
 			// We do localize_string here for every locale so that switching between different variants of a locale (e.g. {de, en} to {de-informal, en}) keeps that of the closest locale instead of the default one
 			Object.keys(props.locales).map((locale): [string, string] => [locale, localize_string(modelValue.value, locale)]),
 		)
+		modelValue.value = newVal
 	} else {
 		for (const additionalLocale of additionalLocales) {
 			delete modelValue.value[additionalLocale]
