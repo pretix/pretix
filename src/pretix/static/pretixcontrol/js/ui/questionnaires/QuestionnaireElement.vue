@@ -63,7 +63,7 @@ function addExistingDatafield (...fields) {
 			help_text: {},
 			dependency_datafield: null,
 			dependency_values: [],
-			_newly_added: true,
+			_newly_added: fields.length == 1,
 		})
 	}
 	dlgAddExisting.value.close()
@@ -228,7 +228,7 @@ async function deleteQuestionnaire () {
         <template v-for="field in datafields">
           <a
             v-if="field.identifier.startsWith('@') && !addressFieldIdentifiers.has(field.identifier)"
-			href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
+            href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
             @click.prevent="addExistingDatafield(field)"
           >{{ localize_string(field.question) }}</a>
         </template>
