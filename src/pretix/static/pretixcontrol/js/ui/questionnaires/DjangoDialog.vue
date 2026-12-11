@@ -1,7 +1,7 @@
 <script setup lang="ts">
 
 import NativeDialog from './NativeDialog.vue'
-import { onMounted, onUnmounted, ref } from 'vue'
+import { inject, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps({
 	defaultUrl: { type: String, default: null },
@@ -12,6 +12,7 @@ const dlgDjangoDialog = ref()
 const url = ref(props.defaultUrl)
 const frameHeight = ref(400)
 const frameLoading = ref(true)
+const toaster = inject('pretix:toaster')
 
 function messageEvent (e: MessageEvent) {
 	console.log('messageEvent', e.origin, e.source, e.data)
@@ -28,7 +29,9 @@ function messageEvent (e: MessageEvent) {
 		dlgDjangoDialog.value.close()
 		emit('confirm', e.data.data)
 		if (e.data.data.messages?.length) {
-			alert(e.data.data.messages.map(m => m.message).join('\n\n'))
+			for (const msg of e.data.data.messages) {
+				toaster.value.addToast(msg)
+			}
 		}
 	}
 }

@@ -10,6 +10,7 @@
     {% trans "Questionnaires" %}
 {% endblock %}
 {% block inside %}
+    <div class="toaster-wrapper"></div>
     <h1>
         {% trans "Questionnaires" %}
         <a href="{% url "control:event.items.questions" organizer=request.event.organizer.slug event=request.event.slug %}" class="btn btn-default pull-right">

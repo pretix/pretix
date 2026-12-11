@@ -5,16 +5,19 @@ import * as api from './api'
 import { sort, numericComp, groupBy } from './helper'
 import { GroupedItems, Item, SalesChannel } from './model'
 import '@/pretix/static/pretixbase/js/gettextstub'
+import Toaster from './Toaster.vue'
 
 const { gettext } = globalThis
 
 const sales_channels_list = ref<SalesChannel[]>()
 const all_items = ref<Record<string, Item>>()
 const grouped_items = ref<GroupedItems>()
+const toaster = ref<typeof Toaster>()
 
 provide('pretix:env:organizer:sales_channels', sales_channels_list)
 provide('pretix:env:event:items', all_items)
 provide('pretix:env:event:grouped_items', grouped_items)
+provide('pretix:toaster', toaster)
 
 async function loadEnvironmentData () {
 	sales_channels_list.value = await api.getSalesChannels()
@@ -31,6 +34,7 @@ loadEnvironmentData()
 </script>
 
 <template>
+  <Toaster ref="toaster" />
   <Suspense>
     <Editor />
 

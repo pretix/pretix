@@ -81,3 +81,5 @@ export type SalesChannel = {
 }
 
 export type GroupedItems = [Category, Item[]][]
+
+export type Toast = { message: string; level: string; _id?: number }

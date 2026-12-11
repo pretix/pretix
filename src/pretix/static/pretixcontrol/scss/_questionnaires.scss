@@ -256,3 +256,37 @@
     }
   }
 }
+
+.toaster-wrapper {
+  position: sticky;
+  top: 0;
+}
+
+.toaster {
+  position: absolute;
+  z-index: 1000;
+  top: 1em;
+  right: 0;
+  pointer-events: none;
+
+  --display-duration: 5s;
+  --animation-duration: .5s;
+  @media (prefers-reduced-motion: reduce) {
+      --animation-duration: 0s;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0 }
+  }
+
+  @keyframes fade-out {
+    to { opacity: 0 }
+  }
+
+  output {
+    animation:
+      fade-in var(--animation-duration) ease,
+      fade-out var(--animation-duration) ease var(--display-duration) forwards;
+  }
+
+}
