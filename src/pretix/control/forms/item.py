@@ -58,7 +58,7 @@ from pretix.base.forms import I18nFormSet, I18nMarkdownTextarea, I18nModelForm
 from pretix.base.forms.widgets import DatePickerWidget
 from pretix.base.models import (
     Item, ItemCategory, ItemProgramTime, ItemVariation, Question,
-    QuestionOption, Quota,
+    QuestionOption, QuestionnaireRow, Quota,
 )
 from pretix.base.models.items import (
     ItemAddOn, ItemBundle, ItemMetaValue, Questionnaire,
@@ -827,11 +827,12 @@ class ItemUpdateForm(I18nModelForm):
             )
 
         if d.get('grant_membership_type'):
-            if not d['grant_membership_type'].transferable and not d['personalized']:  # TODO(questionnaires)
+            if (not d['grant_membership_type'].transferable and
+                    not d['questionnaires'].filter(rows__system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS)).exists():
                 self.add_error(
-                    'personalized' if d.get('admission') else 'admission',
-                    _("Your product grants a non-transferable membership and should therefore be a personalized "
-                      "admission ticket. Otherwise customers might not be able to use the membership later. If you "
+                    'questionnaires',
+                    _("Your product grants a non-transferable membership and should therefore ask for attendee name. "
+                      "Otherwise customers might not be able to use the membership later. If you "
                       "want the membership to be non-personalized, set the membership type to be transferable.")
                 )
 
