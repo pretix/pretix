@@ -74,7 +74,7 @@ from pretix.base.decimal import round_decimal
 from pretix.base.i18n import language
 from pretix.base.models import (
     CachedCombinedTicket, CachedTicket, Checkin, Device, EventMetaValue,
-    Invoice, InvoiceAddress, ItemMetaValue, ItemVariation,
+    Invoice, InvoiceAddress, Item, ItemMetaValue, ItemVariation,
     ItemVariationMetaValue, Order, OrderFee, OrderPayment, OrderPosition,
     OrderRefund, Quota, ReusableMedium, SubEvent, SubEventMetaValue, TaxRule,
     TeamAPIToken, generate_secret,
@@ -282,7 +282,6 @@ class OrderViewSetMixin:
                         Prefetch('meta_values', ItemVariationMetaValue.objects.select_related('property'), to_attr='meta_values_cached')
                     )),
                     'answers', 'answers__options', 'answers__question',
-                    # TODO(questionnaires) - add prefetch_relevant_questionnaires (if needed - POS only?)
                     'item__category', 'item__program_times',
                     'addon_to__answers', 'addon_to__answers__options', 'addon_to__answers__question',
                     Prefetch('subevent', queryset=self.request.event.subevents.prefetch_related(
@@ -298,10 +297,11 @@ class OrderViewSetMixin:
                 opq.all().prefetch_related(
                     Prefetch('checkins', queryset=Checkin.objects.select_related('device')),
                     Prefetch('print_logs', queryset=PrintLog.objects.select_related('device')),
-                    'item', 'variation',
-                    Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options', 'question')
-                             # TODO(questionnaires) .order_by('question__position')
-                             ),
+                    Prefetch('item', queryset=Item.objects.prefetch_related(
+                        *item_prefetch,
+                    )),
+                    'variation',
+                    Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options', 'question')),
                     'seat',
                 )
             )
