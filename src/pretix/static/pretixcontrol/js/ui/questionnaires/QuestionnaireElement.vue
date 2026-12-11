@@ -1,7 +1,7 @@
 <!-- TODO(questionnaires) -->
 <!-- eslint-disable vue/no-mutating-props -->
 <script setup lang="ts">
-import { useId, ref, computed, watch, Ref, inject, onUnmounted } from 'vue'
+import { useId, ref, computed, watch, Ref, inject } from 'vue'
 import QuestionnaireRowElement from './QuestionnaireRowElement.vue'
 import { setListState, TYPES_ALLOWED_AS_DEPENDENCIES } from './helper'
 import '@/pretix/static/pretixbase/js/gettextstub'

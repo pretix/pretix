@@ -15,7 +15,7 @@ const frameLoading = ref(true)
 const toaster = inject('pretix:toaster')
 
 function messageEvent (e: MessageEvent) {
-	console.log('messageEvent', e.origin, e.source, e.data)
+	// console.log('messageEvent', e.origin, e.source, e.data)
 	if (!dlgDjangoDialog.value.visible) return
 	if (e.origin === location.origin && e.data.type === 'pretix:dialog-loaded') {
 		frameHeight.value = Math.min(window.innerHeight - 120, e.data.contentHeight || 0)

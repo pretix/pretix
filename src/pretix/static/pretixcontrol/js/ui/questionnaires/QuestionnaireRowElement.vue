@@ -1,3 +1,5 @@
+<!-- TODO(questionnaires) -->
+<!-- eslint-disable vue/no-mutating-props -->
 <script setup lang="ts">
 import {
 	fromJsonScript,
@@ -40,11 +42,7 @@ const dependency_values_options = computed(() => {
 })
 const dependency_values_resolved = computed(() => props.question.dependency_values.map(ident => localize_string(dependency_values_options.value.find(opt => opt.identifier === ident)?.answer) ?? ident))
 
-// TODO(questionnaires)
-// eslint-disable-next-line vue/no-mutating-props
 if (!props.question.label) props.question.label = {}
-// TODO(questionnaires)
-// eslint-disable-next-line vue/no-mutating-props
 if (!props.question.help_text) props.question.help_text = {}
 
 const editor = ref()
@@ -62,14 +60,13 @@ function removeSelfWithConfirm () {
 
 function onDialogClose () {
 	if (props.question._newly_added) {
-		// TODO(questionnaires)
-		// eslint-disable-next-line vue/no-mutating-props
 		delete props.question._newly_added
 	}
 	emit('invalidate:datafields')
 }
 </script>
 
+<!-- eslint-disable vue/no-mutating-props -->
 <template>
   <div class="editor-row">
     <div class="editor-preview-area">
