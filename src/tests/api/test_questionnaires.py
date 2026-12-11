@@ -797,17 +797,32 @@ def test_questionnaire_update(token_client, organizer, event, question, question
         {
             "rows": [
                 {"help_text": {"en": "abc"}, "label": None, "datafield": None},
+                {"help_text": {"en": "def"}, "label": None, "datafield": None},
             ],
         },
         format='json'
     )
     assert resp.status_code == 200, resp.data
     with scopes_disabled():
-        row = questionnaire.rows.get()
+        row = questionnaire.rows.first()
         assert row.help_text == {"en": "abc"}
         assert row.user_datafield is None
         assert row.system_datafield is None
         assert not row.label
+
+    # Partial update removes missing rows, only updates the ones given
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/questionnaires/{}/'.format(organizer.slug, event.slug, questionnaire.pk),
+        {
+            "rows": [
+                {"help_text": {"en": "abc"}, "label": None, "datafield": None},
+            ],
+        },
+        format='json'
+    )
+    assert resp.status_code == 200, resp.data
+    with scopes_disabled():
+        assert questionnaire.rows.count() == 1
 
 
 @pytest.mark.django_db
@@ -993,6 +1008,7 @@ def test_questionnaire_combinations(token_client, organizer, event, question, qu
         assert all(resp.status_code == expect_code for resp in responses)
     else:
         assert any(resp.status_code == expect_code for resp in responses)
+
 
 @pytest.mark.django_db
 def test_questionnaire_forbid_checkin_dependency(token_client, organizer, event, question, questionnaire):
