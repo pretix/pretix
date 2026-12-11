@@ -7,7 +7,7 @@ import {
 } from './helper'
 import NativeDialog from './NativeDialog.vue'
 import I18nInput from '@/pretix/static/pretixbase/components/i18n-input.vue'
-import { useId, ref, computed, onMounted, inject } from 'vue'
+import { useId, ref, computed, onMounted, inject, watchEffect } from 'vue'
 import { getDatafieldEditUrl, getDatafieldViewUrl, getEventLocales } from './api'
 import DjangoDialog from './DjangoDialog.vue'
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
@@ -41,23 +41,31 @@ const dependency_values_options = computed(() => {
 })
 const dependency_values_resolved = computed(() => question.value.dependency_values.map(ident => localize_string(dependency_values_options.value.find(opt => opt.identifier === ident)?.answer) ?? ident))
 
-if (!question.value.label) question.value.label = {}
-if (!question.value.help_text) question.value.help_text = {}
+watchEffect(() => {
+	if (!question.value.label) question.value.label = {}
+	if (!question.value.help_text) question.value.help_text = {}
+})
 
 const editor = ref()
 
 onMounted(() => {
 	if (props.question._newly_added) {
 		editor.value.show()
-		// TODO(questionnaires)
-		// eslint-disable-next-line vue/no-mutating-props
-		delete props.question._newly_added
 	}
 })
 
 function removeSelfWithConfirm () {
 	if (globalThis.confirm(gettext('Are you sure?')))
 		emit('removeSelf')
+}
+
+function onDialogClose () {
+	if (props.question._newly_added) {
+		// TODO(questionnaires)
+		// eslint-disable-next-line vue/no-mutating-props
+		delete props.question._newly_added
+	}
+	emit('invalidate:datafields')
 }
 </script>
 
@@ -220,6 +228,6 @@ function removeSelfWithConfirm () {
       </p>
     </NativeDialog>
 
-    <DjangoDialog ref="dlgEditDatafield" maxWidth="992px" @confirm="emit('invalidate:datafields')"></DjangoDialog>
+    <DjangoDialog ref="dlgEditDatafield" maxWidth="992px" @close="onDialogClose"></DjangoDialog>
   </Teleport>
 </template>

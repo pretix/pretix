@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
 
+defineEmits(['close', 'submit'])
+
 const dialog = ref<HTMLDialogElement>()
 
 const props = defineProps({
@@ -35,12 +37,12 @@ const id = useId()
     closedby="any"
     :aria-labelledby="`${id}-title`"
     :style="{maxWidth: props.maxWidth}"
-    @close="visible = false"
+    @close="visible = false; $emit('close')"
   >
     <form
       v-if="visible"
       method="dialog" class="modal-card-inner form-horizontal"
-      @submit.prevent="$emit('submit')"
+      @submit.prevent="$emit('submit'); dialog.close()"
       :class="{
         [props.classes]: props.classes,
       }"

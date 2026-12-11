@@ -7,7 +7,7 @@ const props = defineProps({
 	defaultUrl: { type: String, default: null },
 	maxWidth: { type: String, default: '43em' },
 })
-const emit = defineEmits(['confirm'])
+const emit = defineEmits(['confirm', 'close'])
 const dlgDjangoDialog = ref()
 const url = ref(props.defaultUrl)
 const frameHeight = ref(400)
@@ -51,7 +51,7 @@ defineExpose({
 </script>
 
 <template>
-  <NativeDialog ref="dlgDjangoDialog" class="modal-card modal-django-dialog" :noPadding="true" :noScroll="true" :maxWidth="maxWidth">
+  <NativeDialog ref="dlgDjangoDialog" class="modal-card modal-django-dialog" :noPadding="true" :noScroll="true" :maxWidth="maxWidth" @close="emit('close')">
     <div :style="{'height': frameHeight + 'px'}">
       <div v-if="frameLoading" class="text-center"><i class="fa fa-cog big-rotating-icon"></i></div>
       <iframe v-if="dlgDjangoDialog.visible" :src="url" :height="frameHeight" :style="{'opacity': frameLoading ? '0' : '1'}"></iframe>
