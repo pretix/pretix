@@ -41,6 +41,7 @@ from collections import Counter, defaultdict, namedtuple
 from datetime import datetime, time, timedelta
 from decimal import Decimal
 from functools import reduce
+from itertools import chain
 from time import sleep
 from typing import List, Optional
 
@@ -1858,11 +1859,20 @@ class OrderChangeManager:
 
     def recalculate_taxes(self, keep='net'):
         positions = self.order.positions.select_related('item', 'item__tax_rule')
+        fees = self.order.fees.select_related('tax_rule')
         ia = self._invoice_address
         tax_rules = self._current_tax_rules()
         self._operations.append(self.ForceRecomputeOperation())
 
-        for pos in positions:
+        for pos in chain(positions, fees):
+            if (
+                    isinstance(pos, OrderFee) and
+                    pos.fee_type == pos.FEE_TYPE_PAYMENT and
+                    pos.payments.last() == self.open_payment
+            ):
+                # payment fees for open payments are handled by self._recalculate_rounding_total_and_payment_fee()
+                continue
+
             tax_rule = tax_rules.get(pos.pk, pos.tax_rule)
             if not tax_rule:
                 continue
@@ -1881,7 +1891,10 @@ class OrderChangeManager:
                     new_tax = tax_rule.tax(pos.price, base_price_is='gross', currency=self.event.currency,
                                            override_tax_rate=new_rate, override_tax_code=new_code)
                 self._totaldiff_guesstimate += new_tax.gross - pos.price
-                self._operations.append(self.PriceOperation(pos, new_tax, new_tax.gross - pos.price))
+                if isinstance(pos, OrderPosition):
+                    self._operations.append(self.PriceOperation(pos, new_tax, new_tax.gross - pos.price))
+                if isinstance(pos, OrderFee):
+                    self._operations.append(self.FeeValueOperation(pos, new_tax, new_tax.gross - pos.price))
                 if pos.price:
                     # We do not consider the invoice dirty if only 0€-valued taxes are changed
                     self._invoice_dirty = True

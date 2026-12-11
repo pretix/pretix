@@ -84,6 +84,10 @@ def _get_country(request):
 
 
 def assert_session_valid(request):
+    if not request.user.is_active:  # pragma: no cover
+        # Should never happen, defense-in-depth in case the auth stack is wrong
+        raise SessionInvalid()
+
     if not settings.PRETIX_LONG_SESSIONS or not request.session.get('pretix_auth_long_session', False):
         last_used = request.session.get('pretix_auth_last_used', time.time())
         if time.time() - request.session.get('pretix_auth_login_time',

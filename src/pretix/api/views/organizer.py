@@ -547,6 +547,8 @@ class DeviceViewSet(mixins.CreateModelMixin,
         ctx['can_see_tokens'] = (
             self.request.user if self.request.user and self.request.user.is_authenticated else self.request.auth
         ).has_organizer_permission(self.request.organizer, 'organizer.devices:write', request=self.request)
+        if isinstance(self.request.auth, OAuthAccessToken) and not self.request.auth.allow_scopes(['write']):
+            ctx['can_see_tokens'] = False
         return ctx
 
     @transaction.atomic()

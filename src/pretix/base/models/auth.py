@@ -532,7 +532,8 @@ class User(AbstractBaseUser, PermissionsMixin, LoggingMixin):
         Checks if this user is part of any team that grants access of type ``perm_name``
         to the event ``event``.
 
-        Either ``request`` or ``session_key`` are required to detect staff sessions properly.
+        Either ``request`` or ``session_key`` are required to detect staff sessions properly and limit
+        OAuth access tokens.
 
         :param organizer: The organizer of the event
         :param event: The event to check
@@ -541,9 +542,16 @@ class User(AbstractBaseUser, PermissionsMixin, LoggingMixin):
         :param session_key: The current session key (optional)
         :return: bool
         """
+        from pretix.api.models import OAuthAccessToken
+
         assert not (session_key and request)
         if (session_key or request) and self.has_active_staff_session(session_key or request.session.session_key):
             return True
+
+        if request and hasattr(request, 'auth') and isinstance(request.auth, OAuthAccessToken):
+            if organizer.pk not in request.auth.organizer_ids:
+                return False
+
         teams = self._get_teams_for_event(organizer, event)
         if teams:
             self._teamcache['e{}'.format(event.pk)] = teams
@@ -560,11 +568,19 @@ class User(AbstractBaseUser, PermissionsMixin, LoggingMixin):
 
         :param organizer: The organizer to check
         :param perm_name: The permission, e.g. ``organizer.events:create``
-        :param request: The current request (optional). Required to detect staff sessions properly.
+        :param request: The current request (optional). Required to detect staff sessions properly and limit
+        OAuth access tokens.
         :return: bool
         """
+        from pretix.api.models import OAuthAccessToken
+
         if request and self.has_active_staff_session(request.session.session_key):
             return True
+
+        if request and hasattr(request, 'auth') and isinstance(request.auth, OAuthAccessToken):
+            if organizer.pk not in request.auth.organizer_ids:
+                return False
+
         teams = self._get_teams_for_organizer(organizer)
         if teams:
             if isinstance(perm_name, (tuple, list)):
@@ -578,27 +594,36 @@ class User(AbstractBaseUser, PermissionsMixin, LoggingMixin):
         """
         Returns a queryset of events the user has any permissions to.
 
-        :param request: The current request (optional). Required to detect staff sessions properly.
+        :param request: The current request (optional). Required to detect staff sessions properly and limit OAuth access tokens.
         :return: Iterable of Events
         """
+        from pretix.api.models import OAuthAccessToken
+
         from .event import Event
 
         if request and self.has_active_staff_session(request.session.session_key):
             return Event.objects.all()
 
-        return Event.objects.filter(
+        qs = Event.objects.filter(
             Q(organizer_id__in=self.teams.filter(all_events=True).values_list('organizer', flat=True))
             | Q(id__in=self.teams.values_list('limit_events__id', flat=True))
         )
+
+        if request and hasattr(request, 'auth') and isinstance(request.auth, OAuthAccessToken):
+            qs = qs.filter(organizer__in=request.auth.organizers.all())
+
+        return qs
 
     @scopes_disabled()
     def get_events_with_permission(self, permission, request=None):
         """
         Returns a queryset of events the user has a specific permissions to.
 
-        :param request: The current request (optional). Required to detect staff sessions properly.
+        :param request: The current request (optional). Required to detect staff sessions properly and limit OAuth access tokens.
         :return: Iterable of Events
         """
+        from pretix.api.models import OAuthAccessToken
+
         from .event import Event
         from .organizer import TeamQuerySet
 
@@ -610,45 +635,64 @@ class User(AbstractBaseUser, PermissionsMixin, LoggingMixin):
         else:
             q = TeamQuerySet.event_permission_q(permission)
 
-        return Event.objects.filter(
+        qs = Event.objects.filter(
             Q(organizer_id__in=self.teams.filter(q, all_events=True).values_list('organizer', flat=True))
             | Q(id__in=self.teams.filter(q).values_list('limit_events__id', flat=True))
         )
+
+        if request and hasattr(request, 'auth') and isinstance(request.auth, OAuthAccessToken):
+            qs = qs.filter(organizer__in=request.auth.organizers.all())
+
+        return qs
 
     @scopes_disabled()
     def get_organizers_with_any_permission(self, request=None):
         """
         Returns a queryset of organizers the user has any permissions to.
 
-        :param request: The current request (optional). Required to detect staff sessions properly.
+        :param request: The current request (optional). Required to detect staff sessions properly and limit OAuth access tokens.
         :return: Iterable of Organizers
         """
+        from pretix.api.models import OAuthAccessToken
+
         from .event import Organizer
 
         if request and self.has_active_staff_session(request.session.session_key):
             return Organizer.objects.all()
 
-        return Organizer.objects.filter(
+        qs = Organizer.objects.filter(
             id__in=self.teams.values_list('organizer', flat=True)
         )
+
+        if request and hasattr(request, 'auth') and isinstance(request.auth, OAuthAccessToken):
+            qs = qs.filter(id__in=self.request.auth.organizer_ids)
+
+        return qs
 
     @scopes_disabled()
     def get_organizers_with_permission(self, permission, request=None):
         """
         Returns a queryset of organizers the user has a specific permissions to.
 
-        :param request: The current request (optional). Required to detect staff sessions properly.
+        :param request: The current request (optional). Required to detect staff sessions properly and limit OAuth access tokens.
         :return: Iterable of Organizers
         """
+        from pretix.api.models import OAuthAccessToken
+
         from .event import Organizer
         from .organizer import TeamQuerySet
 
         if request and self.has_active_staff_session(request.session.session_key):
             return Organizer.objects.all()
 
-        return Organizer.objects.filter(
+        qs = Organizer.objects.filter(
             id__in=self.teams.filter(TeamQuerySet.organizer_permission_q(permission)).values_list('organizer', flat=True)
         )
+
+        if request and hasattr(request, 'auth') and isinstance(request.auth, OAuthAccessToken):
+            qs = qs.filter(id__in=self.request.auth.organizer_ids)
+
+        return qs
 
     def has_active_staff_session(self, session_key):
         """

@@ -3737,6 +3737,25 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
         assert nop.tax_value == Decimal('4.09')
 
     @classscope(attr='o')
+    def test_change_fee_taxrate(self):
+        self.order.fees.create(fee_type=OrderFee.FEE_TYPE_SERVICE, tax_rule=self.tr19, value=Decimal('2.50'))
+        self.order.total += Decimal('2.50')
+        self.order.save()
+
+        fee = self.order.fees.get(fee_type=OrderFee.FEE_TYPE_SERVICE)
+        fee.tax_value = Decimal('0.40')
+
+        self.tr19.rate = Decimal('7.00')
+        self.tr19.save()
+        self.ocm.recalculate_taxes(keep='gross')
+        self.ocm.commit()
+        self.order.refresh_from_db()
+
+        fee.refresh_from_db()
+        assert fee.value == Decimal('2.50')
+        assert fee.tax_value == Decimal('0.16')
+
+    @classscope(attr='o')
     def test_change_taxrate_to_country_specific(self):
         self.tr19.eu_reverse_charge = True
         self.tr19.custom_rules = json.dumps([

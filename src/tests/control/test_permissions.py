@@ -312,7 +312,7 @@ event_permission_urls = [
     ("event.settings.general:write", "live/", 200, HTTP_GET),
     ("event.settings.general:write", "delete/", 200, HTTP_GET),
     ("event.settings.general:write", "dangerzone/", 200, HTTP_GET),
-    ("event.settings.general:write", "quickstart/", 200, HTTP_GET),
+    ("event.settings.general:write", "quickstart/", 302, HTTP_GET),  # 302 because other permissions are missing
     ("event.settings.general:write", "settings/", 200, HTTP_GET),
     # ("event.settings.payment:write", "settings/payment", 200, HTTP_GET),  GET allowed also with other permissions
     ("event.settings.payment:write", "settings/payment", 200, HTTP_POST),
@@ -407,6 +407,8 @@ event_permission_urls = [
     ("event.orders:read", "checkinlists/1/", 404, HTTP_GET),
     ("event.orders:write", "checkinlists/1/bulk_action", 404, HTTP_POST),
     ("event.orders:checkin", "checkinlists/1/bulk_action", 404, HTTP_POST),
+    ("event.orders:checkin", "checkinlists/1/bulk_revert", 404, HTTP_POST),
+    ("event.orders:read", "checkinlists/1/simulator", 404, HTTP_POST),
     ("event.settings.general:write", "checkinlists/add", 200, HTTP_GET),
     ("event.settings.general:write", "checkinlists/1/change", 404, HTTP_GET),
     ("event.settings.general:write", "checkinlists/1/delete", 404, HTTP_GET),
