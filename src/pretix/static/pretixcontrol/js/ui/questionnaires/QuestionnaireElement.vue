@@ -228,15 +228,15 @@ async function deleteQuestionnaire () {
         <template v-for="field in datafields">
           <a
             v-if="field.identifier.startsWith('@') && !addressFieldIdentifiers.has(field.identifier)"
-            href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
-            @click="addExistingDatafield(field)"
+			href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
+            @click.prevent="addExistingDatafield(field)"
           >{{ localize_string(field.question) }}</a>
         </template>
 
         <a
           v-if="allAddressFields.length"
           href="javascript:" :class="`list-group-item ${anyAddressFieldAsked ? 'exists' : ''}`"
-          @click="addExistingDatafield(...allAddressFields)"
+          @click.prevent="addExistingDatafield(...allAddressFields)"
         >{{ gettext('Attendee address') }}</a>
         <details v-if="allAddressFields.length" :open="anyAddressFieldAsked && !allAddressFieldsAsked">
           <summary class="list-group-item">{{ gettext('Individual address fields ...') }}</summary>
@@ -245,7 +245,7 @@ async function deleteQuestionnaire () {
             <a
               v-if="addressFieldIdentifiers.has(field.identifier)"
               href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
-              @click="addExistingDatafield(field)"
+              @click.prevent="addExistingDatafield(field)"
             >{{ localize_string(field.question) }}</a>
           </template>
         </details>
@@ -260,7 +260,7 @@ async function deleteQuestionnaire () {
           <a
             v-if="!field.identifier.startsWith('@')"
             href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
-            @click="addExistingDatafield(field)"
+            @click.prevent="addExistingDatafield(field)"
           >{{ field.internal_name }}</a>
         </template>
       </div>
