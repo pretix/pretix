@@ -1691,8 +1691,9 @@ class OrderChangeManager:
     class AddPositionResult:
         _positions: Optional[List[OrderPosition]]
 
-        def __init__(self):
+        def __init__(self, item):
             self._positions = None
+            self.item = item
 
         @property
         def position(self) -> OrderPosition:
@@ -1926,7 +1927,8 @@ class OrderChangeManager:
         if self.order.event.settings.invoice_include_free or position.price != Decimal('0.00'):
             self._invoice_dirty = True
 
-    def add_position(self, item: Item, variation: ItemVariation, price: Decimal, addon_to: OrderPosition = None,
+    def add_position(self, item: Item, variation: ItemVariation, price: Decimal,
+                     addon_to: OrderPosition | AddPositionResult = None,
                      subevent: SubEvent = None, seat: Seat = None, membership: Membership = None,
                      valid_from: datetime = None, valid_until: datetime = None, count: int = 1) -> 'OrderChangeManager.AddPositionResult':
         if count < 1:
@@ -1992,7 +1994,7 @@ class OrderChangeManager:
         if seat:
             self._seatdiff.update([seat])
 
-        result = self.AddPositionResult()
+        result = self.AddPositionResult(item=item)
         self._operations.append(self.AddOperation(item, variation, price, addon_to, subevent, seat, membership,
                                                   valid_from, valid_until, is_bundled, result, count))
         return result
@@ -2662,8 +2664,14 @@ class OrderChangeManager:
                 new_pos = []
                 new_logs = []
                 for i in range(op.count):
+                    addon_to = op.addon_to
+                    if isinstance(op.addon_to, self.AddPositionResult):
+                        if op.addon_to._positions is None:
+                            raise RuntimeError('Parent positions must be added before child positions.')
+                        addon_to = op.addon_to.position
+
                     pos = OrderPosition.objects.create(
-                        item=op.item, variation=op.variation, addon_to=op.addon_to,
+                        item=op.item, variation=op.variation, addon_to=addon_to,
                         price=op.price.gross, order=self.order, tax_rate=op.price.rate, tax_code=op.price.code,
                         tax_value=op.price.tax, tax_rule=op.item.tax_rule,
                         positionid=nextposid, subevent=op.subevent, seat=op.seat,
@@ -2676,7 +2684,7 @@ class OrderChangeManager:
                         'position': pos.pk,
                         'item': op.item.pk,
                         'variation': op.variation.pk if op.variation else None,
-                        'addon_to': op.addon_to.pk if op.addon_to else None,
+                        'addon_to': addon_to.pk if addon_to else None,
                         'price': op.price.gross,
                         'positionid': pos.positionid,
                         'membership': pos.used_membership_id,
