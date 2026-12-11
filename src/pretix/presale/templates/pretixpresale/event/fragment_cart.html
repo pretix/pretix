@@ -46,8 +46,8 @@
                         <dt class="sr-only">{% trans "Reusable medium" %}</dt>
                         <dd>
                             {% icon "key" %}
-                            {% if line.linked_reusable_medium %}
-                                {{ line.linked_reusable_medium.identifier }}
+                            {% if line.linked_reusable_medium.label %}
+                                {{ line.linked_reusable_medium.label }}
                             {% else %}
                                 {% trans "linked to a reusable medium" %}
                             {% endif %}

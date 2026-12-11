@@ -114,7 +114,11 @@
                                     </div>
                                     <div class="col-md-9 form-control-text">
                                         {% icon "key" %}
-                                        {{ pos.linked_reusable_medium }}
+                                        {% if pos.linked_reusable_medium.label %}
+                                            {{ pos.linked_reusable_medium.label }}
+                                        {% else %}
+                                            {% trans "linked to a reusable medium" %}
+                                        {% endif %}
                                     </div>
                                 </div>
                             {% endif %}
@@ -202,7 +206,11 @@
                                             </div>
                                             <div class="col-md-9 form-control-text">
                                                 {% icon "key" %}
-                                                {{ form.pos.linked_reusable_medium.identifier }}
+                                                {% if form.pos.linked_reusable_medium.label %}
+                                                    {{ form.pos.linked_reusable_medium.label }}
+                                                {% else %}
+                                                    {% trans "linked to a reusable medium" %}
+                                                {% endif %}
                                             </div>
                                         </div>
                                     {% endif %}
