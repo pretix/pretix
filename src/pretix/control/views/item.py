@@ -478,25 +478,25 @@ class QuestionDelete(EventPermissionRequiredMixin, CompatDeleteView):
                 id=self.kwargs['question']
             )
         except Question.DoesNotExist:
-            raise Http404(_("The requested question does not exist."))
+            raise Http404(_("The requested data field does not exist."))
 
     def get_context_data(self, *args, **kwargs) -> dict:
         context = super().get_context_data(*args, **kwargs)
-        # TODO(questionnaires)  context['dependent'] = list(self.get_object().items.all())
-        context['edit_url'] = reverse('control:event.items.questions.edit', kwargs={
-            'organizer': self.request.event.organizer.slug,
-            'event': self.request.event.slug,
-            'question': self.get_object().pk,
-        })
+        context['referencing_questionnaire_rows'] = list(self.get_object().referenced_by.all().prefetch_related('dependent_questions'))
+        context['blocking_questionnaire_rows'] = list(qrow for qrow in context['referencing_questionnaire_rows'] if qrow.dependent_questions.exists())
+        context['num_answers'] = self.get_object().answers.count()
         return context
 
     @transaction.atomic
     def delete(self, request, *args, **kwargs):
         self.object = self.get_object()
         success_url = self.get_success_url()
+        if self.get_context_data()['blocking_questionnaire_rows']:
+            messages.error(request, _('This data field is referenced by a dependent question and can therefore not be deleted.'))
+            return HttpResponseRedirect(success_url)
         self.object.log_action(action='pretix.event.question.deleted', user=request.user)
         self.object.delete()
-        messages.success(request, _('The selected question has been deleted.'))
+        messages.success(request, _('The selected data field has been deleted.'))
         return HttpResponseRedirect(success_url)
 
     def get_success_url(self) -> str:
@@ -659,7 +659,7 @@ class QuestionView(EventPermissionRequiredMixin, ChartContainingView, DetailView
                 id=self.kwargs['question']
             )
         except Question.DoesNotExist:
-            raise Http404(_("The requested question does not exist."))
+            raise Http404(_("The requested data field does not exist."))
 
     def get_success_url(self) -> str:
         return reverse('control:event.items.questions', kwargs={
@@ -681,7 +681,7 @@ class QuestionUpdate(TellParentFormMixin, EventPermissionRequiredMixin, Question
                 id=self.kwargs['question']
             )
         except Question.DoesNotExist:
-            raise Http404(_("The requested question does not exist."))
+            raise Http404(_("The requested data field does not exist."))
 
     @transaction.atomic
     def form_valid(self, form):
@@ -743,7 +743,7 @@ class QuestionCreate(TellParentFormMixin, EventPermissionRequiredMixin, Question
             if not self.formset.is_valid():
                 return self.get(self.request, *self.args, **self.kwargs)
 
-        messages.success(self.request, _('The new question has been created.'))
+        messages.success(self.request, _('The new data field has been created.'))
         ret = super().form_valid(form)
         form.instance.log_action('pretix.event.question.added', user=self.request.user, data=dict(form.cleaned_data))
 

@@ -7,25 +7,45 @@
 	<form action="" method="post" class="form-horizontal">
 		{% csrf_token %}
 		<p>{% blocktrans %}Are you sure you want to delete the data field <strong>{{ question }}</strong>?{% endblocktrans %}</p>
-		{% if dependent|length > 0 %}
+		{% if num_answers > 0 %}
 			<div class="alert alert-warning">
-				<p>{% blocktrans %}All answers to the question given by the buyers of the following products will be <strong>lost</strong>.{% endblocktrans %}
-					{% blocktrans with url=edit_url|add:"#tab-0-1-open" %}If you want to keep the answers, <a href="{{url}}">edit the data field</a> and set it to hidden.{% endblocktrans %}
+				<p>{% blocktrans with num_answers=num_answers %}All {{ num_answers }} answers to the question will be <strong>lost</strong>.{% endblocktrans %}
+					{% blocktrans %}If you want to keep the answers, remove the data field from its questionnaires or set them to hidden.{% endblocktrans %}
 				</p>
 			</div>
-            <ul>
-                {% for item in dependent %}
-                    <li><a href="{% url "control:event.item" organizer=request.event.organizer.slug event=request.event.slug item=item.pk %}">{{ item }}</a></li>
-                {% endfor %}
-            </ul>
+		{% endif %}
+        {% if blocking_questionnaire_rows|length > 0 %}
+    		<div class="alert alert-danger">
+				<p>
+					{% blocktrans %}This data field is referenced by a dependent question and can therefore not be deleted.{% endblocktrans %}
+                    {% blocktrans %}To delete it, remove it manually from the following questionnaires first:{% endblocktrans %}
+				</p>
+                <ul>
+                    {% for qrow in blocking_questionnaire_rows %}
+                        <li><a href="{% url "control:event.items.questionnaires" organizer=request.event.organizer.slug event=request.event.slug %}?questionnaire={{ qrow.questionnaire.pk }}">{{ qrow.questionnaire.internal_name }}</a></li>
+                    {% endfor %}
+                </ul>
+			</div>
+        {% elif referencing_questionnaire_rows|length > 0 %}
+			<div class="alert alert-info">
+				<p>{% blocktrans %}This data field is currently referenced by the following questionnaires. If you delete it, it will be removed from these questionnaires.{% endblocktrans %}
+				</p>
+                <ul>
+                    {% for qrow in referencing_questionnaire_rows %}
+                        <li><a href="{% url "control:event.items.questionnaires" organizer=request.event.organizer.slug event=request.event.slug %}?questionnaire={{ qrow.questionnaire.pk }}">{{ qrow.questionnaire.internal_name }}</a></li>
+                    {% endfor %}
+                </ul>
+			</div>
 		{% endif %}
 		<div class="form-group submit-group">
             <a href="{% url "control:event.items.questions" organizer=request.event.organizer.slug event=request.event.slug %}" class="btn btn-default btn-cancel">
                 {% trans "Cancel" %}
             </a>
-            <button type="submit" class="btn btn-danger btn-save">
-                {% trans "Delete data field and all answers" %}
-            </button>
+            {% if not blocking_questionnaire_rows|length %}
+                <button type="submit" class="btn btn-danger btn-save">
+                    {% trans "Delete data field and all answers" %}
+                </button>
+            {% endif %}
 		</div>
 	</form>
 {% endblock %}
