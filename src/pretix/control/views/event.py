@@ -86,10 +86,11 @@ from pretix.base.services.invoices import build_preview_invoice_pdf
 from pretix.base.signals import get_defining_app, register_ticket_outputs
 from pretix.base.templatetags.rich_text import markdown_compile_email
 from pretix.control.forms.event import (
-    CancelSettingsForm, CommentForm, ConfirmTextFormset, EventDeleteForm,
-    EventFooterLinkFormset, EventMetaValueForm, EventSettingsForm,
-    EventUpdateForm, InvoiceSettingsForm, ItemMetaPropertyForm,
-    MailSettingsForm, PaymentSettingsForm, ProviderForm, QuickSetupForm,
+    CancelSettingsForm, CommentForm, ConfirmTextFormset,
+    InvoiceAddressSettingsForm, OrderContactForm, EventDeleteForm, EventFooterLinkFormset,
+    EventMetaValueForm, EventSettingsForm, EventUpdateForm,
+    InvoiceSettingsForm, ItemMetaPropertyForm, MailSettingsForm,
+    PaymentSettingsForm, ProviderForm, NameSchemeSettingsForm, QuickSetupForm,
     QuickSetupProductFormSet, TaxRuleForm, TaxRuleLineFormSet, TaxSettingsForm,
     TicketSettingsForm, WidgetCodeForm,
 )
@@ -106,7 +107,7 @@ from pretix.presale.views.widget import (
 
 from ...base.i18n import language
 from ...base.models.items import (
-    Item, ItemCategory, ItemMetaProperty, Question, Quota,
+    Item, ItemCategory, ItemMetaProperty, Question, QuestionnaireRow, Quota,
 )
 from ...base.permissions import AnyPermissionOf
 from ...base.plugins import (
@@ -122,7 +123,10 @@ from ...helpers.format import (
 )
 from ..forms.filter import LogFilterForm
 from ..logdisplay import OVERVIEW_BANLIST
-from . import CreateView, LargeResultSetPaginator, PaginationMixin, UpdateView
+from . import (
+    CreateView, LargeResultSetPaginator, PaginationMixin, TellParentFormMixin,
+    UpdateView,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -601,6 +605,7 @@ class PaymentProviderSettings(EventSettingsViewMixin, EventPermissionRequiredMix
 class EventSettingsFormView(EventPermissionRequiredMixin, DecoupleMixin, FormView):
     model = Event
     permission = 'event.settings.general:write'
+    success_message = _('Your changes have been saved.')
 
     def get_context_data(self, *args, **kwargs) -> dict:
         context = super().get_context_data(*args, **kwargs)
@@ -614,24 +619,28 @@ class EventSettingsFormView(EventPermissionRequiredMixin, DecoupleMixin, FormVie
     def form_success(self):
         pass
 
+    def form_valid(self, form):
+        form.save()
+        self._save_decoupled(form)
+        if form.has_changed():
+            self.request.event.log_action(
+                'pretix.event.settings', user=self.request.user, data={
+                    k: (form.cleaned_data.get(k).name
+                        if isinstance(form.cleaned_data.get(k), File)
+                        else form.cleaned_data.get(k))
+                    for k in form.changed_data
+                }
+            )
+        self.form_success()
+        if self.success_message:
+            messages.success(self.request, self.success_message)
+        return redirect(self.get_success_url())
+
     @transaction.atomic
     def post(self, request, *args, **kwargs):
         form = self.get_form()
         if form.is_valid():
-            form.save()
-            self._save_decoupled(form)
-            if form.has_changed():
-                self.request.event.log_action(
-                    'pretix.event.settings', user=self.request.user, data={
-                        k: (form.cleaned_data.get(k).name
-                            if isinstance(form.cleaned_data.get(k), File)
-                            else form.cleaned_data.get(k))
-                        for k in form.changed_data
-                    }
-                )
-            self.form_success()
-            messages.success(self.request, _('Your changes have been saved.'))
-            return redirect(self.get_success_url())
+            return self.form_valid(form)
         else:
             messages.error(self.request, _('We could not save your changes. See below for details.'))
             return self.render_to_response(self.get_context_data(form=form))
@@ -736,6 +745,48 @@ class InvoiceSettings(WritePermissionMixin, EventSettingsViewMixin, EventSetting
                 'event': self.request.event.slug
             })
         return reverse('control:event.settings.invoice', kwargs={
+            'organizer': self.request.event.organizer.slug,
+            'event': self.request.event.slug
+        })
+
+
+class InvoiceAddressSettings(TellParentFormMixin, EventSettingsViewMixin, EventSettingsFormView):
+    model = Event
+    form_class = InvoiceAddressSettingsForm
+    template_name = 'pretixcontrol/event/dialog_settings_invoiceaddress.html'
+    permission = AnyPermissionOf('event.settings.invoicing:write', 'event.settings.general:write')
+    success_message = None
+
+    def get_success_url(self) -> str:
+        return reverse('control:event.settings.invoice.address', kwargs={
+            'organizer': self.request.event.organizer.slug,
+            'event': self.request.event.slug
+        })
+
+
+class OrderContactSettings(TellParentFormMixin, EventSettingsViewMixin, EventSettingsFormView):
+    model = Event
+    form_class = OrderContactForm
+    template_name = 'pretixcontrol/event/dialog_settings_ordercontact.html'
+    permission = 'event.settings.general:write'
+    success_message = None
+
+    def get_success_url(self) -> str:
+        return reverse('control:event.settings.ordercontact', kwargs={
+            'organizer': self.request.event.organizer.slug,
+            'event': self.request.event.slug
+        })
+
+
+class NameSchemeSettings(TellParentFormMixin, EventSettingsViewMixin, EventSettingsFormView):
+    model = Event
+    form_class = NameSchemeSettingsForm
+    template_name = 'pretixcontrol/event/dialog_settings_namescheme.html'
+    permission = 'event.settings.general:write'
+    success_message = None
+
+    def get_success_url(self) -> str:
+        return reverse('control:event.settings.namescheme', kwargs={
             'organizer': self.request.event.organizer.slug,
             'event': self.request.event.slug
         })
@@ -1672,7 +1723,6 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
 
         self.request.event.settings.show_quota_left = form.cleaned_data['show_quota_left']
         self.request.event.settings.waiting_list_enabled = form.cleaned_data['waiting_list_enabled']
-        self.request.event.settings.attendee_names_required = form.cleaned_data['attendee_names_required']
         self.request.event.settings.contact_mail = form.cleaned_data['contact_mail']
         self.request.event.settings.imprint_url = form.cleaned_data['imprint_url']
         self.request.event.log_action('pretix.event.settings', user=self.request.user, data={
@@ -1689,6 +1739,11 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
             category.log_action('pretix.event.category.added', data={'name': gettext('Tickets')},
                                 user=self.request.user)
 
+        questionnaire = self.request.event.get_or_create_default_questionnaire()
+        questionnaire.rows.filter(system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS).update(
+            required=form.cleaned_data['attendee_names_required']
+        )
+
         subevent = self.request.event.subevents.first()
         for i, f in enumerate(self.formset):
             if f in self.formset.deleted_forms or not f.has_changed():
@@ -1701,10 +1756,10 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
                 default_price=f.cleaned_data['default_price'] or 0,
                 tax_rule=tax_rule,
                 admission=True,
-                personalized=True,
                 position=i,
                 all_sales_channels=True,
             )
+            item.questionnaires.add(questionnaire)
             item.log_action('pretix.event.item.added', user=self.request.user, data=dict(f.cleaned_data))
             if f.cleaned_data['quota'] or not form.cleaned_data['total_quota']:
                 quota = self.request.event.quotas.create(

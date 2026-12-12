@@ -277,7 +277,9 @@ class OrderListExporter(MultiSheetListExporter):
         return qs
 
     def iterate_orders(self, form_data: dict):
-        qs = self.orders_qs(form_data)
+        qs = self.orders_qs(form_data).prefetch_related(
+            'answers', 'answers__question', 'answers__options',
+        )
         tax_rates = self._get_all_tax_rates(qs)
 
         headers = [
@@ -290,7 +292,28 @@ class OrderListExporter(MultiSheetListExporter):
                 headers.append(label)
         headers += [
             _('Address'), _('ZIP code'), _('City'), _('Country'), pgettext('address', 'State'),
-            _('Custom address field'), _('VAT ID'), _('Date of last payment'), _('Fees'), _('Order locale')
+            _('Custom address field'), _('VAT ID'),
+        ]
+        questions = list(Question.objects.filter(event__in=self.events, container_type=Question.ContainerType.ORDER))
+        options = defaultdict(list)
+        for q in questions:
+            if q.type == Question.TYPE_CHOICE_MULTIPLE:
+                if form_data['group_multiple_choice']:
+                    for o in q.options.all():
+                        options[q.pk].append(o)
+                    headers.append(str(q.internal_name))
+                else:
+                    for o in q.options.all():
+                        headers.append(str(q.internal_name) + ' – ' + str(o.answer))
+                        options[q.pk].append(o)
+            else:
+                if q.type == Question.TYPE_CHOICE:
+                    for o in q.options.all():
+                        options[q.pk].append(o)
+                headers.append(str(q.internal_name))
+
+        headers += [
+            _('Date of last payment'), _('Fees'), _('Order locale')
         ]
 
         for tr in tax_rates:
@@ -358,7 +381,7 @@ class OrderListExporter(MultiSheetListExporter):
         }
 
         yield self.ProgressSetTotal(total=qs.count())
-        for order in qs.order_by('datetime').iterator():
+        for order in qs.order_by('datetime').iterator(chunk_size=1000):
             tz = ZoneInfo(self.event_object_cache[order.event_id].settings.timezone)
 
             row = [
@@ -394,6 +417,30 @@ class OrderListExporter(MultiSheetListExporter):
                 ]
             except InvoiceAddress.DoesNotExist:
                 row += [''] * (9 + (len(name_scheme['fields']) if name_scheme and len(name_scheme['fields']) > 1 else 0))
+
+            acache = {}
+            for a in order.answers.all():
+                # We do not want to localize Date, Time and Datetime question answers, as those can lead
+                # to difficulties parsing the data (for example 2019-02-01 may become Février, 2019 01 in French).
+                if a.question.type in (Question.TYPE_CHOICE_MULTIPLE, Question.TYPE_CHOICE):
+                    acache[a.question_id] = set(o.pk for o in a.options.all())
+                elif a.question.type in Question.UNLOCALIZED_TYPES:
+                    acache[a.question_id] = a.answer
+                else:
+                    acache[a.question_id] = str(a)
+            for q in questions:
+                if q.type == Question.TYPE_CHOICE_MULTIPLE:
+                    if form_data['group_multiple_choice']:
+                        row.append(", ".join(str(o.answer) for o in options[q.pk] if o.pk in acache.get(q.pk, set())))
+                    else:
+                        for o in options[q.pk]:
+                            row.append(_('Yes') if o.pk in acache.get(q.pk, set()) else _('No'))
+                elif q.type == Question.TYPE_CHOICE:
+                    # Join is only necessary if the question type was modified but also keeps the code simpler here
+                    # as we'd otherwise need some [0] and existance checks
+                    row.append(", ".join(str(o.answer) for o in options[q.pk] if o.pk in acache.get(q.pk, set())))
+                else:
+                    row.append(acache.get(q.pk, ''))
 
             row += [
                 order.payment_date.astimezone(tz).strftime('%Y-%m-%d') if order.payment_date else '',
@@ -671,23 +718,23 @@ class OrderListExporter(MultiSheetListExporter):
             _('Add-on to position ID'),
         ]
 
-        questions = list(Question.objects.filter(event__in=self.events))
+        questions = list(Question.objects.filter(event__in=self.events, container_type=Question.ContainerType.ORDERPOSITION))
         options = defaultdict(list)
         for q in questions:
             if q.type == Question.TYPE_CHOICE_MULTIPLE:
                 if form_data['group_multiple_choice']:
                     for o in q.options.all():
                         options[q.pk].append(o)
-                    headers.append(str(q.question))
+                    headers.append(str(q.internal_name))
                 else:
                     for o in q.options.all():
-                        headers.append(str(q.question) + ' – ' + str(o.answer))
+                        headers.append(str(q.internal_name) + ' – ' + str(o.answer))
                         options[q.pk].append(o)
             else:
                 if q.type == Question.TYPE_CHOICE:
                     for o in q.options.all():
                         options[q.pk].append(o)
-                headers.append(str(q.question))
+                headers.append(str(q.internal_name))
         headers += [
             _('Invoice address company'),
             _('Invoice address name'),

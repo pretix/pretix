@@ -134,7 +134,7 @@ class ItemCategoryLogEntryType(EventLogEntryType):
 
 
 class QuestionLogEntryType(EventLogEntryType):
-    object_link_wrapper = _('Question {val}')
+    object_link_wrapper = _('Data field {val}')
     object_link_viewname = 'control:event.items.questions.show'
     object_link_argname = 'question'
     content_type = Question

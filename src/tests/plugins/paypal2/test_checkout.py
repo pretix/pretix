@@ -57,7 +57,7 @@ def env(client):
     ticket = Item.objects.create(event=event, name='Early-bird ticket',
                                  category=category, default_price=23, admission=True)
     quota_tickets.items.add(ticket)
-    event.settings.set('attendee_names_asked', False)
+    event.get_or_create_default_questionnaire()
     event.settings.set('payment_paypal__enabled', True)
     event.settings.set('payment_paypal__fee_abs', 3)
     event.settings.set('payment_paypal_endpoint', 'sandbox')

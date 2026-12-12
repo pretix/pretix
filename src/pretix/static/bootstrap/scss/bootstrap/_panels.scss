@@ -227,9 +227,8 @@
     margin-bottom: 0;
     border-radius: $panel-border-radius;
 
-    + .panel {
-      margin-top: 5px;
-    }
+    + .panel { margin-top: 5px; }
+    + .alert { margin-top: 1.25125rem; /* same as margin-bottom of .alert */ }
   }
 
   .panel-heading {

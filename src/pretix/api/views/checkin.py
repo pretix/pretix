@@ -24,8 +24,6 @@ from datetime import timedelta
 from functools import reduce
 
 import django_filters
-from django.conf import settings
-from django.core.exceptions import ValidationError as BaseValidationError
 from django.db import connection, transaction
 from django.db.models import (
     Count, Exists, F, Max, OrderBy, OuterRef, Prefetch, Q, Subquery,
@@ -50,28 +48,30 @@ from rest_framework.generics import ListAPIView
 from rest_framework.permissions import SAFE_METHODS
 from rest_framework.response import Response
 
-from pretix.api.auth.utils import get_session_key_for_api_auth
+from pretix.api.compat import get_partial_validation_result
 from pretix.api.serializers.checkin import (
     CheckinListSerializer, CheckinRPCAnnulInputSerializer,
     CheckinRPCRedeemInputSerializer, MiniCheckinListSerializer,
 )
-from pretix.api.serializers.item import QuestionSerializer
+from pretix.api.serializers.item import POSCompatQuestionSerializer
 from pretix.api.serializers.order import (
     CheckinListOrderPositionSerializer, CheckinSerializer,
-    FailedCheckinSerializer,
+    FailedCheckinSerializer, MixedAnswerListSerializer,
+    NewOptionalAnswerSerializer, OptionalAnswerSerializer,
 )
 from pretix.api.views import RichOrderingFilter
 from pretix.api.views.order import OrderPositionFilter
 from pretix.base.i18n import language
 from pretix.base.models import (
     CachedFile, Checkin, CheckinList, Device, Event, Order, OrderPosition,
-    Question, ReusableMedium, RevokedTicketSecret, TeamAPIToken,
+    Question, Questionnaire, QuestionnaireRow, ReusableMedium,
+    RevokedTicketSecret, TeamAPIToken,
 )
 from pretix.base.models.orders import PrintLog
 from pretix.base.permissions import AnyPermissionOf
 from pretix.base.services.checkin import (
     CheckInError, RequiredMediaExchangeError, RequiredQuestionsError, SQLLogic,
-    perform_checkin,
+    _get_checkin_questions, perform_checkin,
 )
 from pretix.base.services.media import perform_media_exchange
 from pretix.base.signals import checkin_annulled
@@ -329,35 +329,6 @@ with scopes_disabled():
             )
 
 
-def _handle_file_upload(data, user, auth):
-    try:
-        cf = CachedFile.objects.get(
-            file__isnull=False,
-            pk=data[len("file:"):],
-        )
-        if cf.session_key == "api-upload-<class 'django.contrib.auth.models.AnonymousUser'>-None":
-            # OK, backwards-compatibility of a security bug fixed 2026-09, delete this at some point, but should
-            # also be harmless because all files with this key are expired one day after deployment of this fix
-            # and no new files with this key are created
-            pass
-        elif cf.session_key != get_session_key_for_api_auth(user, auth):
-            raise ValidationError('The submitted file ID "{fid}" was not found.'.format(fid=data))
-    except (ValidationError, BaseValidationError, IndexError):  # invalid uuid
-        raise ValidationError('The submitted file ID "{fid}" was not found.'.format(fid=data))
-    except CachedFile.DoesNotExist:
-        raise ValidationError('The submitted file ID "{fid}" was not found.'.format(fid=data))
-
-    allowed_types = (
-        'image/png', 'image/jpeg', 'image/gif', 'application/pdf'
-    )
-    if cf.type not in allowed_types:
-        raise ValidationError('The submitted file "{fid}" has a file type that is not allowed in this field.'.format(fid=data))
-    if cf.file.size > settings.FILE_UPLOAD_MAX_SIZE_OTHER:
-        raise ValidationError('The submitted file "{fid}" is too large to be used in this field.'.format(fid=data))
-
-    return cf.file
-
-
 def _checkin_list_position_queryset(checkinlists, ignore_status=False, ignore_products=False, pdf_data=False, expand=None):
     list_by_event = {cl.event_id: cl for cl in checkinlists}
     if not checkinlists:
@@ -489,6 +460,7 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
             'pdf_data': pdf_data and (
                 user if user and user.is_authenticated else auth
             ).has_event_permission(request.organizer, event, 'event.orders:read', request),
+            'preferred_questionnaire_type': Questionnaire.QuestionnaireType.POSITION_CHECKIN,
         }
 
     common_checkin_args = dict(
@@ -794,21 +766,51 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
     op = op_candidates[0]
     common_checkin_args['list'] = list_by_event[op.order.event_id]
 
-    # 5. Pre-validate all incoming answers, handle file upload
+    # 5. Pre-validate all incoming answers, handle file upload, handle system answers
     given_answers = {}
+    given_system_answers = {}
     if answers_data:
-        for q in op.item.questions.filter(ask_during_checkin=True):
-            if str(q.pk) in answers_data:
+        checkin_questions = op.item._checkin_questions = _get_checkin_questions(op)
+        if type(answers_data) is dict:
+            # convert old dict format to new 'list of dicts' format
+
+            fields_with_options = {"@attendee_name_parts:salutation", "@attendee_name_parts:title"} | {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE)}
+            new_answers_data = []
+            for k, v in answers_data.items():
+                v = str(v)
                 try:
-                    if q.type == Question.TYPE_FILE:
-                        if answers_data[str(q.pk)]:
-                            given_answers[q] = _handle_file_upload(answers_data[str(q.pk)], user, auth)
-                        else:
-                            given_answers[q] = None
-                    else:
-                        given_answers[q] = q.clean_answer(answers_data[str(q.pk)])
-                except (ValidationError, BaseValidationError):
-                    pass
+                    qid, dfid, sysdf = QuestionnaireRow.uncook_id(k)
+                except ValueError:
+                    continue
+                ident = {'datafield': sysdf} if sysdf else {'question': k}
+                if (dfid or sysdf) in fields_with_options:
+                    new_answers_data.append({**ident, 'answer': v, 'option_identifiers': v.split(',') if v else []})
+                    try:
+                        new_answers_data.append({**ident, 'answer': v, 'options': [int(id) for id in v.split(',')]})
+                    except ValueError:
+                        pass
+                else:
+                    new_answers_data.append({**ident, 'answer': v})
+            answers_data = new_answers_data
+            child_serializer = OptionalAnswerSerializer()
+            child_serializer.ignore_extraneous_options_field = False
+        else:
+            child_serializer = NewOptionalAnswerSerializer()
+
+        allowed_datafields = {qc.system_datafield or qc.user_datafield_id for qc in checkin_questions if qc.system_datafield or qc.user_datafield_id}
+        answers_data, errors = get_partial_validation_result(
+            answers_data,
+            MixedAnswerListSerializer,
+            prepare_data=lambda d: {'answers': d},
+            context={'event': op.order.event, 'request': request, 'allowed_datafields': allowed_datafields},
+            child=child_serializer
+        )
+
+        given_answers = answers_data.pop('answers', [])
+        given_system_answers = answers_data
+        print("errors: ", errors)
+        print("answers_data: ", answers_data)
+        print("given_answers: ", given_answers)
 
     # 6. Pass to our actual check-in logic
     if use_order_locale:
@@ -828,6 +830,7 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
                 op=op,
                 clist=list_by_event[op.order.event_id],
                 given_answers=given_answers,
+                given_system_answers=given_system_answers,
                 force=force,
                 ignore_unpaid=ignore_unpaid,
                 nonce=nonce,
@@ -867,14 +870,13 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
             else:
                 perform_checkin(**checkin_args)
         except RequiredQuestionsError as e:
+            qs = POSCompatQuestionSerializer(context={'event': op.order.event})
             return Response({
                 'status': 'incomplete',
                 'require_attention': op.require_checkin_attention,
                 'checkin_texts': op.checkin_texts,
                 'position': CheckinListOrderPositionSerializer(op, context=_make_context(context, op.order.event)).data,
-                'questions': [
-                    QuestionSerializer(q).data for q in e.questions
-                ],
+                'questions': POSCompatQuestionSerializer.mangle_results(op.order.event, (qs.to_representation(q) for q in e.questionnaire_rows)),  # TODO(questionnaires)
                 'list': MiniCheckinListSerializer(list_by_event[op.order.event_id]).data,
             }, status=400)
         except RequiredMediaExchangeError as e:
@@ -973,6 +975,7 @@ class CheckinListPositionViewSet(viewsets.ReadOnlyModelViewSet):
         ctx['event'] = self.request.event
         ctx['expand'] = self.request.query_params.getlist('expand')
         ctx['pdf_data'] = self.request.query_params.get('pdf_data', 'false').lower() == 'true'
+        ctx['preferred_questionnaire_type'] = Questionnaire.QuestionnaireType.POSITION_CHECKIN
         return ctx
 
     def get_filterset_kwargs(self):

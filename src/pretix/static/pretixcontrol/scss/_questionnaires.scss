@@ -1,0 +1,292 @@
+.questionnaires-big-load-indicator {
+  text-align: center;
+  padding-bottom: 100px;
+}
+
+.questionnaires-editor {
+  .panel-subhead {
+    padding: 15px;
+    background: $table-bg-accent;
+    border-bottom: 1px solid $table-border-color;
+    .form-control {
+      width: auto;
+      display: inline;
+    }
+  }
+  .panel-subhead select { max-width: 100%; }
+  .questionnaires-list {
+    padding: 0 160px 0 0;
+    background: linear-gradient(to right, #fff 0, #fff calc(100% - 142px), #ddd calc(100% - 141px), #f6f2f8 calc(100% - 141px), #fff calc(100% - 100px), #fff 100%);
+    @media (min-width: 992px) {
+      padding: 0 190px 0 0;
+      background: linear-gradient(to right, #fff 0, #fff calc(100% - 172px), #ddd calc(100% - 171px), #f6f2f8 calc(100% - 171px), #fff calc(100% - 100px), #fff 100%);
+    }
+    &.settings-reference-list {
+      .settings-reference {
+        border-top: 1px solid $panel-default-border;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 0;
+
+      + .form-group { margin-top: 15px; }
+
+      // "required" labels as they are shown in pretix.presale:
+      .label-required {
+        color: $text-muted;
+        display: inline;
+        font-weight: normal;
+        font-style: normal;
+        font-size: 85%;
+      }
+
+      .has-error .label-required {
+        color: inherit;
+      }
+
+      .label-required {
+        &:before {
+          content: " (";
+        }
+
+        &:after {
+          content: ")";
+        }
+      }
+
+      @media (min-width: $screen-md-min) {
+        &:not(:has(.checkbox)), &:has(.checkbox + .checkbox) {
+          .label-required {
+            display: block;
+          }
+
+          .label-required:before,
+          .label-required:after {
+            content: "";
+          }
+        }
+      }
+    }
+
+    .hidden-questionnaire > summary .editor-preview-area {
+      color: #777;
+    }
+
+    .editor-row {
+      display: flex;
+      width: calc(100% + 160px);
+      @media (min-width: 992px) {
+        width: calc(100% + 190px);
+      }
+      background: transparent;
+
+      &:hover {
+        background: rgba(233, 233, 233, 0.3);
+      }
+
+      .sales-channel-icons > * {
+        margin-left: 4px;
+        opacity: 0.8;
+      }
+
+      .editor-preview-area {
+        flex: 1;
+        padding-left: 10px;
+        padding-right: 15px;
+        @media (min-width: 992px) {
+          padding-right: 40px;
+        }
+        padding-block: 10px;
+      }
+
+      .editor-action-area {
+        width: 140px;
+        padding-left: 10px;
+        @media (min-width: 992px) {
+          width: 160px;
+          padding-left: 20px;
+        }
+        padding-block: 10px;
+      }
+    }
+
+    .questionnaire-panel-heading .editor-row, .settings-reference {
+      .editor-preview-area {
+        padding-block: 11px;
+      }
+
+      .editor-action-area {
+        padding-block: 5px;
+      }
+    }
+
+    .questionnaire-panel .questionnaire-panel-body .alert {
+     margin: 10px 15px 10px 30px
+    }
+
+    .questionnaire-panel .questionnaire-panel-heading .editor-preview-area {
+      padding-left: 28px;
+    }
+    .questionnaire-panel .questionnaire-panel-heading .editor-preview-area::before {
+      margin-top: -.5em;
+      margin-left: -22px;
+      @extend .fa;
+      @extend .fa-fw;
+      content: $fa-var-angle-down;
+      display: inline-block;
+      transform: rotate(-90deg);
+      transition: transform 150ms ease-in 0s;
+    }
+
+    .questionnaire-panel[open] .questionnaire-panel-heading .editor-preview-area::before {
+      transform: rotate(0deg);
+    }
+
+
+    .editor-action-row {
+      padding: 15px 150px 15px 10px;
+      width: calc(100% + 170px);
+      @media (min-width: 992px) {
+        padding: 15px 170px 15px 0;
+        width: calc(100% + 190px);
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    & > .editor-action-row {
+      border-top: 1px solid $panel-default-border;
+    }
+  }
+
+  &:not(.preview-mode) .questionnaire-panel {
+    .questionnaire-panel-heading .editor-row {
+      border-top: 1px solid $panel-default-border;
+    }
+  }
+
+  &.preview-mode {
+    .questionnaire-panel .questionnaire-panel-heading {
+      color: $text-muted;
+      font-style: italic;
+      border-top: 1px dashed $panel-default-border;
+      border-bottom: 1px dashed $panel-default-border;
+      padding: 0;
+      margin-top: 5px;
+    }
+
+    .editor-preview-area {
+      padding-right: 50px;
+    }
+  }
+
+  // Make buttons in unfocused aready less prominent
+  .editor-row:not(:hover):not(:focus-within) .btn.btn-default,
+  .editor-action-row:not(:hover):not(:focus-within) .btn.btn-default {
+    box-shadow: 0 0 0 0 #fff;
+    background: transparent;
+    color: $text-muted;
+  }
+
+  .debuginfo {
+    font-size: 70%;
+    background: rgba(200, 200, 200, 0.5);
+  }
+
+  .dependency-info {
+    position: absolute;
+  }
+}
+
+.questionnaire-edit-modal {
+  .item-category-header {
+    margin: 8px 0 -5px 0;
+    font-weight: bold;
+    color: $text-muted;
+  }
+}
+
+.questionnaire-add-field-modal {
+  .list-group-item.exists, .list-group-item.exists:hover {
+    color: $text-muted;
+    text-decoration: line-through;
+    background: $gray-lighter;
+    cursor: default;
+  }
+
+  details {
+    // Grouped fields, e.g. address
+    & > summary.list-group-item {
+      color: $text-muted;
+      padding: 5px 15px 5px 28px;
+    }
+
+    & .list-group-item {
+      padding-left: 28px
+    }
+
+    & > summary.list-group-item:hover {
+      color: $text-muted;
+      text-decoration: none;
+      background-color: #f5f5f5;
+    }
+
+    & > summary.list-group-item::before {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      margin-top: -.5em;
+      @extend .fa;
+      @extend .fa-fw;
+      content: $fa-var-angle-down;
+      display: inline-block;
+      transform: rotate(-90deg);
+      transition: transform 150ms ease-in 0s;
+    }
+
+    &[open] > summary.list-group-item::before {
+      transform: rotate(0deg);
+    }
+
+    &[open] > summary.list-group-item {
+      color: black;
+    }
+  }
+}
+
+.toaster-wrapper {
+  position: sticky;
+  top: 0;
+}
+
+.toaster {
+  position: absolute;
+  z-index: 1000;
+  top: 1em;
+  right: 0;
+  pointer-events: none;
+
+  --display-duration: 5s;
+  --animation-duration: .5s;
+  @media (prefers-reduced-motion: reduce) {
+      --animation-duration: 0s;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0 }
+  }
+
+  @keyframes fade-out {
+    to { opacity: 0 }
+  }
+
+  output {
+    animation:
+      fade-in var(--animation-duration) ease,
+      fade-out var(--animation-duration) ease var(--display-duration) forwards;
+  }
+
+}

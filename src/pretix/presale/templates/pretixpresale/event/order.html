@@ -286,7 +286,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">
                         {% trans "Your information" %}
-                        {% if invoice_address_asked or request.event.settings.invoice_name_required %}
+                        {% if invoice_address_asked or request.event.settings.invoice_name_required or order.rendered_questions %}
                             {% if order.can_modify_answers %}
                                 <a href="{% eventurl event "presale:event.order.modify" secret=order.secret order=order.code %}" aria-label="{% trans "Change your information" %}" class="h6">
                                     <span class="fa fa-edit" aria-hidden="true"></span>{% trans "Change details" %}
@@ -343,12 +343,12 @@
                         {% endif %}
                     </dl>
 
-                    {% if order.answers.all %}
+                    {% if order.rendered_questions %}
                         <hr>
-                        <dl class="dl-horizontal">
-                            {% for ans in order.answers.all %}
-                                <dt>{{ ans.question.question }}</dt>
-                                <dd>{% include "pretixpresale/event/fragment_question_answer.html" with request=request question=ans.question answer=ans %}</dd>
+                        <dl class="dl-indented">
+                            {% for q in order.rendered_questions %}
+                                <dt>{{ q.label }}</dt>
+                                <dd>{% include "pretixpresale/event/fragment_question_answer.html" with request=request question=q answer=q.answer %}</dd>
                             {% endfor %}
                         </dl>
                     {% endif %}

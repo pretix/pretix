@@ -19,9 +19,9 @@ $(function () {
 		const dependencies = $(this).find('[data-trigger-address-info]')
 		const loader = $('<span class=\'fa fa-cog fa-spin\'></span>').hide().prependTo(dependencies.closest('.form-group').find('label').first())
 		const baseUrl = this.getAttribute('data-address-information-url')
-		const isAnyRequired = dependencies.toArray().some(function (e) { return $(e).closest('.form-group').is('.required') })
 
 		const dependents = {
+			country: form.find('select[name$=country]'),
 			city: form.find('input[name$=city]'),
 			zipcode: form.find('input[name$=zipcode]'),
 			street: form.find('textarea[name$=street]'),
@@ -32,6 +32,14 @@ $(function () {
 		form.find('select[name*=transmission_], textarea[name*=transmission_], input[name*=transmission_]').each(function () {
 			dependents[cleanName($(this).attr('name'))] = $(this)
 		})
+
+
+		const requiredFields = []
+		for (let k in dependents) {
+			if (dependents[k].closest('.form-group').is('.required')) {
+				requiredFields.push(k)
+			}
+		}
 
 		const dependentsDisabled = []
 		for (let k in dependents) {
@@ -73,10 +81,11 @@ $(function () {
 				})
 			}
 
-			for (var k in dependents) {
-				const options = data[k],
-					dependent = dependents[k]
-				let visible = 'visible' in options ? options.visible : true
+			for (const [k, dependent] of Object.entries(dependents)) {
+				const options = data[k];
+				if (!options) continue
+
+				let visible = 'visible' in options ? options.visible : true;
 
 				if (dependent.is('[data-display-dependency]')) {
 					const dependency = $(dependent.attr('data-display-dependency'))
@@ -93,7 +102,7 @@ $(function () {
 				}
 
 				const required = 'required' in options && visible && (
-					(options.required === 'if_any' && isAnyRequired)
+					(options.required === 'if_any' && requiredFields.includes(k))
 					|| (options.required === true)
 				)
 				dependent.closest('.form-group').toggle(visible).toggleClass('required', required)

@@ -48,7 +48,7 @@ def env(client):
         plugins='pretix.plugins.paypal2',
         live=True
     )
-    event.settings.set('attendee_names_asked', False)
+    event.get_or_create_default_questionnaire()
     event.settings.set('payment_paypal__enabled', True)
     user = User.objects.create_user('dummy@dummy.dummy', 'dummy')
     t = Team.objects.create(organizer=event.organizer, all_event_permissions=True)

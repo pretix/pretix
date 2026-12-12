@@ -75,6 +75,7 @@ from pretix.helpers.database import GroupConcat
 from pretix.helpers.daterange import daterange
 from pretix.helpers.hierarkey import clean_filename
 from pretix.helpers.json import CustomJSONEncoder, safe_string
+from pretix.helpers.models import copy_objects, filter_with_cache
 from pretix.helpers.thumb import get_thumbnail
 
 from ..settings import settings_hierarkey
@@ -83,6 +84,7 @@ from .organizer import Organizer, Team
 if TYPE_CHECKING:
     from hierarkey.proxy import HierarkeyProxy
 
+    from .items import Questionnaire
     from .organizer import SalesChannel
 
 logger = logging.getLogger(__name__)
@@ -746,6 +748,19 @@ class Event(EventMixin, LoggedModel):
         self.settings.mail_send_order_approved_free_attendee = True
         self.settings.mail_send_download_reminder_attendee = True
         self.settings.payment_choice_based_on_order_channel = False
+        self.get_or_create_default_questionnaire()
+
+    def get_or_create_default_questionnaire(self):
+        from . import Questionnaire, QuestionnaireRow
+        questionnaire, created = self.questionnaires.get_or_create(compat_personalization=True, defaults={
+            'position': 0, 'internal_name': str(_('Attendee data')),
+            'type': Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+        })
+        if created:
+            questionnaire.rows.create(
+                position=0, label=str(_('Attendee name')),
+                system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS)
+        return questionnaire
 
     @property
     def social_image(self):
@@ -905,7 +920,8 @@ class Event(EventMixin, LoggedModel):
         from ..signals import event_copy_data
         from . import (
             Discount, Item, ItemAddOn, ItemBundle, ItemCategory, ItemMetaValue,
-            ItemProgramTime, ItemVariationMetaValue, Question, Quota,
+            ItemProgramTime, ItemVariationMetaValue, Question, Questionnaire,
+            Quota,
         )
 
         is_cross_organizer = other.organizer_id != self.organizer_id
@@ -933,6 +949,8 @@ class Event(EventMixin, LoggedModel):
                     identifier__in=other.limit_sales_channels.values_list("identifier", flat=True)
                 )
             )
+
+        sales_channel_map = defaultdict(lambda: None, {s.identifier: s for s in self.organizer.sales_channels.all()})
 
         if not skip_meta_data:
             for emv in EventMetaValue.objects.filter(event=other):
@@ -1105,27 +1123,19 @@ class Event(EventMixin, LoggedModel):
             if not d.all_sales_channels:
                 d.limit_sales_channels.set(self.organizer.sales_channels.filter(identifier__in=[s.identifier for s in limit_sales_channels]))
 
-        question_map = {}
-        for q in Question.objects.filter(event=other).prefetch_related('items', 'options'):
-            items = list(q.items.all())
-            opts = list(q.options.all())
-            question_map[q.pk] = q
-            q.pk = None
-            q._prefetched_objects_cache = {}
-            q.event = self
-            q.save(force_insert=True)
-            q.log_action('pretix.object.cloned')
+        question_map = copy_objects(
+            Question.objects.filter(event=other).prefetch_related('options'),
+            to=('event', self), child_relations=[('options', dict())]
+        )
 
-            for i in items:
-                q.items.add(item_map[i.pk])
-            for o in opts:
-                o.pk = None
-                o.question = q
-                o.save(force_insert=True)
-
-        for q in self.questions.filter(dependency_question__isnull=False):
-            q.dependency_question = question_map[q.dependency_question_id]
-            q.save(update_fields=['dependency_question'])
+        qrow_map = dict()
+        copy_objects(
+            Questionnaire.objects.filter(event=other).prefetch_related('items', 'limit_sales_channels'),
+            to=('event', self), translate=[('items', 'id', item_map), ('limit_sales_channels', 'identifier', sales_channel_map)],
+            child_relations=[
+                ('rows', dict(obj_map=qrow_map, translate=[('user_datafield', 'id', question_map), ('dependency_question', 'id', qrow_map)]))
+            ],
+        )
 
         def _walk_rules(rules):
             if isinstance(rules, dict):
@@ -1435,6 +1445,10 @@ class Event(EventMixin, LoggedModel):
 
         return issues
 
+    @property
+    def sales_channels(self):
+        return self.organizer.sales_channels if self.all_sales_channels else self.limit_sales_channels
+
     def get_users_with_any_permission(self):
         """
         Returns a queryset of users who have any permission to this event.
@@ -1555,6 +1569,32 @@ class Event(EventMixin, LoggedModel):
         if presale_start is not None and presale_end is not None:
             if presale_start > presale_end:
                 raise ValidationError(_('The event\'s presale cannot end before it starts.'))
+
+    @property
+    def orderdatafields(self):
+        from . import Question
+        return filter_with_cache(self.questions, container_type=Question.ContainerType.ORDER)
+
+    @property
+    def positiondatafields(self):
+        from . import Question
+        return filter_with_cache(self.questions, container_type=Question.ContainerType.ORDERPOSITION)
+
+    def get_asked_questions(self,
+                            questionnaire_type: "Questionnaire.QuestionnaireType | list[Questionnaire.QuestionnaireType] | None"=None,
+                            sales_channel=None):
+        from . import Questionnaire, QuestionnaireRow
+        qs = QuestionnaireRow.objects.filter(
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            questionnaire__event=self,
+        )
+        if isinstance(questionnaire_type, Questionnaire.QuestionnaireType):
+            qs = qs.filter(questionnaire__type=questionnaire_type)
+        elif isinstance(questionnaire_type, list):
+            qs = qs.filter(questionnaire__type__in=questionnaire_type)
+        if sales_channel is not None:
+            qs = qs.filter(Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=sales_channel))
+        return qs
 
 
 class SubEvent(EventMixin, LoggedModel):

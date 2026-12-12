@@ -35,6 +35,7 @@ import logging
 import os
 from datetime import datetime, timedelta, timezone
 from functools import partial, reduce
+from typing import List
 
 import dateutil
 import dateutil.parser
@@ -42,8 +43,8 @@ from dateutil.tz import datetime_exists
 from django.core.files import File
 from django.db import IntegrityError
 from django.db.models import (
-    BooleanField, Case, Count, ExpressionWrapper, F, IntegerField, Max, Min,
-    OuterRef, Q, Subquery, TextField, Value, When,
+    BooleanField, Case, Count, Exists, ExpressionWrapper, F, IntegerField, Max,
+    Min, OuterRef, Q, Subquery, TextField, Value, When,
 )
 from django.db.models.functions import Coalesce, TruncDate
 from django.dispatch import receiver
@@ -55,8 +56,9 @@ from django_scopes import scope, scopes_disabled
 
 from pretix.base.models import (
     Checkin, CheckinList, Device, Event, Gate, Item, ItemVariation, Order,
-    OrderPosition, QuestionOption,
+    OrderPosition, Questionnaire, QuestionnaireRow, QuestionOption,
 )
+from pretix.base.models.orders import QuestionAnswer, QuestionnaireRenderer
 from pretix.base.signals import checkin_created, periodic_task
 from pretix.helpers import OF_SELF
 from pretix.helpers.database import conditional_atomic
@@ -861,10 +863,10 @@ class CheckInError(Exception):
 
 
 class RequiredQuestionsError(Exception):
-    def __init__(self, msg, code, questions):
+    def __init__(self, msg, code, questionnaire_rows: List[QuestionnaireRow]):
         self.msg = msg
         self.code = code
-        self.questions = questions
+        self.questionnaire_rows = questionnaire_rows
         super().__init__(msg)
 
 
@@ -877,87 +879,28 @@ class RequiredMediaExchangeError(Exception):
         super().__init__(msg)
 
 
-def _save_answers(op, answers, given_answers):
-    def _create_answer(question, answer):
-        try:
-            return op.answers.create(question=question, answer=answer)
-        except IntegrityError:
-            # Since we prefill ``field.answer`` at form creation time, there's a possible race condition
-            # here if the user submits their scan a second time while the first one is still running,
-            # thus leading to duplicate QuestionAnswer objects. Since Django doesn't support UPSERT, the "proper"
-            # fix would be a transaction with select_for_update(), or at least fetching using get_or_create here
-            # again. However, both of these approaches have a significant performance overhead for *all* requests,
-            # while the issue happens very very rarely. So we opt for just catching the error and retrying properly.
-            qa = op.answers.get(question=question)
-            qa.answer = answer
-            qa.save(update_fields=['answer'])
-            qa.options.clear()
-            return qa
-
-    written = False
-    for q, a in given_answers.items():
-        if not a:
-            if q in answers:
-                written = True
-                answers[q].delete()
-            else:
-                continue
-        if isinstance(a, QuestionOption):
-            if q in answers:
-                qa = answers[q]
-                qa.answer = str(a.answer)
-                qa.save()
-                written = True
-                qa.options.clear()
-            else:
-                qa = _create_answer(question=q, answer=str(a.answer))
-            qa.options.add(a)
-        elif isinstance(a, list):
-            if q in answers:
-                qa = answers[q]
-                qa.answer = ", ".join([str(o) for o in a])
-                qa.save()
-                written = True
-                qa.options.clear()
-            else:
-                qa = _create_answer(question=q, answer=", ".join([str(o) for o in a]))
-            qa.options.add(*a)
-        elif isinstance(a, File):
-            if q in answers:
-                qa = answers[q]
-            else:
-                qa = _create_answer(question=q, answer=str(a))
-            qa.file.save(os.path.basename(a.name), a, save=False)
-            qa.answer = 'file://' + qa.file.name
-            qa.save()
-            written = True
-        else:
-            if q in answers:
-                qa = answers[q]
-                qa.answer = str(a)
-                qa.save()
-            else:
-                _create_answer(question=q, answer=str(a))
-            written = True
-
-    if written:
-        prefetched_objects_cache = getattr(op, '_prefetched_objects_cache', {})
-        if 'answers' in prefetched_objects_cache:
-            del prefetched_objects_cache['answers']
+def _get_checkin_questions(op):
+    return list(
+        QuestionnaireRow.objects.filter(
+            ~Exists(QuestionAnswer.objects.filter(orderposition=op, question=OuterRef('user_datafield'))),
+            questionnaire__type=Questionnaire.QuestionnaireType.POSITION_CHECKIN,
+            questionnaire__items__in=[op.item_id],
+        ).select_related('user_datafield', 'questionnaire')
+    )
 
 
-def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: dict, force=False,
+def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: list, force=False,
                     ignore_unpaid=False, nonce=None, datetime=None, questions_supported=True,
                     user=None, auth=None, canceled_supported=False, type=Checkin.TYPE_ENTRY,
                     raw_barcode=None, raw_source_type=None, from_revoked_secret=False, simulate=False,
-                    gate=None, reusable_medium=None):
+                    gate=None, reusable_medium=None, given_system_answers=None):
     """
     Create a checkin for this particular order position and check-in list. Fails with CheckInError if the check in is
     not valid at this time.
 
     :param op: The order position to check in
     :param clist: The order position to check in
-    :param given_answers: A dictionary of questions mapped to validated, given answers
+    :param given_answers: A dictionary of data field objects mapped to validated, given answers
     :param force: When set to True, this will succeed even when the position is already checked in or when required
         questions are not filled out.
     :param ignore_unpaid: When set to True, this will succeed even when the order is unpaid.
@@ -968,6 +911,8 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: dict, 
     :param gate: The gate the check-in was performed at.
     :param reusable_medium: The medium that is available for an exchange
     """
+
+    assert isinstance(given_answers, list) or (isinstance(given_answers, dict) and not given_answers)  # given_answers must be list (or empty dict, for plugin compatibility)
 
     # !!!!!!!!!
     # Update doc/images/checkin_online.puml if you make substantial changes here!
@@ -1032,18 +977,30 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: dict, 
             )
 
     # Do this outside of transaction so it is saved even if the checkin fails for some other reason
-    checkin_questions = list(
-        clist.event.questions.filter(ask_during_checkin=True, items__in=[op.item_id])
-    )
+    if not hasattr(op.item, '_checkin_questions'):
+        op.item._checkin_questions = _get_checkin_questions(op)
     require_answers = []
-    if type != Checkin.TYPE_EXIT and checkin_questions:
-        answers = {a.question: a for a in op.answers.all()}
-        for q in checkin_questions:
-            if q not in given_answers and q not in answers:
+    if type != Checkin.TYPE_EXIT and op.item._checkin_questions:
+        answered_now = set()
+        if given_system_answers:
+            for k, v in given_system_answers.items():
+                answered_now.add(f'@{k}')
+                setattr(op, k, v)
+            if not simulate:
+                op.save(update_fields=given_system_answers.keys())
+        qrenderer = QuestionnaireRenderer(qrows=[], system_answers=op.system_answers, answerlist=op.answers.all())
+        answered = dict(qrenderer.answer_cache)
+        for answ in given_answers:
+            answered[answ['question'].id] = answ.get('options') or answ['answer']
+            answered_now.add(answ['question'].id)
+        for q in op.item._checkin_questions:
+            k = q.system_datafield or q.user_datafield_id
+            # require answers if: answer (stored or new) is empty, and the question is either required or wasn't answered right now
+            # this means: a required question needs a non-empty answer; a non-required questions needs either an non-empty answer, or needs to be answered (even empty) right now
+            if answered.get(k) in (None, [], False, '') and (q.required or k not in answered_now):
                 require_answers.append(q)
-
         if not simulate:
-            _save_answers(op, answers, given_answers)
+            op.set_answers(given_answers, delete_missing=False)
 
     with conditional_atomic(not simulate):
         # Lock order positions, if it is an entry. We don't need it for exits, as a race condition wouldn't be problematic
@@ -1110,7 +1067,7 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: dict, 
             raise RequiredQuestionsError(
                 _('You need to answer questions to complete this check-in.'),
                 'incomplete',
-                require_answers
+                questionnaire_rows=require_answers,
             )
 
         required_media_policy = op.item.media_policy
@@ -1173,7 +1130,7 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: dict, 
                     'forced': force or op.order.status != Order.STATUS_PAID,
                     'datetime': dt,
                     'type': type,
-                    'answers': {k.pk: str(v) for k, v in given_answers.items()},
+                    'answers': {str(answ['question'].id): answ.get('option_identifiers') or answ['answer'] for answ in given_answers},
                     'list': clist.pk
                 }, user=user, auth=auth)
                 checkin_created.send(op.order.event, checkin=ci)

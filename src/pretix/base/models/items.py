@@ -41,6 +41,7 @@ import warnings
 from collections import Counter, OrderedDict
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal, DecimalException
+from itertools import groupby
 from typing import Optional, Tuple
 from zoneinfo import ZoneInfo
 
@@ -385,8 +386,6 @@ class Item(LoggedModel):
     :type tax_rate: decimal.Decimal
     :param admission: ``True``, if this item allows persons to enter the event (as opposed to e.g. merchandise)
     :type admission: bool
-    :param personalized: ``True``, if attendee information should be collected for this ticket
-    :type personalized: bool
     :param picture: A product picture to be shown next to the product description
     :type picture: File
     :param available_from: The date this product goes on sale
@@ -539,12 +538,13 @@ class Item(LoggedModel):
         ),
         default=False
     )
-    personalized = models.BooleanField(
+    tbd_personalized = models.BooleanField(  # TODO(questionnaires): field to be deleted
         verbose_name=_("Is a personalized ticket"),
         help_text=_(
             'Whether or not buying this product allows to enter attendee information'
         ),
-        default=False
+        default=False,
+        db_column='personalized',
     )
     generate_tickets = models.BooleanField(
         verbose_name=_("Generate tickets"),
@@ -830,9 +830,40 @@ class Item(LoggedModel):
             return self.event.settings.show_quota_left
         return self.show_quota_left
 
-    @property
-    def ask_attendee_data(self):
-        return self.admission and self.personalized
+    def get_relevant_questionnaires(self, questionnaire_type, sales_channel):
+        """
+        Questionnaires attached to this item, optionally filtered by type and sales channel.
+        If the model was fetched via a QuerySet on which prefetch_relevant_questionnaires was used,
+        the cached list is returned. In that case, the sales_channel parameter is ignored.
+        """
+        cache_key = 'relevant_questionnaires' + (f'_{questionnaire_type}' if questionnaire_type else '')
+        if (questionnaires := getattr(self, cache_key, None)) is not None:
+            return questionnaires
+        else:
+            qs = self.questionnaires.all()
+            if questionnaire_type is not None:
+                qs = qs.filter(questionnaire__type=questionnaire_type)
+            if sales_channel is not None:
+                qs = qs.filter(Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=sales_channel))
+            return qs
+
+    def get_asked_questions(self,
+                            questionnaire_type: "Questionnaire.QuestionnaireType | list[Questionnaire.QuestionnaireType] | None"=None,
+                            sales_channel=None):
+        cache_key = 'relevant_questionnaires' + (f'_{questionnaire_type}' if questionnaire_type else '')
+        if (questionnaires := getattr(self, cache_key, None)) is not None:
+            return [row for q in questionnaires for row in q.rows.all() if row.system_datafield or row.user_datafield_id]
+        qs = QuestionnaireRow.objects.filter(
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            questionnaire__items=self,
+        )
+        if isinstance(questionnaire_type, Questionnaire.QuestionnaireType):
+            qs = qs.filter(questionnaire__type=questionnaire_type)
+        elif isinstance(questionnaire_type, list):
+            qs = qs.filter(questionnaire__type__in=questionnaire_type)
+        if sales_channel is not None:
+            qs = qs.filter(Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=sales_channel))
+        return qs
 
     def tax(self, price=None, base_price_is='auto', currency=None, invoice_address=None, override_tax_rate=None,
             include_bundled=False, force_fixed_gross_price=False):
@@ -1577,10 +1608,12 @@ class ItemBundle(models.Model):
 
 class Question(LoggedModel):
     """
-    A question is an input field that can be used to extend a ticket by custom information,
-    e.g. "Attendee age". The answers are found next to the position. The answers may be found
-    in QuestionAnswers, attached to OrderPositions/CartPositions. A question can allow one of
-    several input types, currently:
+    This model is named Question for historical reasons. It represents a data field that can
+    be used to extend an order or a ticket by custom information, e.g. "Attendee age". To
+    be actually useful, questions need to be added to one or multiple Questionnaires. The
+    answers may be found in QuestionAnswers, attached to Orders, OrderPositions or CartPositions.
+
+    A question can allow one of several input types, currently:
 
     * a number (``TYPE_NUMBER``)
     * a one-line string (``TYPE_STRING``)
@@ -1594,13 +1627,11 @@ class Question(LoggedModel):
 
     :param event: The event this question belongs to
     :type event: Event
-    :param question: The question text. This will be displayed next to the input field.
-    :type question: str
+    :param internal_name: The internal name
+    :type internal_name: str
+    :param container_type: O for orders, P for positions
+    :type container_type: str
     :param type: One of the above types
-    :param required: Whether answering this question is required for submitting an order including
-                     items associated with this question.
-    :type required: bool
-    :param items: A set of ``Items`` objects that this question should be applied to
     :param ask_during_checkin: Whether to ask this question during check-in instead of during check-out.
     :type ask_during_checkin: bool
     :param show_during_checkin: Whether to show the answer to this question during check-in.
@@ -1609,14 +1640,26 @@ class Question(LoggedModel):
     :type hidden: bool
     :param identifier: An arbitrary, internal identifier
     :type identifier: str
-    :param dependency_question: This question will only show up if the referenced question is set to `dependency_value`.
-    :type dependency_question: Question
-    :param dependency_values: The values that `dependency_question` needs to be set to for this question to be applicable.
-    :type dependency_values: list[str]
     """
     class ContainerType(models.TextChoices):
         ORDER = "O", _("Order")
         ORDERPOSITION = "P", _("Order position")
+
+    class FieldType(models.TextChoices):
+        NUMBER = "N", _("Number")
+        STRING = "S", _("Text (one line)")
+        TEXT = "T", _("Multiline text")
+        BOOLEAN = "B", _("Yes/No")
+        CHOICE = "C", _("Choose one from a list")
+        CHOICE_MULTIPLE = "M", _("Choose multiple from a list")
+        FILE = "F", _("File upload")
+        DATE = "D", _("Date")
+        TIME = "H", _("Time")
+        DATETIME = "W", _("Date and time")
+        COUNTRYCODE = "CC", _("Country code (ISO 3166-1 alpha-2)")
+        PHONENUMBER = "TEL", _("Phone number")
+
+    # compat
     TYPE_NUMBER = "N"
     TYPE_STRING = "S"
     TYPE_TEXT = "T"
@@ -1629,23 +1672,12 @@ class Question(LoggedModel):
     TYPE_DATETIME = "W"
     TYPE_COUNTRYCODE = "CC"
     TYPE_PHONENUMBER = "TEL"
-    TYPE_CHOICES = (
-        (TYPE_NUMBER, _("Number")),
-        (TYPE_STRING, _("Text (one line)")),
-        (TYPE_TEXT, _("Multiline text")),
-        (TYPE_BOOLEAN, _("Yes/No")),
-        (TYPE_CHOICE, _("Choose one from a list")),
-        (TYPE_CHOICE_MULTIPLE, _("Choose multiple from a list")),
-        (TYPE_FILE, _("File upload")),
-        (TYPE_DATE, _("Date")),
-        (TYPE_TIME, _("Time")),
-        (TYPE_DATETIME, _("Date and time")),
-        (TYPE_COUNTRYCODE, _("Country code (ISO 3166-1 alpha-2)")),
-        (TYPE_PHONENUMBER, _("Phone number")),
-    )
+    TYPE_CHOICES = FieldType.choices
+
     UNLOCALIZED_TYPES = [TYPE_DATE, TYPE_TIME, TYPE_DATETIME]
     ASK_DURING_CHECKIN_UNSUPPORTED = []
     SHOW_DURING_CHECKIN_UNSUPPORTED = [TYPE_FILE]
+    TYPES_ALLOWED_AS_DEPENDENCIES = {TYPE_BOOLEAN, TYPE_CHOICE, TYPE_CHOICE_MULTIPLE}
 
     event = models.ForeignKey(
         Event,
@@ -1658,8 +1690,13 @@ class Question(LoggedModel):
         verbose_name=_("Asked on"),
         default=ContainerType.ORDERPOSITION,
     )
-    question = I18nTextField(
-        verbose_name=_("Question")
+    internal_name = models.CharField(
+        verbose_name=_("Internal name"),
+        max_length=255,
+    )
+    tbd_question = I18nTextField(  # TODO(questionnaires) : to be removed
+        verbose_name=_("Internal name"),
+        null=True, blank=True, db_column="question",
     )
     identifier = models.CharField(
         max_length=190,
@@ -1673,54 +1710,64 @@ class Question(LoggedModel):
             ),
         ],
     )
-    help_text = I18nTextField(
-        verbose_name=_("Help text"),
-        help_text=_("If the question needs to be explained or clarified, do it here!"),
-        null=True, blank=True,
-    )
+    #help_text = I18nTextField(
+    #    # TODO(questionnaires) : to be removed
+    #    verbose_name=_("Help text"),
+    #    help_text=_("If the question needs to be explained or clarified, do it here!"),
+    #    null=True, blank=True,
+    #)
     type = models.CharField(
         max_length=5,
-        choices=TYPE_CHOICES,
+        choices=FieldType.choices,
         verbose_name=_("Question type")
     )
-    required = models.BooleanField(
+    tbd_required = models.BooleanField(  # TODO(questionnaires) : to be removed, -> QuestionnaireRow
         default=False,
-        verbose_name=_("Required question")
+        verbose_name=_("Required question"),
+        db_column="required",
     )
-    items = models.ManyToManyField(
+    tbd_items = models.ManyToManyField(  # TODO(questionnaires) : to be removed, -> Questionnaire
         Item,
-        related_name='questions',
+        related_name='tbd_questions',
         verbose_name=_("Products"),
         blank=True,
-        help_text=_('This question will be asked to buyers of the selected products')
+        help_text=_('This question will be asked to buyers of the selected products'),
+        db_table="pretixbase_question_items",
     )
-    position = models.PositiveIntegerField(
+    tbd_position = models.PositiveIntegerField(  # TODO(questionnaires) : to be removed, -> Questionnaire + QuestionnaireRow
         default=0,
-        verbose_name=_("Position")
+        verbose_name=_("Position"),
+        db_column="position",
     )
-    ask_during_checkin = models.BooleanField(
+    tbd_ask_during_checkin = models.BooleanField(  # TODO(questionnaires) : to be removed
         verbose_name=_('Ask during check-in instead of in the ticket buying process'),
         help_text=_('Not supported by all check-in apps for all question types.'),
-        default=False
+        default=False,
+        db_column="ask_during_checkin",
     )
     show_during_checkin = models.BooleanField(
         verbose_name=_('Show answer during check-in'),
         help_text=_('Not supported by all check-in apps for all question types.'),
         default=False
     )
-    hidden = models.BooleanField(
+    tbd_hidden = models.BooleanField(  # to be removed
         verbose_name=_('Hidden question'),
         help_text=_('This question will only show up in the backend.'),
-        default=False
+        default=False,
+        db_column="hidden",
     )
     print_on_invoice = models.BooleanField(
         verbose_name=_('Print answer on invoices'),
         default=False
     )
-    dependency_question = models.ForeignKey(
+    print_on_invoice_label = I18nTextField(
+        verbose_name=_('Label on invoice'),
+        null=True, blank=True,
+    )
+    dependency_question = models.ForeignKey(  # TODO(questionnaires) : to be removed, -> QuestionnaireRow
         'Question', null=True, blank=True, on_delete=models.SET_NULL, related_name='dependent_questions'
     )
-    dependency_values = MultiStringField(default=[])
+    dependency_values = MultiStringField(default=[])  # TODO(questionnaires) : to be removed, -> QuestionnaireRow
     valid_number_min = models.DecimalField(decimal_places=6, max_digits=30, null=True, blank=True,
                                            verbose_name=_('Minimum value'),
                                            help_text=_('Currently not supported in our apps and during check-in'))
@@ -1759,13 +1806,13 @@ class Question(LoggedModel):
     objects = ScopedManager(organizer='event__organizer')
 
     class Meta:
-        verbose_name = _("Question")
-        verbose_name_plural = _("Questions")
-        ordering = ('position', 'id')
+        verbose_name = _("Data field")
+        verbose_name_plural = _("Data fields")
+        ordering = ('internal_name', 'id')
         unique_together = (('event', 'identifier'),)
 
     def __str__(self):
-        return str(self.question)
+        return str(self.internal_name)
 
     def delete(self, *args, **kwargs):
         super().delete(*args, **kwargs)
@@ -1799,15 +1846,12 @@ class Question(LoggedModel):
 
     @property
     def sortkey(self):
-        return self.position, self.id
+        return self.id
 
     def __lt__(self, other) -> bool:
         return self.sortkey < other.sortkey
 
     def clean_answer(self, answer):
-        if self.required:
-            if not answer or (self.type == Question.TYPE_BOOLEAN and answer not in ("true", "True", True)):
-                raise ValidationError(_('An answer to this question is required to proceed.'))
         if not answer:
             if self.type == Question.TYPE_BOOLEAN:
                 return False
@@ -1911,12 +1955,6 @@ class Question(LoggedModel):
 
         return answer
 
-    @staticmethod
-    def clean_items(event, items):
-        for item in items:
-            if event != item.event:
-                raise ValidationError(_('One or more items do not belong to this event.'))
-
     def clean(self):
         if self.valid_date_max and self.valid_date_min and self.valid_date_min > self.valid_date_max:
             raise ValidationError(_("The maximum date must not be before the minimum value."))
@@ -1991,6 +2029,246 @@ class QuestionOption(models.Model):
         verbose_name = _("Question option")
         verbose_name_plural = _("Question options")
         ordering = ('position', 'id')
+
+
+class Questionnaire(LoggedModel):
+    class QuestionnaireType(models.TextChoices):
+        ORDER_PURCHASE = "order_purchase", _("Order-wide, before purchase")
+        ORDER_HIDDEN = "order_hidden", _("Order-wide, hidden")
+        POSITION_PURCHASE = "position_purchase", _("Per product, before purchase")
+        # POSITION_ATTENDEE_ONLY = "position_attendee", _("Per product, via attendee link")
+        POSITION_CHECKIN = "position_checkin", _("Per product, at check-in")
+        POSITION_HIDDEN = "position_hidden", _("Per product, hidden")
+
+    event = models.ForeignKey(
+        Event,
+        related_name="questionnaires",
+        on_delete=models.CASCADE
+    )
+    internal_name = models.CharField(
+        verbose_name=_("Internal name"),
+        max_length=255,
+    )
+    type = models.CharField(
+        max_length=25,
+        choices=QuestionnaireType.choices,
+        verbose_name=_("Questionnaire type")
+    )
+    items = models.ManyToManyField(
+        Item,
+        related_name='questionnaires',
+        verbose_name=_("Products"),
+        blank=True,
+        help_text=_('This questionnaire will be asked to buyers of the selected products')
+    )
+    position = models.PositiveIntegerField(
+        default=0,
+        verbose_name=_("Position")
+    )
+    all_sales_channels = models.BooleanField(
+        verbose_name=_("Sell on all sales channels the product is sold on"),
+        default=True,
+    )
+    limit_sales_channels = models.ManyToManyField(
+        "SalesChannel",
+        verbose_name=_("Restrict to specific sales channels"),
+        help_text=_('The sales channel selection for the product as a whole takes precedence, so if a sales channel is '
+                    'selected here but not on product level, the variation will not be available.'),
+        blank=True,
+    )
+    compat_personalization = models.BooleanField(default=False)
+
+    objects = ScopedManager(organizer='event__organizer')
+
+    class Meta:
+        ordering = ('position', 'id')
+
+    def __str__(self) -> str:
+        return self.internal_name
+
+    @property
+    def sortkey(self):
+        return self.position, self.id
+
+    def __lt__(self, other) -> bool:
+        return self.sortkey < other.sortkey
+
+    @property
+    def ask_before_sale(self):
+        return self.type == Questionnaire.QuestionnaireType.POSITION_PURCHASE
+
+    @property
+    def ask_during_checkin(self):
+        return self.type == Questionnaire.QuestionnaireType.POSITION_CHECKIN
+
+    @property
+    def hidden(self):
+        return self.type in (Questionnaire.QuestionnaireType.ORDER_HIDDEN, Questionnaire.QuestionnaireType.POSITION_HIDDEN)
+
+    @staticmethod
+    def check_constraints(event):
+        errors = set()
+        all_questionnaires = Questionnaire.objects.filter(event=event).prefetch_related('rows', 'items')
+        all_sales_channels = event.sales_channels.all()
+        for (sales_channel, type, item_id, sdf, udf), fields in groupby(sorted(
+            (sales_channel, q.type, item.id, c.system_datafield or '', c.user_datafield_id or 0, q, item)
+            for q in all_questionnaires
+            for sales_channel in (q.limit_sales_channels if not q.all_sales_channels else all_sales_channels).values_list('pk', flat=True)
+            for item in q.items.all()
+            for c in q.rows.all()
+        ), key=lambda d: (d[0], d[1], d[2], d[3], d[4])):
+            fields = list(fields)
+            if len(fields) > 1:
+                sales_channel, type, item_id, sdf, udf, q, item = fields[0]
+                if not sdf and not udf:
+                    continue  # text blocks are unlimited
+                questionnaires = set(q for sc, type, item, sdf, udf, q, item in fields)
+                df_label = _('System data field') + f' "{sdf}"' if sdf else _('User-defined data field') + f' "{Question.objects.get(pk=udf).internal_name}"'
+                if len(questionnaires) == 1:
+                    errors.add(_('{datafield} added twice to questionnaire "{questionnaire}"').format(
+                        datafield=df_label, questionnaire=next(str(q) for q in questionnaires)
+                    ))
+                else:
+                    errors.add(_('{datafield} added twice to the same item "{item}" via questionnaires "{questionnaires}"').format(
+                        datafield=df_label, item=str(item), questionnaires='" and "'.join(str(q) for q in questionnaires)
+                    ))
+        if errors:
+            raise ValidationError(list(errors))
+
+
+class QuestionnaireRow(LoggedModel):
+    class SystemDatafield(models.TextChoices):
+        ATTENDEE_NAME_PARTS = '@attendee_name_parts', _('Attendee name')
+        ATTENDEE_EMAIL = '@attendee_email', _('Attendee email')
+        COMPANY = '@company', _('Company')
+        STREET = '@street', _('Street')
+        ZIPCODE = '@zipcode', _('ZIP code')
+        CITY = '@city', _('City')
+        STATE = '@state', pgettext_lazy('address', 'State')
+        COUNTRY = '@country', _('Country')
+
+    # _name_schemes_all_fields = sorted(list(set(k for scheme in PERSON_NAME_SCHEMES.values() for k, v, w, *__ in scheme['fields'])))
+    _name_schemes_all_fields = ['calling_name', 'degree', 'family_name', 'full_name', 'given_name',
+                                'latin_transcription', 'middle_name', 'salutation', 'title']
+    SYSTEM_DATAFIELD_NUMBERS = [
+       # The index in this list is used to create fake IDs for legacy APIs, so do not reorder anything!
+       SystemDatafield.ATTENDEE_NAME_PARTS.value,
+       SystemDatafield.ATTENDEE_EMAIL.value,
+       SystemDatafield.COMPANY.value,
+       SystemDatafield.STREET.value,
+       SystemDatafield.ZIPCODE.value,
+       SystemDatafield.CITY.value,
+       SystemDatafield.STATE.value,
+       SystemDatafield.COUNTRY.value,
+    ] + [
+        '@attendee_name_parts:' + field
+        for field in _name_schemes_all_fields
+    ]
+    SYSTEM_DATAFIELD_TYPES = {
+       SystemDatafield.ATTENDEE_NAME_PARTS.value: Question.TYPE_STRING,
+       SystemDatafield.ATTENDEE_EMAIL.value: Question.TYPE_STRING,
+       SystemDatafield.COMPANY.value: Question.TYPE_STRING,
+       SystemDatafield.STREET.value: Question.TYPE_STRING,
+       SystemDatafield.ZIPCODE.value: Question.TYPE_STRING,
+       SystemDatafield.CITY.value: Question.TYPE_STRING,
+       SystemDatafield.STATE.value: Question.TYPE_STRING,
+       SystemDatafield.COUNTRY.value: Question.TYPE_COUNTRYCODE,
+    }
+    SYSTEM_DATAFIELD_ADDRESS = [SystemDatafield.STREET, SystemDatafield.ZIPCODE, SystemDatafield.CITY, SystemDatafield.STATE, SystemDatafield.COUNTRY]
+
+    questionnaire = models.ForeignKey(
+        Questionnaire,
+        related_name="rows",
+        on_delete=models.CASCADE
+    )
+    position = models.PositiveIntegerField(
+        default=0,
+        verbose_name=_("Position")
+    )
+    user_datafield = models.ForeignKey(
+        Question,
+        related_name="referenced_by",
+        on_delete=models.CASCADE,
+        null=True, blank=True,
+    )
+    system_datafield = models.CharField(
+        max_length=25,
+        choices=SystemDatafield.choices,
+        null=True, blank=True,
+    )
+    required = models.BooleanField(
+        default=False,
+        verbose_name=_("Required question")
+    )
+    label = I18nTextField(
+        verbose_name=_("Question"),
+        null=True, blank=True,  # may only be empty for rows without a data field
+    )
+    help_text = I18nTextField(
+        verbose_name=_("Help text"),
+        help_text=_("If the question needs to be explained or clarified, do it here!"),
+        null=True, blank=True,
+    )
+    dependency_question = models.ForeignKey(
+        'QuestionnaireRow', null=True, blank=True, on_delete=models.SET_NULL, related_name='dependent_questions'
+    )
+    dependency_values = MultiStringField(default=[])
+
+    objects = ScopedManager(organizer='questionnaire__event__organizer')
+
+    class Meta:
+        ordering = ('position', 'id')
+
+    @property
+    def datafield_type(self):
+        if self.system_datafield:
+            return QuestionnaireRow.SYSTEM_DATAFIELD_TYPES[self.system_datafield]
+        elif self.user_datafield:
+            return self.user_datafield.type
+
+    @property
+    def form_field_name(self):
+        if self.user_datafield_id:
+            return 'question_%s' % self.user_datafield_id
+        elif self.system_datafield:
+            return self.system_datafield[1:]
+        else:
+            return 'text_%s' % self.position
+
+    @property
+    def cooked_id(self):
+        if self.user_datafield_id or self.system_datafield:
+            return QuestionnaireRow.cook_id_from_parts(self.questionnaire_id, self.user_datafield_id, self.system_datafield)
+        else:
+            return None
+
+    @staticmethod
+    def cook_id_from_parts(qid, dfid, sys_df):
+        df_id = dfid + 100 if dfid else QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS.index(sys_df)
+        assert qid < 1000000000
+        return qid * 1000000000 + df_id
+
+    @staticmethod
+    def uncook_id(id):
+        id = int(id)
+        if id > 1000000000:
+            qid, dfid = divmod(id, 1000000000)
+            if dfid >= 100:
+                return qid, dfid - 100, None
+            else:
+                return qid, None, QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS[dfid]
+        else:
+            return None, id, None
+
+    def clean_answer(self, answer):
+        if not self.user_datafield:
+            raise ValueError('QuestionnaireRow.clean_answer is only implemented for rows referencing a user datafield')
+
+        if self.required:
+            if not answer or (self.user_datafield.type == Question.TYPE_BOOLEAN and answer not in ("true", "True", True)):
+                raise ValidationError(_('An answer to this question is required to proceed.'))
+
+        return self.user_datafield.clean_answer(answer)
 
 
 class Quota(LoggedModel):

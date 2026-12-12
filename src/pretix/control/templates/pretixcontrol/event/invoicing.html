@@ -2,6 +2,9 @@
 {% load i18n %}
 {% load bootstrap3 %}
 {% load getitem %}
+{% load icon %}
+{% load wrap_in %}
+{% block title %}{% trans "Invoice settings" %}{% endblock %}
 {% block inside %}
     <h1>{% trans "Invoice settings" %}</h1>
     <form action="" method="post" class="form-horizontal" enctype="multipart/form-data">
@@ -39,17 +42,16 @@
             </fieldset>
             <fieldset>
                 <legend>{% trans "Address form" %}</legend>
-                {% bootstrap_field form.invoice_address_asked layout="control" %}
-                {% bootstrap_field form.invoice_address_required layout="control" %}
-                {% bootstrap_field form.invoice_name_required layout="control" %}
-                {% bootstrap_field form.invoice_address_company_required layout="control" %}
-                {% bootstrap_field form.invoice_address_vatid layout="control" %}
-                {% bootstrap_field form.invoice_address_vatid_required_countries layout="control" %}
-                {% bootstrap_field form.invoice_address_beneficiary layout="control" %}
-                {% bootstrap_field form.invoice_address_not_asked_free layout="control" %}
-                {% bootstrap_field form.invoice_address_custom_field layout="control" %}
-                {% bootstrap_field form.invoice_address_custom_field_helptext layout="control" %}
-                {% bootstrap_field form.invoice_address_explanation_text layout="control" %}
+                <div class="alert alert-primary alert-fa-icon">
+                    {% icon "hand-o-right" %}
+                    <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
+                    {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
+                    <p>
+                        {% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                            To customise the information requested from your customers during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                        {% endblocktrans %}
+                    </p>
+                </div>
             </fieldset>
             <fieldset data-address-information-url="{% url "js_helpers.address_form" %}">
                 <legend>{% trans "Issuer details" %}</legend>

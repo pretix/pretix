@@ -58,14 +58,15 @@ from pretix.base.forms import I18nFormSet, I18nMarkdownTextarea, I18nModelForm
 from pretix.base.forms.widgets import DatePickerWidget
 from pretix.base.models import (
     Item, ItemCategory, ItemProgramTime, ItemVariation, Question,
-    QuestionOption, Quota,
+    QuestionOption, QuestionnaireRow, Quota,
 )
-from pretix.base.models.items import ItemAddOn, ItemBundle, ItemMetaValue
+from pretix.base.models.items import (
+    ItemAddOn, ItemBundle, ItemMetaValue, Questionnaire,
+)
 from pretix.base.signals import item_copy_data
 from pretix.control.forms import (
-    ButtonGroupRadioSelect, ExtFileField, ItemMultipleChoiceField,
-    SalesChannelCheckboxSelectMultiple, SplitDateTimeField,
-    SplitDateTimePickerWidget,
+    ButtonGroupRadioSelect, ExtFileField, SalesChannelCheckboxSelectMultiple,
+    SplitDateTimeField, SplitDateTimePickerWidget,
 )
 from pretix.control.forms.widgets import Select2, Select2ItemVarMulti
 from pretix.helpers.models import modelcopy
@@ -145,61 +146,16 @@ class CategoryForm(I18nModelForm):
 
 
 class QuestionForm(I18nModelForm):
-    question = I18nFormField(
-        label=_("Question"),
-        widget_kwargs={'attrs': {'rows': 2}},
-        widget=I18nTextarea
-    )
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        if self.instance.container_type == Question.ContainerType.ORDERPOSITION:
-            self.fields['items'].queryset = self.instance.event.items.all()
-            self.fields['items'].required = True
-        else:
-            del self.fields['items']
-            del self.fields['ask_during_checkin']
+        if self.instance.container_type != Question.ContainerType.ORDERPOSITION:
             del self.fields['show_during_checkin']
             del self.fields['print_on_invoice']
-        self.fields['dependency_question'].widget.attrs['data-container-type'] = self.instance.container_type
-        self.fields['dependency_question'].queryset = self.instance.event.questions.filter(
-            type__in=(Question.TYPE_BOOLEAN, Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE),
-            ask_during_checkin=False,
-            container_type=self.instance.container_type,
-        )
-        if self.instance.pk:
-            self.fields['dependency_question'].queryset = self.fields['dependency_question'].queryset.exclude(
-                pk=self.instance.pk
-            )
+            del self.fields['print_on_invoice_label']
+        else:
+            self.fields['print_on_invoice_label'].widget.attrs['data-display-dependency'] = '#id_print_on_invoice'
+            self.fields['print_on_invoice_label'].widget.attrs['rows'] = '2'
         self.fields['identifier'].required = False
-        self.fields['dependency_values'].required = False
-        self.fields['help_text'].widget.attrs['rows'] = 3
-
-    def clean_dependency_values(self):
-        val = self.data.getlist('dependency_values')
-        return val
-
-    def clean_dependency_question(self):
-        dep = val = self.cleaned_data.get('dependency_question')
-        if dep:
-            if dep.ask_during_checkin:
-                raise ValidationError(_('Question cannot depend on a question asked during check-in.'))
-
-            seen_ids = {self.instance.pk} if self.instance else set()
-            while dep:
-                if dep.pk in seen_ids:
-                    raise ValidationError(_('Circular dependency between questions detected.'))
-                seen_ids.add(dep.pk)
-                dep = dep.dependency_question
-        return val
-
-    def clean_ask_during_checkin(self):
-        val = self.cleaned_data.get('ask_during_checkin')
-
-        if val and self.cleaned_data.get('type') in Question.ASK_DURING_CHECKIN_UNSUPPORTED:
-            raise ValidationError(_('This type of question cannot be asked during check-in.'))
-
-        return val
 
     def clean_show_during_checkin(self):
         val = self.cleaned_data.get('show_during_checkin')
@@ -232,18 +188,12 @@ class QuestionForm(I18nModelForm):
         model = Question
         localized_fields = '__all__'
         fields = [
-            'question',
-            'help_text',
+            'internal_name',
             'type',
-            'required',
-            'ask_during_checkin',
             'show_during_checkin',
-            'hidden',
             'identifier',
-            'items',
-            'dependency_question',
-            'dependency_values',
             'print_on_invoice',
+            'print_on_invoice_label',
             'valid_number_min',
             'valid_number_max',
             'valid_datetime_min',
@@ -259,17 +209,11 @@ class QuestionForm(I18nModelForm):
             'valid_datetime_max': SplitDateTimePickerWidget(without_seconds=True),
             'valid_date_min': DatePickerWidget(),
             'valid_date_max': DatePickerWidget(),
-            'items': forms.CheckboxSelectMultiple(
-                attrs={'class': 'scrolling-multiple-choice'}
-            ),
-            'dependency_values': forms.SelectMultiple,
             'help_text': I18nMarkdownTextarea,
         }
         field_classes = {
             'valid_datetime_min': SplitDateTimeField,
             'valid_datetime_max': SplitDateTimeField,
-            'items': ItemMultipleChoiceField,
-            'dependency_question': SafeModelChoiceField,
         }
 
 
@@ -447,13 +391,20 @@ class ItemCreateForm(I18nModelForm):
                                         help_text=_('Select this option e.g. for t-shirts that come in multiple sizes. '
                                                     'You can select the variations in the next step.'),
                                         required=False)
+    questionnaires = SafeModelMultipleChoiceField(
+        queryset=Questionnaire.objects.none(),
+        required=False,
+        label=_('Questionnaires'),
+        widget=forms.CheckboxSelectMultiple(attrs={
+            'class': 'scrolling-multiple-choice'
+        }),
+    )
 
     def __init__(self, *args, **kwargs):
         self.event = kwargs['event']
         self.user = kwargs.pop('user')
         kwargs.setdefault('initial', {})
         kwargs['initial'].setdefault('admission', True)
-        kwargs['initial'].setdefault('personalized', True)
         super().__init__(*args, **kwargs)
 
         self.fields['category'].queryset = self.instance.event.categories.all()
@@ -468,6 +419,8 @@ class ItemCreateForm(I18nModelForm):
             }
         )
         self.fields['category'].widget.choices = self.fields['category'].choices
+
+        self.fields['questionnaires'].queryset = self.instance.event.questionnaires.filter(type__startswith='position_')
 
         self.fields['tax_rule'].queryset = self.instance.event.tax_rules.all()
         change_decimal_field(self.fields['default_price'], self.instance.event.currency)
@@ -575,9 +528,17 @@ class ItemCreateForm(I18nModelForm):
                 self.instance.picture.save(os.path.basename(src.picture.name), src.picture)
 
         self.instance.position = (self.event.items.aggregate(p=Max('position'))['p'] or 0) + 1
-        if not self.instance.admission:
-            self.instance.personalized = False
         instance = super().save(*args, **kwargs)
+
+        instance.questionnaires.clear()
+        instance.questionnaires.add(*self.cleaned_data['questionnaires'])
+        try:
+            Questionnaire.check_constraints(self.event)
+        except ValidationError as exc:
+            raise ValidationError({'questionnaires': exc})
+        for questionnaire in self.cleaned_data['questionnaires']:
+            questionnaire.log_action('pretix.event.questionnaire.changed', user=self.user,
+                                     data={'item_added': self.instance.pk})
 
         if not self.event.has_subevents and not self.cleaned_data.get('has_variations'):
             if self.cleaned_data.get('quota_option') == self.EXISTING and self.cleaned_data.get('quota_add_existing') is not None:
@@ -625,11 +586,6 @@ class ItemCreateForm(I18nModelForm):
                 )
 
         if self.cleaned_data.get('copy_from'):
-            for question in self.cleaned_data['copy_from'].questions.all():
-                question.items.add(instance)
-                question.log_action('pretix.event.question.changed', user=self.user, data={
-                    'item_added': self.instance.pk
-                })
             for a in self.cleaned_data['copy_from'].addons.all():
                 instance.addons.create(addon_category=a.addon_category, min_count=a.min_count, max_count=a.max_count,
                                        price_included=a.price_included, position=a.position,
@@ -669,7 +625,6 @@ class ItemCreateForm(I18nModelForm):
             'internal_name',
             'category',
             'admission',
-            'personalized',
             'default_price',
             'tax_rule',
         ]
@@ -701,6 +656,14 @@ class ItemUpdateForm(I18nModelForm):
         ext_whitelist=settings.FILE_UPLOAD_EXTENSIONS_IMAGE,
         max_size=settings.FILE_UPLOAD_MAX_SIZE_IMAGE,
         required=False,
+    )
+    questionnaires = SafeModelMultipleChoiceField(
+        queryset=Questionnaire.objects.none(),
+        required=False,
+        label=_('Questionnaires'),
+        widget=forms.CheckboxSelectMultiple(attrs={
+            'class': 'scrolling-multiple-choice'
+        }),
     )
 
     def __init__(self, *args, **kwargs):
@@ -797,6 +760,9 @@ class ItemUpdateForm(I18nModelForm):
         )
         self.fields['category'].widget.choices = self.fields['category'].choices
 
+        self.fields['questionnaires'].queryset = self.instance.event.questionnaires.filter(type__startswith='position_')
+        self.initial['questionnaires'] = self.instance.questionnaires.values_list('pk', flat=True)
+
         self.fields['free_price_suggestion'].widget.attrs['data-display-dependency'] = '#id_free_price'
 
         self.fields['validity_dynamic_start_choice'] = forms.TypedChoiceField(
@@ -860,15 +826,13 @@ class ItemUpdateForm(I18nModelForm):
                 )
             )
 
-        if not d.get('admission'):
-            d['personalized'] = False
-
         if d.get('grant_membership_type'):
-            if not d['grant_membership_type'].transferable and not d['personalized']:
+            if (not d['grant_membership_type'].transferable and
+                    not d['questionnaires'].filter(rows__system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS)).exists():
                 self.add_error(
-                    'personalized' if d.get('admission') else 'admission',
-                    _("Your product grants a non-transferable membership and should therefore be a personalized "
-                      "admission ticket. Otherwise customers might not be able to use the membership later. If you "
+                    'questionnaires',
+                    _("Your product grants a non-transferable membership and should therefore ask for attendee name. "
+                      "Otherwise customers might not be able to use the membership later. If you "
                       "want the membership to be non-personalized, set the membership type to be transferable.")
                 )
 
@@ -891,6 +855,16 @@ class ItemUpdateForm(I18nModelForm):
 
         return d
 
+    def save(self, *args, **kwargs):
+        instance = super().save(*args, **kwargs)
+        instance.questionnaires.clear()
+        instance.questionnaires.add(*self.cleaned_data['questionnaires'])
+        try:
+            Questionnaire.check_constraints(self.event)
+        except ValidationError as exc:
+            raise ValidationError({'questionnaires': exc})
+        return instance
+
     class Meta:
         model = Item
         localized_fields = '__all__'
@@ -902,7 +876,6 @@ class ItemUpdateForm(I18nModelForm):
             'all_sales_channels',
             'limit_sales_channels',
             'admission',
-            'personalized',
             'description',
             'picture',
             'default_price',
@@ -1197,6 +1170,10 @@ class ItemAddOnForm(I18nModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['addon_category'].queryset = self.event.categories.all()
+        self.fields['addon_category'].help_text = format_html('<a href="{}" data-iframe-dialog="true" data-iframe-dialog-target="<[name$=addon_category]" target="_blank">{}</a>', reverse('control:event.items.categories.add', kwargs={
+                    'event': self.event.slug,
+                    'organizer': self.event.organizer.slug,
+                }) + '?category_type=addon', _("Create a new category"))
         self.fields['addon_category'].widget = Select2(
             attrs={
                 'data-model-select2': 'generic',

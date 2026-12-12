@@ -28,13 +28,6 @@
     .dl-indented {
         padding-left: 20px;
         margin: 5px 0 0;
-
-        dt {
-            margin-top: 5px;
-        }
-        dd:not(.toplevel) {
-            padding-left: 20px;
-        }
     }
     dt {
         font-weight: normal;
@@ -103,6 +96,14 @@
                 text-decoration: underline;
             }
         }
+    }
+}
+.dl-indented {
+    dt {
+        margin-top: 5px;
+    }
+    dd:not(.toplevel) {
+        padding-left: 20px;
     }
 }
 

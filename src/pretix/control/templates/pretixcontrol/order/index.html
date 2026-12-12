@@ -206,6 +206,14 @@
 
             <div class="panel panel-primary items">
                 <div class="panel-heading">
+                        <div class="pull-right flip">
+                            {% if 'event.orders:write' in request.eventpermset %}
+                                <a href="{% url "control:event.order.info" event=request.event.slug organizer=request.event.organizer.slug code=order.code %}">
+                                    <span class="fa fa-edit"></span>
+                                    {% trans "Change" %}
+                                </a>
+                            {% endif %}
+                        </div>
                     <h3 class="panel-title">
                         {% trans "Order details" %}
                     </h3>
@@ -429,12 +437,31 @@
                             </dd>
                         {% endif %}
 
-                        {% if order.answers.all %}
+                        {% if order.rendered_questions_admin or order.rendered_questions_admin.leftovers %}
                             <hr>
                         {% endif %}
-                        {% for ans in order.answers.all %}
-                            <dt>{{ ans.question.internal_name|default:ans.question.question }}</dt>
-                            <dd>{% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=ans.question answer=ans %}</dd>
+                        {% for q in order.rendered_questions_admin %}
+                            <dt>
+                                {{ q.label }}
+                                {% if q.questionnaire.hidden %}
+                                    <span class="fa fa-eye-slash text-muted"
+                                            data-toggle="tooltip"
+                                            title="{% trans "Hidden question" %}"
+                                    ></span>
+                                {% endif %}
+                            </dt>
+                            <dd>{% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=q answer=q.answer %}</dd>
+                        {% endfor %}
+                        {% for q in order.rendered_questions_admin.leftovers %}
+                            <dt class="text-muted">
+                                {{ q.label }}
+                                <span class="fa fa-question-circle text-muted"
+                                        data-toggle="tooltip"
+                                        title="{% trans "This data field is not asked for this product, but an answer exists anyway." %}"
+                                ></span>
+                            </dt>
+                            <dd class="text-muted">{% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=ans.question answer=ans %}</dd>
+                            <!-- add an edit or delete button? -->
                         {% endfor %}
                     </dl>
                 </div>
@@ -609,17 +636,44 @@
                                 {% endif %}
                                 {% if line.has_questions %}
                                     <dl>
-                                        {% if line.item.ask_attendee_data and event.settings.attendee_names_asked %}
-                                            <dt>{% trans "Attendee name" %}</dt>
-                                            <dd>{% if line.attendee_name %}{{ line.attendee_name_all_components }}{% else %}
-                                                <em>{% trans "not answered" %}</em>{% endif %}</dd>
-                                        {% endif %}
-                                        {% if line.item.ask_attendee_data and event.settings.attendee_emails_asked %}
-                                            <dt>{% trans "Attendee email" %}</dt>
-                                            <dd>
-                                                {% if line.attendee_email %}
-                                                    {{ line.attendee_email }}
-                                                    {% if not line.addon_to %}
+                                        {% for q in line.rendered_questions %}
+                                            {% if q.system_datafield == "@street" and line.rendered_questions.full_address_asked %}
+                                                <dt>
+                                                    {% trans "Attendee address" %}
+                                                </dt>
+                                                <dd>
+                                                    {% if line.street or line.zipcode or line.city or line.country %}
+                                                        {{ line.street|default_if_none:""|linebreaksbr }}<br>
+                                                        {{ line.zipcode|default_if_none:"" }} {{ line.city|default_if_none:"" }}<br>
+                                                        {% if line.state %}{{ line.state_for_address }}<br>{% endif %}
+                                                        {{ line.country.name|default_if_none:"" }}
+                                                    {% else %}
+                                                        <em>{% trans "not answered" %}</em>
+                                                    {% endif %}
+                                                </dd>
+                                            {% elif q.system_datafield == "@zipcode" and line.rendered_questions.full_address_asked %}
+                                            {% elif q.system_datafield == "@city" and line.rendered_questions.full_address_asked %}
+                                            {% elif q.system_datafield == "@state" and line.rendered_questions.full_address_asked %}
+                                            {% elif q.system_datafield == "@country" and line.rendered_questions.full_address_asked %}
+                                            {% else %}
+                                                <dt>
+                                                    {{ q.label }}
+                                                    {% if q.questionnaire.ask_during_checkin %}
+                                                        <span class="fa fa-qrcode text-muted"
+                                                                data-toggle="tooltip"
+                                                                title="{% trans "This question will be asked during check-in." %}"
+                                                        ></span>
+                                                    {% endif %}
+                                                    {% if q.questionnaire.hidden %}
+                                                        <span class="fa fa-eye-slash text-muted"
+                                                                data-toggle="tooltip"
+                                                                title="{% trans "Hidden question" %}"
+                                                        ></span>
+                                                    {% endif %}
+                                                </dt>
+                                                <dd>
+                                                    {% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=q answer=q.answer %}
+                                                    {% if q.system_datafield == "@attendee_email" and not line.addon_to %}
                                                         <form class="form-inline helper-display-inline" method="post"
                                                               action="{% url "control:event.order.resendlink" event=request.event.slug organizer=request.event.organizer.slug code=order.code position=line.pk %}">
                                                             {% csrf_token %}
@@ -632,50 +686,22 @@
                                                             </button>
                                                         </form>
                                                     {% endif %}
-                                                {% else %}
-                                                    <em>{% trans "not answered" %}</em>
-                                                {% endif %}
-                                            </dd>
-                                        {% endif %}
-                                        {% if line.item.ask_attendee_data and event.settings.attendee_company_asked %}
-                                            <dt>
-                                                {% trans "Attendee company" %}
+                                                </dd>
+                                            {% endif %}
+                                        {% endfor %}
+                                        {% for q in line.rendered_questions.leftovers %}
+                                            <dt class="text-muted">
+                                                {{ q.label }}
+                                                <span class="fa fa-question-circle text-muted"
+                                                        data-toggle="tooltip"
+                                                        title="{% trans "This data field is not asked for this product, but an answer exists anyway." %}"
+                                                ></span>
                                             </dt>
-                                            <dd>
-                                                {% if line.company %}{{ line.company }}{% else %}<em>{% trans "not answered" %}</em>{% endif %}
-                                            </dd>
-                                        {% endif %}
-                                        {% if line.item.ask_attendee_data and event.settings.attendee_addresses_asked %}
-                                            <dt>
-                                                {% trans "Attendee address" %}
-                                            </dt>
-                                            <dd>
-                                                {% if line.street or line.zipcode or line.city or line.country %}
-                                                    {{ line.street|default_if_none:""|linebreaksbr }}<br>
-                                                    {{ line.zipcode|default_if_none:"" }} {{ line.city|default_if_none:"" }}<br>
-                                                    {% if line.state %}{{ line.state_for_address }}<br>{% endif %}
-                                                    {{ line.country.name|default_if_none:"" }}
-                                                {% else %}
-                                                    <em>{% trans "not answered" %}</em>
-                                                {% endif %}
-                                            </dd>
-                                        {% endif %}
-                                        {% for q in line.questions %}
-                                            <dt>
-                                                {{ q.question }}
-                                                {% if q.ask_during_checkin %}
-                                                    <span class="fa fa-qrcode text-muted"
-                                                            data-toggle="tooltip"
-                                                            title="{% trans "This question will be asked during check-in." %}"
-                                                    ></span>
-                                                {% endif %}
-                                            </dt>
-                                            <dd>
-                                                {% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=q answer=q.answer %}
-                                            </dd>
+                                            <dd class="text-muted">{% include "pretixcontrol/order/fragment_question_answer.html" with request=request question=q answer=q.answer %}</dd>
+                                            <!-- add a edit or delete button? -->
                                         {% endfor %}
                                         {% for q in line.additional_fields %}
-                                            <dt>{{ q.question }}</dt>
+                                            <dt>{{ q.internal_name }}</dt>
                                             <dd>{% if q.answer %}{{ q.answer|linebreaksbr }}{% else %}
                                                 <em>{% trans "not answered" %}</em>{% endif %}</dd>
                                         {% endfor %}

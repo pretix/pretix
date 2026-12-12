@@ -22,9 +22,12 @@
 import collections.abc
 import warnings
 
+from django.contrib import messages
 from django.core.paginator import (
     EmptyPage, PageNotAnInteger, UnorderedObjectListWarning,
 )
+from django.http.response import HttpResponseRedirect
+from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import edit
 
@@ -203,3 +206,32 @@ class LargeResultSetPaginator(object):
                 UnorderedObjectListWarning,
                 stacklevel=3
             )
+
+
+class TellParentFormMixin:
+
+    def dispatch(self, request, *args, **kwargs):
+        response = super().dispatch(request, *args, **kwargs)
+        if response.get("X-Frame-Options") is None:
+            response["X-Frame-Options"] = "SAMEORIGIN"
+        return response
+
+    def form_valid(self, form):
+        result = super().form_valid(form)
+        if self.request.GET.get('notify_parent') and isinstance(result, HttpResponseRedirect):
+            if self.request.GET.get('notify_parent') == 'keep_messages':
+                info = {'redirect_url': result.url}
+            else:
+                message_store = messages.get_messages(self.request)
+                info = {
+                    'redirect_url': result.url,
+                    'messages': [{'level': msg.level_tag, 'message': msg.message} for msg in message_store],
+                }
+            if hasattr(self, 'object'):
+                info['object'] = self.object.pk
+                info['object_str'] = str(self.object)
+            return render(self.request, 'pretixcontrol/notify_parent.html', {
+                'notify_info': info,
+            })
+        else:
+            return result

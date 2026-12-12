@@ -524,26 +524,27 @@ class EventOrderFilterForm(OrderFilterForm):
 
         if fdata.get('question') and fdata.get('answer') is not None:
             q = fdata.get('question')
+            ref = {'orderposition__order_id': OuterRef('pk')} if q.container_type == Question.ContainerType.ORDERPOSITION else {'order_id': OuterRef('pk')}
 
             if q.type == Question.TYPE_FILE:
                 answers = QuestionAnswer.objects.filter(
-                    orderposition__order_id=OuterRef('pk'),
                     question_id=q.pk,
-                    file__isnull=False
+                    file__isnull=False,
+                    **ref,
                 )
                 qs = qs.annotate(has_answer=Exists(answers)).filter(has_answer=True)
             elif q.type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE) and fdata.get('answer'):
                 answers = QuestionAnswer.objects.filter(
                     question_id=q.pk,
-                    orderposition__order_id=OuterRef('pk'),
-                    options__pk=fdata.get('answer')
+                    options__pk=fdata.get('answer'),
+                    **ref,
                 )
                 qs = qs.annotate(has_answer=Exists(answers)).filter(has_answer=True)
             else:
                 answers = QuestionAnswer.objects.filter(
                     question_id=q.pk,
-                    orderposition__order_id=OuterRef('pk'),
-                    answer__exact=fdata.get('answer')
+                    answer__exact=fdata.get('answer'),
+                    **ref,
                 )
                 qs = qs.annotate(has_answer=Exists(answers)).filter(has_answer=True)
 
@@ -728,7 +729,7 @@ class EventOrderExpertFilterForm(EventOrderFilterForm):
         self.fields['quota'].widget.choices = self.fields['quota'].choices
         for q in self.event.questions.all():
             kwargs = {
-                "label": q.question,
+                "label": q.internal_name,
                 "required": False,
             }
             fname = 'question_{}'.format(q.pk)
@@ -887,29 +888,30 @@ class EventOrderExpertFilterForm(EventOrderFilterForm):
             ).distinct()
         for q in self.event.questions.all():
             if fdata.get(f'question_{q.pk}'):
+                ref = {'orderposition__order_id': OuterRef('pk')} if q.container_type == Question.ContainerType.ORDERPOSITION else {'order_id': OuterRef('pk')}
                 if q.type in (Question.TYPE_BOOLEAN, Question.TYPE_NUMBER):
                     answers = QuestionAnswer.objects.filter(
                         question_id=q.pk,
-                        orderposition__order_id=OuterRef('pk'),
-                        answer__exact=fdata.get(f'question_{q.pk}')
+                        answer__exact=fdata.get(f'question_{q.pk}'),
+                        **ref,
                     )
                 elif q.type in (Question.TYPE_DATE, Question.TYPE_TIME, Question.TYPE_DATETIME):
                     answers = QuestionAnswer.objects.filter(
                         question_id=q.pk,
-                        orderposition__order_id=OuterRef('pk'),
-                        answer__exact=str(fdata.get(f'question_{q.pk}'))
+                        answer__exact=str(fdata.get(f'question_{q.pk}')),
+                        **ref,
                     )
                 elif q.type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE):
                     answers = QuestionAnswer.objects.filter(
                         question_id=q.pk,
-                        orderposition__order_id=OuterRef('pk'),
-                        options=fdata.get(f'question_{q.pk}')
+                        options=fdata.get(f'question_{q.pk}'),
+                        **ref,
                     )
                 else:
                     answers = QuestionAnswer.objects.filter(
                         question_id=q.pk,
-                        orderposition__order_id=OuterRef('pk'),
-                        answer__iexact=fdata.get(f'question_{q.pk}')
+                        answer__iexact=fdata.get(f'question_{q.pk}'),
+                        **ref,
                     )
                 qs = qs.annotate(**{f'q_{q.pk}': Exists(answers)}).filter(**{f'q_{q.pk}': True})
 
@@ -1262,21 +1264,25 @@ class QuestionAnswerFilterForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         self.event = kwargs.pop('event')
+        self.container_type = kwargs.pop('container_type')
         super().__init__(*args, **kwargs)
         self.initial['status'] = Order.STATUS_PENDING + Order.STATUS_PAID
 
-        choices = [('', _('All products'))]
-        for i in self.event.items.prefetch_related('variations').all():
-            variations = list(i.variations.all())
-            if variations:
-                choices.append((str(i.pk), _('{product} – Any variation').format(product=str(i))))
-                for v in variations:
-                    choices.append(('%d-%d' % (i.pk, v.pk), '%s – %s' % (str(i), v.value)))
-            else:
-                choices.append((str(i.pk), str(i)))
-        self.fields['item'].choices = choices
+        if self.container_type == Question.ContainerType.ORDER:
+            del self.fields['item']
+        else:
+            choices = [('', _('All products'))]
+            for i in self.event.items.prefetch_related('variations').all():
+                variations = list(i.variations.all())
+                if variations:
+                    choices.append((str(i.pk), _('{product} – Any variation').format(product=str(i))))
+                    for v in variations:
+                        choices.append(('%d-%d' % (i.pk, v.pk), '%s – %s' % (str(i), v.value)))
+                else:
+                    choices.append((str(i.pk), str(i)))
+            self.fields['item'].choices = choices
 
-        if self.event.has_subevents:
+        if self.event.has_subevents and self.container_type == Question.ContainerType.ORDERPOSITION:
             self.fields["subevent"].queryset = self.event.subevents.all()
             self.fields['subevent'].widget = Select2(
                 attrs={
@@ -1291,6 +1297,7 @@ class QuestionAnswerFilterForm(forms.Form):
             self.fields['subevent'].widget.choices = self.fields['subevent'].choices
         else:
             del self.fields['subevent']
+            del self.fields['date_range']
 
     def clean(self):
         cleaned_data = super().clean()
@@ -1309,47 +1316,54 @@ class QuestionAnswerFilterForm(forms.Form):
     def filter_qs(self, opqs):
         fdata = self.cleaned_data
 
-        subevent = fdata.get('subevent', None)
-        date_range = fdata.get('date_range', None)
-
-        if subevent is not None:
-            opqs = opqs.filter(subevent=subevent)
-
-        if date_range is not None:
-            d_start, d_end = resolve_timeframe_to_datetime_start_inclusive_end_exclusive(now(), date_range, self.event.timezone)
-            if d_start:
-                opqs = opqs.filter(subevent__date_from__gte=d_start)
-            if d_end:
-                opqs = opqs.filter(subevent__date_from__lt=d_end)
+        if self.container_type == Question.ContainerType.ORDERPOSITION:
+            order_prefix = "order__"
+        else:
+            order_prefix = ""
 
         s = fdata.get("status", Order.STATUS_PENDING + Order.STATUS_PAID)
         if s != "":
             if s == Order.STATUS_PENDING:
-                opqs = opqs.filter(order__status=Order.STATUS_PENDING,
-                                   order__expires__lt=now().replace(hour=0, minute=0, second=0))
+                opqs = opqs.filter(**{f"{order_prefix}status": Order.STATUS_PENDING,
+                                   f"{order_prefix}expires__lt": now().replace(hour=0, minute=0, second=0)})
             elif s == Order.STATUS_PENDING + Order.STATUS_PAID:
-                opqs = opqs.filter(order__status__in=[Order.STATUS_PENDING, Order.STATUS_PAID])
+                opqs = opqs.filter(**{f"{order_prefix}status__in": [Order.STATUS_PENDING, Order.STATUS_PAID]})
             elif s == Order.STATUS_PAID + 'v':
                 opqs = opqs.filter(
-                    Q(order__status=Order.STATUS_PAID) |
-                    Q(order__status=Order.STATUS_PENDING, order__valid_if_pending=True)
+                    Q(**{f"{order_prefix}status": Order.STATUS_PAID}) |
+                    Q(**{f"{order_prefix}status": Order.STATUS_PENDING, f"{order_prefix}valid_if_pending": True})
                 )
             elif s == Order.STATUS_PENDING + Order.STATUS_EXPIRED:
-                opqs = opqs.filter(order__status__in=[Order.STATUS_PENDING, Order.STATUS_EXPIRED])
+                opqs = opqs.filter(**{f"{order_prefix}status__in": [Order.STATUS_PENDING, Order.STATUS_EXPIRED]})
             else:
-                opqs = opqs.filter(order__status=s)
+                opqs = opqs.filter(**{f"{order_prefix}status": s})
 
-        if s not in (Order.STATUS_CANCELED, ""):
-            opqs = opqs.filter(canceled=False)
-        if fdata.get("item", "") != "":
-            i = fdata.get("item", "")
-            if '-' in i:
-                opqs = opqs.filter(
-                    item_id=i.split('-')[0],
-                    variation_id=i.split('-')[1],
-                )
-            else:
-                opqs = opqs.filter(item_id=i)
+        if self.container_type == Question.ContainerType.ORDERPOSITION:
+            subevent = fdata.get('subevent', None)
+            date_range = fdata.get('date_range', None)
+
+            if subevent is not None:
+                opqs = opqs.filter(subevent=subevent)
+
+            if date_range is not None:
+                d_start, d_end = resolve_timeframe_to_datetime_start_inclusive_end_exclusive(now(), date_range,
+                                                                                             self.event.timezone)
+                if d_start:
+                    opqs = opqs.filter(subevent__date_from__gte=d_start)
+                if d_end:
+                    opqs = opqs.filter(subevent__date_from__lt=d_end)
+            if fdata.get("item", "") != "":
+                i = fdata.get("item", "")
+                if '-' in i:
+                    opqs = opqs.filter(
+                        item_id=i.split('-')[0],
+                        variation_id=i.split('-')[1],
+                    )
+                else:
+                    opqs = opqs.filter(item_id=i)
+
+            if s not in (Order.STATUS_CANCELED, ""):
+                opqs = opqs.filter(canceled=False)
 
         return opqs
 

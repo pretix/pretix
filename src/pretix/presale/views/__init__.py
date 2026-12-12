@@ -41,7 +41,7 @@ from itertools import groupby
 
 from django.conf import settings
 from django.contrib import messages
-from django.db.models import Exists, OuterRef, Prefetch, Sum
+from django.db.models import Exists, OuterRef, Prefetch, Q, Sum
 from django.utils import translation
 from django.utils.functional import cached_property
 from django.utils.timezone import now
@@ -52,9 +52,10 @@ from pretix.base.i18n import get_language_without_region, set_region
 from pretix.base.middleware import get_supported_language
 from pretix.base.models import (
     CartPosition, Customer, InvoiceAddress, ItemAddOn, OrderFee, Question,
-    QuestionAnswer, QuestionOption, TaxRule,
+    QuestionAnswer, Questionnaire, QuestionOption, TaxRule,
 )
-from pretix.base.models.orders import CheckoutSession
+from pretix.base.models.items import QuestionnaireRow
+from pretix.base.models.orders import CheckoutSession, QuestionnaireRenderer
 from pretix.base.services.cart import get_fees
 from pretix.base.services.pricing import apply_rounding
 from pretix.base.templatetags.money import money_filter
@@ -95,7 +96,7 @@ class CartMixin:
         """
         A list of this users cart position
         """
-        return list(get_cart(self.request))
+        return list(get_cart_positions(self.request))
 
     @cached_property
     def cart_session(self):
@@ -109,7 +110,7 @@ class CartMixin:
         return CheckoutSession.objects.filter(
             event=self.request.event,
             cart_id=get_or_create_cart_id(self.request, create=False),
-        ).first()
+        ).prefetch_related('answers', 'answers__question').first()
 
     @cached_property
     def cart_customer(self):
@@ -135,7 +136,7 @@ class CartMixin:
         if queryset is not None:
             prefetch = []
             if answers:
-                prefetch.append('item__questions')
+                prefetch.append(prefetch_relevant_questionnaires(self.request.sales_channel, Questionnaire.QuestionnaireType.POSITION_PURCHASE, questionnaire_lookup='item__questionnaires'))
                 prefetch.append(Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options')))
 
             cartpos = queryset.order_by(
@@ -199,20 +200,15 @@ class CartMixin:
         # We do this by list manipulations instead of a GROUP BY query, as
         # Django is unable to join related models in a .values() query
         def group_key(pos):  # only used for grouping, sorting is done before already
-            has_attendee_data = pos.item.ask_attendee_data and (
-                self.request.event.settings.attendee_names_asked
-                or self.request.event.settings.attendee_emails_asked
-                or self.request.event.settings.attendee_company_asked
-                or self.request.event.settings.attendee_addresses_asked
-                or pos_additional_fields.get(pos.pk)
-            )
+            has_attendee_data = pos_additional_fields.get(pos.pk)
             grouping_allowed = (
                 # Never group when we have per-ticket download buttons
                 not downloads and
                 # Never group if the position has add-ons
                 pos.pk not in has_addons and
                 # Never group if we have answers to show
-                (not answers or (not has_attendee_data and not bool(pos.item.questions.all()))) and  # do not use .exists() to re-use prefetch cache
+                # TODO(questionnaires)  --  filter questionnaires by type, and ignore ones that have only static help texts
+                (not answers or (not has_attendee_data and not bool(pos.item.questionnaires.all()))) and  # do not use .exists() to re-use prefetch cache
                 # Never group when we have a final order and a gift card code
                 (isinstance(pos, CartPosition) or not pos.item.issue_giftcard)
             )
@@ -250,7 +246,8 @@ class CartMixin:
             group.price_for_input_net = group.net_price_before_rounding + sum(a.net_price_before_rounding for a in has_addons[group.pk])
 
             if answers:
-                group.cache_answers(all=False)
+                qrows = list(copy.copy(qc) for qq in group.item.relevant_questionnaires_position_purchase for qc in qq.rows.all())
+                group.rendered_questions = QuestionnaireRenderer(qrows=qrows, system_answers=group.system_answers, answerlist=group.answers.all())
                 group.additional_answers = pos_additional_fields.get(group.pk)
             positions.append(group)
 
@@ -394,7 +391,36 @@ def cart_exists(request):
     return bool(request._cart_cache)
 
 
-def get_cart(request):
+def prefetch_relevant_questionnaires(sales_channel, questionnaire_type, questionnaire_lookup='questionnaires'):
+    qqs = Questionnaire.objects
+    if sales_channel:
+        qqs = qqs.filter(
+            Q(all_sales_channels=True) | Q(limit_sales_channels__identifier=sales_channel),
+        )
+    if questionnaire_type:
+        qqs = qqs.filter(type=questionnaire_type)
+    else:
+        qqs = qqs.filter(type__startswith='position_')
+    dummy = Prefetch(
+        # This prefetch statement is utter bullshit, but it actually prevents Django from doing
+        # a lot of queries since ModelChoiceIterator stops trying to be clever once we have
+        # a prefetch lookup on this query...
+        'question',
+        Question.objects.none(),
+        to_attr='dummy'
+    )
+    return Prefetch(questionnaire_lookup,
+        qqs.prefetch_related(
+            Prefetch('rows', QuestionnaireRow.objects.prefetch_related(
+                Prefetch('user_datafield', Question.objects.prefetch_related(
+                    Prefetch('options', QuestionOption.objects.prefetch_related(dummy))
+                ))
+            ))
+        ),
+        to_attr='relevant_questionnaires' + (f'_{questionnaire_type}' if questionnaire_type else ''))
+
+
+def get_cart_positions(request):
     from pretix.presale.views.cart import get_or_create_cart_id
 
     if not hasattr(request, '_cart_cache'):
@@ -402,8 +428,7 @@ def get_cart(request):
         if not cart_id:
             request._cart_cache = CartPosition.objects.none()
         else:
-            qqs = request.event.questions.all()
-            qqs = qqs.filter(ask_during_checkin=False, hidden=False, container_type=Question.ContainerType.ORDERPOSITION)
+            from pretix.base.models import Questionnaire
             request._cart_cache = CartPosition.objects.filter(
                 cart_id=cart_id, event=request.event
             ).annotate(
@@ -424,18 +449,7 @@ def get_cart(request):
                 Prefetch('answers',
                          QuestionAnswer.objects.prefetch_related('options'),
                          to_attr='answerlist'),
-                Prefetch('item__questions',
-                         qqs.prefetch_related(
-                             Prefetch('options', QuestionOption.objects.prefetch_related(Prefetch(
-                                 # This prefetch statement is utter bullshit, but it actually prevents Django from doing
-                                 # a lot of queries since ModelChoiceIterator stops trying to be clever once we have
-                                 # a prefetch lookup on this query...
-                                 'question',
-                                 Question.objects.none(),
-                                 to_attr='dummy'
-                             )))
-                         ).select_related('dependency_question'),
-                         to_attr='questions_to_ask')
+                prefetch_relevant_questionnaires(request.sales_channel.identifier, Questionnaire.QuestionnaireType.POSITION_PURCHASE, questionnaire_lookup='item__questionnaires'),
             )
             by_id = {cp.pk: cp for cp in request._cart_cache}
             for cp in request._cart_cache:
@@ -443,7 +457,15 @@ def get_cart(request):
                 cp.event = request.event
                 if cp.addon_to_id:
                     cp.addon_to = by_id[cp.addon_to_id]
+                cp.rendered_questions = QuestionnaireRenderer(
+                    qrows=[qc for qq in cp.item.relevant_questionnaires_position_purchase for qc in qq.rows.all()],
+                    system_answers=cp.system_answers,
+                    answerlist=cp.answerlist,
+                )
     return request._cart_cache
+
+
+get_cart = get_cart_positions  # legacy compatibility
 
 
 def get_cart_total(request):
@@ -496,7 +518,7 @@ def get_cart_is_free(request):
 
     if not hasattr(request, '_cart_free_cache'):
         cs = cart_session(request)
-        pos = get_cart(request)
+        pos = get_cart_positions(request)
         ia = get_cart_invoice_address(request)
         try:
             fees = get_fees(event=request.event, request=request, invoice_address=ia,
