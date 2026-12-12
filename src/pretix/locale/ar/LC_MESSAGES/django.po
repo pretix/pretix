@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-07-20 08:01+0000\n"
-"Last-Translator: Raphael Michel <michel@rami.io>\n"
-"Language-Team: Arabic <https://translate.pretix.eu/projects/pretix/pretix/ar/"
-">\n"
+"PO-Revision-Date: 2026-12-13 02:00+0000\n"
+"Last-Translator: Al Hasnat <Rotenawwaf23@gmail.com>\n"
+"Language-Team: Arabic <https://translate.pretix.eu/projects/pretix/pretix/"
+"ar/>\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Weblate 2026.7.1\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -94,7 +94,7 @@ msgstr "العبرية"
 
 #: pretix/_base_settings.py
 msgid "Hungarian"
-msgstr ""
+msgstr "الهنغارية"
 
 #: pretix/_base_settings.py
 msgid "Indonesian"
@@ -427,10 +427,8 @@ msgid "You cannot exchange a medium for a medium."
 msgstr "لا يمكنك استبدال هذا الطلب (مقاس متوسط بمقاس متوسط)."
 
 #: pretix/api/views/checkin.py
-#, fuzzy
-#| msgid "Product does not support medium exchange."
 msgid "You cannot simulate a medium exchange."
-msgstr "هذا المنتج لا يدعم استبدال الحجم المتوسط."
+msgstr "لا يمكنك محاكاة عملية تبادل متوسطة."
 
 #: pretix/api/views/oauth.py pretix/control/logdisplay.py
 #, python-brace-format
@@ -1378,10 +1376,8 @@ msgid "Membership type"
 msgstr "نوع العضوية"
 
 #: pretix/base/exporters/customers.py
-#, fuzzy
-#| msgid "Purchase time"
 msgid "Purchase ticket"
-msgstr "الوقت المكتسب"
+msgstr "شراء تذكرة"
 
 #: pretix/base/exporters/customers.py pretix/base/exporters/orderlist.py
 #: pretix/base/exporters/waitinglist.py pretix/base/forms/questions.py
@@ -1398,10 +1394,8 @@ msgid "Start date"
 msgstr "تاريخ البدء"
 
 #: pretix/base/exporters/customers.py
-#, fuzzy
-#| msgid "Start time from"
 msgid "Start time"
-msgstr "وقت البدء من"
+msgstr "وقت البدء"
 
 #: pretix/base/exporters/customers.py pretix/base/exporters/orderlist.py
 #: pretix/base/exporters/waitinglist.py pretix/base/models/memberships.py
@@ -1414,10 +1408,8 @@ msgid "End date"
 msgstr "تاريخ الانتهاء"
 
 #: pretix/base/exporters/customers.py
-#, fuzzy
-#| msgid "End: %(time)s"
 msgid "End time"
-msgstr "النهاية: %(time)s"
+msgstr "وقت الانتهاء"
 
 #: pretix/base/exporters/dekodi.py pretix/base/exporters/invoices.py
 msgctxt "export_category"
@@ -1774,16 +1766,12 @@ msgid "Transmission type"
 msgstr "نوع ناقل الحركة"
 
 #: pretix/base/exporters/invoices.py
-#, fuzzy
-#| msgid "Transmission type"
 msgid "Transmission status"
-msgstr "نوع ناقل الحركة"
+msgstr "حالة الإرسال"
 
 #: pretix/base/exporters/invoices.py
-#, fuzzy
-#| msgid "Transmission type"
 msgid "Transmission date"
-msgstr "نوع ناقل الحركة"
+msgstr "تاريخ الإرسال"
 
 #: pretix/base/exporters/invoices.py
 msgid "Cancellation"
@@ -4366,10 +4354,8 @@ msgid "Internal identifier"
 msgstr "معرف داخلي"
 
 #: pretix/base/models/devices.py
-#, fuzzy
-#| msgid "This identifier is already used for a different question."
 msgid "This identifier is already used for a different gate."
-msgstr "هذا المعرف مستخدم مسبقا لسؤال مختلف."
+msgstr "هذا المعرّف مستخدم بالفعل لبوابة أخرى."
 
 #: pretix/base/models/devices.py pretix/control/forms/checkin.py
 #: pretix/control/forms/filter.py
@@ -4389,10 +4375,8 @@ msgid "Initialization date"
 msgstr "تاريخ التهيئة"
 
 #: pretix/base/models/devices.py
-#, fuzzy
-#| msgid "Save to profile"
 msgid "Security profile"
-msgstr "حفظ في الملف الشخصي"
+msgstr "الملف الأمني"
 
 #: pretix/base/models/discount.py
 msgctxt "subevent"
@@ -4626,16 +4610,12 @@ msgid "This event is remote or partially remote."
 msgstr "يُعقد هذا الحدث عن بُعد أو بشكل جزئي عن بُعد."
 
 #: pretix/base/models/event.py
-#, fuzzy
-#| msgid ""
-#| "This will be used to let users know if the event is in a different "
-#| "timezone and let’s us calculate users’ local times."
 msgid ""
 "This will be used to let users know if the event is in a different timezone, "
 "and to let us calculate the local time of a user."
 msgstr ""
-"سيُستخدم هذا لإعلام المستخدمين إذا كان الحدث يقام في منطقة زمنية مختلفة، كما "
-"يتيح لنا حساب التوقيت المحلي للمستخدمين."
+"سيُستخدم هذا الإعداد لإعلام المستخدمين في حال كانت المنطقة الزمنية للفعالية "
+"مختلفة عن منطقتهم الزمنية، ولتمكيننا من احتساب التوقيت المحلي لكل مستخدم."
 
 #: pretix/base/models/event.py pretix/base/models/organizer.py
 #: pretix/control/navigation.py
@@ -5208,17 +5188,14 @@ msgstr ""
 "تذاكر المنتج المشار إليه محجوزة، ولكن لم يتم بيعها بعد."
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid ""
-#| "To buy this product, the user needs a voucher that applies to this "
-#| "product either directly or via a quota."
 msgid ""
 "To buy this product, the user needs a voucher that applies to this product "
 "either directly or via a quota. Please note that the waitinglist is not "
 "available for products requiring a voucher."
 msgstr ""
-"لشراء هذا المنتج ، يحتاج المستخدم إلى كود خصم ينطبق على هذا المنتج إما "
-"مباشرة أو بواسطة حصة."
+"لشراء هذا المنتج، يحتاج المستخدم إلى رمز قسيمة صالح لهذا المنتج، سواء كان "
+"مرتبطًا به مباشرةً أو من خلال حصة مخصّصة له. يرجى ملاحظة أن قائمة الانتظار غير "
+"متاحة للمنتجات التي تتطلب رمز قسيمة."
 
 #: pretix/base/models/items.py
 msgid ""
@@ -5609,10 +5586,8 @@ msgid "The minimum count needs to be equal to or greater than zero."
 msgstr "يجب أن يكون الحد الأدنى للعدد مساويا أو أكبر من الصفر."
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "The maximum count needs to be equal to or greater than zero."
 msgid "The maximum count needs to be greater than zero."
-msgstr "يجب أن يكون الحد الأقصى للعدد مساويا للصفر أو أكبر منه."
+msgstr "يجب أن يكون الحد الأقصى للعدد أكبر من صفر."
 
 #: pretix/base/models/items.py
 msgid "The maximum count needs to be greater than the minimum count."
@@ -5654,10 +5629,8 @@ msgid "The chosen variation does not belong to this item."
 msgstr "النوع الذي تم اختياره لا ينتمي إلى هذا العنصر."
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "The count needs to be equal to or greater than zero."
 msgid "The count needs to be greater than zero."
-msgstr "يجب أن يكون العدد مساويا للصفر أو أكبر منه."
+msgstr "يجب أن يكون العدد أكبر من صفر."
 
 #: pretix/base/models/items.py pretix/base/models/orders.py
 msgid "Order position"
@@ -5702,7 +5675,7 @@ msgstr "رمز البلد (ISO 3166-1 alpha-2)"
 
 #: pretix/base/models/items.py
 msgid "Asked on"
-msgstr ""
+msgstr "تاريخ تقديم الطلب"
 
 #: pretix/base/models/items.py pretix/base/models/organizer.py
 msgid ""
@@ -5769,10 +5742,8 @@ msgid "Maximum value"
 msgstr "القيمة القصوى"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Maximum length"
 msgid "Minimum length"
-msgstr "الطول الأقصى"
+msgstr "الحد الأدنى للطول"
 
 #: pretix/base/models/items.py
 msgid "Maximum length"
@@ -8490,8 +8461,8 @@ msgid ""
 "You already used this voucher code. Remove the associated line from your "
 "cart if you want to use it for a different product."
 msgstr ""
-"لقد استخدمت سابقا رمز كود الخصم هذا. قم بإزالة ‌‌السطر المرتبط بالرمز من سلة "
-"التسوق الخاصة بك إذا كنت تريد استخدامه لمنتج مختلف."
+"سبق لك استخدام رمز القسيمة هذا. أزِل البند المرتبط به من سلة المشتريات إذا "
+"أردت استخدامه لمنتج آخر."
 
 #: pretix/base/services/cart.py
 msgid "This voucher is expired."
@@ -34893,7 +34864,7 @@ msgstr "إلغاء الطلبات"
 #: pretix/presale/templates/pretixpresale/event/index.html
 #: pretix/presale/templates/pretixpresale/event/voucher_form.html
 msgid "Redeem a voucher"
-msgstr "استخدم كود خصم"
+msgstr "استخدام رمز القسيمة"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 msgid "We're applying this voucher to your cart..."
@@ -35328,7 +35299,7 @@ msgstr "أضف إلى سلة التسوق"
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid "If you have already ordered a ticket"
-msgstr "إذا كنت قد طلبت تذكرة سابقا"
+msgstr "إذا كنت قد طلبت تذكرة بالفعل"
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 msgid ""
@@ -35337,10 +35308,9 @@ msgid ""
 "cannot find the link, click on the following button to request the link to "
 "your order to be sent to you again."
 msgstr ""
-"إذا كنت ترغب في رؤية أو تغيير حالة وتفاصيل طلبك ، فانقر على الرابط في إحدى "
-"رسائل البريد الإلكتروني التي أرسلناها إليك أثناء عملية الطلب. إذا لم تتمكن "
-"من العثور على الرابط ، فانقر فوق الزر التالي للحصول على الرابط الخاص بطلبك "
-"وليتم إرساله إليك مرة أخرى."
+"إذا أردت الاطّلاع على حالة طلبك وتفاصيله أو تعديلها، فانقر على الرابط الوارد في "
+"إحدى رسائل البريد الإلكتروني التي أرسلناها إليك خلال عملية الطلب. وإذا لم "
+"تتمكن من العثور على الرابط، فانقر على الزر أدناه لإعادة إرسال رابط طلبك إليك."
 
 #: pretix/presale/templates/pretixpresale/event/index.html
 #: pretix/presale/templates/pretixpresale/event/resend_link.html
