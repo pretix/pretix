@@ -381,7 +381,8 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
         try:
             return event.questionnaires.get(type=Questionnaire.QuestionnaireType.POSITION_PURCHASE, compat_personalization=True)
         except Questionnaire.DoesNotExist:
-            q = event.questionnaires.create(internal_name=str(_('Attendee data')), type=Questionnaire.QuestionnaireType.POSITION_PURCHASE, position=0, compat_personalization=True)
+            q = event.questionnaires.create(internal_name=str(_('Attendee data')), type=Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+                                            position=0, compat_personalization=True)
             system_datafields_asked = {df: (label, helptext, required) for df, label, helptext, required in QuestionnaireRow.objects.filter(
                 questionnaire__event=event, system_datafield__isnull=False, questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE
             ).values_list('system_datafield', 'label', 'help_text', 'required')}
@@ -585,6 +586,7 @@ class DatafieldRelatedField(serializers.SlugRelatedField):
     default_error_messages = {
         'invalid_choice': _('"{input}" is not a valid choice.')
     }
+
     def __init__(self, *args, **kwargs):
         super().__init__(slug_field='identifier', **kwargs)
 
@@ -604,11 +606,11 @@ class DatafieldRelatedField(serializers.SlugRelatedField):
     def to_internal_value(self, data):
         if data is None:
             return {'user_datafield': None, 'system_datafield': None}
-        elif type(data) == str and data.startswith('@'):
+        elif type(data) in str and data.startswith('@'):
             if data not in QuestionnaireRow.SystemDatafield.values:
                 self.fail("invalid_choice", input=data)
             return {'user_datafield': None, 'system_datafield': data}
-        elif type(data) == str:
+        elif type(data) in str:
             return {'user_datafield': super().to_internal_value(data), 'system_datafield': None}
         else:
             self.fail('incorrect_type', data_type=type(data).__name__)
@@ -663,7 +665,9 @@ class QuestionFormSerializer(I18nAwareModelSerializer):
         if isinstance(instance, QuestionAnswer):
             position = instance.cartposition if instance.cartposition_id else instance.orderposition
             qcs = list(QuestionnaireRow.objects.filter(user_datafield_id=instance.question_id, questionnaire__items__in=[position.item_id]))
-            return next((qc for qc in qcs if qc.questionnaire.type == self.context.get('preferred_questionnaire_type', Questionnaire.QuestionnaireType.POSITION_PURCHASE)), qcs[0])
+            return next((qc for qc in qcs
+                         if qc.questionnaire.type == self.context.get('preferred_questionnaire_type', Questionnaire.QuestionnaireType.POSITION_PURCHASE)),
+                        qcs[0])
 
         return super().get_attribute(instance)
 
@@ -691,12 +695,12 @@ class QuestionFormSerializer(I18nAwareModelSerializer):
                     part["question"] = i18n_all_from_gettext(v, settings.locales)
                     if k == "title" and settings.name_scheme_titles:
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1} for idx, k in
-                                           enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1}
+                                           for idx, k in enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
                     elif k == "salutation":
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1} for idx, (k, v) in
-                                           enumerate(PERSON_NAME_SALUTATIONS)]
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1}
+                                           for idx, (k, v) in enumerate(PERSON_NAME_SALUTATIONS)]
                     part["id"] = QuestionnaireRow.cook_id_from_parts(row['questionnaire_id'], None, part["identifier"])
                     part["required"] = part["required"] and k in REQUIRED_NAME_PARTS
                     mangled_results.append(part)
@@ -713,9 +717,6 @@ class DatafieldSerializer(I18nAwareModelSerializer):
     options = InlineQuestionOptionSerializer(many=True, required=False)
     identifier = serializers.CharField(allow_null=True)
 
-    #referenced_by_questionnaires = MergeField('referenced_by', serializers.IntegerField(source='questionnaire.id'), mode='list')
-    #questionnaire_types = MergeField('referenced_by', serializers.CharField(source='questionnaire.type'), mode='list')
-
     class Meta:
         model = Question
         fields = ('id', 'internal_name', 'identifier', 'type',
@@ -723,7 +724,6 @@ class DatafieldSerializer(I18nAwareModelSerializer):
                   'print_on_invoice', 'print_on_invoice_label', 'valid_number_min',
                   'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
                   'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait',
-                  #'referenced_by_questionnaires', 'questionnaire_types',
                   'options')
 
     def validate_identifier(self, value):
@@ -740,8 +740,6 @@ class DatafieldSerializer(I18nAwareModelSerializer):
         if self.instance and 'options' in data:
             raise ValidationError(_('Updating options via PATCH/PUT is not supported. Please use the dedicated'
                                     ' nested endpoint.'))
-
-        event = self.context['event']
 
         full_data = self.to_internal_value(self.to_representation(self.instance)) if self.instance else {}
         full_data.update(data)
@@ -774,12 +772,14 @@ class DatafieldSerializer(I18nAwareModelSerializer):
 class CompatQuestionSerializer(DatafieldSerializer):
     question = MergeField('referenced_by', I18nField(source='label'), mode='consensus')
     required = MergeField('referenced_by', serializers.BooleanField(), mode='consensus')
-    items = MergeField('referenced_by', serializers.PrimaryKeyRelatedField(source='questionnaire.items', many=True, queryset=Item.objects.none(), allow_null=True, required=False), mode='union')
+    items = MergeField('referenced_by', mode='union', inner=serializers.PrimaryKeyRelatedField(
+        source='questionnaire.items', many=True, queryset=Item.objects.none(), allow_null=True, required=False))
     position = serializers.IntegerField(required=False, read_only=True, default=0)
     ask_during_checkin = MergeField('referenced_by', serializers.BooleanField(source='questionnaire.ask_during_checkin'), mode='bool_or')
     hidden = MergeField('referenced_by', serializers.BooleanField(source='questionnaire.hidden'), mode='bool_or')
 
-    dependency_question = MergeField('referenced_by', serializers.IntegerField(source='dependency_question.user_datafield_id', required=False, default=None, allow_null=True), mode='consensus')
+    dependency_question = MergeField('referenced_by', mode='consensus', inner=serializers.IntegerField(
+        source='dependency_question.user_datafield_id', required=False, default=None, allow_null=True))
     dependency_values = MergeField('referenced_by', serializers.JSONField(), mode='consensus')
     dependency_value = MergeField('referenced_by', LegacyDependencyValueField(source='dependency_values'), mode='consensus')
     help_text = MergeField('referenced_by', I18nField(), mode='consensus')
@@ -792,8 +792,6 @@ class CompatQuestionSerializer(DatafieldSerializer):
             'hidden', 'dependency_value', 'print_on_invoice', 'help_text', 'valid_number_min',
             'valid_number_max', 'valid_date_min', 'valid_date_max', 'valid_datetime_min', 'valid_datetime_max',
             'valid_string_length_max', 'valid_string_length_min', 'valid_file_portrait',
-            # new
-            #'internal_name', 'referenced_by_questionnaires', 'questionnaire_types',
         )
 
     def __init__(self, *args, **kwargs):
@@ -842,9 +840,10 @@ class POSCompatQuestionSerializer(QuestionFormSerializer):
     def get_attribute(self, instance):
         if isinstance(instance, QuestionAnswer):
             position = instance.cartposition if instance.cartposition_id else instance.orderposition
-            print('searching ', repr(instance), repr(position), repr(instance.question), instance.pk, position.item_id, self.context)   # TODO remove print
             qcs = list(QuestionnaireRow.objects.filter(user_datafield_id=instance.question_id, questionnaire__items__in=[position.item_id]))
-            return next((qc for qc in qcs if qc.questionnaire.type == self.context.get('preferred_questionnaire_type', Questionnaire.QuestionnaireType.POSITION_PURCHASE)), qcs[0])
+            return next((qc for qc in qcs
+                         if qc.questionnaire.type == self.context.get('preferred_questionnaire_type', Questionnaire.QuestionnaireType.POSITION_PURCHASE)),
+                        qcs[0])
 
         return super().get_attribute(instance)
 
@@ -877,12 +876,12 @@ class POSCompatQuestionSerializer(QuestionFormSerializer):
                     part["question"] = i18n_all_from_gettext(v, settings.locales)
                     if k == "title" and settings.name_scheme_titles:
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1} for idx, k in
-                                           enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1}
+                                           for idx, k in enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
                     elif k == "salutation":
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1} for idx, (k, v) in
-                                           enumerate(PERSON_NAME_SALUTATIONS)]
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1}
+                                           for idx, (k, v) in enumerate(PERSON_NAME_SALUTATIONS)]
                     part["id"] = QuestionnaireRow.cook_id_from_parts(row['questionnaire_id'], None, part["identifier"])
                     part["required"] = part["required"] and k in REQUIRED_NAME_PARTS
                     mangled_results.append(part)
@@ -1130,6 +1129,7 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
         result = {}
         child_serializer = self.fields['rows'].child
         existing_rows = questionnaire.rows.all()
+
         def q(qc):
             return qc['user_datafield'] or qc['system_datafield']
         for i, d in enumerate(new_data):

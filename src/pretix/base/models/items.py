@@ -1710,12 +1710,6 @@ class Question(LoggedModel):
             ),
         ],
     )
-    #help_text = I18nTextField(
-    #    # TODO(questionnaires) : to be removed
-    #    verbose_name=_("Help text"),
-    #    help_text=_("If the question needs to be explained or clarified, do it here!"),
-    #    null=True, blank=True,
-    #)
     type = models.CharField(
         max_length=5,
         choices=FieldType.choices,
@@ -2151,28 +2145,28 @@ class QuestionnaireRow(LoggedModel):
     _name_schemes_all_fields = ['calling_name', 'degree', 'family_name', 'full_name', 'given_name',
                                 'latin_transcription', 'middle_name', 'salutation', 'title']
     SYSTEM_DATAFIELD_NUMBERS = [
-       # The index in this list is used to create fake IDs for legacy APIs, so do not reorder anything!
-       SystemDatafield.ATTENDEE_NAME_PARTS.value,
-       SystemDatafield.ATTENDEE_EMAIL.value,
-       SystemDatafield.COMPANY.value,
-       SystemDatafield.STREET.value,
-       SystemDatafield.ZIPCODE.value,
-       SystemDatafield.CITY.value,
-       SystemDatafield.STATE.value,
-       SystemDatafield.COUNTRY.value,
+        # The index in this list is used to create fake IDs for legacy APIs, so do not reorder anything!
+        SystemDatafield.ATTENDEE_NAME_PARTS.value,
+        SystemDatafield.ATTENDEE_EMAIL.value,
+        SystemDatafield.COMPANY.value,
+        SystemDatafield.STREET.value,
+        SystemDatafield.ZIPCODE.value,
+        SystemDatafield.CITY.value,
+        SystemDatafield.STATE.value,
+        SystemDatafield.COUNTRY.value,
     ] + [
         '@attendee_name_parts:' + field
         for field in _name_schemes_all_fields
     ]
     SYSTEM_DATAFIELD_TYPES = {
-       SystemDatafield.ATTENDEE_NAME_PARTS.value: Question.TYPE_STRING,
-       SystemDatafield.ATTENDEE_EMAIL.value: Question.TYPE_STRING,
-       SystemDatafield.COMPANY.value: Question.TYPE_STRING,
-       SystemDatafield.STREET.value: Question.TYPE_STRING,
-       SystemDatafield.ZIPCODE.value: Question.TYPE_STRING,
-       SystemDatafield.CITY.value: Question.TYPE_STRING,
-       SystemDatafield.STATE.value: Question.TYPE_STRING,
-       SystemDatafield.COUNTRY.value: Question.TYPE_COUNTRYCODE,
+        SystemDatafield.ATTENDEE_NAME_PARTS.value: Question.TYPE_STRING,
+        SystemDatafield.ATTENDEE_EMAIL.value: Question.TYPE_STRING,
+        SystemDatafield.COMPANY.value: Question.TYPE_STRING,
+        SystemDatafield.STREET.value: Question.TYPE_STRING,
+        SystemDatafield.ZIPCODE.value: Question.TYPE_STRING,
+        SystemDatafield.CITY.value: Question.TYPE_STRING,
+        SystemDatafield.STATE.value: Question.TYPE_STRING,
+        SystemDatafield.COUNTRY.value: Question.TYPE_COUNTRYCODE,
     }
     SYSTEM_DATAFIELD_ADDRESS = [SystemDatafield.STREET, SystemDatafield.ZIPCODE, SystemDatafield.CITY, SystemDatafield.STATE, SystemDatafield.COUNTRY]
 

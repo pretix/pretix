@@ -27,7 +27,7 @@ from decimal import Decimal
 from django import forms
 from django.core.files.uploadedfile import UploadedFile
 from django.db import IntegrityError
-from django.db.models import Prefetch, Q, QuerySet
+from django.db.models import Prefetch, QuerySet
 from django.utils.functional import cached_property
 from django.utils.timezone import make_aware
 
@@ -36,8 +36,7 @@ from pretix.base.forms.questions import (
     TicketLevelQuestionsForm,
 )
 from pretix.base.models import (
-    CartPosition, InvoiceAddress, OrderPosition, Question, QuestionAnswer,
-    Questionnaire, QuestionnaireRow, QuestionOption,
+    CartPosition, InvoiceAddress, OrderPosition, QuestionAnswer, Questionnaire,
 )
 from pretix.base.models.customers import AttendeeProfile
 from pretix.base.models.orders import CheckoutSession, Order

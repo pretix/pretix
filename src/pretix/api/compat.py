@@ -37,8 +37,8 @@ class MergeField(serializers.Field):
                  union:      only supported if picked values are iterables - generates union of all sub-items
                  bool_or:    returns a boolean that is true if at least one picked value is truthy
     """
-    def __init__(self, related_name, inner_field, mode, **kwargs):
-        self.inner_field = inner_field
+    def __init__(self, related_name, inner, mode, **kwargs):
+        self.inner_field = inner
         self.related_name = related_name
         self.merge_mode = mode
         assert mode in ('list', 'consensus', 'union', 'bool_or',)

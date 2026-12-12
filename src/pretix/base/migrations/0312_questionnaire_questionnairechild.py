@@ -10,7 +10,7 @@ from django.conf import settings
 from django.db import migrations, models
 from django.db.models import F
 from django.db.models.query import Prefetch
-from django.utils.translation import gettext, pgettext, override
+from django.utils.translation import gettext, override, pgettext
 from i18nfield.strings import LazyI18nString
 
 import pretix.base.models.base

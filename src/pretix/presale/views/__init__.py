@@ -136,7 +136,10 @@ class CartMixin:
         if queryset is not None:
             prefetch = []
             if answers:
-                prefetch.append(prefetch_relevant_questionnaires(self.request.sales_channel, Questionnaire.QuestionnaireType.POSITION_PURCHASE, questionnaire_lookup='item__questionnaires'))
+                prefetch.append(prefetch_relevant_questionnaires(
+                    self.request.sales_channel,
+                    Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+                    questionnaire_lookup='item__questionnaires'))
                 prefetch.append(Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options')))
 
             cartpos = queryset.order_by(
@@ -409,7 +412,8 @@ def prefetch_relevant_questionnaires(sales_channel, questionnaire_type, question
         Question.objects.none(),
         to_attr='dummy'
     )
-    return Prefetch(questionnaire_lookup,
+    return Prefetch(
+        questionnaire_lookup,
         qqs.prefetch_related(
             Prefetch('rows', QuestionnaireRow.objects.prefetch_related(
                 Prefetch('user_datafield', Question.objects.prefetch_related(
@@ -449,7 +453,10 @@ def get_cart_positions(request):
                 Prefetch('answers',
                          QuestionAnswer.objects.prefetch_related('options'),
                          to_attr='answerlist'),
-                prefetch_relevant_questionnaires(request.sales_channel.identifier, Questionnaire.QuestionnaireType.POSITION_PURCHASE, questionnaire_lookup='item__questionnaires'),
+                prefetch_relevant_questionnaires(
+                    request.sales_channel.identifier,
+                    Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+                    questionnaire_lookup='item__questionnaires'),
             )
             by_id = {cp.pk: cp for cp in request._cart_cache}
             for cp in request._cart_cache:

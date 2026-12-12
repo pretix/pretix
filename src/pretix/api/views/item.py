@@ -43,7 +43,7 @@ from django.shortcuts import get_object_or_404
 from django.utils.functional import cached_property
 from django_filters.rest_framework import DjangoFilterBackend, FilterSet
 from django_scopes import scopes_disabled
-from rest_framework import generics, viewsets
+from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
@@ -54,8 +54,7 @@ from pretix.api.serializers.item import (
     CompatQuestionSerializer, DatafieldSerializer, ItemAddOnSerializer,
     ItemBundleSerializer, ItemCategorySerializer, ItemProgramTimeSerializer,
     ItemSerializer, ItemVariationSerializer, POSCompatQuestionSerializer,
-    QuestionFormSerializer, QuestionnaireSerializer, QuestionOptionSerializer,
-    QuotaSerializer,
+    QuestionnaireSerializer, QuestionOptionSerializer, QuotaSerializer,
 )
 from pretix.api.views import ConditionalListView
 from pretix.base.models import (
@@ -578,7 +577,7 @@ def ordered_union(*lists):
 
 class DeprecationWarningMixin:
     def finalize_response(self, request, response, *args, **kwargs):
-        if self.deprecation_warning and isinstance(getattr(response, 'data', None), Mapping) and not 'x-deprecated' in response.headers:
+        if self.deprecation_warning and isinstance(getattr(response, 'data', None), Mapping) and 'x-deprecated' not in response.headers:
             response.data = {
                 'deprecation_warning': self.deprecation_warning,
                 **response.data
@@ -589,9 +588,9 @@ class DeprecationWarningMixin:
 
 class CompatListMixin(DeprecationWarningMixin):
     deprecation_warning = (
-        f'This API endpoint is deprecated and will be removed in the future. It only works as long as '
-        f'your event\'s questionnaire configuration is compatible with the old data model. '
-        f'Please switch to the .../datafields/ and .../questionnaires/ endpoints.'
+        'This API endpoint is deprecated and will be removed in the future. It only works as long as '
+        'your event\'s questionnaire configuration is compatible with the old data model. '
+        'Please switch to the .../datafields/ and .../questionnaires/ endpoints.'
     )
 
     @property
@@ -678,7 +677,9 @@ class CompatQuestionViewSet(ConditionalListView, CompatListMixin, BaseDatafieldV
         if sales_channel_ident is None and isinstance(request.auth, Device):
             sales_channel_ident = 'pretixpos' if (request.auth.software_brand or '').startswith('pretixPOS') else 'web'
         if sales_channel_ident:
-            logger.info('Returning app compatible question %s for %s (device: %r %s %s) on %s/%s',  mode, sales_channel_ident, request.auth, getattr(request.auth, 'software_brand', ''), getattr(request.auth, 'software_version', ''), request.organizer.slug, request.event.slug)
+            logger.info('Returning app compatible question %s for %s (device: %r %s %s) on %s/%s',
+                        mode, sales_channel_ident, request.auth, getattr(request.auth, 'software_brand', ''),
+                        getattr(request.auth, 'software_version', ''), request.organizer.slug, request.event.slug)
             return POSCompatQuestionViewSet.as_view(
                 {'get': mode}, sales_channel_ident=sales_channel_ident
             )(*self.args, request=request._request, **self.kwargs)

@@ -343,15 +343,15 @@ class MixedAnswerListSerializer(ListSerializer):
         answer = data
         if "question" in answer:
             try:
-                qid, dfid, sys_df = QuestionnaireRow.uncook_id(answer["question"])
+                _qid, dfid, sys_df = QuestionnaireRow.uncook_id(answer["question"])
             except (ValueError, KeyError):
                 raise ValidationError({"question": "Invalid question ID"})
         elif "datafield" in answer and answer["datafield"] in QuestionnaireRow.SYSTEM_DATAFIELD_NUMBERS:
-            qid, dfid, sys_df = None, None, answer["datafield"]
+            _qid, dfid, sys_df = None, None, answer["datafield"]  # noqa: F841
         else:
             return super().run_child_validation(answer)
 
-        if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):   # TODO maybe move this into the to_internal_value loop
+        if self.context.get('allowed_datafields') and (dfid or sys_df.split(':')[0]) not in self.context.get('allowed_datafields'):
             raise ValidationError(f"Unexpected data field {dfid or sys_df}")
         if dfid is not None:
             answer["question"] = dfid

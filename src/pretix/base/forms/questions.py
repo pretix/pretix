@@ -903,9 +903,11 @@ class BaseQuestionsForm(forms.Form):
     def make_label(self, qc):
         label = escape(qc.label)
         if qc.questionnaire.ask_during_checkin:
-            label += format_html(' <span class="fa fa-qrcode text-primary" data-toggle="tooltip" title="{}"></span>', _("This question will be asked during check-in."))
+            label += format_html(' <span class="fa fa-qrcode text-primary" data-toggle="tooltip" title="{}"></span>',
+                                 _("This question will be asked during check-in."))
         if qc.questionnaire.hidden:
-            label += format_html(' <span class="fa fa-eye-slash text-primary" data-toggle="tooltip" title="{}"></span>', _("Hidden question"))
+            label += format_html(' <span class="fa fa-eye-slash text-primary" data-toggle="tooltip" title="{}"></span>',
+                                 _("Hidden question"))
         return label
 
     def check_user_questions(self, formdata):

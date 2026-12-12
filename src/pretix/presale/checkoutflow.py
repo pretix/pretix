@@ -63,7 +63,7 @@ from django_scopes import scopes_disabled
 from pretix.base.models import Customer, Membership, Order
 from pretix.base.models.items import Question
 from pretix.base.models.orders import (
-    InvoiceAddress, OrderPayment, QuestionAnswer, QuestionnaireRenderer,
+    InvoiceAddress, OrderPayment, QuestionAnswer,
 )
 from pretix.base.models.tax import TaxedPrice, TaxRule
 from pretix.base.services.cart import (

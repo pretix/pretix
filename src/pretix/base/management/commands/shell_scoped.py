@@ -44,7 +44,7 @@ class Command(BaseCommand):
         parser.description = "django-scopes aware shell"
         parser.epilog = """
         To wrap shell in scopes_disabled (completely ignore django-scopes), add --override.
-        
+
         For more specific scopes, add --model__lookup=value flags, e.g. --organizer__slug=demo
         """
 

@@ -86,11 +86,11 @@ from pretix.base.services.invoices import build_preview_invoice_pdf
 from pretix.base.signals import get_defining_app, register_ticket_outputs
 from pretix.base.templatetags.rich_text import markdown_compile_email
 from pretix.control.forms.event import (
-    CancelSettingsForm, CommentForm, ConfirmTextFormset,
-    InvoiceAddressSettingsForm, OrderContactForm, EventDeleteForm, EventFooterLinkFormset,
-    EventMetaValueForm, EventSettingsForm, EventUpdateForm,
-    InvoiceSettingsForm, ItemMetaPropertyForm, MailSettingsForm,
-    PaymentSettingsForm, ProviderForm, NameSchemeSettingsForm, QuickSetupForm,
+    CancelSettingsForm, CommentForm, ConfirmTextFormset, EventDeleteForm,
+    EventFooterLinkFormset, EventMetaValueForm, EventSettingsForm,
+    EventUpdateForm, InvoiceAddressSettingsForm, InvoiceSettingsForm,
+    ItemMetaPropertyForm, MailSettingsForm, NameSchemeSettingsForm,
+    OrderContactForm, PaymentSettingsForm, ProviderForm, QuickSetupForm,
     QuickSetupProductFormSet, TaxRuleForm, TaxRuleLineFormSet, TaxSettingsForm,
     TicketSettingsForm, WidgetCodeForm,
 )

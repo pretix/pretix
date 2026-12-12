@@ -63,9 +63,9 @@ from pretix.api.views import RichOrderingFilter
 from pretix.api.views.order import OrderPositionFilter
 from pretix.base.i18n import language
 from pretix.base.models import (
-    CachedFile, Checkin, CheckinList, Device, Event, Order, OrderPosition,
-    Question, Questionnaire, QuestionnaireRow, ReusableMedium,
-    RevokedTicketSecret, TeamAPIToken,
+    Checkin, CheckinList, Device, Event, Order, OrderPosition, Question,
+    Questionnaire, QuestionnaireRow, ReusableMedium, RevokedTicketSecret,
+    TeamAPIToken,
 )
 from pretix.base.models.orders import PrintLog
 from pretix.base.permissions import AnyPermissionOf
@@ -774,7 +774,10 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
         if type(answers_data) is dict:
             # convert old dict format to new 'list of dicts' format
 
-            fields_with_options = {"@attendee_name_parts:salutation", "@attendee_name_parts:title"} | {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE)}
+            fields_with_options = (
+                {"@attendee_name_parts:salutation", "@attendee_name_parts:title"}
+                | {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE)}
+            )
             new_answers_data = []
             for k, v in answers_data.items():
                 v = str(v)
@@ -876,7 +879,8 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
                 'require_attention': op.require_checkin_attention,
                 'checkin_texts': op.checkin_texts,
                 'position': CheckinListOrderPositionSerializer(op, context=_make_context(context, op.order.event)).data,
-                'questions': POSCompatQuestionSerializer.mangle_results(op.order.event, (qs.to_representation(q) for q in e.questionnaire_rows)),  # TODO(questionnaires)
+                'questions': POSCompatQuestionSerializer.mangle_results(
+                    op.order.event, (qs.to_representation(q) for q in e.questionnaire_rows)),  # TODO(questionnaires)
                 'list': MiniCheckinListSerializer(list_by_event[op.order.event_id]).data,
             }, status=400)
         except RequiredMediaExchangeError as e:

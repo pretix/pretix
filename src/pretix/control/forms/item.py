@@ -52,13 +52,12 @@ from django.utils.translation import gettext as __, gettext_lazy as _
 from django_scopes.forms import (
     SafeModelChoiceField, SafeModelMultipleChoiceField,
 )
-from i18nfield.forms import I18nFormField, I18nTextarea
 
 from pretix.base.forms import I18nFormSet, I18nMarkdownTextarea, I18nModelForm
 from pretix.base.forms.widgets import DatePickerWidget
 from pretix.base.models import (
     Item, ItemCategory, ItemProgramTime, ItemVariation, Question,
-    QuestionOption, QuestionnaireRow, Quota,
+    QuestionnaireRow, QuestionOption, Quota,
 )
 from pretix.base.models.items import (
     ItemAddOn, ItemBundle, ItemMetaValue, Questionnaire,
@@ -1170,10 +1169,12 @@ class ItemAddOnForm(I18nModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields['addon_category'].queryset = self.event.categories.all()
-        self.fields['addon_category'].help_text = format_html('<a href="{}" data-iframe-dialog="true" data-iframe-dialog-target="<[name$=addon_category]" target="_blank">{}</a>', reverse('control:event.items.categories.add', kwargs={
-                    'event': self.event.slug,
-                    'organizer': self.event.organizer.slug,
-                }) + '?category_type=addon', _("Create a new category"))
+        self.fields['addon_category'].help_text = format_html(
+            '<a href="{}" data-iframe-dialog="true" data-iframe-dialog-target="<[name$=addon_category]" target="_blank">{}</a>',
+            reverse('control:event.items.categories.add', kwargs={
+                'event': self.event.slug,
+                'organizer': self.event.organizer.slug,
+            }) + '?category_type=addon', _("Create a new category"))
         self.fields['addon_category'].widget = Select2(
             attrs={
                 'data-model-select2': 'generic',

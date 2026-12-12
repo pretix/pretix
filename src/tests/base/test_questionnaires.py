@@ -100,7 +100,9 @@ def test_migration_fakequestions():
 
 def test_migration_regrouping():
     migration_module = importlib.import_module('pretix.base.migrations.0312_questionnaire_questionnairechild')
-    mock_question = namedtuple('mock_question', ['id', 'position', 'question', 'help_text', 'required', 'dependency_question_id', 'dependency_values', 'items_list'])
+    mock_question = namedtuple('mock_question', [
+        'id', 'position', 'question', 'help_text', 'required', 'dependency_question_id', 'dependency_values', 'items_list'
+    ])
     # mock_item_info = namedtuple('mock_item_info', ['id', 'internal_name', 'name', 'personalized'])
     qs = migration_module.get_fake_questions({
         'system_question_order': json.dumps(UNSET_SYSTEM_QUESTION_ORDER), 'attendee_data_explanation_text': {'en': 'Some explanation text'},

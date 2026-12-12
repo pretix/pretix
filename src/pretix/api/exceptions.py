@@ -25,4 +25,3 @@ from rest_framework.exceptions import APIException
 class CompatException(APIException):
     status = 410
     default_code = 'incompatible_data'
-

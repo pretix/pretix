@@ -32,7 +32,6 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations under the License.
 import logging
-import os
 from datetime import datetime, timedelta, timezone
 from functools import partial, reduce
 from typing import List
@@ -40,8 +39,6 @@ from typing import List
 import dateutil
 import dateutil.parser
 from dateutil.tz import datetime_exists
-from django.core.files import File
-from django.db import IntegrityError
 from django.db.models import (
     BooleanField, Case, Count, Exists, ExpressionWrapper, F, IntegerField, Max,
     Min, OuterRef, Q, Subquery, TextField, Value, When,
@@ -56,7 +53,7 @@ from django_scopes import scope, scopes_disabled
 
 from pretix.base.models import (
     Checkin, CheckinList, Device, Event, Gate, Item, ItemVariation, Order,
-    OrderPosition, Questionnaire, QuestionnaireRow, QuestionOption,
+    OrderPosition, Questionnaire, QuestionnaireRow,
 )
 from pretix.base.models.orders import QuestionAnswer, QuestionnaireRenderer
 from pretix.base.signals import checkin_created, periodic_task
@@ -912,7 +909,9 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: list, 
     :param reusable_medium: The medium that is available for an exchange
     """
 
-    assert isinstance(given_answers, list) or (isinstance(given_answers, dict) and not given_answers)  # given_answers must be list (or empty dict, for plugin compatibility)
+    assert isinstance(given_answers, list) or (
+        isinstance(given_answers, dict) and not given_answers
+    )  # given_answers must be list (or empty dict, for plugin compatibility)
 
     # !!!!!!!!!
     # Update doc/images/checkin_online.puml if you make substantial changes here!
@@ -996,7 +995,8 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: list, 
         for q in op.item._checkin_questions:
             k = q.system_datafield or q.user_datafield_id
             # require answers if: answer (stored or new) is empty, and the question is either required or wasn't answered right now
-            # this means: a required question needs a non-empty answer; a non-required questions needs either an non-empty answer, or needs to be answered (even empty) right now
+            # this means: a required question needs a non-empty answer; a non-required questions needs either an non-empty answer,
+            # or needs to be answered (even empty) right now
             if answered.get(k) in (None, [], False, '') and (q.required or k not in answered_now):
                 require_answers.append(q)
         if not simulate:
