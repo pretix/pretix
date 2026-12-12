@@ -446,6 +446,22 @@ def test_use_token_for_access_one_organizer(client, admin_user, organizer, appli
     data = json.loads(resp.content.decode())
     access_token = data['access_token']
 
+    # OAuth requests must enforce user security requirements in every permission class.
+    for endpoint in ['/api/v1/organizers/dummy/events/', '/api/v1/me', '/api/v1/version']:
+        for exception in (
+            SessionInvalid,
+            SessionReauthRequired,
+            Session2FASetupRequired,
+            SessionPasswordChangeRequired,
+        ):
+            with patch('pretix.api.auth.permission.assert_user_security_requirements', side_effect=exception):
+                api_client = Client()
+                response = api_client.get(
+                    endpoint,
+                    HTTP_AUTHORIZATION='Bearer %s' % access_token,
+                )
+            assert response.status_code == 403
+
     # OAuth API requests without browser cookies must not create sessions.
     session_count = Session.objects.count()
     for _ in range(3):
