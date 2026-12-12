@@ -99,6 +99,12 @@ function onDialogClose () {
               <option></option>
               <option v-for="opt in df.options">{{ localize_string(opt.answer) }}</option>
             </select>
+            <input v-if="df.type === QUESTION_TYPE.DATE" :id="id" type="text" class="form-control datepickerfield" autocomplete="off" placeholder="31.12.2000">
+            <input v-if="df.type === QUESTION_TYPE.TIME" :id="id" type="text" class="form-control timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00">
+            <div class="splitdatetimerow" v-if="df.type === QUESTION_TYPE.DATETIME" :id="id">
+              <input type="text" class="form-control splitdatetimepart datepickerfield" autocomplete="off" data-format="DD.MM.YYYY" placeholder="31.12.2000" aria-label="Datum">
+              <input type="text" class="form-control splitdatetimepart timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00" aria-label="Zeit">
+            </div>
             <!-- eslint-disable-next-line vue/no-use-v-if-with-v-for -->
             <div v-for="(opt, index) in df.options" v-if="df.type === QUESTION_TYPE.CHOICE_MULTIPLE" class="checkbox">
               <label :for="`${id}-${index}`">
