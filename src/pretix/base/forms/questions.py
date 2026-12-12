@@ -1373,6 +1373,9 @@ class BaseInvoiceAddressForm(forms.ModelForm):
         )
         self.fields['state'].widget.is_required = True
 
+        self.fields['street']._show_required = self.address_required and not self.all_optional
+        self.fields['zipcode']._show_required = self.address_required and not self.all_optional
+        self.fields['city']._show_required = self.address_required and not self.all_optional
         self.fields['street'].required = False
         self.fields['zipcode'].required = False
         self.fields['city'].required = False
