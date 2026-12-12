@@ -35,6 +35,7 @@
 import base64
 import json
 import time
+from unittest.mock import patch
 from urllib.parse import quote
 
 import pytest
@@ -47,6 +48,10 @@ from pretix.api.models import (
     OAuthAccessToken, OAuthApplication, OAuthGrant, OAuthRefreshToken,
 )
 from pretix.base.models import Organizer, Team, User
+from pretix.helpers.security import (
+    Session2FASetupRequired, SessionInvalid, SessionPasswordChangeRequired,
+    SessionReauthRequired,
+)
 
 
 @pytest.fixture
@@ -880,3 +885,21 @@ def test_reject_other_response_types(client, admin_user, organizer, application:
     ))
     assert resp.status_code == 302
     assert 'error=unsupported_response_type' in resp['Location']
+
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('endpoint', ['/api/v1/me', '/api/v1/version'])
+@pytest.mark.parametrize('exception', [
+    SessionInvalid,
+    SessionReauthRequired,
+    Session2FASetupRequired,
+    SessionPasswordChangeRequired,
+])
+def test_api_permissions_reject_invalid_sessions(client, admin_user, endpoint, exception):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+
+    with patch('pretix.api.auth.permission.assert_session_valid', side_effect=exception):
+        response = client.get(endpoint)
+
+    assert response.status_code == 403
