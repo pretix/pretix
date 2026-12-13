@@ -2123,8 +2123,8 @@ class Questionnaire(LoggedModel):
                         datafield=df_label, questionnaire=next(str(q) for q in questionnaires)
                     ))
                 else:
-                    errors.add(_('{datafield} added twice to the same item "{item}" via questionnaires "{questionnaires}"').format(
-                        datafield=df_label, item=str(item), questionnaires='" and "'.join(str(q) for q in questionnaires)
+                    errors.add(_('{datafield} added twice to the same product "{item}" via questionnaires "{questionnaires}"').format(
+                        datafield=df_label, item=str(item), questionnaires=('" {} "'.format(_('and'))).join(str(q) for q in questionnaires)
                     ))
         if errors:
             raise ValidationError(list(errors))
