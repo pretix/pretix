@@ -22,8 +22,8 @@ const { gettext } = globalThis
 const locales = getEventLocales()
 
 const id = useId()
-const props = defineProps(['question', 'datafields', 'editable', 'possible_dependencies'])
-const emit = defineEmits(['removeSelf', 'update', 'invalidate:datafields'])
+const props = defineProps(['question', 'datafields', 'editable', 'possible_dependencies', 'highlighted'])
+const emit = defineEmits(['removeSelf', 'update', 'invalidate:datafields', 'highlightDatafield'])
 
 const dlgEditDatafield = ref()
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
@@ -68,18 +68,22 @@ function onDialogClose () {
 
 <!-- eslint-disable vue/no-mutating-props -->
 <template>
-  <div class="editor-row">
+  <div class="editor-row" :class="{'highlighted': props.highlighted}">
     <div class="editor-preview-area">
       <div class="form-group">
-
         <template v-if="df">
-          <div v-if="question.dependency_datafield" class="dependency-info debuginfo">
-            <span><span class="fa fa-link"></span> {{ question.dependency_datafield }} = {{ dependency_values_resolved }}</span>
-          </div>
           <div v-if="df.type === QUESTION_TYPE.BOOLEAN" class="col-md-3 control-label label-empty"></div>
           <label v-else class="col-md-3 control-label" :for="id">
             {{ localize_string(question.label) }}
             <i v-if="question.required" class="label-required">{{ gettext('required') }}</i>
+            <div v-if="question.dependency_datafield" class="dependency-info"
+              @mouseenter="$emit('highlightDatafield', question.dependency_datafield)"
+              @mouseleave="$emit('highlightDatafield', null)">
+              <span class="label label-default">
+                <span class="fa fa-link"></span>
+                {{ gettext('Shown conditionally') }}
+              </span>
+            </div>
           </label>
           <div class="col-md-9">
             <NamePartsFormField v-if="question.datafield === '@attendee_name_parts'" :id="id" />

@@ -77,6 +77,10 @@
       }
       background: transparent;
 
+      &.highlighted {
+        background: $state-info-bg;
+      }
+
       &:hover {
         background: rgba(233, 233, 233, 0.3);
       }
@@ -185,15 +189,6 @@
     box-shadow: 0 0 0 0 #fff;
     background: transparent;
     color: $text-muted;
-  }
-
-  .debuginfo {
-    font-size: 70%;
-    background: rgba(200, 200, 200, 0.5);
-  }
-
-  .dependency-info {
-    position: absolute;
   }
 }
 

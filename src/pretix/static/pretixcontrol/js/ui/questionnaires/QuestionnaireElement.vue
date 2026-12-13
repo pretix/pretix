@@ -35,6 +35,7 @@ const emit = defineEmits(['update', 'invalidate:datafields', 'invalidate:questio
 const sales_channels: Ref<SalesChannel[]> = inject('pretix:env:organizer:sales_channels')
 
 const open = ref<boolean>(props.questionnaire._open || false)
+const highlightDatafield = ref<string>(null)
 
 const activeForSelectedProduct = computed(() => !!props.selected_product && props.questionnaire.items.indexOf(props.selected_product) !== -1)
 const askedDatafields = computed(() => new Set(props.questionnaire.rows.map(row => row.datafield)))
@@ -178,9 +179,11 @@ async function deleteQuestionnaire () {
               :question="child"
               :editable="true"
               :possible_dependencies="props.questionnaire.rows.slice(0, index).filter(row => TYPES_ALLOWED_AS_DEPENDENCIES.has(props.datafields.find(el => el.identifier === row.datafield)?.type))"
+							:highlighted="child.datafield == highlightDatafield"
               @remove-self="questionnaire.rows.splice(index, 1); emit('update')"
               @update="emit('update')"
               @invalidate:datafields="emit('invalidate:datafields')"
+              @highlightDatafield="(field) => highlightDatafield = field"
             />
           </SlickItem>
         </SlickList>
