@@ -136,7 +136,10 @@ async function deleteQuestionnaire () {
           <span v-if="questionnaire.compat_personalization">
             <span class="text-muted fa fa-fw fa-id-card-o" data-toggle="tooltip" :title="gettext('Default questionnaire for creating personalized items via legacy API')"></span>
           </span>
-          <span v-if="questionnaire._err_mes" class="fa fa-warning"></span>
+          <span v-if="questionnaire._err_mes" class="label label-warning">
+            <span class="fa fa-warning"></span>
+            {{ gettext('Unsaved') }}
+          </span>
           <span v-if="questionnaire._loading" class="fa fa-cog fa-spin"></span>
 
           <span v-if="questionnaire.type === 'position_checkin'" class="pull-right">
