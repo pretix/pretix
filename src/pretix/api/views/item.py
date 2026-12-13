@@ -886,6 +886,7 @@ class QuestionnaireViewSet(ConditionalListView, viewsets.ModelViewSet):
             prefetch_rows = 'rows'
         return self.request.event.questionnaires.prefetch_related(prefetch_rows).all()
 
+    @transaction.atomic()
     def perform_create(self, serializer):
         serializer.save(event=self.request.event)
         serializer.instance.log_action(
@@ -902,6 +903,7 @@ class QuestionnaireViewSet(ConditionalListView, viewsets.ModelViewSet):
         ctx['expand_name_fields'] = self.request.query_params.get('expand_name_fields', '').lower() == 'true'
         return ctx
 
+    @transaction.atomic()
     def perform_update(self, serializer):
         if new_type := serializer.validated_data.get('type'):
             if new_type.split('_', 1)[0] != serializer.instance.type.split('_', 1)[0]:
@@ -914,6 +916,7 @@ class QuestionnaireViewSet(ConditionalListView, viewsets.ModelViewSet):
             data=self.request.data
         )
 
+    @transaction.atomic()
     def perform_destroy(self, instance):
         instance.log_action(
             'pretix.event.questionnaire.deleted',
