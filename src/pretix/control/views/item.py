@@ -773,8 +773,9 @@ class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
         ctx['person_name_title_groups'] = PERSON_NAME_TITLE_GROUPS
         ctx['person_name_salutations'] = PERSON_NAME_SALUTATIONS
         ctx["locales"] = {
-            l: dict(settings.LANGUAGES).get(l, l)
-            for l in self.request.event.settings.get("locales")
+            k: v
+            for k, v in settings.LANGUAGES
+            if k in self.request.event.settings.get("locales")
         }
         return ctx
 
