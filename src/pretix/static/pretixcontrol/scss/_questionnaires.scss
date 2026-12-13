@@ -215,6 +215,7 @@
     text-decoration: line-through;
     background: $gray-lighter;
     cursor: default;
+    pointer-events: none;
   }
 
   details {
