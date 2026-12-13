@@ -9,12 +9,13 @@ import I18nInput from '@/pretix/static/pretixbase/components/i18n-input.vue'
 import NativeDialog from './NativeDialog.vue'
 import { SlickList, SlickItem } from 'vue-slicksort'
 import { getDatafieldCreateUrl, getEventLocales } from './api'
+import { saveQuestionnaire } from './actions'
 import DjangoDialog from './DjangoDialog.vue'
 import * as api from './api'
 import QuestionnaireEditForm from './QuestionnaireEditForm.vue'
 import SalesChannelIcon from './SalesChannelIcon.vue'
 import { SalesChannel } from './model'
-import ErrorMessageElement from '@/pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue'
+import ErrorMessageElement from './ErrorMessageElement.vue'
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
 
 const { gettext } = globalThis
@@ -179,11 +180,12 @@ async function deleteQuestionnaire () {
               :question="child"
               :editable="true"
               :possible_dependencies="props.questionnaire.rows.slice(0, index).filter(row => TYPES_ALLOWED_AS_DEPENDENCIES.has(props.datafields.find(el => el.identifier === row.datafield)?.type))"
-							:highlighted="child.datafield == highlightDatafield"
+              :highlighted="child.datafield == highlightDatafield"
+              :questionnaire="props.questionnaire"
               @remove-self="questionnaire.rows.splice(index, 1); emit('update')"
-              @update="emit('update')"
               @invalidate:datafields="emit('invalidate:datafields')"
-              @highlightDatafield="(field) => highlightDatafield = field"
+              @invalidate:questionnaires="emit('invalidate:questionnaires')"
+              @highlight-datafield="(field) => highlightDatafield = field"
             />
           </SlickItem>
         </SlickList>
@@ -206,12 +208,18 @@ async function deleteQuestionnaire () {
     <NativeDialog
       ref="dlgEditor" class="modal-card questionnaire-edit-modal"
       :title="gettext('Edit questionnaire')"
-      @submit="dlgEditor.close(); emit('update')"
+      @submit="saveQuestionnaire(questionnaire).then(() => { if (!questionnaire._err_mes) dlgEditor.close('ok') })"
+      @close="() => {if (dlgEditor.returnValue != 'ok') { $emit('invalidate:questionnaires') }}"
     >
+      <ErrorMessageElement :err_mes="questionnaire._err_mes" />
       <QuestionnaireEditForm :questionnaire="questionnaire" :grouped_items="grouped_items" />
 
       <p class="modal-card-confirm modal-card-confirm-spread">
-        <button class="btn btn-primary btn-lg" type="submit"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+        <button class="btn btn-primary btn-lg" type="submit" :disabled="!!questionnaire._loading">
+          <span v-if="questionnaire._loading" class="fa fa-cog fa-spin"></span>
+          <span v-else class="fa fa-check"></span>
+          {{ gettext('Save and close') }}
+        </button>
         <button v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire"><span class="fa fa-trash"></span> {{ gettext('Delete') }}</button>
       </p>
     </NativeDialog>
@@ -219,7 +227,6 @@ async function deleteQuestionnaire () {
     <NativeDialog
       ref="dlgAddExisting" class="modal-card questionnaire-add-field-modal"
       :title="gettext('Add question from existing data field')"
-      @submit="addTextblock()"
     >
 
       <h4>{{ gettext('System fields') }}</h4>
@@ -275,6 +282,7 @@ async function deleteQuestionnaire () {
     <NativeDialog
       ref="dlgAddTextblock" class="modal-card"
       :title="gettext('Add text block')"
+      @submit="addTextblock(); dlgAddTextblock.close();"
     >
 
       <div class="form-group">

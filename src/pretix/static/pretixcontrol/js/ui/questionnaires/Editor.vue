@@ -7,6 +7,7 @@ import '@/pretix/static/pretixbase/js/gettextstub'
 import { computed, inject, onMounted, onUnmounted, provide, ref } from 'vue'
 import { SlickList, SlickItem } from 'vue-slicksort'
 import { ProgressBar } from './ProgressBar'
+import { lastActionTimestamp, setLastAction, saveQuestionnaire } from './actions'
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
 import DjangoDialog from './DjangoDialog.vue'
 import NativeDialog from './NativeDialog.vue'
@@ -35,7 +36,6 @@ provide('pretix:dialogs:eventsettings', dlgSettings)
 const dlgCreateQuestionnaire = ref()
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>()
 
-let lastActionTimestamp = 0
 
 function updateQuestionnairesKeepingUnsavedRows (newQuestionnaires: Questionnaire[], oldQuestionnaires: QuestionnaireMaybeUnsaved[] | undefined) {
 	if (!oldQuestionnaires) return newQuestionnaires
@@ -59,52 +59,22 @@ async function refreshQuestionnaireList () {
 		all_questionnaires.filter(q => q.type.startsWith('position_')),
 		position_questionnaires.value)
 
-	lastActionTimestamp = Date.now()
+	setLastAction()
 }
 async function refreshDatafieldList () {
 	order_datafields.value = await api.getDatafields('order')
 	position_datafields.value = (await api.getDatafields('position')).concat(Object.values(SYSTEM_DATAFIELDS))
 	console.log('datafield list refreshed')
-	lastActionTimestamp = Date.now()
+	setLastAction()
 }
 async function refreshEventSettings () {
 	event_settings.value = await api.getEventSettings()
-	lastActionTimestamp = Date.now()
+	setLastAction()
 }
 await refreshQuestionnaireList()
 refreshDatafieldList()
 refreshEventSettings()
 
-function updateObjectsInArray (existingArray, updateArray) {
-	if (!(existingArray instanceof Array)) existingArray = []
-	existingArray = existingArray.slice(0, updateArray.length)
-	for (let i = 0; i < existingArray.length; i++)
-		Object.assign(existingArray[i], updateArray[i])
-	existingArray.push(...updateArray.slice(existingArray.length))
-	return existingArray
-}
-function saveQuestionnaire (questionnaire) {
-	let result
-	questionnaire._loading = true
-	if (questionnaire.id) {
-		result = api.updateQuestionnaire(questionnaire.id, questionnaire)
-	} else {
-		result = api.createQuestionnaire(questionnaire)
-	}
-	result = result.then(d => {
-		questionnaire.id = d.id
-		questionnaire.rows = updateObjectsInArray(questionnaire.rows, d.rows)
-		questionnaire._err_mes = null
-		questionnaire._loading = false
-		return d
-	}, err => {
-		questionnaire._err_mes = err
-		questionnaire._loading = false
-		return err
-	})
-	lastActionTimestamp = Date.now()
-	return result
-}
 function addPositionQuestionnaire () {
 	new_questionnaire.value = {
 		all_sales_channels: true, rows: [], limit_sales_channels: [], position: position_questionnaires.value.length,
@@ -298,7 +268,7 @@ const preview_mode = ref(false)
 
   <NativeDialog
     ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('Create questionnaire')"
-    @submit="createQuestionnaireFromDialog()"
+    @submit="createQuestionnaireFromDialog(); dlgCreateQuestionnaire.close();"
   >
     <ErrorMessageElement :err_mes="new_questionnaire?._err_mes" />
     <QuestionnaireEditForm :questionnaire="new_questionnaire" :grouped_items="new_questionnaire.type.startsWith('position_') ? grouped_items : null" />

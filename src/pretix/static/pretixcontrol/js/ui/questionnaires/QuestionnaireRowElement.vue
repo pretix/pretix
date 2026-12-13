@@ -13,17 +13,19 @@ import { useId, ref, computed, onMounted, inject } from 'vue'
 import { getDatafieldEditUrl, getDatafieldViewUrl, getEventLocales } from './api'
 import DjangoDialog from './DjangoDialog.vue'
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
-import NamePartsFormField from '@/pretix/static/pretixcontrol/js/ui/questionnaires/NamePartsFormField.vue'
-import PhoneNumberFormField from '@/pretix/static/pretixcontrol/js/ui/questionnaires/PhoneNumberFormField.vue'
+import NamePartsFormField from './NamePartsFormField.vue'
+import PhoneNumberFormField from './PhoneNumberFormField.vue'
 import '@/pretix/static/pretixbase/js/gettextstub'
+import { saveQuestionnaire } from './actions'
+import ErrorMessageElement from './ErrorMessageElement.vue'
 
 const { gettext } = globalThis
 
 const locales = getEventLocales()
 
 const id = useId()
-const props = defineProps(['question', 'datafields', 'editable', 'possible_dependencies', 'highlighted'])
-const emit = defineEmits(['removeSelf', 'update', 'invalidate:datafields', 'highlightDatafield'])
+const props = defineProps(['questionnaire', 'question', 'datafields', 'editable', 'possible_dependencies', 'highlighted'])
+const emit = defineEmits(['removeSelf', 'invalidate:datafields', 'invalidate:questionnaires', 'highlightDatafield'])
 
 const dlgEditDatafield = ref()
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
@@ -137,8 +139,10 @@ function onDialogClose () {
     <NativeDialog
       ref="editor" class="modal-card"
       :title="df ? gettext('Edit question') : gettext('Edit text block')"
-      @submit="emit('update')"
+      @submit="saveQuestionnaire(questionnaire).then(() => { if (!questionnaire._err_mes) editor.close('ok') })"
+      @close="() => {if (editor.returnValue != 'ok') { $emit('invalidate:questionnaires') }}"
     >
+      <ErrorMessageElement :err_mes="questionnaire._err_mes" />
       <div class="form-group">
         <label class="col-md-3 control-label">
           {{ df ? gettext('Question') : gettext('Headline') }}
@@ -227,11 +231,19 @@ function onDialogClose () {
       </div>
 
       <p class="modal-card-confirm modal-card-confirm-spread visible-lg-flex">
-        <button class="btn btn-primary btn-lg" type="submit"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
-        <button class="btn btn-default btn-lg" @click="emit('removeSelf')">{{ gettext('Remove from questionnaire') }}</button>
+        <button class="btn btn-primary btn-lg" type="submit" :disabled="questionnaire._loading">
+          <span v-if="questionnaire._loading" class="fa fa-cog fa-spin"></span>
+          <span v-else class="fa fa-check"></span>
+          {{ gettext('Save and close') }}
+        </button>
+        <button class="btn btn-default btn-lg" @click="removeSelfWithConfirm()">{{ gettext('Remove from questionnaire') }}</button>
       </p>
       <p class="hidden-lg">
-        <button class="btn btn-primary btn-lg btn-block" @click="editor.close(); emit('update')"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" :disabled="questionnaire._loading">
+          <span v-if="questionnaire._loading" class="fa fa-cog fa-spin"></span>
+          <span v-else class="fa fa-check"></span>
+          {{ gettext('Save and close') }}
+        </button>
       </p>
       <p class="hidden-lg">
         <button class="btn btn-default btn-block" @click="removeSelfWithConfirm()">{{ gettext('Remove from questionnaire') }}</button>
