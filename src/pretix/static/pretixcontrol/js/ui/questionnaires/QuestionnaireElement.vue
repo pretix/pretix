@@ -220,7 +220,7 @@ async function deleteQuestionnaire () {
           <span v-else class="fa fa-check"></span>
           {{ gettext('Save and close') }}
         </button>
-        <button v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire"><span class="fa fa-trash"></span> {{ gettext('Delete') }}</button>
+        <button type="button" v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire"><span class="fa fa-trash"></span> {{ gettext('Delete') }}</button>
       </p>
     </NativeDialog>
 
@@ -275,7 +275,7 @@ async function deleteQuestionnaire () {
       </div>
 
       <p class="text-right">
-        <button class="btn btn-default btn-lg" @click="dlgAddExisting.close()">{{ gettext('Cancel') }}</button>
+        <button class="btn btn-default btn-lg" @click="dlgAddExisting.close()" type="button">{{ gettext('Cancel') }}</button>
       </p>
     </NativeDialog>
 
@@ -304,7 +304,7 @@ async function deleteQuestionnaire () {
 
       <p class="modal-card-confirm modal-card-confirm-spread">
         <button class="btn btn-primary btn-lg" type="submit"><span class="fa fa-check"></span> {{ gettext('Save and close') }}</button>
-        <button class="btn btn-default btn-lg" @click="dlgAddTextblock.close()">{{ gettext('Cancel') }}</button>
+        <button class="btn btn-default btn-lg" type="button" @click="dlgAddTextblock.close()">{{ gettext('Cancel') }}</button>
       </p>
     </NativeDialog>
 

@@ -236,7 +236,7 @@ function onDialogClose () {
           <span v-else class="fa fa-check"></span>
           {{ gettext('Save and close') }}
         </button>
-        <button class="btn btn-default btn-lg" @click="removeSelfWithConfirm()">{{ gettext('Remove from questionnaire') }}</button>
+        <button class="btn btn-default btn-lg" type="button" @click="removeSelfWithConfirm()">{{ gettext('Remove from questionnaire') }}</button>
       </p>
       <p class="hidden-lg">
         <button class="btn btn-primary btn-lg btn-block" type="submit" :disabled="questionnaire._loading">
@@ -246,7 +246,7 @@ function onDialogClose () {
         </button>
       </p>
       <p class="hidden-lg">
-        <button class="btn btn-default btn-block" @click="removeSelfWithConfirm()">{{ gettext('Remove from questionnaire') }}</button>
+        <button class="btn btn-default btn-block" type="button" @click="removeSelfWithConfirm()">{{ gettext('Remove from questionnaire') }}</button>
       </p>
     </NativeDialog>
 
