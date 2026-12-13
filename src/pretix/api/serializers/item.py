@@ -606,11 +606,11 @@ class DatafieldRelatedField(serializers.SlugRelatedField):
     def to_internal_value(self, data):
         if data is None:
             return {'user_datafield': None, 'system_datafield': None}
-        elif type(data) in str and data.startswith('@'):
+        elif type(data) is str and data.startswith('@'):
             if data not in QuestionnaireRow.SystemDatafield.values:
                 self.fail("invalid_choice", input=data)
             return {'user_datafield': None, 'system_datafield': data}
-        elif type(data) in str:
+        elif type(data) is str:
             return {'user_datafield': super().to_internal_value(data), 'system_datafield': None}
         else:
             self.fail('incorrect_type', data_type=type(data).__name__)
