@@ -197,15 +197,17 @@ function onDialogClose () {
           {{ gettext('Only visible if...') }}
         </label>
         <div class="col-md-9">
-          <select v-model="question.dependency_datafield" class="form-control">
-            <option :value="null">{{ gettext('(none)') }}</option>
-            <option v-for="qc in possible_dependencies" :value="qc.datafield">{{ localize_string(qc.label) }}</option>
-          </select>
-          <select v-model="question.dependency_values" class="form-control" multiple>
-            <option v-for="qc in dependency_values_options" :value="qc.identifier">{{ localize_string(qc.answer) }}</option>
-          </select>
-          <div v-if="question.dependency_datafield">
-            <p><span class="debuginfo">depends on {{ question.dependency_datafield }} = {{ dependency_values_resolved }}</span></p>
+          <template v-if="possible_dependencies.length">
+            <select v-model="question.dependency_datafield" class="form-control">
+              <option :value="null">{{ gettext('(always visible)') }}</option>
+              <option v-for="qc in possible_dependencies" :value="qc.datafield">{{ localize_string(qc.label) }}</option>
+            </select>
+            <select v-model="question.dependency_values" class="form-control" multiple>
+              <option v-for="qc in dependency_values_options" :value="qc.identifier">{{ localize_string(qc.answer) }}</option>
+            </select>
+          </template>
+          <div v-else class="help-block">
+              {{ gettext('No yes/no questions or choice questions are on this questionnaire before this question, therefore it cannot be dependent on other questions.') }}
           </div>
         </div>
       </div>
