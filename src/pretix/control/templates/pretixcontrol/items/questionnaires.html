@@ -13,6 +13,8 @@
     <div class="toaster-wrapper"></div>
     <h1>
         {% trans "Questionnaires" %}
+        {% comment %}TODO: Remove NEW flag after pretix 2027.3{% endcomment %}
+        <span class="label label-success">{% trans "NEW" %}</span>
         <a href="{% url "control:event.items.questions" organizer=request.event.organizer.slug event=request.event.slug %}" class="btn btn-default pull-right">
             {% icon "wrench" %} {% trans "Manage data fields" %}
         </a>
