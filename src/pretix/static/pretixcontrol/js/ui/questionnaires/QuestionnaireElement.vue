@@ -34,10 +34,9 @@ const props = defineProps(['questionnaire', 'datafields', 'selected_product', 'g
 const emit = defineEmits(['update', 'invalidate:datafields', 'invalidate:questionnaires'])
 const sales_channels: Ref<SalesChannel[]> = inject('pretix:env:organizer:sales_channels')
 
-const open = ref<boolean>(props.questionnaire._open)
+const open = ref<boolean>(props.questionnaire._open || false)
 
-const isHidden = computed(() => props.selected_product && props.questionnaire.items.indexOf(props.selected_product) === -1)
-const _isEditable = computed(() => props.selected_product && props.questionnaire.items.indexOf(props.selected_product) !== -1)
+const activeForSelectedProduct = computed(() => !!props.selected_product && props.questionnaire.items.indexOf(props.selected_product) !== -1)
 const askedDatafields = computed(() => new Set(props.questionnaire.rows.map(row => row.datafield)))
 const addressFieldIdentifiers = new Set(['@street', '@city', '@zipcode', '@state', '@country'])
 const anyAddressFieldAsked = computed(() => addressFieldIdentifiers.intersection(askedDatafields.value).size > 0)
@@ -123,14 +122,11 @@ async function deleteQuestionnaire () {
   <!-- TODO(questionnaires) -->
   <!-- eslint-disable vue/no-mutating-props -->
   <details
-    class="questionnaire-panel" :open="props.preview_mode || open"
-    :class="{ 'hidden-questionnaire': isHidden }"
-    @toggle.prevent="($event.target as HTMLDetailsElement).open = open = ($event.target as HTMLDetailsElement).open && !isHidden"
-  >
+    class="questionnaire-panel" :open="props.preview_mode || open || activeForSelectedProduct" :data-open="open" :data-active="activeForSelectedProduct">
     <summary class="questionnaire-panel-heading">
       <div class="editor-row">
         <div class="editor-preview-area">
-          <input v-if="selected_product && !preview_mode" type="checkbox" :checked="!isHidden" @change="e => {setListState(props.questionnaire.items, (e.target as HTMLInputElement).checked, selected_product); emit('update')}">
+          <input v-if="selected_product && !preview_mode" type="checkbox" :checked="activeForSelectedProduct" @change="e => {setListState(props.questionnaire.items, (e.target as HTMLInputElement).checked, selected_product); emit('update')}">
           {{ props.questionnaire.internal_name }}
           <span v-if="!props.questionnaire.id" class="label label-default">{{ gettext('Unsaved') }}</span>
           <span v-if="questionnaire.compat_personalization">
@@ -172,7 +168,7 @@ async function deleteQuestionnaire () {
         </div></aside>
       </div>
     </summary>
-    <div v-if="!isHidden" class="questionnaire-panel-body">
+    <div class="questionnaire-panel-body">
       <ErrorMessageElement :err_mes="questionnaire._err_mes" />
       <div :id="`questionListParent${props.questionnaire.id}`" class="form-horizontal">
         <SlickList v-model:list="props.questionnaire.rows" axis="y" useDragHandle helperClass="drag-helper" :appendTo="`#questionListParent${props.questionnaire.id}`" @update:list="emit('update')">
