@@ -14,6 +14,7 @@
     }
   }
   .panel-subhead select { max-width: 100%; }
+  .panel-subhead .btn { position: relative; height: 34px; top: -2px; } // Visual alignment with select box
   .questionnaires-list {
     padding: 0 160px 0 0;
     background: linear-gradient(to right, #fff 0, #fff calc(100% - 142px), #ddd calc(100% - 141px), #f6f2f8 calc(100% - 141px), #fff calc(100% - 100px), #fff 100%);
