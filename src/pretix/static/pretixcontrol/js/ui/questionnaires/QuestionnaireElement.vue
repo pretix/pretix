@@ -193,8 +193,8 @@ async function deleteQuestionnaire () {
         <div class="form-group">
           <div class="col-md-9 col-md-push-3">
             <p class="btn-group" role="group">
-              <button class="btn btn-default" @click="dlgAddExisting.show()"><i class="fa fa-plus"></i> {{ gettext('Existing data field') }}</button>
-              <button class="btn btn-default" @click="newDatafield()"><i class="fa fa-plus"></i> {{ gettext('New data field') }}</button>
+              <button class="btn btn-default" @click="dlgAddExisting.show()"><i class="fa fa-plus"></i> {{ gettext('Question from existing data field') }}</button>
+              <button class="btn btn-default" @click="newDatafield()"><i class="fa fa-plus"></i> {{ gettext('Question from new data field') }}</button>
               <button class="btn btn-default" @click="showAddTextblockDialog()"><i class="fa fa-plus"></i> {{ gettext('Text') }}</button>
             </p>
           </div>
@@ -219,7 +219,7 @@ async function deleteQuestionnaire () {
 
     <NativeDialog
       ref="dlgAddExisting" class="modal-card questionnaire-add-field-modal"
-      :title="gettext('Add existing data field')"
+      :title="gettext('Add question from existing data field')"
       @submit="addTextblock()"
     >
 
