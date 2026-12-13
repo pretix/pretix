@@ -22,11 +22,15 @@
 import copy
 import datetime
 import json
+import time
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from unittest import mock
 
 import pytest
 from django.core import mail as djmail
+from django.core.files.base import ContentFile
+from django.db import connection, transaction
 from django.utils.timezone import now
 from django_countries.fields import Country
 from django_scopes import scopes_disabled
@@ -34,7 +38,9 @@ from stripe import error
 from tests.plugins.stripe.test_checkout import apple_domain_create
 from tests.plugins.stripe.test_provider import MockedCharge
 
-from pretix.base.models import InvoiceAddress, Order, OrderPosition, Team
+from pretix.base.models import (
+    CachedTicket, InvoiceAddress, Order, OrderPosition, Team,
+)
 from pretix.base.models.giftcards import GiftCard
 from pretix.base.models.orders import OrderFee, OrderPayment, OrderRefund
 from pretix.base.models.organizer import Organizer
@@ -1297,6 +1303,85 @@ def test_orderposition_detail(token_client, organizer, event, order, item, quest
     resp = token_client.get('/api/v1/organizers/{}/events/{}/orderpositions/{}/'.format(organizer.slug, event.slug,
                                                                                         op.pk))
     assert len(resp.data['downloads']) == 1
+
+
+@pytest.fixture
+def cached_position_ticket(organizer, event, order):
+    order.status = Order.STATUS_PAID
+    order.save()
+    with scopes_disabled():
+        position = order.positions.first()
+    ticket = CachedTicket.objects.create(
+        order_position=position, provider='pdf', type='application/pdf', extension='.pdf',
+        file=ContentFile(b'original', name='ticket.pdf'),
+    )
+    url = f'/api/v1/organizers/{organizer.slug}/events/{event.slug}/orderpositions/{position.pk}/download/pdf/'
+    return ticket, url
+
+
+@pytest.mark.django_db
+def test_orderposition_download_retries_after_ticket_replacement(token_client, cached_position_ticket):
+    ticket, url = cached_position_ticket
+    storage_open = ticket.file.storage.open
+
+    def replace_before_open(name, mode):
+        assert name == ticket.file.name
+        ticket.delete()
+        CachedTicket.objects.create(
+            order_position=ticket.order_position, provider='pdf', type='application/pdf', extension='.pdf',
+            file=ContentFile(b'replacement', name='ticket.pdf'),
+        )
+        return storage_open(name, mode)
+
+    with mock.patch.object(ticket.file.storage, 'open', side_effect=replace_before_open):
+        resp = token_client.get(url)
+    assert resp.status_code == 409
+    assert resp.data['detail'].code == 'retry_later'
+
+    resp = token_client.get(url)
+    assert resp.status_code == 200
+    assert b''.join(resp.streaming_content) == b'replacement'
+
+
+@pytest.mark.django_db
+def test_orderposition_download_raises_for_missing_cached_file(token_client, cached_position_ticket):
+    ticket, url = cached_position_ticket
+    ticket.file.storage.delete(ticket.file.name)
+    with pytest.raises(FileNotFoundError):
+        token_client.get(url)
+
+
+@pytest.mark.django_db(transaction=True)
+def test_orderposition_download_retries_during_ticket_deletion(token_client, cached_position_ticket):
+    if connection.vendor != 'postgresql':
+        pytest.skip('Requires PostgreSQL row locking')
+
+    ticket, url = cached_position_ticket
+
+    def download():
+        try:
+            return token_client.get(url)
+        finally:
+            connection.close()
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        with transaction.atomic(), connection.cursor() as cursor:
+            # post_delete removes the file while other connections still see the row.
+            ticket.delete()
+            request = executor.submit(download)
+            deadline = time.monotonic() + 10
+            while not request.done():
+                cursor.execute(
+                    'SELECT 1 FROM pg_locks WHERE NOT granted AND pg_backend_pid() = ANY(pg_blocking_pids(pid))'
+                )
+                if cursor.fetchone():
+                    break  # Commit once the download is waiting for our deletion.
+                assert time.monotonic() < deadline, 'Download did not wait for the ticket deletion'
+                time.sleep(0.01)
+        resp = request.result()
+
+    assert resp.status_code == 409
+    assert resp.data['detail'].code == 'retry_later'
 
 
 @pytest.mark.django_db

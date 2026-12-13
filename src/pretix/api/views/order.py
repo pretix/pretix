@@ -1404,12 +1404,22 @@ class EventOrderPositionViewSet(OrderPositionViewSetMixin, viewsets.ModelViewSet
             generate.apply_async(args=('orderposition', pos.pk, provider.identifier))
             raise RetryException()
         else:
+            try:
+                ticket_file = ct.file.file
+            except FileNotFoundError:
+                # post_delete removes the file before the deletion commits. Wait for
+                # any concurrent deletion before treating the file as missing.
+                with transaction.atomic():
+                    if CachedTicket.objects.select_for_update().filter(pk=ct.pk, file=ct.file.name).exists():
+                        raise
+                raise RetryException()
+
             if ct.type == 'text/uri-list':
-                resp = HttpResponse(ct.file.file.read(), content_type='text/uri-list')
+                resp = HttpResponse(ticket_file.read(), content_type='text/uri-list')
                 return resp
             else:
                 return FileResponse(
-                    ct.file.file,
+                    ticket_file,
                     filename='{}-{}-{}-{}{}'.format(
                         self.request.event.slug.upper(), pos.order.code, pos.positionid,
                         provider.identifier, ct.extension
