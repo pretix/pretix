@@ -201,6 +201,18 @@ const isBusiness = ref('business')
             <div class="editor-action-area">
             </div>
           </div>
+
+          <div class="editor-row">
+            <div class="editor-preview-area">
+              <div class="form-group">
+                <div class="col-md-9 col-md-offset-3">
+                  <p class="help-block">{{ gettext('More fields regarding invoice transmission might show up depending on invoicing settings and country.') }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="editor-action-area">
+            </div>
+          </div>
         </template>
       </div>
     </div>
