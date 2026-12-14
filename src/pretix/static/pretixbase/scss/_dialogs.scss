@@ -12,6 +12,7 @@ dialog.modal-card {
   max-width: 43em;
   padding: 0;
   margin-top: 60px;
+  max-height: calc(100% - 90px);
   box-shadow: 0 7px 14px 0 rgba(78, 50, 92, 0.1),0 3px 6px 0 rgba(0,0,0,.07);
   background: white;
   border-radius: $border-radius-large;
@@ -62,8 +63,17 @@ dialog.modal-card .modal-card-content {
 }
 .modal-card-confirm-spread {
   justify-content: space-between;
+  flex-wrap: wrap;
   & > *:only-child {
     margin-left: auto; // start from the right if there is only one button
+  }
+}
+@media screen and (max-width: $screen-sm-max) {
+  .modal-card-confirm-spread {
+    & > *:not(:only-child) {
+      display: block;
+      flex-grow: 1;
+    }
   }
 }
 
@@ -72,6 +82,12 @@ dialog::backdrop {
   backdrop-filter: blur(2px);
 }
 
+@media screen and (max-width: $screen-sm-max) {
+  dialog.modal-card {
+    margin-top: 30px;
+    max-height: calc(100% - 60px);
+  }
+}
 @media screen and (min-width: $screen-sm-min) {
   dialog.modal-card:has(.modal-card-icon) .modal-card-inner {
     flex-direction: row;
@@ -177,6 +193,7 @@ body.has-modal-dialog .container, body.has-modal-dialog #wrapper {
         }
     }
 }
+
 
 #ajaxerr {
     background: rgba(236, 236, 236, .9);
