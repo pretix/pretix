@@ -892,7 +892,7 @@ class BaseQuestionsForm(forms.Form):
         return field
 
     def build_text_block(self, request, event, qc):
-        return forms.CharField(  # TODO(questionnaires): use a less hacky way to format this field
+        return forms.CharField(  # TODO(questionnaires-later): use a less hacky way to format this field
             required=False,
             label="",
             help_text=rich_text((f"#### {qc.label}\n" if qc.label else "") + str(qc.help_text)),

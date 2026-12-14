@@ -975,7 +975,7 @@ class CheckinListOrderPositionSerializer(OrderPositionSerializer):
             self.fields['variation'] = InlineItemVariationSerializer(read_only=True, context=self.context)
 
         if 'answers.question' in self.context['expand']:
-            self.fields['answers'].child.fields['question'] = POSCompatQuestionSerializer(read_only=True)   # TODO(questionnaires)
+            self.fields['answers'].child.fields['question'] = POSCompatQuestionSerializer(read_only=True)   # TODO(questionnaires) only do this for pretixPOS? no, probably also needed for pretixSCAN
 
         if 'addons' in self.context['expand']:
             # Experimental feature, undocumented on purpose for now in case we need to remove it again

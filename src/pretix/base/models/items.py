@@ -1715,12 +1715,12 @@ class Question(LoggedModel):
         choices=FieldType.choices,
         verbose_name=_("Question type")
     )
-    tbd_required = models.BooleanField(  # TODO(questionnaires) : to be removed, -> QuestionnaireRow
+    tbd_required = models.BooleanField(  # TODO(questionnaires-later) : to be removed, -> QuestionnaireRow
         default=False,
         verbose_name=_("Required question"),
         db_column="required",
     )
-    tbd_items = models.ManyToManyField(  # TODO(questionnaires) : to be removed, -> Questionnaire
+    tbd_items = models.ManyToManyField(  # TODO(questionnaires-later) : to be removed, -> Questionnaire
         Item,
         related_name='tbd_questions',
         verbose_name=_("Products"),
@@ -1728,12 +1728,12 @@ class Question(LoggedModel):
         help_text=_('This question will be asked to buyers of the selected products'),
         db_table="pretixbase_question_items",
     )
-    tbd_position = models.PositiveIntegerField(  # TODO(questionnaires) : to be removed, -> Questionnaire + QuestionnaireRow
+    tbd_position = models.PositiveIntegerField(  # TODO(questionnaires-later) : to be removed, -> Questionnaire + QuestionnaireRow
         default=0,
         verbose_name=_("Position"),
         db_column="position",
     )
-    tbd_ask_during_checkin = models.BooleanField(  # TODO(questionnaires) : to be removed
+    tbd_ask_during_checkin = models.BooleanField(  # TODO(questionnaires-later) : to be removed
         verbose_name=_('Ask during check-in instead of in the ticket buying process'),
         help_text=_('Not supported by all check-in apps for all question types.'),
         default=False,
@@ -1758,10 +1758,10 @@ class Question(LoggedModel):
         verbose_name=_('Label on invoice'),
         null=True, blank=True,
     )
-    dependency_question = models.ForeignKey(  # TODO(questionnaires) : to be removed, -> QuestionnaireRow
+    dependency_question = models.ForeignKey(  # TODO(questionnaires-later) : to be removed, -> QuestionnaireRow
         'Question', null=True, blank=True, on_delete=models.SET_NULL, related_name='dependent_questions'
     )
-    dependency_values = MultiStringField(default=[])  # TODO(questionnaires) : to be removed, -> QuestionnaireRow
+    dependency_values = MultiStringField(default=[])  # TODO(questionnaires-later) : to be removed, -> QuestionnaireRow
     valid_number_min = models.DecimalField(decimal_places=6, max_digits=30, null=True, blank=True,
                                            verbose_name=_('Minimum value'),
                                            help_text=_('Currently not supported in our apps and during check-in'))
