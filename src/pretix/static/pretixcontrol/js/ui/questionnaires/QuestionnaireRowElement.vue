@@ -76,12 +76,21 @@ const readOnly = api.getReadOnlyMode()
     <div class="editor-preview-area">
       <div class="form-group">
         <template v-if="df">
-          <div v-if="df.type === QUESTION_TYPE.BOOLEAN" class="col-md-3 control-label label-empty"></div>
+          <div v-if="df.type === QUESTION_TYPE.BOOLEAN" class="col-md-3 control-label label-empty">
+            <div v-if="question.dependency_datafield" class="dependency-info" :title="question.dependency_values"
+              @mouseenter="$emit('highlightDatafield', question.dependency_datafield)"
+              @mouseleave="$emit('highlightDatafield', null)">
+              <span class="label label-default">
+                <span class="fa fa-link"></span>
+                {{ gettext('Shown conditionally') }}
+              </span>
+            </div>
+          </div>
           <label v-else class="col-md-3 control-label" :for="id">
             {{ localize_string(question.label) }}
             <i v-if="question.required" class="label-required">{{ gettext('required') }}</i>
             <div
-              v-if="question.dependency_datafield" class="dependency-info"
+              v-if="question.dependency_datafield" class="dependency-info" :title="question.dependency_values"
               @mouseenter="$emit('highlightDatafield', question.dependency_datafield)"
               @mouseleave="$emit('highlightDatafield', null)"
             >
