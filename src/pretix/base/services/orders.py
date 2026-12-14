@@ -402,7 +402,7 @@ def try_auto_start_payment(order, user, auth):
 
     if len(candidates) != 1:
         return
-    if candidates[0].prepare_payment_needed or candidates[0].prepare_payment_needed:
+    if candidates[0].prepare_payment_needed or candidates[0].execute_payment_needs_user:
         return
 
     old_fee, new_fee, fee, new_payment, new_invoice = change_payment_provider(order, candidates[0], recreate_invoices=False)
@@ -3186,7 +3186,7 @@ class OrderChangeManager:
         if total <= self.completed_payment_sum:
             return
         payment_provider = self.open_payment.payment_provider
-        if payment_provider.prepare_payment_needed or payment_provider.prepare_payment_needed:
+        if payment_provider.prepare_payment_needed or payment_provider.execute_payment_needs_user:
             return
         new_payment = self.order.payments.create(
             state=OrderPayment.PAYMENT_STATE_CREATED,
