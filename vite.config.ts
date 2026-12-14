@@ -29,6 +29,9 @@ export default defineConfig({
 			'@': path.resolve(import.meta.dirname, 'src'),
 		}
 	},
+	oxc: {
+		target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] // vites ESBUILD_BASELINE_WIDELY_AVAILABLE_TARGET
+	},
 	server: {
 		fs: {
 			// Allow serving source files from sibling plugin directories
