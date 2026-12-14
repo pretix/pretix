@@ -18,7 +18,7 @@ import PhoneNumberFormField from './PhoneNumberFormField.vue'
 import '@/pretix/static/pretixbase/js/gettextstub'
 import { saveQuestionnaire } from './actions'
 import ErrorMessageElement from './ErrorMessageElement.vue'
-import * as api from "@/pretix/static/pretixcontrol/js/ui/questionnaires/api";
+import * as api from '@/pretix/static/pretixcontrol/js/ui/questionnaires/api'
 
 const { gettext } = globalThis
 
@@ -43,7 +43,7 @@ const dependency_values_options = computed(() => {
 	if (dependency?.type === 'B') return [{ identifier: 'True', answer: { _: gettext('Yes') } }, { identifier: 'False', answer: { _: gettext('No') } }]
 	else return dependency?.options
 })
-const dependency_values_resolved = computed(() => props.question.dependency_values.map(ident => localize_string(dependency_values_options.value.find(opt => opt.identifier === ident)?.answer) ?? ident))
+const _dependency_values_resolved = computed(() => props.question.dependency_values.map(ident => localize_string(dependency_values_options.value.find(opt => opt.identifier === ident)?.answer) ?? ident))
 
 if (!props.question.label) props.question.label = {}
 if (!props.question.help_text) props.question.help_text = {}
@@ -80,9 +80,11 @@ const readOnly = api.getReadOnlyMode()
           <label v-else class="col-md-3 control-label" :for="id">
             {{ localize_string(question.label) }}
             <i v-if="question.required" class="label-required">{{ gettext('required') }}</i>
-            <div v-if="question.dependency_datafield" class="dependency-info"
+            <div
+              v-if="question.dependency_datafield" class="dependency-info"
               @mouseenter="$emit('highlightDatafield', question.dependency_datafield)"
-              @mouseleave="$emit('highlightDatafield', null)">
+              @mouseleave="$emit('highlightDatafield', null)"
+            >
               <span class="label label-default">
                 <span class="fa fa-link"></span>
                 {{ gettext('Shown conditionally') }}
@@ -109,7 +111,7 @@ const readOnly = api.getReadOnlyMode()
             </select>
             <input v-if="df.type === QUESTION_TYPE.DATE" :id="id" type="text" class="form-control datepickerfield" autocomplete="off" placeholder="31.12.2000">
             <input v-if="df.type === QUESTION_TYPE.TIME" :id="id" type="text" class="form-control timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00">
-            <div class="splitdatetimerow" v-if="df.type === QUESTION_TYPE.DATETIME" :id="id">
+            <div v-if="df.type === QUESTION_TYPE.DATETIME" :id="id" class="splitdatetimerow">
               <input type="text" class="form-control splitdatetimepart datepickerfield" autocomplete="off" data-format="DD.MM.YYYY" placeholder="31.12.2000" aria-label="Datum">
               <input type="text" class="form-control splitdatetimepart timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00" aria-label="Zeit">
             </div>
@@ -217,7 +219,7 @@ const readOnly = api.getReadOnlyMode()
             </select>
           </template>
           <div v-else class="help-block">
-              {{ gettext('No yes/no questions or choice questions are on this questionnaire before this question, therefore it cannot be dependent on other questions.') }}
+            {{ gettext('No yes/no questions or choice questions are on this questionnaire before this question, therefore it cannot be dependent on other questions.') }}
           </div>
         </div>
       </div>

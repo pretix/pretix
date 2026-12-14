@@ -5,14 +5,12 @@ import { inject, Ref, useId } from 'vue'
 import { QUESTIONNAIRE_TYPE, QUESTIONNAIRE_TYPE_LABEL, setListState } from './helper'
 import SalesChannelIcon from './SalesChannelIcon.vue'
 import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
-import * as api from "@/pretix/static/pretixcontrol/js/ui/questionnaires/api";
 
 const { gettext } = globalThis
 
 const sales_channels: Ref<SalesChannel[]> = inject('pretix:env:organizer:sales_channels')
 
 const id = useId()
-const readOnly = api.getReadOnlyMode()
 
 defineProps<{
 	questionnaire: Questionnaire,

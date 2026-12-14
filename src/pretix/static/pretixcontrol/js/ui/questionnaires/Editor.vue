@@ -36,7 +36,6 @@ provide('pretix:dialogs:eventsettings', dlgSettings)
 const dlgCreateQuestionnaire = ref()
 const new_questionnaire = ref<QuestionnaireMaybeUnsaved>()
 
-
 function updateQuestionnairesKeepingUnsavedRows (newQuestionnaires: Questionnaire[], oldQuestionnaires: QuestionnaireMaybeUnsaved[] | undefined) {
 	if (!oldQuestionnaires) return newQuestionnaires
 	return newQuestionnaires.map(newQuestionnaire => {
