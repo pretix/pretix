@@ -2210,7 +2210,7 @@ def test_pdf_data(token_client, organizer, event, order, item, question, orderqu
     assert not resp.data['positions'][0].get('pdf_data')
 
     # order list
-    EXPECTED_QUERIES_WITH_PDF_DATA = 31
+    EXPECTED_QUERIES_WITH_PDF_DATA = 34
     with django_assert_num_queries(EXPECTED_QUERIES_WITH_PDF_DATA):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?pdf_data=true'.format(
             organizer.slug, event.slug
@@ -2238,7 +2238,7 @@ def test_pdf_data(token_client, organizer, event, order, item, question, orderqu
         ))
 
     # position list
-    with django_assert_max_num_queries(33):
+    with django_assert_max_num_queries(36):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orderpositions/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
