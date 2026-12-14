@@ -1,3 +1,8 @@
+// polyfill for safari
+if (!Object.hasOwn(Symbol, 'dispose')) Object.defineProperty(Symbol, 'dispose', {
+	value: Symbol.for('Symbol.dispose')
+})
+
 export class ProgressBar {
 	private static container: HTMLDivElement = ProgressBar.createContainer()
 	private static indeterminateBar = null
