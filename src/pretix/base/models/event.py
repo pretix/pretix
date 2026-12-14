@@ -67,6 +67,7 @@ from django.utils.translation import gettext, gettext_lazy as _
 from django_scopes import ScopedManager, scopes_disabled
 from i18nfield.fields import I18nCharField, I18nTextField
 
+from pretix.base.i18n import language
 from pretix.base.models.base import LoggedModel
 from pretix.base.reldate import RelativeDateWrapper
 from pretix.base.timemachine import time_machine_now
@@ -74,6 +75,7 @@ from pretix.base.validators import EventSlugBanlistValidator
 from pretix.helpers.database import GroupConcat
 from pretix.helpers.daterange import daterange
 from pretix.helpers.hierarkey import clean_filename
+from pretix.helpers.i18n import i18n_all_from_gettext
 from pretix.helpers.json import CustomJSONEncoder, safe_string
 from pretix.helpers.models import copy_objects, filter_with_cache
 from pretix.helpers.thumb import get_thumbnail
@@ -752,13 +754,14 @@ class Event(EventMixin, LoggedModel):
 
     def get_or_create_default_questionnaire(self):
         from . import Questionnaire, QuestionnaireRow
-        questionnaire, created = self.questionnaires.get_or_create(compat_personalization=True, defaults={
-            'position': 0, 'internal_name': str(_('Attendee data')),
-            'type': Questionnaire.QuestionnaireType.POSITION_PURCHASE,
-        })
+        with language(self.settings.locale):
+            questionnaire, created = self.questionnaires.get_or_create(compat_personalization=True, defaults={
+                'position': 0, 'internal_name': str(_('Attendee data')),
+                'type': Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+            })
         if created:
             questionnaire.rows.create(
-                position=0, label=str(_('Attendee name')),
+                position=0, label=i18n_all_from_gettext(_('Attendee name'), self.settings.locales),
                 system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS)
         return questionnaire
 
