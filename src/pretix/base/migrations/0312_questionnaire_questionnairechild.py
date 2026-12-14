@@ -348,5 +348,5 @@ class Migration(migrations.Migration):
         ),
         # add tbd_hidden, tbd_ask_during_checkin, ...
 
-        # TODO(questionnaires) remove old columns from Question model
+        # TODO(questionnaires-later) remove old columns from Question model
     ]

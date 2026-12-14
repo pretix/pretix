@@ -538,7 +538,7 @@ class Item(LoggedModel):
         ),
         default=False
     )
-    tbd_personalized = models.BooleanField(  # TODO(questionnaires): field to be deleted
+    tbd_personalized = models.BooleanField(  # TODO(questionnaires-later): field to be deleted
         verbose_name=_("Is a personalized ticket"),
         help_text=_(
             'Whether or not buying this product allows to enter attendee information'
@@ -1694,7 +1694,7 @@ class Question(LoggedModel):
         verbose_name=_("Internal name"),
         max_length=255,
     )
-    tbd_question = I18nTextField(  # TODO(questionnaires) : to be removed
+    tbd_question = I18nTextField(  # TODO(questionnaires-later) : to be removed
         verbose_name=_("Internal name"),
         null=True, blank=True, db_column="question",
     )
