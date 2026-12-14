@@ -2089,7 +2089,7 @@ class Questionnaire(LoggedModel):
 
     @property
     def ask_before_sale(self):
-        return self.type == Questionnaire.QuestionnaireType.POSITION_PURCHASE
+        return self.type in (Questionnaire.QuestionnaireType.POSITION_PURCHASE, Questionnaire.QuestionnaireType.ORDER_PURCHASE)
 
     @property
     def ask_during_checkin(self):
