@@ -53,19 +53,28 @@ watch(() => props.questionnaire.rows, () => {
 	}
 })
 
-function addExistingDatafield (...fields) {
+function addExistingDatafield (field, newlyAdded) {
+	if (askedDatafields.value.has(field.identifier)) return
+	props.questionnaire.rows.push({
+		_cid: id + (++nextId),
+		datafield: field.identifier,
+		required: false,
+		label: field.question ?? { en: field.internal_name },
+		help_text: {},
+		dependency_datafield: null,
+		dependency_values: [],
+		_newly_added: newlyAdded,
+	})
+}
+
+function addExistingDatafields (...fields) {
 	for (const field of fields) {
-		if (askedDatafields.value.has(field.identifier)) continue
-		props.questionnaire.rows.push({
-			_cid: id + (++nextId),
-			datafield: field.identifier,
-			required: false,
-			label: field.question ?? { en: field.internal_name },
-			help_text: {},
-			dependency_datafield: null,
-			dependency_values: [],
-			_newly_added: fields.length == 1,
-		})
+		addExistingDatafield(field, fields.length == 1)
+	}
+	const addedAddressField = fields.some(f => addressFieldIdentifiers.has(f.identifier))
+	const hasCountry = props.questionnaire.rows.some(r => r.datafield == '@country')
+	if (addedAddressField && !hasCountry) {
+		addExistingDatafield(props.datafields.find(df => df.identifier == '@country'), false)
 	}
 	dlgAddExisting.value.close()
 	emit('update')
@@ -100,7 +109,7 @@ async function onNewDatafieldCreated (data) {
 		() => props.datafields,
 		(newValue, _oldValue) => {
 			console.log('datafields changed watcher called')
-			addExistingDatafield(newValue.find(f => f.id === data.object))
+			addExistingDatafields(newValue.find(f => f.id === data.object))
 		},
 		{ once: true }
 	)
@@ -126,7 +135,8 @@ const readOnly = api.getReadOnlyMode()
   <!-- TODO(questionnaires) -->
   <!-- eslint-disable vue/no-mutating-props -->
   <details
-    class="questionnaire-panel" :open="props.preview_mode || open || activeForSelectedProduct" :data-open="open" :data-active="activeForSelectedProduct">
+    class="questionnaire-panel" :open="props.preview_mode || open || activeForSelectedProduct" :data-open="open" :data-active="activeForSelectedProduct"
+  >
     <summary class="questionnaire-panel-heading">
       <div class="editor-row">
         <div class="editor-preview-area">
@@ -167,7 +177,7 @@ const readOnly = api.getReadOnlyMode()
         </div>
 
         <aside class="editor-action-area">
-          <div class="btn-group" v-if="!readOnly">
+          <div v-if="!readOnly" class="btn-group">
             <a v-if="!preview_mode" v-drag-handle class="btn btn-default drag-handle" :title="gettext('Click and drag this button to reorder.')"><i class="fa fa-arrows"></i></a>
             <button class="btn btn-default" :title="`#${questionnaire.id}`" @click="dlgEditor.show()"><i class="fa fa-wrench"></i></button>
           </div>
@@ -194,7 +204,7 @@ const readOnly = api.getReadOnlyMode()
           </SlickItem>
         </SlickList>
       </div>
-      <div class="editor-action-row form-horizontal" v-if="!readOnly">
+      <div v-if="!readOnly" class="editor-action-row form-horizontal">
         <div class="form-group">
           <div class="col-md-9 col-md-push-3">
             <p class="btn-group" role="group">
@@ -224,7 +234,7 @@ const readOnly = api.getReadOnlyMode()
           <span v-else class="fa fa-check"></span>
           {{ gettext('Save and close') }}
         </button>
-        <button type="button" v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire">
+        <button v-if="questionnaire.id" type="button" class="btn btn-danger btn-lg" @click="deleteQuestionnaire">
           <span class="fa fa-trash"></span> {{ gettext('Delete') }}
         </button>
       </p>
@@ -244,14 +254,14 @@ const readOnly = api.getReadOnlyMode()
           <a
             v-if="field.identifier.startsWith('@') && !addressFieldIdentifiers.has(field.identifier)"
             href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
-            @click.prevent="addExistingDatafield(field)"
+            @click.prevent="addExistingDatafields(field)"
           >{{ localize_string(field.question) }}</a>
         </template>
 
         <a
           v-if="allAddressFields.length"
           href="javascript:" :class="`list-group-item ${anyAddressFieldAsked ? 'exists' : ''}`"
-          @click.prevent="addExistingDatafield(...allAddressFields)"
+          @click.prevent="addExistingDatafields(...allAddressFields)"
         >{{ gettext('Attendee address') }}</a>
         <details v-if="allAddressFields.length" :open="anyAddressFieldAsked && !allAddressFieldsAsked">
           <summary class="list-group-item">{{ gettext('Individual address fields ...') }}</summary>
@@ -260,7 +270,7 @@ const readOnly = api.getReadOnlyMode()
             <a
               v-if="addressFieldIdentifiers.has(field.identifier)"
               href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
-              @click.prevent="addExistingDatafield(field)"
+              @click.prevent="addExistingDatafields(field)"
             >{{ localize_string(field.question) }}</a>
           </template>
         </details>
@@ -275,13 +285,13 @@ const readOnly = api.getReadOnlyMode()
           <a
             v-if="!field.identifier.startsWith('@')"
             href="javascript:" :class="`list-group-item ${askedDatafields.has(field.identifier) ? 'exists' : ''}`"
-            @click.prevent="addExistingDatafield(field)"
+            @click.prevent="addExistingDatafields(field)"
           >{{ field.internal_name }}</a>
         </template>
       </div>
 
       <p class="text-right">
-        <button class="btn btn-default btn-lg" @click="dlgAddExisting.close()" type="button">{{ gettext('Cancel') }}</button>
+        <button class="btn btn-default btn-lg" type="button" @click="dlgAddExisting.close()">{{ gettext('Cancel') }}</button>
       </p>
     </NativeDialog>
 
