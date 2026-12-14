@@ -65,7 +65,6 @@ function onDialogClose () {
 	if (props.question._newly_added) {
 		delete props.question._newly_added
 	}
-	emit('invalidate:datafields')
 }
 
 const readOnly = api.getReadOnlyMode()
@@ -143,7 +142,7 @@ const readOnly = api.getReadOnlyMode()
       ref="editor" class="modal-card"
       :title="df ? gettext('Edit question') : gettext('Edit text block')"
       @submit="saveQuestionnaire(questionnaire).then(() => { if (!questionnaire._err_mes) editor.close('ok') })"
-      @close="() => {if (editor.returnValue != 'ok') { $emit('invalidate:questionnaires') }}"
+      @close="() => {if (editor.returnValue != 'ok') { $emit('invalidate:questionnaires') }; onDialogClose()}"
     >
       <ErrorMessageElement :err_mes="questionnaire._err_mes" />
       <div class="form-group">
@@ -253,6 +252,6 @@ const readOnly = api.getReadOnlyMode()
       </p>
     </NativeDialog>
 
-    <DjangoDialog ref="dlgEditDatafield" maxWidth="992px" @close="onDialogClose"></DjangoDialog>
+    <DjangoDialog ref="dlgEditDatafield" maxWidth="992px" @close="emit('invalidate:datafields')"></DjangoDialog>
   </Teleport>
 </template>
