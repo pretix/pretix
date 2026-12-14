@@ -19,6 +19,7 @@ import '@/pretix/static/pretixbase/js/gettextstub'
 import { saveQuestionnaire } from './actions'
 import ErrorMessageElement from './ErrorMessageElement.vue'
 import * as api from '@/pretix/static/pretixcontrol/js/ui/questionnaires/api'
+import { richTextSnippet } from '@/pretix/static/pretixbase/js/rich_text'
 
 const { gettext } = globalThis
 
@@ -127,7 +128,8 @@ const readOnly = api.getReadOnlyMode()
             <!-- eslint-disable-next-line vue/no-use-v-if-with-v-for -->
             <div v-for="(opt, index) in df.options" v-if="df.type === QUESTION_TYPE.CHOICE_MULTIPLE" class="checkbox">
               <label :for="`${id}-${index}`">
-                <input :id="`${id}-${index}`" type="checkbox"> {{ localize_string(opt.answer) }} <!-- TODO(questionnaires): render markdown? -->
+                <input :id="`${id}-${index}`" type="checkbox">
+                <div v-html="richTextSnippet(localize_string(opt.answer))"></div>
               </label>
             </div>
             <PhoneNumberFormField v-if="df.type === QUESTION_TYPE.PHONENUMBER" :id="id" />
