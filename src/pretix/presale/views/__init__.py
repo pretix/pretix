@@ -209,9 +209,9 @@ class CartMixin:
                 not downloads and
                 # Never group if the position has add-ons
                 pos.pk not in has_addons and
-                # Never group if we have answers to show
-                # TODO(questionnaires)  --  filter questionnaires by type, and ignore ones that have only static help texts
-                (not answers or (not has_attendee_data and not bool(pos.item.questionnaires.all()))) and  # do not use .exists() to re-use prefetch cache
+                # Never group if we have answers to show (get_asked_questions uses prefetched data from prefetch_relevant_questionnaires above)
+                (not answers or (not has_attendee_data and not bool(pos.item.get_asked_questions(
+                    Questionnaire.QuestionnaireType.POSITION_PURCHASE, self.request.sales_channel)))) and
                 # Never group when we have a final order and a gift card code
                 (isinstance(pos, CartPosition) or not pos.item.issue_giftcard)
             )
