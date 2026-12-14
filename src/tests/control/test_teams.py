@@ -32,6 +32,8 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations under the License.
 
+from datetime import timedelta
+
 import pytest
 from bs4 import BeautifulSoup
 from django.core import mail as djmail
@@ -94,14 +96,21 @@ def _permission_rows(content, panel):
 
 
 @pytest.mark.django_db
-def test_team_detail_view_all_permissions(event, admin_user, admin_team, client):
+def test_team_detail_view_all_permissions(organizer, admin_user, client):
+    with scopes_disabled():
+        team = Team.objects.create(
+            organizer=organizer, name='Everything', all_events=True,
+            all_event_permissions=True, all_organizer_permissions=True,
+        )
     client.login(email='dummy@dummy.dummy', password='dummy')
-    resp = client.get('/control/organizer/dummy/team/{}/'.format(admin_team.pk))
-    assert 'All organizer permissions' in resp.content.decode()
-    assert _permission_rows(resp.content.decode(), 1) == {
-        'Events': 'No events selected',
+    content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
+    assert _permission_rows(content, 0) == {'Permissions': 'All organizer permissions'}
+    assert _permission_rows(content, 1) == {
+        'Events': 'All events (including newly created ones)',
         'Permissions': 'All event permissions',
     }
+    doc = BeautifulSoup(content, "lxml")
+    assert not doc.select('.team-permissions .fa-check, .team-permissions .text-success')
 
 
 @pytest.mark.django_db
@@ -119,9 +128,11 @@ def test_team_detail_view_limited_permissions(event, organizer, admin_user, clie
     event_rows = _permission_rows(content, 1)
     assert organizer_rows['Teams'] == 'View and change'
     assert organizer_rows['Gift cards'] == 'No access'
+    assert organizer_rows['Settings'] == 'View'
     assert event_rows['Events'] == 'Dummy'
     assert event_rows['Orders'] == 'View all and check-in'
     assert '/control/event/dummy/dummy/' in content
+    assert not BeautifulSoup(content, "lxml").select('.team-permissions dd.text-muted')
 
 
 @pytest.mark.django_db
@@ -137,16 +148,56 @@ def test_team_detail_view_unmatched_permissions(event, organizer, admin_user, cl
 
 
 @pytest.mark.django_db
-def test_team_detail_view_no_events_hides_levels(event, organizer, admin_user, client):
+@pytest.mark.parametrize('all_event_permissions', [True, False])
+def test_team_detail_view_no_events(event, organizer, admin_user, client, all_event_permissions):
     with scopes_disabled():
         team = Team.objects.create(
             organizer=organizer, name='Empty', all_events=False,
+            all_event_permissions=all_event_permissions,
             limit_event_permissions={'event.orders:read': True},
         )
     client.login(email='dummy@dummy.dummy', password='dummy')
     content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
     assert _permission_rows(content, 1) == {'Events': 'No events selected'}
-    assert 'Event permissions only apply once events are selected.' in content
+    assert 'Event permissions only apply once events are selected.' not in content
+
+
+def _team_with_events(organizer, count):
+    with scopes_disabled():
+        team = Team.objects.create(organizer=organizer, name='Events', all_events=False)
+        for i in range(count):
+            team.limit_events.add(Event.objects.create(
+                organizer=organizer, name=f'Event {i}', slug=f'e{i}', date_from=now() + timedelta(days=i),
+            ))
+    return team
+
+
+@pytest.mark.django_db
+def test_team_detail_view_ten_events_listed(organizer, admin_user, client):
+    team = _team_with_events(organizer, 10)
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
+    events_dd = BeautifulSoup(content, "lxml").select(".team-permissions > div")[1].select_one("dd")
+    assert [a.get_text(strip=True) for a in events_dd.select("a")] == [f'Event {i}' for i in range(9, -1, -1)]
+    assert '10 events' not in content
+
+
+@pytest.mark.django_db
+def test_team_detail_view_many_events(organizer, admin_user, client):
+    team = _team_with_events(organizer, 11)
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
+    assert _permission_rows(content, 1)['Events'] == '11 events'
+    assert 'Event 0' not in content
+    events_dd = BeautifulSoup(content, "lxml").select(".team-permissions > div")[1].select_one("dd")
+    assert events_dd.select_one("a")['href'] == '/control/organizer/dummy/team/{}/edit#legend-limit_events'.format(team.pk)
+
+
+@pytest.mark.django_db
+def test_team_edit_has_limit_events_anchor(organizer, admin_user, admin_team, client):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    content = client.get('/control/organizer/dummy/team/{}/edit'.format(admin_team.pk)).content.decode()
+    assert 'id="legend-limit_events"' in content
 
 
 @pytest.mark.django_db

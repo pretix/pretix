@@ -17,16 +17,14 @@
                     <h3 class="panel-title">{% trans "Organizer permissions" %}</h3>
                 </div>
                 <div class="panel-body">
-                    {% if team.all_organizer_permissions %}
-                        <p>
-                            <span class="fa fa-check text-success" aria-hidden="true"></span>
-                            {% trans "All organizer permissions" %}
-                        </p>
-                    {% else %}
-                        <dl class="dl-horizontal">
+                    <dl class="dl-horizontal">
+                        {% if team.all_organizer_permissions %}
+                            <dt>{% trans "Permissions" %}</dt>
+                            <dd>{% trans "All organizer permissions" %}</dd>
+                        {% else %}
                             {% include "pretixcontrol/organizers/fragment_team_permission_rows.html" with summary=organizer_permission_summary %}
-                        </dl>
-                    {% endif %}
+                        {% endif %}
+                    </dl>
                 </div>
             </div>
         </div>
@@ -43,13 +41,14 @@
                                 {% trans "All events (including newly created ones)" %}
                             {% elif team_events %}
                                 {% for e in team_events %}<a href="{% url "control:event.index" organizer=organizer.slug event=e.slug %}">{{ e.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
-                                {% if team_events_more %}
-                                    <a href="{% url "control:organizer.team.edit" organizer=organizer.slug team=team.pk %}">
-                                        {% blocktrans trimmed with count=team_events_more %}
-                                            and {{ count }} more
-                                        {% endblocktrans %}
-                                    </a>
-                                {% endif %}
+                            {% elif team_event_count %}
+                                <a href="{% url "control:organizer.team.edit" organizer=organizer.slug team=team.pk %}#legend-limit_events">
+                                    {% blocktrans trimmed count count=team_event_count %}
+                                        {{ count }} event
+                                    {% plural %}
+                                        {{ count }} events
+                                    {% endblocktrans %}
+                                </a>
                             {% else %}
                                 <span class="text-warning">
                                     <span class="fa fa-warning" aria-hidden="true"></span>
@@ -57,19 +56,15 @@
                                 </span>
                             {% endif %}
                         </dd>
-                        {% if team.all_event_permissions %}
-                            <dt>{% trans "Permissions" %}</dt>
-                            <dd>
-                                <span class="fa fa-check text-success" aria-hidden="true"></span>
-                                {% trans "All event permissions" %}
-                            </dd>
-                        {% elif team.all_events or team_events %}
-                            {% include "pretixcontrol/organizers/fragment_team_permission_rows.html" with summary=event_permission_summary %}
+                        {% if team.all_events or team_event_count %}
+                            {% if team.all_event_permissions %}
+                                <dt>{% trans "Permissions" %}</dt>
+                                <dd>{% trans "All event permissions" %}</dd>
+                            {% else %}
+                                {% include "pretixcontrol/organizers/fragment_team_permission_rows.html" with summary=event_permission_summary %}
+                            {% endif %}
                         {% endif %}
                     </dl>
-                    {% if not team.all_events and not team_events and not team.all_event_permissions %}
-                        <p class="text-muted">{% trans "Event permissions only apply once events are selected." %}</p>
-                    {% endif %}
                 </div>
             </div>
         </div>

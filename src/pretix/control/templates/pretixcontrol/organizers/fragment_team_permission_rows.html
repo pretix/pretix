@@ -1,5 +1,5 @@
 {% load i18n %}
-{% for pg, option, is_lowest in summary %}
+{% for pg, option in summary %}
     <dt>
         {{ pg.label }}
         {% if pg.help_text %}
@@ -7,7 +7,7 @@
             <span class="sr-only">{{ pg.help_text }}</span>
         {% endif %}
     </dt>
-    <dd{% if is_lowest %} class="text-muted"{% endif %}>
+    <dd>
         {% if option %}
             {{ option.label }}
             {% if option.help_text %}

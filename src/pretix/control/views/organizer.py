@@ -1010,7 +1010,7 @@ def _team_permission_summary(groups, limit_permissions):
     for pg in groups.values():
         selected = sorted(a for a in pg.actions if limit_permissions.get(f"{pg.name}:{a}"))
         option = next((opt for opt in pg.options if sorted(opt.actions) == selected), None)
-        summary.append((pg, option, option is not None and option is pg.options[0]))
+        summary.append((pg, option))
     return summary
 
 
@@ -1048,9 +1048,9 @@ class TeamMemberView(OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin,
                 get_all_event_permission_groups(), team.limit_event_permissions
             )
         if not team.all_events:
-            events = team.limit_events.order_by('-has_subevents', '-date_from')
-            ctx['team_events'] = list(events[:10])
-            ctx['team_events_more'] = max(events.count() - 10, 0)
+            ctx['team_event_count'] = team.limit_events.count()
+            if 0 < ctx['team_event_count'] <= 10:
+                ctx['team_events'] = list(team.limit_events.order_by('-date_from', 'pk'))
         return ctx
 
     def _send_invite(self, instance):
