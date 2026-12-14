@@ -2194,7 +2194,7 @@ def test_blocked_secret_list(token_client, organizer, event):
 
 
 @pytest.mark.django_db(transaction=True)
-def test_pdf_data(token_client, organizer, event, order, item, question, orderquestion, django_assert_num_queries):
+def test_pdf_data(token_client, organizer, event, order, item, question, orderquestion, django_assert_num_queries, django_assert_max_num_queries):
     # order detail
     resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?pdf_data=true'.format(
         organizer.slug, event.slug, order.code
@@ -2210,7 +2210,8 @@ def test_pdf_data(token_client, organizer, event, order, item, question, orderqu
     assert not resp.data['positions'][0].get('pdf_data')
 
     # order list
-    with django_assert_num_queries(34):
+    EXPECTED_QUERIES_WITH_PDF_DATA = 31
+    with django_assert_num_queries(EXPECTED_QUERIES_WITH_PDF_DATA):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
@@ -2230,14 +2231,14 @@ def test_pdf_data(token_client, organizer, event, order, item, question, orderqu
         order.answers.create(question=df, answer='Hello')
         order.positions.create(item=item, price=Decimal("23"), attendee_name_parts={"full_name": "Jane", "_scheme": "full"}, canceled=False, positionid=3)
 
-    with django_assert_num_queries(34):  # this number should stay the same as in the django_assert_num_queries above!
-        #                                # otherwise, we have probably created a N+1 queries situation
+    # test order list again, with more objects (to detect N+1 database queries bugs due to missing prefetch)
+    with django_assert_num_queries(EXPECTED_QUERIES_WITH_PDF_DATA):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
 
     # position list
-    with django_assert_num_queries(36):
+    with django_assert_max_num_queries(33):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/orderpositions/?pdf_data=true'.format(
             organizer.slug, event.slug
         ))
