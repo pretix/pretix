@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { watchEffect } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { find_closest_locale, localize_string } from '../js/i18n'
+import '@/pretix/static/pretixbase/js/gettextstub'
+
+const { gettext } = globalThis
 
 defineOptions({
 	inheritAttrs: false,
@@ -11,6 +14,7 @@ const props = defineProps<{
 	locales: Record<string, string>;
 	errors?: string[];
 	multiline?: boolean;
+	required?: boolean;
 }>()
 
 const modelValue = defineModel<Record<string, string> | string>({ default: () => ({}) })
@@ -35,17 +39,28 @@ watchEffect(() => {
 		const newVal = { [firstLocale]: localize_string(modelValue.value, firstLocale) }
 		for (const locale of localeKeys) {
 			const closest = find_closest_locale(modelValue.value, locale)
-			if (closest && (closest !== locale || !localeKeys.has(closest))) {
+			if (closest && (closest === locale || !localeKeys.has(closest))) {
 				newVal[locale] = oldVal[closest]
 			}
 		}
 		modelValue.value = newVal
 	}
 })
+
+const computedErrors = computed(() => {
+	const errors = [...(props.errors || [])]
+	if (props.required) {
+		const hasEntries = Object.values(modelValue.value).some(v => !!v)
+		if (!hasEntries) {
+			errors.push(gettext("This field is required"))
+		}
+	}
+	return errors
+})
 </script>
 
 <template lang="pug">
-    template(v-if="!!modelValue")
+    div(v-if="!!modelValue" :class="{'has-error': computedErrors.length}")
         div.i18n-form-group
             component.form-control(
                 :is="multiline ? 'textarea' : 'input'"
@@ -58,6 +73,6 @@ watchEffect(() => {
                 :value="modelValue[locale]"
                 @input="event => modelValue[locale] = event.target.value"
             )
-        template(v-if="!!errors")
-            .help-block(v-for="error in errors") {{ error }}
+        template(v-if="!!computedErrors")
+            .help-block(v-for="error in computedErrors") {{ error }}
 </template>

@@ -152,7 +152,7 @@ const readOnly = api.getReadOnlyMode()
           {{ df ? gettext('Question') : gettext('Headline') }}
         </label>
         <div class="col-md-9">
-          <I18nInput v-model="question.label" :locales="locales" />
+          <I18nInput v-model="question.label" :locales="locales" :required="!!df" />
         </div>
       </div>
       <div class="form-group">
