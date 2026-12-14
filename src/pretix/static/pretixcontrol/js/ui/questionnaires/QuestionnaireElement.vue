@@ -184,7 +184,7 @@ const readOnly = api.getReadOnlyMode()
               :question="child"
               :editable="true"
               :possible_dependencies="props.questionnaire.rows.slice(0, index).filter(row => TYPES_ALLOWED_AS_DEPENDENCIES.has(props.datafields.find(el => el.identifier === row.datafield)?.type))"
-              :highlighted="child.datafield == highlightDatafield"
+              :highlighted="highlightDatafield && child.datafield === highlightDatafield"
               :questionnaire="props.questionnaire"
               @remove-self="questionnaire.rows.splice(index, 1); emit('update')"
               @invalidate:datafields="emit('invalidate:datafields')"
