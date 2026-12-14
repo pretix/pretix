@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { watchEffect } from 'vue'
-import { find_closest_locale, localize_string } from '../js/i18n';
+import { find_closest_locale, localize_string } from '../js/i18n'
 
 defineOptions({
 	inheritAttrs: false,
@@ -35,7 +35,7 @@ watchEffect(() => {
 		const newVal = { [firstLocale]: localize_string(modelValue.value, firstLocale) }
 		for (const locale of localeKeys) {
 			const closest = find_closest_locale(modelValue.value, locale)
-			if (closest) {
+			if (closest && (closest !== locale || !localeKeys.has(closest))) {
 				newVal[locale] = oldVal[closest]
 			}
 		}
