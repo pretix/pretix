@@ -999,12 +999,11 @@ class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
     datafield = DatafieldRelatedField(allow_null=True, source='*', required=True)
     dependency_datafield = DatafieldRelatedField(allow_null=True, required=False, source='dependency_question')
     rendered_help_text = RenderedMarkdownField(read_only=True, source='help_text')
-    cooked_id = serializers.IntegerField(read_only=True, allow_null=True)
     label = I18nField(allow_null=True, required=True)
 
     class Meta:
         model = QuestionnaireRow
-        fields = ('datafield', 'required', 'label', 'help_text', 'dependency_datafield', 'dependency_values', 'rendered_help_text', 'cooked_id')
+        fields = ('datafield', 'required', 'label', 'help_text', 'dependency_datafield', 'dependency_values', 'rendered_help_text')
         list_serializer_class = InlineQuestionnaireRowListSerializer
 
     def __init__(self, *args, **kwargs):
