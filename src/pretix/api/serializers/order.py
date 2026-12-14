@@ -399,6 +399,10 @@ class OrderAnswerListSerializer(ListSerializer):
 
 
 class AnswerSerializer(I18nAwareModelSerializer):
+    """
+    (De)serializes answer objects referencing a data field either via the `datafield` (identifier) or the `question` (pk)
+    field. The `question` field is deprecated. For new APIs, use NewAnswerSerializer instead, which only supports `datafield`.
+    """
     question = PrimaryKeyScopedRelatedField(queryset=lambda event, **kw: event.positiondatafields, required=False)
     datafield = SlugScopedRelatedField(slug_field='identifier', source='question', queryset=lambda event, **kw: event.positiondatafields, required=False)
     question_identifier = serializers.SlugRelatedField(slug_field='identifier', source='question', read_only=True)
@@ -545,11 +549,19 @@ class AnswerSerializer(I18nAwareModelSerializer):
 
 
 class OptionalAnswerSerializer(AnswerSerializer):
+    """
+    Used for deserializing the legacy dict format of answers during redeem/checkin.
+    'answer' is optional to allow sending an empty answer for non-required questions.
+    """
     answer = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     allow_empty = True
 
 
 class NewAnswerSerializer(AnswerSerializer):
+    """
+    AnswerSerializer without the legacy `question` and `question_identifier` fields. Currently used
+    for order-level answers, as they were newly added and don't need compatibility with old clients.
+    """
     question = None
     question_identifier = None
 
@@ -558,12 +570,22 @@ class NewAnswerSerializer(AnswerSerializer):
         fields = ('datafield', 'answer', 'options', 'option_identifiers')
 
 
-class NewOptionalAnswerSerializer(AnswerSerializer):
+class NewOptionalAnswerSerializer(NewAnswerSerializer):
+    """
+    Like OptionalAnswerSerializer, but without legacy `question` and `question_identifier` fields.
+    Used for deserializing answers during redeem/checkin when using the new list-of-dicts format of answers.
+    'answer' is optional to allow sending an empty answer for non-required questions.
+    """
     answer = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     allow_empty = True
 
 
 class OrderAnswerSerializer(NewAnswerSerializer):
+    """
+    AnswerSerializer for order-level answers.
+    Without the legacy `question` and `question_identifier` fields, as order answers were newly added and therefore
+    don't need compatibility with old clients.
+    """
     datafield = SlugScopedRelatedField(slug_field='identifier', source='question', queryset=lambda event, **kw: event.orderdatafields, required=False)
 
 
