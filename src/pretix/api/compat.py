@@ -91,8 +91,6 @@ def get_partial_validation_result(data, serializer_class, prepare_data=None, **s
                     errors.append((input, error))
                 else:
                     valid_inputs.append(input)
-            print(valid_inputs)
-            print('errors', errors)
             serializer.initial_data = prepare_data(valid_inputs) if prepare_data else valid_inputs
             del serializer._validated_data
         serializer.is_valid(raise_exception=True)
