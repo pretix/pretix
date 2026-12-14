@@ -976,6 +976,11 @@ def test_questionnaire_forbid_field_twice(token_client, organizer, event, questi
     # allow same question on same products if sales channels are non-overlapping
     ([('position_purchase', ['web'], ['A', 'B'], ['FOO']), ('position_purchase', ['api.testsc'], ['B'], ['FOO'])], 201, ''),
     ([('position_purchase', ['web'], ['A', 'B'], ['FOO']), ('position_purchase', ['api.testsc', 'web'], ['B'], ['FOO'])], 400, 'added twice'),
+
+    # prevent same question on order-level
+    ([('order_purchase', True, [], ['OLQ1', 'OLQ1'])], 400, 'added twice'),
+    ([('order_purchase', True, [], ['OLQ1']), ('order_purchase', True, [], ['OLQ1'])], 400, 'added twice'),
+    ([('order_purchase', True, [], ['OLQ1']), ('order_purchase', True, [], ['OLQ2'])], 201, ''),
 ])
 def test_questionnaire_combinations(token_client, organizer, event, question, questionnaires, expect_code, expect_message):
     with scopes_disabled():
@@ -985,6 +990,8 @@ def test_questionnaire_combinations(token_client, organizer, event, question, qu
         }
         event.questions.create(internal_name='FOO', identifier='FOO', type='S')
         event.questions.create(internal_name='BAR', identifier='BAR', type='S')
+        event.questions.create(internal_name='OLQ1', identifier='OLQ1', type='S', container_type='O')
+        event.questions.create(internal_name='OLQ2', identifier='OLQ2', type='S', container_type='O')
         organizer.sales_channels.create(identifier='api.testsc', type='api', label='testsc')
     responses = []
     for q_type, sales_channels, items, questions in questionnaires:

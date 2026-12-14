@@ -2103,12 +2103,14 @@ class Questionnaire(LoggedModel):
     def check_constraints(event):
         errors = set()
         all_questionnaires = Questionnaire.objects.filter(event=event).prefetch_related('rows', 'items')
+        class OrderLevel:
+            id = 0
         all_sales_channels = event.sales_channels.all()
         for (sales_channel, type, item_id, sdf, udf), fields in groupby(sorted(
             (sales_channel, q.type, item.id, c.system_datafield or '', c.user_datafield_id or 0, q, item)
             for q in all_questionnaires
             for sales_channel in (q.limit_sales_channels if not q.all_sales_channels else all_sales_channels).values_list('pk', flat=True)
-            for item in q.items.all()
+            for item in (q.items.all() if q.type.startswith('position_') else [OrderLevel()])
             for c in q.rows.all()
         ), key=lambda d: (d[0], d[1], d[2], d[3], d[4])):
             fields = list(fields)
@@ -2121,6 +2123,10 @@ class Questionnaire(LoggedModel):
                 if len(questionnaires) == 1:
                     errors.add(_('{datafield} added twice to questionnaire "{questionnaire}"').format(
                         datafield=df_label, questionnaire=next(str(q) for q in questionnaires)
+                    ))
+                elif isinstance(item, OrderLevel):
+                    errors.add(_('{datafield} added twice to order-level questions via questionnaires "{questionnaires}"').format(
+                        datafield=df_label, item=str(item), questionnaires=('" {} "'.format(_('and'))).join(str(q) for q in questionnaires)
                     ))
                 else:
                     errors.add(_('{datafield} added twice to the same product "{item}" via questionnaires "{questionnaires}"').format(
