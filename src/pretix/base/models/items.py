@@ -2103,6 +2103,7 @@ class Questionnaire(LoggedModel):
     def check_constraints(event):
         errors = set()
         all_questionnaires = Questionnaire.objects.filter(event=event).prefetch_related('rows', 'items')
+
         class OrderLevel:
             id = 0
         all_sales_channels = event.sales_channels.all()
