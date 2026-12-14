@@ -243,6 +243,21 @@ def attendee_data_questionnaire(event):
     return questionnaire
 
 
+@pytest.fixture
+def checkin_questionnaire(event, item):
+    with scopes_disabled():
+        questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Check-in questions')
+        questionnaire.items.add(item)
+    return questionnaire
+
+
+@pytest.fixture
+def checkin_question(event, checkin_questionnaire):
+    q = event.questions.create(container_type='P', internal_name="Student ID checked", type="B", identifier="STUDENT")
+    checkin_questionnaire.rows.create(user_datafield=q, label=LazyI18nString('Student ID checked'), required=True)
+    return q
+
+
 TEST_POSITION_DATAFIELD_RES = {
     "question": {"en": "T-Shirt size"},
     "type": "C",
@@ -275,6 +290,33 @@ TEST_POSITION_DATAFIELD_RES = {
             "answer": {"en": "XL"}
         }
     ]
+}
+
+TEST_POSITION_CHECKIN_QUESTION_RES = {
+    "question": {"en": "Student ID checked"},
+    "type": "B",
+    "required": True,
+    "items": [],
+    "ask_during_checkin": True,
+    "show_during_checkin": False,
+    "hidden": False,
+    "print_on_invoice": False,
+    "identifier": "STUDENT",
+    "position": 0,
+    "dependency_question": None,
+    "dependency_value": None,
+    "dependency_values": [],
+    "valid_number_min": None,
+    "valid_number_max": None,
+    "valid_date_min": None,
+    "valid_date_max": None,
+    "valid_datetime_min": None,
+    "valid_datetime_max": None,
+    "valid_file_portrait": False,
+    "valid_string_length_min": None,
+    "valid_string_length_max": None,
+    "help_text": None,
+    "options": []
 }
 
 TEST_ORDER_DATAFIELD_RES = {
@@ -352,21 +394,26 @@ TEST_DATAFIELD_RES = {
 
 
 @pytest.mark.django_db
-def test_question_list_public_compat(token_client, organizer, event, question, item):
+def test_question_list_public_compat(token_client, organizer, event, question, checkin_question, personalized_item, item):
     res = dict(TEST_POSITION_DATAFIELD_RES)
     res["id"] = question.pk
-    res["items"] = [item.pk]
+    res["items"] = [item.pk, personalized_item.pk]
     res["options"][0]["id"] = question.options.first().pk
+
+    ch_res = dict(TEST_POSITION_CHECKIN_QUESTION_RES)
+    ch_res["id"] = checkin_question.pk
+    ch_res["items"] = [item.pk]
+    ch_res["position"] = 1
 
     resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
-    assert [res] == resp.data['results']
+    assert [res, ch_res] == resp.data['results']
     assert 'deprecation_warning' in resp.data
 
     resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?required=true'.format(
         organizer.slug, event.slug
     ))
-    assert [res] == resp.data['results']
+    assert [res, ch_res] == resp.data['results']
     resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?ask_during_checkin=false'.format(
         organizer.slug, event.slug
     ))
@@ -379,14 +426,15 @@ def test_question_list_public_compat(token_client, organizer, event, question, i
         organizer.slug, event.slug
     ))
     assert [] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?ask_during_checkin=true'.format(
-        organizer.slug, event.slug
-    ))
-    assert [] == resp.data['results']
     resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?identifier=DEF'.format(
         organizer.slug, event.slug
     ))
     assert [] == resp.data['results']
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?ask_during_checkin=true'.format(
+        organizer.slug, event.slug
+    ))
+    ch_res["position"] = 0
+    assert [ch_res] == resp.data['results']
 
 
 @pytest.mark.django_db
