@@ -773,11 +773,8 @@ class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
         ctx['person_name_schemes'] = {ident: {"fields": v["fields"], "sample": v["sample"]} for ident, v in PERSON_NAME_SCHEMES.items()}
         ctx['person_name_title_groups'] = PERSON_NAME_TITLE_GROUPS
         ctx['person_name_salutations'] = PERSON_NAME_SALUTATIONS
-        ctx["locales"] = {
-            k: v
-            for k, v in settings.LANGUAGES
-            if k in self.request.event.settings.get("locales")
-        }
+        active_locales = self.request.event.settings.get("locales")
+        ctx["locales"] = {k: v for k, v in settings.LANGUAGES if k in active_locales}
         return ctx
 
 
