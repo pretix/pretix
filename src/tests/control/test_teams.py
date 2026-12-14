@@ -33,6 +33,7 @@
 # License for the specific language governing permissions and limitations under the License.
 
 import pytest
+from bs4 import BeautifulSoup
 from django.core import mail as djmail
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
@@ -79,6 +80,73 @@ def test_team_detail_view(event, admin_user, admin_team, client):
     resp = client.get('/control/organizer/dummy/team/{}/'.format(admin_team.pk))
     assert 'Admin team' in resp.content.decode()
     assert admin_user.email in resp.content.decode()
+
+
+def _permission_rows(content, panel):
+    doc = BeautifulSoup(content, "lxml")
+    rows = {}
+    for dt in doc.select(".team-permissions > div")[panel].select("dt"):
+        dd = dt.find_next_sibling("dd")
+        for hidden in dt.select(".sr-only") + dd.select(".sr-only"):
+            hidden.decompose()
+        rows[dt.get_text(" ", strip=True)] = dd.get_text(" ", strip=True)
+    return rows
+
+
+@pytest.mark.django_db
+def test_team_detail_view_all_permissions(event, admin_user, admin_team, client):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    resp = client.get('/control/organizer/dummy/team/{}/'.format(admin_team.pk))
+    assert 'All organizer permissions' in resp.content.decode()
+    assert _permission_rows(resp.content.decode(), 1) == {
+        'Events': 'No events selected',
+        'Permissions': 'All event permissions',
+    }
+
+
+@pytest.mark.django_db
+def test_team_detail_view_limited_permissions(event, organizer, admin_user, client):
+    with scopes_disabled():
+        team = Team.objects.create(
+            organizer=organizer, name='Limited', all_events=False,
+            limit_event_permissions={'event.orders:read': True, 'event.orders:checkin': True},
+            limit_organizer_permissions={'organizer.teams:write': True},
+        )
+        team.limit_events.add(event)
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
+    organizer_rows = _permission_rows(content, 0)
+    event_rows = _permission_rows(content, 1)
+    assert organizer_rows['Teams'] == 'View and change'
+    assert organizer_rows['Gift cards'] == 'No access'
+    assert event_rows['Events'] == 'Dummy'
+    assert event_rows['Orders'] == 'View all and check-in'
+    assert '/control/event/dummy/dummy/' in content
+
+
+@pytest.mark.django_db
+def test_team_detail_view_unmatched_permissions(event, organizer, admin_user, client):
+    with scopes_disabled():
+        team = Team.objects.create(
+            organizer=organizer, name='Odd', all_events=True,
+            limit_event_permissions={'event.orders:write': True},
+        )
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
+    assert _permission_rows(content, 1)['Orders'] == 'Custom'
+
+
+@pytest.mark.django_db
+def test_team_detail_view_no_events_hides_levels(event, organizer, admin_user, client):
+    with scopes_disabled():
+        team = Team.objects.create(
+            organizer=organizer, name='Empty', all_events=False,
+            limit_event_permissions={'event.orders:read': True},
+        )
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    content = client.get('/control/organizer/dummy/team/{}/'.format(team.pk)).content.decode()
+    assert _permission_rows(content, 1) == {'Events': 'No events selected'}
+    assert 'Event permissions only apply once events are selected.' in content
 
 
 @pytest.mark.django_db

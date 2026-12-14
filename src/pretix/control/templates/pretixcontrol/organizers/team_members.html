@@ -10,6 +10,70 @@
             {% trans "Edit" %}
         </a>
     </h1>
+    <div class="row team-permissions">
+        <div class="col-md-6">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">{% trans "Organizer permissions" %}</h3>
+                </div>
+                <div class="panel-body">
+                    {% if team.all_organizer_permissions %}
+                        <p>
+                            <span class="fa fa-check text-success" aria-hidden="true"></span>
+                            {% trans "All organizer permissions" %}
+                        </p>
+                    {% else %}
+                        <dl class="dl-horizontal">
+                            {% include "pretixcontrol/organizers/fragment_team_permission_rows.html" with summary=organizer_permission_summary %}
+                        </dl>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h3 class="panel-title">{% trans "Event permissions" %}</h3>
+                </div>
+                <div class="panel-body">
+                    <dl class="dl-horizontal">
+                        <dt>{% trans "Events" %}</dt>
+                        <dd>
+                            {% if team.all_events %}
+                                {% trans "All events (including newly created ones)" %}
+                            {% elif team_events %}
+                                {% for e in team_events %}<a href="{% url "control:event.index" organizer=organizer.slug event=e.slug %}">{{ e.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+                                {% if team_events_more %}
+                                    <a href="{% url "control:organizer.team.edit" organizer=organizer.slug team=team.pk %}">
+                                        {% blocktrans trimmed with count=team_events_more %}
+                                            and {{ count }} more
+                                        {% endblocktrans %}
+                                    </a>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-warning">
+                                    <span class="fa fa-warning" aria-hidden="true"></span>
+                                    {% trans "No events selected" %}
+                                </span>
+                            {% endif %}
+                        </dd>
+                        {% if team.all_event_permissions %}
+                            <dt>{% trans "Permissions" %}</dt>
+                            <dd>
+                                <span class="fa fa-check text-success" aria-hidden="true"></span>
+                                {% trans "All event permissions" %}
+                            </dd>
+                        {% elif team.all_events or team_events %}
+                            {% include "pretixcontrol/organizers/fragment_team_permission_rows.html" with summary=event_permission_summary %}
+                        {% endif %}
+                    </dl>
+                    {% if not team.all_events and not team_events and not team.all_event_permissions %}
+                        <p class="text-muted">{% trans "Event permissions only apply once events are selected." %}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
     <h3>{% trans "Team members" %}</h3>
     <form action="" method="post">
         {% csrf_token %}

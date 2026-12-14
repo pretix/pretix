@@ -399,6 +399,10 @@ p.bigger {
 td > .dl-horizontal {
     margin-bottom: 0;
 }
+.team-permissions .panel-body > dl,
+.team-permissions .panel-body > p:last-child {
+    margin-bottom: 0;
+}
 
 .collapse-indicator {
     -webkit-transition: all 150ms ease-in 0s;
