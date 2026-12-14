@@ -19,7 +19,6 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
-import copy
 # This file is based on an earlier version of pretix which was released under the Apache License 2.0. The full text of
 # the Apache License 2.0 can be obtained at <http://www.apache.org/licenses/LICENSE-2.0>.
 #
@@ -31,6 +30,7 @@ import copy
 # Unless required by applicable law or agreed to in writing, software distributed under the Apache License 2.0 is
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations under the License.
+import copy
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from unittest import mock
@@ -246,7 +246,7 @@ def attendee_data_questionnaire(event):
 @pytest.fixture
 def checkin_questionnaire(event, item):
     with scopes_disabled():
-        questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Check-in questions')
+        questionnaire = event.questionnaires.create(type='position_checkin', internal_name='Check-in questions', position=2)
         questionnaire.items.add(item)
     return questionnaire
 
@@ -455,6 +455,7 @@ def test_question_detail_public_compat(token_client, organizer, event, question,
 @pytest.mark.django_db
 def test_question_list_pretixpos_compat(
         device_client, device, organizer, event, question, attendee_data_questionnaire, questionnaire,
+        checkin_question, checkin_questionnaire,
         item, item2, personalized_item
 ):
     with scopes_disabled():
@@ -474,27 +475,33 @@ def test_question_list_pretixpos_compat(
     res["position"] = 1000000001
     res["options"][0]["id"] = question.options.first().pk
 
+    ch_res = dict(TEST_POSITION_CHECKIN_QUESTION_RES)
+    ch_res["id"] = QuestionnaireRow.cook_id_from_parts(checkin_questionnaire.pk, checkin_question.pk, None)
+    ch_res["questionnaire_id"] = checkin_questionnaire.pk
+    ch_res["items"] = [item.pk]
+    ch_res["position"] = 2000000001
+
     resp = device_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
     assert compat_res == resp.data['results'][0]
     assert res == resp.data['results'][1]
-    assert [compat_res, res] == resp.data['results']
+    assert [compat_res, res, ch_res] == resp.data['results']
 
     with scopes_disabled():
-        q2 = item2.questionnaires.create(event=event, type='position_purchase', internal_name='Item 2 questions', position=2)
+        q2 = item2.questionnaires.create(event=event, type='position_purchase', internal_name='Item 2 questions', position=3)
         q2.rows.create(user_datafield=question, label=LazyI18nString('T-Shirt size 2'), required=True, help_text={"en": "This is an example question 2"})
 
     res2 = dict(res)
     res2["id"] = QuestionnaireRow.cook_id_from_parts(q2.pk, question.pk, None)
     res2["questionnaire_id"] = q2.pk
     res2["items"] = [item2.pk]
-    res2["position"] = 2000000001
+    res2["position"] = 3000000001
     res2["question"] = {"en": "T-Shirt size 2"}
     res2["help_text"] = {"en": "This is an example question 2"}
 
     resp = device_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
-    assert [compat_res, res, res2] == resp.data['results']
+    assert [compat_res, res, ch_res, res2] == resp.data['results']
 
 
 @pytest.mark.django_db
