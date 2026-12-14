@@ -18,6 +18,7 @@ import PhoneNumberFormField from './PhoneNumberFormField.vue'
 import '@/pretix/static/pretixbase/js/gettextstub'
 import { saveQuestionnaire } from './actions'
 import ErrorMessageElement from './ErrorMessageElement.vue'
+import * as api from "@/pretix/static/pretixcontrol/js/ui/questionnaires/api";
 
 const { gettext } = globalThis
 
@@ -66,6 +67,8 @@ function onDialogClose () {
 	}
 	emit('invalidate:datafields')
 }
+
+const readOnly = api.getReadOnlyMode()
 </script>
 
 <!-- eslint-disable vue/no-mutating-props -->
@@ -128,7 +131,7 @@ function onDialogClose () {
       </div>
     </div>
     <aside class="editor-action-area">
-      <div v-if="editable" class="btn-group">
+      <div v-if="editable && !readOnly" class="btn-group">
         <a v-drag-handle class="btn btn-default drag-handle" :title="gettext('Click and drag this button to reorder.')"><i class="fa fa-arrows"></i></a>
         <button class="btn btn-default" @click="editor.show()"><i class="fa fa-edit"></i></button>
       </div>

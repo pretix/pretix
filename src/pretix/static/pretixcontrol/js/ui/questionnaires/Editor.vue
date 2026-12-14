@@ -148,6 +148,7 @@ onUnmounted(() => window.removeEventListener('focus', windowFocused))
 const selected_product = ref('')
 const selected_product_details = computed(() => selected_product.value ? all_items.value[selected_product.value] : null)
 const preview_mode = ref(false)
+const readOnly = api.getReadOnlyMode()
 </script>
 
 <template>
@@ -176,7 +177,7 @@ const preview_mode = ref(false)
           />
         </SlickItem>
       </SlickList>
-      <div class="editor-action-row form-horizontal">
+      <div v-if="!readOnly" class="editor-action-row form-horizontal">
         <div class="form-group">
           <div class="col-md-9 col-md-push-3">
             <button class="btn btn-default" @click="addOrderQuestionnaire()"><i class="fa fa-plus"></i> {{ gettext('New questionnaire') }}</button>
@@ -256,10 +257,10 @@ const preview_mode = ref(false)
           />
         </SlickItem>
       </SlickList>
-      <div v-if="!preview_mode" class="editor-action-row form-horizontal">
+      <div v-if="!preview_mode && !readOnly" class="editor-action-row form-horizontal">
         <div class="form-group">
           <div class="col-md-9 col-md-push-3">
-            <button class="btn btn-default" @click="addPositionQuestionnaire()"><i class="fa fa-plus"></i> {{ gettext('New questionnaire') }}</button>
+            <button class="btn btn-default" @click="addPositionQuestionnaire()" :disabled="readOnly"><i class="fa fa-plus"></i> {{ gettext('New questionnaire') }}</button>
           </div>
         </div>
       </div>

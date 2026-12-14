@@ -118,6 +118,8 @@ async function deleteQuestionnaire () {
 		emit('invalidate:questionnaires')
 	}
 }
+
+const readOnly = api.getReadOnlyMode()
 </script>
 
 <template>
@@ -128,7 +130,7 @@ async function deleteQuestionnaire () {
     <summary class="questionnaire-panel-heading">
       <div class="editor-row">
         <div class="editor-preview-area">
-          <input v-if="selected_product && !preview_mode" type="checkbox" :checked="activeForSelectedProduct" @change="e => {setListState(props.questionnaire.items, (e.target as HTMLInputElement).checked, selected_product); emit('update')}">
+          <input v-if="selected_product && !preview_mode" type="checkbox" :disabled="readOnly" :checked="activeForSelectedProduct" @change="e => {setListState(props.questionnaire.items, (e.target as HTMLInputElement).checked, selected_product); emit('update')}">
           {{ props.questionnaire.internal_name }}
           <span v-if="!props.questionnaire.id" class="label label-default">{{ gettext('Unsaved') }}</span>
           <span v-if="questionnaire.compat_personalization">
@@ -164,10 +166,12 @@ async function deleteQuestionnaire () {
           </span>
         </div>
 
-        <aside class="editor-action-area"><div class="btn-group">
-          <a v-if="!preview_mode" v-drag-handle class="btn btn-default drag-handle" :title="gettext('Click and drag this button to reorder.')"><i class="fa fa-arrows"></i></a>
-          <button class="btn btn-default" :title="`#${questionnaire.id}`" @click="dlgEditor.show()"><i class="fa fa-wrench"></i></button>
-        </div></aside>
+        <aside class="editor-action-area">
+          <div class="btn-group" v-if="!readOnly">
+            <a v-if="!preview_mode" v-drag-handle class="btn btn-default drag-handle" :title="gettext('Click and drag this button to reorder.')"><i class="fa fa-arrows"></i></a>
+            <button class="btn btn-default" :title="`#${questionnaire.id}`" @click="dlgEditor.show()"><i class="fa fa-wrench"></i></button>
+          </div>
+        </aside>
       </div>
     </summary>
     <div class="questionnaire-panel-body">
@@ -190,7 +194,7 @@ async function deleteQuestionnaire () {
           </SlickItem>
         </SlickList>
       </div>
-      <div class="editor-action-row form-horizontal">
+      <div class="editor-action-row form-horizontal" v-if="!readOnly">
         <div class="form-group">
           <div class="col-md-9 col-md-push-3">
             <p class="btn-group" role="group">
@@ -220,7 +224,9 @@ async function deleteQuestionnaire () {
           <span v-else class="fa fa-check"></span>
           {{ gettext('Save and close') }}
         </button>
-        <button type="button" v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire"><span class="fa fa-trash"></span> {{ gettext('Delete') }}</button>
+        <button type="button" v-if="questionnaire.id" class="btn btn-danger btn-lg" @click="deleteQuestionnaire">
+          <span class="fa fa-trash"></span> {{ gettext('Delete') }}
+        </button>
       </p>
     </NativeDialog>
 

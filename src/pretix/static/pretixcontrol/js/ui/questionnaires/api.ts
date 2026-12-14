@@ -86,6 +86,10 @@ export async function getSalesChannels () {
 	return await api_get_all<SalesChannel>(`organizers/${organizer_slug}/saleschannels/`)
 }
 
+export function getReadOnlyMode (): boolean {
+	return fromJsonScript('questionnaires_readonly')
+}
+
 export function getEventLocales () {
 	return fromJsonScript('event_locales')
 }
