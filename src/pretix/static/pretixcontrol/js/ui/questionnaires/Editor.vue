@@ -105,7 +105,7 @@ async function createQuestionnaireFromDialog () {
 	new_questionnaire.value = null
 }
 async function saveData () {
-	using _pb = ProgressBar.show('saving questionnaires') // TODO(questionnaires): `using` is not baseline, only preview support in current safari
+	using _pb = ProgressBar.show('saving questionnaires')
 	let promises = []
 	let i = 0
 	for (const questionnaire of order_questionnaires.value) {

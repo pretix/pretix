@@ -46,17 +46,17 @@ async function api_json_request (resource, method, json_body) {
 }
 
 export async function getDatafields (container_type) {
-	using _pb = ProgressBar.show('loading data fields') // TODO(questionnaires): `using` is not baseline, only preview support in current safari
+	using _pb = ProgressBar.show('loading data fields')
 	return await api_get_all<Datafield>(`organizers/${organizer_slug}/events/${event_slug}/datafields/${container_type}/`)
 }
 
 export async function getQuestionnaires () {
-	using _pb = ProgressBar.show('loading questionnaires') // TODO(questionnaires): `using` is not baseline, only preview support in current safari
+	using _pb = ProgressBar.show('loading questionnaires')
 	return await api_get_all<Questionnaire>(`organizers/${organizer_slug}/events/${event_slug}/questionnaires/`)
 }
 
 export async function getEventSettings () {
-	using _pb = ProgressBar.show('loading event settings') // TODO(questionnaires): `using` is not baseline, only preview support in current safari
+	using _pb = ProgressBar.show('loading event settings')
 	return await $.getJSON(`/api/v1/organizers/${organizer_slug}/events/${event_slug}/settings/`)
 }
 
@@ -73,12 +73,12 @@ export async function deleteQuestionnaire (id) {
 }
 
 export async function getItems () {
-	using _pb = ProgressBar.show('loading product list') // TODO(questionnaires): `using` is not baseline, only preview support in current safari
+	using _pb = ProgressBar.show('loading product list')
 	return await api_get_all<Item>(`organizers/${organizer_slug}/events/${event_slug}/items/`)
 }
 
 export async function getCategories () {
-	using _pb = ProgressBar.show('loading category list') // TODO(questionnaires): `using` is not baseline, only preview support in current safari
+	using _pb = ProgressBar.show('loading category list')
 	return await api_get_all<Category>(`organizers/${organizer_slug}/events/${event_slug}/categories/`)
 }
 
