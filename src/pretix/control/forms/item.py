@@ -529,8 +529,7 @@ class ItemCreateForm(I18nModelForm):
         self.instance.position = (self.event.items.aggregate(p=Max('position'))['p'] or 0) + 1
         instance = super().save(*args, **kwargs)
 
-        instance.questionnaires.clear()
-        instance.questionnaires.add(*self.cleaned_data['questionnaires'])
+        instance.questionnaires.set(self.cleaned_data['questionnaires'])
         try:
             Questionnaire.check_constraints(self.event)
         except ValidationError as exc:

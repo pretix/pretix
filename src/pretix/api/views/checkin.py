@@ -811,9 +811,6 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
 
         given_answers = answers_data.pop('answers', [])
         given_system_answers = answers_data
-        print("errors: ", errors)
-        print("answers_data: ", answers_data)
-        print("given_answers: ", given_answers)
 
     # 6. Pass to our actual check-in logic
     if use_order_locale:

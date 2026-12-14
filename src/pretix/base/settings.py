@@ -384,12 +384,6 @@ DEFAULTS = {
 
         )
     },
-    # 'system_question_order': {  # TODO(questionnaires) - remove this
-    #     'default': {},
-    #     'type': dict,
-    #     'serializer_class': serializers.DictField,
-    #     'serializer_kwargs': lambda: dict(read_only=True, allow_empty=True),
-    # },
     'order_email_asked_twice': {
         'default': 'False',
         'type': bool,
