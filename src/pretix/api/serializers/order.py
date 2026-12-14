@@ -976,7 +976,8 @@ class CheckinListOrderPositionSerializer(OrderPositionSerializer):
 
         if 'answers.question' in self.context['expand']:
             self.fields['answers'].child.fields['question'] = POSCompatQuestionSerializer(read_only=True)
-            # TODO(questionnaires) only do this for pretixPOS? no, probably also needed for pretixSCAN
+            # TODO(questionnaires-later) simplify the API response
+            # (this is currently required for show_during_checkin questions in pretixSCAN)
 
         if 'addons' in self.context['expand']:
             # Experimental feature, undocumented on purpose for now in case we need to remove it again
