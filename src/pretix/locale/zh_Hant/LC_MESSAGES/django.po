@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 13:54+0000\n"
+"POT-Creation-Date: 2026-12-15 15:34+0000\n"
 "PO-Revision-Date: 2026-08-10 06:37+0000\n"
 "Last-Translator: Hijiri Umemoto <hijiri@umemoto.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.pretix.eu/"
@@ -337,10 +337,6 @@ msgstr "禮品卡產品不應與非零稅率相關聯，因為在兌換禮品卡
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "Gift card products should not be admission products at the same time."
 msgstr "禮品卡產品不得同時為入場商品。"
-
-#: pretix/api/serializers/item.py
-msgid "is_addon and cross_selling_mode are mutually exclusive"
-msgstr ""
 
 #: pretix/api/serializers/item.py pretix/api/serializers/order.py
 #, python-brace-format

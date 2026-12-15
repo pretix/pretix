@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 13:54+0000\n"
+"POT-Creation-Date: 2026-12-15 15:34+0000\n"
 "PO-Revision-Date: 2026-11-25 15:37+0000\n"
 "Last-Translator: william donzelli <willskymaker@gmail.com>\n"
 "Language-Team: Italian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -352,10 +352,6 @@ msgid "Gift card products should not be admission products at the same time."
 msgstr ""
 "I prodotti delle carte regalo non dovrebbero essere contemporaneamente "
 "prodotti di ammissione."
-
-#: pretix/api/serializers/item.py
-msgid "is_addon and cross_selling_mode are mutually exclusive"
-msgstr ""
 
 #: pretix/api/serializers/item.py pretix/api/serializers/order.py
 #, python-brace-format

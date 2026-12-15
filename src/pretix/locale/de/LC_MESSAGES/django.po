@@ -4,11 +4,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 13:54+0000\n"
+"POT-Creation-Date: 2026-12-15 15:34+0000\n"
 "PO-Revision-Date: 2026-12-15 14:12+0000\n"
 "Last-Translator: Mira <weller@rami.io>\n"
-"Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/"
-"de/>\n"
+"Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/de/"
+">\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -340,10 +340,6 @@ msgstr ""
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "Gift card products should not be admission products at the same time."
 msgstr "Wertgutscheine können nicht gleichzeitig zum Einlass berechtigen."
-
-#: pretix/api/serializers/item.py
-msgid "is_addon and cross_selling_mode are mutually exclusive"
-msgstr "is_addon und cross_selling_mode schließen sich gegenseitig aus"
 
 #: pretix/api/serializers/item.py pretix/api/serializers/order.py
 #, python-brace-format
@@ -21138,8 +21134,8 @@ msgid ""
 "use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
 "Um anzupassen, welche Informationen im Kaufprozess von Ihren Kund*innen "
-"abgefragt werden, verwenden Sie bitte den %(link)sFragebogen-Editor%(endlink)"
-"s."
+"abgefragt werden, verwenden Sie bitte den %(link)sFragebogen-"
+"Editor%(endlink)s."
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -37737,6 +37733,9 @@ msgstr "Schreibzugriff"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "is_addon and cross_selling_mode are mutually exclusive"
+#~ msgstr "is_addon und cross_selling_mode schließen sich gegenseitig aus"
 
 #, fuzzy, python-format
 #~| msgid ""
