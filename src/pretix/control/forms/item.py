@@ -40,6 +40,7 @@ from urllib.parse import urlencode
 from django import forms
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.db.models import Max, Q
 from django.forms import ChoiceField, RadioSelect
 from django.forms.formsets import DELETION_FIELD_NAME
@@ -530,6 +531,8 @@ class ItemCreateForm(I18nModelForm):
         instance = super().save(*args, **kwargs)
 
         instance.questionnaires.set(self.cleaned_data['questionnaires'])
+
+        assert transaction.get_connection().in_atomic_block  # raising in save() only makes sense in an atomic transaction
         try:
             Questionnaire.check_constraints(self.event)
         except ValidationError as exc:
@@ -857,6 +860,8 @@ class ItemUpdateForm(I18nModelForm):
         instance = super().save(*args, **kwargs)
         instance.questionnaires.clear()
         instance.questionnaires.add(*self.cleaned_data['questionnaires'])
+
+        assert transaction.get_connection().in_atomic_block  # raising in save() only makes sense in an atomic transaction
         try:
             Questionnaire.check_constraints(self.event)
         except ValidationError as exc:
