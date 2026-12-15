@@ -6,7 +6,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 12:06+0000\n"
 "PO-Revision-Date: 2026-12-15 13:24+0000\n"
-"Last-Translator: Mira <weller@rami.io>\n"
+"Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/"
 "de/>\n"
 "Language: de\n"
@@ -15857,7 +15857,7 @@ msgstr ""
 
 #: pretix/control/forms/item.py
 msgid "This field is required"
-msgstr "Dieses Feld ist erforderlich"
+msgstr "Dieses Feld ist verpflichtend"
 
 #: pretix/control/forms/item.py
 msgid "Dependencies between questions are not supported during check-in."
