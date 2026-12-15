@@ -170,11 +170,11 @@ input[type=number]::-webkit-outer-spin-button {
 .alert-legal {
   @include alert-variant($alert-info-bg, $alert-info-border, $alert-info-text, $alert-info-hr, $alert-info-link);
 }
-.alert-success, .alert-danger, .alert-info, .alert-warning, .alert-legal {
+.alert-success, .alert-danger, .alert-info, .alert-warning, .alert-legal, .alert-moved, .alert-primary.alert-fa-icon {
   position: relative;
   padding-left: 65px;
 
-  &::before {
+  &:not(.alert-fa-icon)::before, &.alert-fa-icon > .fa:first-child {
     content: "";
     position: absolute;
     display: block;
@@ -185,6 +185,13 @@ input[type=number]::-webkit-outer-spin-button {
     background-repeat: no-repeat;
     background-position: 6px 6px;
     background-size: 38px 38px;
+  }
+  &.alert-fa-icon > .fa:first-child {
+    font-size: 190%;
+    color: white;
+    background-color: #5f9cd4;
+    text-align: center;
+    padding-top: 10px;
   }
   a:not(.btn) {
     color: inherit;
@@ -220,6 +227,22 @@ input[type=number]::-webkit-outer-spin-button {
 }
 .alert-primary {
   border-color: $brand-primary !important;
+}
+
+.alert-success.alert-fa-icon > .fa:first-child {
+  background-color: $state-success-border;
+}
+.alert-info.alert-fa-icon > .fa:first-child {
+  background-color: $state-info-border;
+}
+.alert-warning.alert-fa-icon > .fa:first-child {
+  background-color: $state-warning-border;
+}
+.alert-danger.alert-fa-icon > .fa:first-child {
+  background-color: $state-danger-border;
+}
+.alert-primary.alert-fa-icon > .fa:first-child {
+  background: $brand-primary !important;
 }
 
 .progress-bar {
@@ -262,6 +285,8 @@ svg.svg-icon {
 .fa-stack-shifted {
   left: 0.5em;
 }
+.fa-stack-sm { font-size: 0.75em; }
+.fa-stack-shift-up { top: -0.4em; }
 
 .badge-primary { background: $brand-primary; }
 .badge-success { background: $brand-success; }

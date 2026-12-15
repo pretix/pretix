@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"POT-Creation-Date: 2026-12-15 12:06+0000\n"
 "PO-Revision-Date: 2023-11-18 15:00+0000\n"
 "Last-Translator: liimee <git.taaa@fedora.email>\n"
 "Language-Team: Indonesian <https://translate.pretix.eu/projects/pretix/"
@@ -18,6 +18,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.1.1\n"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Toko dinonaktifkan"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Prapenjualan selesai"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Prapenjualan belum dimulai"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "Di jual"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -105,6 +137,10 @@ msgstr "Italia"
 
 #: pretix/_base_settings.py
 msgid "Japanese"
+msgstr ""
+
+#: pretix/_base_settings.py
+msgid "Korean"
 msgstr ""
 
 #: pretix/_base_settings.py
@@ -254,7 +290,7 @@ msgid "One or more items do not belong to this event."
 msgstr "Satu atau lebih item bukan milik acara ini."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
-#: pretix/base/models/waitinglist.py
+#: pretix/base/models/vouchers.py pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
 msgstr "Sub-acara tersebut bukan milik acara ini."
 
@@ -326,6 +362,14 @@ msgstr ""
 "Anda tidak dapat memilih subacara jika acara kamu bukan rangkaian acara."
 
 #: pretix/api/serializers/item.py
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#: pretix/base/models/event.py
+#, fuzzy
+#| msgid "Attendee email"
+msgid "Attendee data"
+msgstr "email peserta"
+
+#: pretix/api/serializers/item.py
 #, fuzzy
 #| msgid ""
 #| "Updating add-ons, bundles, or variations via PATCH/PUT is not supported. "
@@ -336,10 +380,6 @@ msgid ""
 msgstr ""
 "Memperbarui add-on, bundel, atau variasi melalui PATCH/PUT tidak didukung. "
 "Silakan gunakan titik akhir bersarang khusus."
-
-#: pretix/api/serializers/item.py
-msgid "Only admission products can currently be personalized."
-msgstr "Hanya produk tiket masuk yang saat ini dapat dipersonalisasi."
 
 #: pretix/api/serializers/item.py
 msgid ""
@@ -356,6 +396,15 @@ msgstr ""
 "bersamaan."
 
 #: pretix/api/serializers/item.py
+msgid "is_addon and cross_selling_mode are mutually exclusive"
+msgstr ""
+
+#: pretix/api/serializers/item.py pretix/api/serializers/order.py
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" bukan pilihan yang valid."
+
+#: pretix/api/serializers/item.py
 msgid ""
 "Updating options via PATCH/PUT is not supported. Please use the dedicated "
 "nested endpoint."
@@ -364,24 +413,44 @@ msgstr ""
 "bersarang khusus."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Question cannot depend on a question asked during check-in."
-msgstr ""
-"Pertanyaan tidak dapat bergantung pada pertanyaan yang diajukan saat check-"
-"in."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Circular dependency between questions detected."
-msgstr "Ketergantungan melingkar antar pertanyaan terdeteksi."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be asked during check-in."
-msgstr "Pertanyaan seperti ini tidak dapat ditanyakan pada saat check-in."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
 #, fuzzy
 #| msgid "This type of question cannot be asked during check-in."
 msgid "This type of question cannot be shown during check-in."
 msgstr "Pertanyaan seperti ini tidak dapat ditanyakan pada saat check-in."
+
+#: pretix/api/serializers/item.py
+msgid "Question dependencies can only be set to boolean or choice questions."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
+"only be used in combination with the \"country\" field."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
+"only be required if the \"country\" field is also required."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid ""
+"A question can only depend on a previous question from the same "
+"questionnaire."
+msgstr ""
+"Pertanyaan tidak dapat bergantung pada pertanyaan yang diajukan saat check-"
+"in."
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid "A question can only depend on a boolean or choice question."
+msgstr ""
+"Pertanyaan tidak dapat bergantung pada pertanyaan yang diajukan saat check-"
+"in."
 
 #: pretix/api/serializers/media.py
 msgid ""
@@ -390,11 +459,6 @@ msgid ""
 msgstr ""
 "Media dengan pengenal dan jenis yang sama sudah ada di akun penyelenggara "
 "kamu."
-
-#: pretix/api/serializers/order.py
-#, python-brace-format
-msgid "\"{input}\" is not a valid choice."
-msgstr "\"{input}\" bukan pilihan yang valid."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
 #: pretix/base/services/orders.py
@@ -749,7 +813,7 @@ msgstr "{system} Pengguna"
 #: pretix/base/models/notifications.py pretix/base/models/orders.py
 #: pretix/base/pdf.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customers.html
@@ -885,11 +949,11 @@ msgstr "Posisi pesanan"
 msgid "Attendee details"
 msgstr "email peserta"
 
-#: pretix/base/datasync/sourcefields.py pretix/base/exporters/answers.py
-#: pretix/base/models/items.py pretix/control/navigation.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Questions"
-msgstr "Pertanyaan"
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order positions"
+msgid "Order position data fields"
+msgstr "Posisi pesanan"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy
@@ -902,6 +966,12 @@ msgstr "Data produk"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
+msgstr "Detail pesanan"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order details"
+msgid "Order data fields"
 msgstr "Detail pesanan"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
@@ -923,15 +993,13 @@ msgid "Event or date information"
 msgstr "Kirim informasi pemulihan"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/pdf.py pretix/control/forms/filter.py
-#: pretix/control/forms/organizer.py
-#: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/event.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/pdf.py
+#: pretix/control/forms/filter.py pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/plugins/badges/exporters.py pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_change_form.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
@@ -945,10 +1013,8 @@ msgid "Attendee"
 msgstr "Nama peserta"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/models/customers.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
 msgstr "email peserta"
 
@@ -959,10 +1025,8 @@ msgid "Attendee or order email"
 msgstr "email peserta"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/pdf.py pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/plugins/badges/exporters.py
+#: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
 msgstr "Perusahaan peserta"
 
@@ -1183,9 +1247,16 @@ msgstr "Daftar check-in"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy, python-brace-format
-#| msgid "Question: %(name)s"
-msgid "Question: {name}"
-msgstr "Pertanyaan: %(name)s"
+#| msgctxt "invoice"
+#| msgid "Attendee: {name}"
+msgid "Data field: {name}"
+msgstr "Peserta: {name}"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy, python-brace-format
+#| msgid "Order denied: {code}"
+msgid "Order data field: {name}"
+msgstr "Pesanan ditolak: {code}"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -1252,6 +1323,10 @@ msgid ""
 msgstr ""
 "Unduh file ZIP termasuk semua file yang telah diunggah oleh pelanggan kamu "
 "saat membuat pesanan."
+
+#: pretix/base/exporters/answers.py
+msgid "Questions"
+msgstr "Pertanyaan"
 
 #: pretix/base/exporters/answers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/checkin.py pretix/base/models/items.py
@@ -1749,16 +1824,16 @@ msgid "Address"
 msgstr "Alamat"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "ZIP code"
 msgstr "Kode Pos"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "City"
@@ -1766,9 +1841,9 @@ msgstr "Kota"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/settings.py pretix/base/views/js_helpers.py
-#: pretix/control/forms/event.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/settings.py
+#: pretix/base/views/js_helpers.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -1778,8 +1853,8 @@ msgid "State"
 msgstr "Negara"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -1808,7 +1883,7 @@ msgid "Invoice recipient:"
 msgstr "Penerima tagihan:"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/items.py
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
@@ -1957,6 +2032,7 @@ msgstr "Kategori Produk"
 #: pretix/base/models/items.py pretix/base/models/tax.py
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/items/discounts.html
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Internal name"
 msgstr "Nama dalaman"
 
@@ -2010,8 +2086,6 @@ msgid "Is an admission ticket"
 msgstr "Merupakan tiket masuk"
 
 #: pretix/base/exporters/items.py
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
 msgid "Personalized ticket"
 msgstr "Tiket yang dipersonalisasi"
 
@@ -2219,7 +2293,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/items/base.html
 #: pretix/control/templates/pretixcontrol/items/discounts.html
 #: pretix/control/templates/pretixcontrol/items/index.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/autocheckin/forms.py pretix/plugins/autocheckin/models.py
@@ -2646,8 +2719,9 @@ msgstr "Status pembayaran"
 msgid "Refund states"
 msgstr "Status pengembalian dana"
 
-#: pretix/base/exporters/orderlist.py pretix/base/models/items.py
-#: pretix/base/models/orders.py
+#: pretix/base/exporters/orderlist.py
+#: pretix/base/management/commands/check_translations_loadable.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
@@ -3176,10 +3250,6 @@ msgstr ""
 "rusak."
 
 #: pretix/base/forms/questions.py
-msgid "Street"
-msgstr "Jalan"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3213,6 +3283,16 @@ msgstr "Silakan masukkan saluran penjualan yang valid."
 #| msgid "Please enter the correct result."
 msgid "Please enter a date and time no later than {max}."
 msgstr "Silakan masukkan hasil yang benar."
+
+#: pretix/base/forms/questions.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "This question will be asked during check-in."
+msgstr "Pertanyaan ini akan ditanyakan saat check-in."
+
+#: pretix/base/forms/questions.py pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "Hidden question"
+msgstr "Pertanyaan tersembunyi"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3813,9 +3893,11 @@ msgid "Category {val}"
 msgstr "Kategori {val}"
 
 #: pretix/base/logentrytypes.py
-#, python-brace-format
-msgid "Question {val}"
-msgstr "Pertanyaan {val}"
+#, fuzzy, python-brace-format
+#| msgctxt "subevent"
+#| msgid "Date {val}"
+msgid "Data field {val}"
+msgstr "Tanggal {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3835,6 +3917,36 @@ msgstr "Berbasis NFC UID"
 #: pretix/base/migrations/0077_auto_20171124_1629_squashed_0088_auto_20180328_1217.py
 msgid "Default list"
 msgstr "Daftar bawaan"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "All personalized products"
+msgid "personalized products"
+msgstr "Semua produk yang dipersonalisasi"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Check-in history"
+msgid "Check-in questions for"
+msgstr "Riwayat check-in"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden questions for"
+msgstr "Pertanyaan tersembunyi"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Per-order questions"
+msgstr "Sertakan pertanyaan"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Hidden per-order questions"
+msgstr "Sertakan pertanyaan"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3899,7 +4011,13 @@ msgstr "Anda harus memilih tanggal."
 
 #: pretix/base/modelimport_orders.py
 msgid ""
-"The product can be specified by its internal ID, full name or internal name."
+"The product can be specified by its internal ID, full name or internal name. "
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
+
+#: pretix/base/modelimport_orders.py
+msgid " (as normal product, not addon)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
@@ -3960,7 +4078,6 @@ msgstr "Alamat email peserta"
 
 #: pretix/base/modelimport_orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
 msgstr "Alamat peserta"
 
@@ -4021,9 +4138,6 @@ msgid "You need to select a specific seat."
 msgstr "Anda perlu memilih kursi tertentu."
 
 #: pretix/base/modelimport_orders.py pretix/base/models/items.py
-#: pretix/control/forms/item.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Question"
 msgstr "Pertanyaan"
 
@@ -5984,20 +6098,10 @@ msgstr ""
 "Pengenal hanya boleh berisi huruf, angka, titik, garis, dan garis bawah."
 
 #: pretix/base/models/items.py
-msgid "Help text"
-msgstr "Teks bantuan"
-
-#: pretix/base/models/items.py
-msgid "If the question needs to be explained or clarified, do it here!"
-msgstr ""
-"Jika pertanyaannya perlu dijelaskan atau diklarifikasi, lakukan di sini!"
-
-#: pretix/base/models/items.py
 msgid "Question type"
 msgstr "Tipe pertanyaan"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Required question"
 msgstr "Pertanyaan wajib"
 
@@ -6015,23 +6119,26 @@ msgstr ""
 "Tidak didukung oleh semua aplikasi check-in untuk semua jenis pertanyaan."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "Ask during check-in"
 msgid "Show answer during check-in"
 msgstr "Tanyakan saat check-in"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Hidden question"
-msgstr "Pertanyaan tersembunyi"
-
-#: pretix/base/models/items.py
 msgid "This question will only show up in the backend."
 msgstr "Pertanyaan ini hanya akan muncul di backend."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Print answer on invoices"
 msgstr "Cetak jawaban pada faktur"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Text on invoice"
+msgid "Label on invoice"
+msgstr "Teks pada faktur"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -6068,12 +6175,22 @@ msgstr ""
 "biasanya digunakan untuk foto yang dicetak pada lencana."
 
 #: pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
-msgstr "Pengenal ini sudah digunakan untuk pertanyaan lain."
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Data field"
+msgstr "bidang email"
+
+#: pretix/base/models/items.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Custom fields"
+msgid "Data fields"
+msgstr "Bidang khusus"
 
 #: pretix/base/models/items.py
-msgid "An answer to this question is required to proceed."
-msgstr "Jawaban atas pertanyaan ini diperlukan untuk melanjutkan."
+msgid "This identifier is already used for a different question."
+msgstr "Pengenal ini sudah digunakan untuk pertanyaan lain."
 
 #: pretix/base/models/items.py
 msgid "Invalid input type."
@@ -6165,6 +6282,101 @@ msgstr "Opsi pertanyaan"
 #: pretix/base/models/items.py
 msgid "Question options"
 msgstr "Opsi pertanyaan"
+
+#: pretix/base/models/items.py
+msgid "Order-wide, before purchase"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "Order-wide, hidden"
+msgstr "Pesanan ditolak"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "The product has been changed."
+msgid "Per product, before purchase"
+msgstr "Produk telah diubah."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Perform update checks"
+msgid "Per product, at check-in"
+msgstr "Lakukan pemeriksaan pembaruan"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Set product price to"
+msgid "Per product, hidden"
+msgstr "Tetapkan harga produk ke"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Question type"
+msgid "Questionnaire type"
+msgstr "Tipe pertanyaan"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "This question will be asked to buyers of the selected products"
+msgid "This questionnaire will be asked to buyers of the selected products"
+msgstr "Pertanyaan ini akan ditanyakan kepada pembeli produk yang dipilih"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Custom fields"
+msgid "System data field"
+msgstr "Bidang khusus"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "User ID field"
+msgid "User-defined data field"
+msgstr "Bidang ID Pengguna"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to order-level questions via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "End"
+msgid "and"
+msgstr "Akhir"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to the same product \"{item}\" via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Street"
+msgstr "Jalan"
+
+#: pretix/base/models/items.py
+msgid "Help text"
+msgstr "Teks bantuan"
+
+#: pretix/base/models/items.py
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr ""
+"Jika pertanyaannya perlu dijelaskan atau diklarifikasi, lakukan di sini!"
+
+#: pretix/base/models/items.py
+msgid "An answer to this question is required to proceed."
+msgstr "Jawaban atas pertanyaan ini diperlukan untuk melanjutkan."
 
 #: pretix/base/models/items.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -8249,14 +8461,21 @@ msgstr "Kartu hadiah: Tanggal kedaluwarsa"
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#, python-brace-format
-msgid "Question: {question}"
+#, fuzzy, python-brace-format
+#| msgid "Question: {question}"
+msgid "Data field: {question}"
 msgstr "Pertanyaan: {question}"
 
 #: pretix/base/pdf.py
 #, python-brace-format
 msgid "<Answer: {question}>"
 msgstr "<Jawaban: {question}>"
+
+#: pretix/base/pdf.py
+#, fuzzy, python-brace-format
+#| msgid "Create a new question"
+msgid "Order data field: {question}"
+msgstr "Buat pertanyaan baru"
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -9871,6 +10090,12 @@ msgstr ""
 "menghubungi penyelenggara acara untuk informasi lebih lanjut."
 
 #: pretix/base/services/placeholders.py
+#, fuzzy
+#| msgid "Anonymize user"
+msgid "anonymous user"
+msgstr "Anonimkan pengguna"
+
+#: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "View registration details"
 msgstr "Lihat detail pendaftaran"
@@ -10225,77 +10450,6 @@ msgstr ""
 "Jika seseorang membeli beberapa tiket dan kamu mengirim email ke semua "
 "peserta, dengan opsi ini harga tiket tidak akan ditampilkan di halaman tiket "
 "masing-masing peserta. Pembeli tiket tentunya akan melihat harganya."
-
-#: pretix/base/settings.py
-msgid "Ask for attendee names"
-msgstr "Tanyakan nama peserta"
-
-#: pretix/base/settings.py
-msgid "Ask for a name for all personalized tickets."
-msgstr "Mintalah nama untuk semua tiket yang dipersonalisasi."
-
-#: pretix/base/settings.py
-msgid "Require attendee names"
-msgstr "Membutuhkan nama peserta"
-
-#: pretix/base/settings.py
-msgid "Require customers to fill in the names of all attendees."
-msgstr "Mewajibkan pelanggan untuk mengisi nama semua peserta."
-
-#: pretix/base/settings.py
-msgid "Ask for email addresses per ticket"
-msgstr "Mintalah alamat email per tiket"
-
-#: pretix/base/settings.py
-msgid ""
-"Normally, pretix asks for one email address per order and the order "
-"confirmation will be sent only to that email address. If you enable this "
-"option, the system will additionally ask for individual email addresses for "
-"every personalized ticket. This might be useful if you want to obtain "
-"individual addresses for every attendee even in case of group orders. "
-"However, pretix will send the order confirmation by default only to the one "
-"primary email address, not to the per-attendee addresses. You can however "
-"enable this in the email settings."
-msgstr ""
-"Biasanya, pretix meminta satu alamat email per pesanan dan konfirmasi "
-"pesanan hanya akan dikirim ke alamat email tersebut. Jika kamu mengaktifkan "
-"opsi ini, sistem juga akan meminta alamat email individual untuk setiap "
-"tiket yang dipersonalisasi. Ini mungkin berguna jika kamu ingin mendapatkan "
-"alamat individual untuk setiap peserta bahkan dalam kasus pesanan kelompok. "
-"Namun, pretix akan mengirimkan konfirmasi pesanan secara default hanya ke "
-"satu alamat email utama, bukan ke alamat per peserta. Namun kamu dapat "
-"mengaktifkannya di pengaturan email."
-
-#: pretix/base/settings.py
-msgid "Require email addresses per ticket"
-msgstr "Memerlukan alamat email per tiket"
-
-#: pretix/base/settings.py
-msgid ""
-"Require customers to fill in individual email addresses for all personalized "
-"tickets. See the above option for more details. One email address for the "
-"order confirmation will always be required regardless of this setting."
-msgstr ""
-"Wajibkan pelanggan untuk mengisi alamat email individual untuk semua tiket "
-"yang dipersonalisasi. Lihat opsi di atas untuk lebih jelasnya. Satu alamat "
-"email untuk konfirmasi pesanan akan selalu diperlukan terlepas dari "
-"pengaturan ini."
-
-#: pretix/base/settings.py
-msgid "Ask for company per ticket"
-msgstr "Mintalah perusahaan per tiket"
-
-#: pretix/base/settings.py
-msgid "Require company per ticket"
-msgstr "Membutuhkan perusahaan per tiket"
-
-#: pretix/base/settings.py
-msgid "Ask for postal addresses per ticket"
-msgstr "Mintalah alamat pos per tiket"
-
-#: pretix/base/settings.py
-msgid "Require postal addresses per ticket"
-msgstr "Memerlukan alamat pos per tiket"
 
 #: pretix/base/settings.py
 msgid "Ask for the order email address twice"
@@ -10833,6 +10987,27 @@ msgid ""
 "If postponed payment is allowed on a sales channel, customers can complete "
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"Only allow payment methods available for an order's original sales channel"
+msgstr ""
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgctxt "payment_state"
+#| msgid "created"
+msgid "Deprecated"
+msgstr "dibuat"
+
+#: pretix/base/settings.py
+msgid ""
+"If this option is set, an order will always only have payment methods "
+"available based on the sales channel it was created on. Otherwise, the "
+"payment methods will be based on the sales channel used to access the order. "
+"We plan to remove this option, please contact us for alternatives if you "
+"rely on this."
 msgstr ""
 
 #: pretix/base/settings.py
@@ -13129,19 +13304,6 @@ msgstr ""
 "menggunakannya mis. untuk menjelaskan cara mendapatkan kode voucher."
 
 #: pretix/base/settings.py
-msgid "Attendee data explanation"
-msgstr "Penjelasan data peserta"
-
-#: pretix/base/settings.py
-msgid ""
-"This text will be shown above the questions asked for every personalized "
-"product. You can use it e.g. to explain why you need information from them."
-msgstr ""
-"Teks ini akan ditampilkan di atas pertanyaan yang diajukan untuk setiap "
-"produk yang dipersonalisasi. Kamu dapat menggunakannya mis. untuk "
-"menjelaskan mengapa kamu memerlukan informasi dari mereka."
-
-#: pretix/base/settings.py
 msgid "Additional success message"
 msgstr "Pesan sukses tambahan"
 
@@ -13417,17 +13579,6 @@ msgid ""
 msgstr ""
 "Lokal default kamu juga harus diaktifkan untuk acara kamu (lihat kotak di "
 "atas)."
-
-#: pretix/base/settings.py
-msgid ""
-"You cannot require specifying attendee names if you do not ask for them."
-msgstr ""
-"Anda tidak dapat meminta untuk menyebutkan nama peserta jika kamu tidak "
-"memintanya."
-
-#: pretix/base/settings.py
-msgid "You have to ask for attendee emails if you want to make them required."
-msgstr "Anda harus meminta email peserta jika kamu ingin mewajibkannya."
 
 #: pretix/base/settings.py
 msgid ""
@@ -14633,42 +14784,6 @@ msgstr ""
 "Terjadi kesalahan validasi pada setelan yang bukan bagian dari formulir ini: "
 "{error}"
 
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Name format"
-msgstr "Format nama"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"This defines how pretix will ask for human names. Changing this after you "
-"already received orders might lead to unexpected behavior when sorting or "
-"changing names."
-msgstr ""
-"Ini mendefinisikan bagaimana pretix akan menanyakan nama manusia. Mengubah "
-"ini setelah kamu menerima pesanan mungkin menyebabkan perilaku tak terduga "
-"saat menyortir atau mengubah nama."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Allowed titles"
-msgstr "Judul yang diperbolehkan"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"If the naming scheme you defined above allows users to input a title, you "
-"can use this to restrict the set of selectable titles."
-msgstr ""
-"Jika skema penamaan yang kamu tentukan di atas memungkinkan pengguna "
-"memasukkan judul, kamu dapat menggunakan ini untuk membatasi kumpulan judul "
-"yang dapat dipilih."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-#, python-brace-format
-msgid "Ask for {fields}, display like {example}"
-msgstr "Mintalah {fields}, tampilkan seperti {example}"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Free text input"
-msgstr "Masukan teks gratis"
-
 #: pretix/control/forms/event.py
 msgid "Do not ask"
 msgstr "Jangan tanya"
@@ -14678,7 +14793,7 @@ msgid "Ask, but do not require input"
 msgstr "Bertanya, tetapi tidak memerlukan masukan"
 
 #: pretix/control/forms/event.py
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Ask and require input"
 msgstr "Bertanya dan membutuhkan masukan"
 
@@ -14792,8 +14907,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/forms/event.py
-msgid "Generate invoices for Sales channels"
-msgstr "Hasilkan faktur untuk saluran Penjualan"
+#, fuzzy
+#| msgid "Do not generate invoices"
+msgid "Sales channels to generate invoices for"
+msgstr "Jangan membuat faktur"
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -14835,6 +14952,42 @@ msgstr ""
 #: pretix/control/forms/event.py
 msgid "Recommended"
 msgstr "Direkomendasikan"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Name format"
+msgstr "Format nama"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"This defines how pretix will ask for human names. Changing this after you "
+"already received orders might lead to unexpected behavior when sorting or "
+"changing names."
+msgstr ""
+"Ini mendefinisikan bagaimana pretix akan menanyakan nama manusia. Mengubah "
+"ini setelah kamu menerima pesanan mungkin menyebabkan perilaku tak terduga "
+"saat menyortir atau mengubah nama."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Allowed titles"
+msgstr "Judul yang diperbolehkan"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"If the naming scheme you defined above allows users to input a title, you "
+"can use this to restrict the set of selectable titles."
+msgstr ""
+"Jika skema penamaan yang kamu tentukan di atas memungkinkan pengguna "
+"memasukkan judul, kamu dapat menggunakan ini untuk membatasi kumpulan judul "
+"yang dapat dipilih."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+#, python-brace-format
+msgid "Ask for {fields}, display like {example}"
+msgstr "Mintalah {fields}, tampilkan seperti {example}"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Free text input"
+msgstr "Masukan teks gratis"
 
 #: pretix/control/forms/event.py
 msgid "The online shop must be selected to receive these emails."
@@ -15171,9 +15324,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Mewajibkan semua peserta untuk mengisi nama mereka"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "By default, we will ask for names but not require them. You can turn this "
+#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
-"off completely in the settings."
+"off completely by changing the attendee data questionnaire."
 msgstr ""
 "Secara default, kami akan meminta nama tetapi tidak memerlukannya. Kamu "
 "dapat mematikannya sepenuhnya di pengaturan."
@@ -15441,22 +15598,6 @@ msgstr "Belanja langsung dan pra-penjualan berjalan"
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Tidak aktif"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Prapenjualan belum dimulai"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Prapenjualan selesai"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -16066,6 +16207,14 @@ msgstr ""
 "Pilih opsi ini mis. untuk kaos yang tersedia dalam berbagai ukuran. Kamu "
 "dapat memilih variasi pada langkah berikutnya."
 
+#: pretix/control/forms/item.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/index.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Questions"
+msgid "Questionnaires"
+msgstr "Pertanyaan"
+
 #: pretix/control/forms/item.py
 msgid "No category"
 msgstr "Tidak ada kategori"
@@ -16185,11 +16334,17 @@ msgstr ""
 "yang valid harus dipilih."
 
 #: pretix/control/forms/item.py
+#, fuzzy
+#| msgid ""
+#| "Your product grants a non-transferable membership and should therefore be "
+#| "a personalized admission ticket. Otherwise customers might not be able to "
+#| "use the membership later. If you want the membership to be non-"
+#| "personalized, set the membership type to be transferable."
 msgid ""
-"Your product grants a non-transferable membership and should therefore be a "
-"personalized admission ticket. Otherwise customers might not be able to use "
-"the membership later. If you want the membership to be non-personalized, set "
-"the membership type to be transferable."
+"Your product grants a non-transferable membership and should therefore ask "
+"for attendee name. Otherwise customers might not be able to use the "
+"membership later. If you want the membership to be non-personalized, set the "
+"membership type to be transferable."
 msgstr ""
 "Produk kamu memberikan keanggotaan yang tidak dapat dipindahtangankan dan "
 "oleh karena itu harus berupa tiket masuk yang dipersonalisasi. Jika tidak, "
@@ -16229,6 +16384,12 @@ msgstr "Pengaya"
 #: pretix/control/forms/item.py
 msgid "You added the same add-on category twice"
 msgstr "Anda menambahkan kategori tambahan yang sama dua kali"
+
+#: pretix/control/forms/item.py
+#: pretix/control/templates/pretixcontrol/items/categories.html
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Create a new category"
+msgstr "Buat kategori baru"
 
 #: pretix/control/forms/item.py
 msgid ""
@@ -17165,7 +17326,6 @@ msgid "Events with active plugin"
 msgstr ""
 
 #: pretix/control/forms/renderers.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgctxt "form"
 msgid "Optional"
 msgstr "Opsional"
@@ -18868,16 +19028,38 @@ msgid "The event details have been changed."
 msgstr "Detail acara telah diubah."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been added to the question."
+#, fuzzy
+#| msgid "An answer option has been added to the question."
+msgid "An answer option has been added to the data field."
 msgstr "Opsi jawaban telah ditambahkan ke pertanyaan."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been removed from the question."
+#, fuzzy
+#| msgid "An answer option has been removed from the question."
+msgid "An answer option has been removed from the data field."
 msgstr "Opsi jawaban telah dihapus dari pertanyaan."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Pilihan jawaban telah diubah."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The new question has been created."
+msgid "A questionnaire has been created."
+msgstr "Pertanyaan baru telah dibuat."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been deleted."
+msgstr "Pertanyaannya telah dihapus."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been changed."
+msgid "A questionnaire has been changed."
+msgstr "Pertanyaannya telah diubah."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -19070,20 +19252,28 @@ msgid "The quota has been re-opened."
 msgstr "Kuota telah dibuka kembali."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been added."
-msgstr "Pertanyaannya telah ditambahkan."
+#, fuzzy
+#| msgid "The tax rule has been added."
+msgid "The data field has been added."
+msgstr "Aturan perpajakan telah ditambahkan."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been deleted."
-msgstr "Pertanyaannya telah dihapus."
+#, fuzzy
+#| msgid "The gate has been deleted."
+msgid "The data field has been deleted."
+msgstr "Gerbangnya telah dihapus."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been changed."
-msgstr "Pertanyaannya telah diubah."
+#, fuzzy
+#| msgid "The gate has been changed."
+msgid "The data field has been changed."
+msgstr "Gerbangnya telah diubah."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been reordered."
-msgstr "Pertanyaannya telah disusun ulang."
+#, fuzzy
+#| msgid "The category has been reordered."
+msgid "The data field has been reordered."
+msgstr "Kategori telah disusun ulang."
 
 #: pretix/control/logdisplay.py
 msgid "The discount has been added."
@@ -19152,7 +19342,6 @@ msgstr "Dasbor"
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 #: pretix/control/templates/pretixcontrol/item/index.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -19439,6 +19628,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/auth/login_2fa.html
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/events/create_base.html
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 #: pretix/control/templates/pretixcontrol/shredder/index.html
@@ -19593,6 +19783,9 @@ msgstr "Atur password baruTetapkan kata sandi baru"
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
 #: pretix/control/templates/pretixcontrol/event/cancel.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
@@ -20239,7 +20432,6 @@ msgstr "Hapus pertanyaan"
 #: pretix/control/templates/pretixcontrol/checkin/list_edit.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Advanced"
 msgstr "Canggih"
 
@@ -21297,6 +21489,45 @@ msgstr ""
 "Namun, karena toko kamu offline, toko tersebut hanya dapat dilihat oleh tim "
 "penyelenggara sesuai dengan izin yang kamu konfigurasikan."
 
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#, fuzzy
+#| msgid "Ask for invoice address"
+msgid "Customer name and invoice address"
+msgstr "Minta alamat faktur"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Customer data (once per order)"
+msgid "(once per order)"
+msgstr "Data pelanggan (sekali per pesanan)"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#, fuzzy
+#| msgid "Base settings"
+msgid "Name settings"
+msgstr "Pengaturan dasar"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+msgid ""
+"\n"
+"                These settings apply to the names in invoice addresses as "
+"well as on tickets.\n"
+"            "
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Kontak informasi"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info"
+msgstr "Kontak informasi"
+
 #: pretix/control/templates/pretixcontrol/event/fragment_geodata.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Geo coordinates"
@@ -21401,6 +21632,20 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Address form"
 msgstr "Formulir alamat"
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+msgid "We moved some settings to a new place."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#, python-format
+msgid ""
+"\n"
+"                            To customize the information requested from your "
+"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                        "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21797,7 +22042,6 @@ msgid "Top recommendation"
 msgstr "Rekomendasi teratas"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Experimental feature"
 msgstr "Fitur eksperimental"
@@ -22007,28 +22251,46 @@ msgid "Customer and attendee data"
 msgstr "Data pelanggan dan peserta"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Customer data (once per order)"
-msgstr "Data pelanggan (sekali per pesanan)"
+#, fuzzy
+#| msgid "Product name and variation"
+msgid "Contact details and custom questions"
+msgstr "Nama produk dan variasi"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Name and address"
-msgstr "Nama dan alamat"
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"\n"
+"                                    To customise the information requested "
+"from your customers during checkout, use the %(link)squestionnaire "
+"editor%(endlink)s.\n"
+"                                "
+msgstr ""
+"\n"
+"                                        dari %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "See invoice settings"
-msgstr "Lihat pengaturan faktur"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Attendee data (once per personalized ticket)"
-msgstr "Data peserta (sekali per tiket yang dipersonalisasi)"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Custom fields"
-msgstr "Bidang khusus"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Manage questions"
+#, fuzzy
+#| msgid "Manage questions"
+msgid "Manage questionnaires"
 msgstr "Kelola pertanyaan"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Change details"
+msgid "Manage data fields"
+msgstr "Ubah detailnya"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy
+#| msgid "Invoice address name"
+msgid "Manage invoice address form"
+msgstr "Nama alamat faktur"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #, fuzzy
@@ -22066,6 +22328,22 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Add confirmation text"
 msgstr "Tambahkan teks konfirmasi"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"\n"
+"                                To change the help texts of questions asked "
+"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                            "
+msgstr ""
+"\n"
+"                                        dari %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -22645,20 +22923,6 @@ msgstr "Lebih banyak kuota"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Toko dinonaktifkan"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "Di jual"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
 msgid "Open event dashboard"
 msgstr "Buka dasbor acara"
 
@@ -23032,49 +23296,6 @@ msgid "Examples: Merchandise, donations, gift cards, add-ons to a main ticket."
 msgstr "Contoh: Merchandise, donasi, kartu hadiah, tambahan pada tiket utama."
 
 #: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Personalization"
-msgstr "Personalisasi"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"When this ticket is purchased, the system will ask for a name or other "
-"details according to your event settings."
-msgstr ""
-"Saat tiket ini dibeli, sistem akan menanyakan nama atau detail lainnya "
-"sesuai dengan pengaturan acara Anda."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"This will currently have no effect since all data fields are turned off in "
-"event settings."
-msgstr ""
-"Saat ini hal ini tidak akan berpengaruh karena semua bidang data "
-"dinonaktifkan di pengaturan peristiwa."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Change settings"
-msgstr "Ubah pengaturanUbah pengaturan"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Non-personalized ticket"
-msgstr "Tiket yang tidak dipersonalisasi"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"The system will not ask for a name or other attendee details. This only "
-"affects system-provided fields, you can still add your own questions."
-msgstr ""
-"Sistem tidak akan menanyakan nama atau detail peserta lainnya. Ini hanya "
-"memengaruhi kolom yang disediakan sistem, kamu masih dapat menambahkan "
-"pertanyaan kamu sendiri."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
 msgid "Product without variations"
 msgstr "Produk tanpa variasi"
 
@@ -23324,10 +23545,6 @@ msgid "You haven't created any categories yet."
 msgstr "Anda belum membuat kategori apa pun."
 
 #: pretix/control/templates/pretixcontrol/items/categories.html
-msgid "Create a new category"
-msgstr "Buat kategori baru"
-
-#: pretix/control/templates/pretixcontrol/items/categories.html
 #, fuzzy
 #| msgid "Category name"
 msgid "Category type"
@@ -23570,12 +23787,24 @@ msgid "Create a new product"
 msgstr "Buat produk baru"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Personalized admission ticket"
-msgstr "Tiket masuk yang dipersonalisasi"
+#, fuzzy
+#| msgid "Admission time"
+msgid "Admission ticket"
+msgstr "Waktu masuk"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Admission ticket without personalization"
-msgstr "Tiket masuk tanpa personalisasi"
+msgid "Personal data of attendees required"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+#, fuzzy
+#| msgid "System question"
+msgid "Custom questions asked"
+msgstr "Pertanyaan sistem"
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Personal data of attendees asked"
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -23620,13 +23849,17 @@ msgstr "termasuk. %(rate)s%% %(taxname)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, python-format
-msgid "Question: %(name)s"
-msgstr "Pertanyaan: %(name)s"
+#, fuzzy, python-format
+#| msgid "Quota: %(name)s"
+msgid "Data field: %(name)s"
+msgstr "Kuota: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Edit question"
-msgstr "Sunting pertanyaan"
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Edit data field"
+msgstr "bidang email"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
@@ -23639,9 +23872,17 @@ msgid "No matching answers found."
 msgstr "Tidak ditemukan jawaban yang cocok."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "You need to assign the question to a product to collect answers."
+#, fuzzy
+#| msgid "You need to assign the question to a product to collect answers."
+msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr ""
 "Anda perlu menetapkan pertanyaan ke suatu produk untuk mengumpulkan jawaban."
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy
+#| msgid "Edit question"
+msgid "Edit questionnaires"
+msgstr "Sunting pertanyaan"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
@@ -23652,6 +23893,12 @@ msgstr "Menghitung"
 #| msgid "Copy answers"
 msgid "%% of answers"
 msgstr "Salin jawaban"
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy, python-format
+#| msgid "Modify orders"
+msgid "%% of orders"
+msgstr "Ubah pesanan"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy, python-format
@@ -23666,50 +23913,93 @@ msgid "Sum"
 msgstr "Jumlah"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Question history"
-msgstr "Sejarah pertanyaan"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Date history"
+msgid "Data field history"
+msgstr "Riwayat tanggal"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question"
-msgstr "Hapus pertanyaan"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Delete date"
+msgid "Delete data field"
+msgstr "Hapus tanggal"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete the question <strong>%(question)s</"
+#| "strong>?"
 msgid ""
-"Are you sure you want to delete the question <strong>%(question)s</strong>?"
+"Are you sure you want to delete the data field <strong>%(question)s</strong>?"
 msgstr ""
 "Apakah kamu yakin ingin menghapus pertanyaan <strong>%(question)s</strong>?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy, python-format
+#| msgid ""
+#| "All answers to the question given by the buyers of the following products "
+#| "will be <strong>lost</strong>."
 msgid ""
-"All answers to the question given by the buyers of the following products "
-"will be <strong>lost</strong>."
+"All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
 "Semua jawaban atas pertanyaan yang diberikan oleh pembeli produk berikut "
 "akan <strong>hilang</strong>."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
 msgid ""
-"If you want to keep the answers, <a href=\"%(url)s\">edit the question</a> "
-"and set it to hidden."
+"If you want to keep the answers, remove the data field from its "
+"questionnaires or set them to hidden."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#: pretix/control/views/item.py
+msgid ""
+"This data field is referenced by a dependent question and can therefore not "
+"be deleted."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"To delete it, remove it manually from the following questionnaires first:"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"This data field is currently referenced by the following questionnaires. If "
+"you delete it, it will be removed from these questionnaires."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 #, fuzzy
 #| msgid "Delete question"
-msgid "Delete question and all answers"
+msgid "Delete data field and all answers"
 msgstr "Hapus pertanyaan"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Create a new date"
+msgid "Create new data field"
+msgstr "Buat tanggal baru"
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"If you mark a Yes/No question as required, it means that the user has to "
-"select Yes and No is not accepted. If you want to allow both options, do not "
-"make this field required."
+"\n"
+"                In this step, you create the data field in which answers are "
+"stored. After clicking \"Continue\", there is a\n"
+"                second step where you enter the question and help text that "
+"are displayed to your customers.\n"
+"                "
 msgstr ""
-"Jika kamu menandai pertanyaan Ya/Tidak sebagai wajib, berarti pengguna harus "
-"memilih Ya dan Tidak diterima. Jika kamu ingin mengizinkan kedua opsi, "
-"jangan jadikan bidang ini wajib diisi."
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
+#, fuzzy
+#| msgid "Variation"
+msgid "Validation"
+msgstr "Variasi"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Answer options"
@@ -23743,9 +24033,33 @@ msgstr "Pilihan jawaban baru"
 msgid "Add a new option"
 msgstr "Tambahkan opsi baru"
 
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-msgid "Question dependency"
-msgstr "Ketergantungan pertanyaan"
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "NEW"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"With questionnaires, you can collect additional information about complete "
+"orders or individual order positions."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"For each questionnaire, you can assign related products for which the "
+"questions are asked and decide when the questionnaire will be shown – at "
+"checkout, in the ticket details for each attendee individually, or during "
+"check-in at the venue."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"You can create new questionnaires or manage custom and system data fields "
+"using the buttons below."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "Changes you make are saved instantly."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -23759,67 +24073,43 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new per-ticket question"
-msgstr "Buat pertanyaan baru"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new order-level question"
-msgstr "Buat pertanyaan baru"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Delete question"
-msgid "Per-ticket questions"
-msgstr "Hapus pertanyaan"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"These questions are asked for every ticket, so possibly multiple times in "
-"the same order."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Create a new question"
-msgstr "Buat pertanyaan baru"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "System question"
-msgstr "Pertanyaan sistem"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Ask during check-in"
-msgstr "Tanyakan saat check-in"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "All personalized products"
-msgstr "Semua produk yang dipersonalisasi"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Include questions"
-msgid "Per-order questions"
-msgstr "Sertakan pertanyaan"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"This functionality is in active development and expected to change "
-"significantly over the coming months."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"Per-order questions are currently not supported and will not be displayed in "
-"pretixPOS."
-msgstr ""
+#| msgid "View order details"
+msgid "Per-order data fields"
+msgstr "Lihat detail pesanan"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "The question has been reordered."
-msgid "These questions are asked once per order."
+msgid "These data fields can be used on orders."
 msgstr "Pertanyaannya telah disusun ulang."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new order-level data field"
+msgstr "Buat pertanyaan baru"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Ask during check-in"
+msgid "Show during check-in"
+msgstr "Tanyakan saat check-in"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Delete question"
+msgid "Per-ticket data fields"
+msgstr "Hapus pertanyaan"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+msgid "These data field can be used on individual tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new per-ticket data field"
+msgstr "Buat pertanyaan baru"
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -24012,6 +24302,12 @@ msgid ""
 "including most plugins. Even a low value might be enough if you only use "
 "specific features. Untranslated texts will show up in English."
 msgstr ""
+
+#: pretix/control/templates/pretixcontrol/notify_parent.html
+#, fuzzy
+#| msgid "Please try again."
+msgid "Please wait..."
+msgstr "Silakan coba lagi."
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
 msgid "Disable application"
@@ -24409,6 +24705,13 @@ msgid "Change order information"
 msgstr "Ubah informasi pesanan"
 
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
+#: pretix/presale/templates/pretixpresale/event/order_modify.html
+msgid "Contact information"
+msgstr "Kontak informasi"
+
+#: pretix/control/templates/pretixcontrol/order/change_questions.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
@@ -24421,15 +24724,6 @@ msgstr "Informasi faktur"
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
 msgid "(optional)"
 msgstr "(opsional)"
-
-#: pretix/control/templates/pretixcontrol/order/change_questions.html
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
-#| msgid "Additional information"
-msgid "Additional order information"
-msgstr "Informasi tambahan"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 msgid "Delete order"
@@ -24595,6 +24889,12 @@ msgid "Delete request"
 msgstr "Hapus permintaan"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/presale/templates/pretixpresale/event/base.html
+#: pretix/presale/templates/pretixpresale/event/timemachine.html
+msgid "Change"
+msgstr "Mengubah"
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Cancellation date"
 msgstr "Tanggal pembatalan"
 
@@ -24720,6 +25020,11 @@ msgid "Cancel and reissue"
 msgstr "Batalkan dan terbitkan kembali"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+msgid ""
+"This data field is not asked for this product, but an answer exists anyway."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
 msgstr "Ubah jawaban"
 
@@ -24775,10 +25080,6 @@ msgstr "%(datetime_range)s yang valid"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
 msgstr "Halaman tiket"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-msgid "This question will be asked during check-in."
-msgstr "Pertanyaan ini akan ditanyakan saat check-in."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/orders/overview.html
@@ -24849,12 +25150,6 @@ msgstr "Mengabaikan"
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 msgid "Process refund"
 msgstr "Proses pengembalian dana"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/base.html
-#: pretix/presale/templates/pretixpresale/event/timemachine.html
-msgid "Change"
-msgstr "Mengubah"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -25606,6 +25901,12 @@ msgstr "Pratinjau data"
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
 msgstr "Impor pengaturan"
+
+#: pretix/control/templates/pretixcontrol/orders/import_process.html
+msgid ""
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -26863,12 +27164,6 @@ msgstr "Apakah kamu yakin ingin menghapus properti tersebut?"
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Property:"
 msgstr "Properti:"
-
-#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
-#, fuzzy
-#| msgid "Variation"
-msgid "Validation"
-msgstr "Variasi"
 
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 #, fuzzy
@@ -29523,6 +29818,12 @@ msgid "Your event is not empty, you need to set it up manually."
 msgstr "Acara kamu tidak kosong, kamu perlu mengaturnya secara manual."
 
 #: pretix/control/views/event.py
+#, fuzzy
+#| msgid "You do not have permission to clone this event."
+msgid "You do not have sufficient permission to use this feature."
+msgstr "Anda tidak memiliki izin untuk mengkloning acara ini."
+
+#: pretix/control/views/event.py
 msgid ""
 "Your changes have been saved. You can now go on with looking at the details "
 "or take your event live to start selling!"
@@ -29669,20 +29970,29 @@ msgid "Not all objects have been selected."
 msgstr "Tidak semua objek telah dipilih."
 
 #: pretix/control/views/item.py
-msgid "The requested question does not exist."
-msgstr "Pertanyaan yang diminta tidak ada."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The requested date does not exist."
+msgid "The requested data field does not exist."
+msgstr "Tanggal yang diminta tidak ada."
 
 #: pretix/control/views/item.py
-msgid "The selected question has been deleted."
-msgstr "Pertanyaan yang dipilih telah dihapus."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The selected date has been deleted."
+msgid "The selected data field has been deleted."
+msgstr "Tanggal yang dipilih telah dihapus."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr "Berkas diunggah"
 
 #: pretix/control/views/item.py
-msgid "The new question has been created."
-msgstr "Pertanyaan baru telah dibuat."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The new date has been created."
+msgid "The new data field has been created."
+msgstr "Tanggal baru telah dibuat."
 
 #: pretix/control/views/item.py
 #, fuzzy
@@ -35621,14 +35931,14 @@ msgid "Modify invoice information"
 msgstr "Ubah informasi faktur"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-msgid "Contact information"
-msgstr "Kontak informasi"
-
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Modify contact information"
 msgstr "Ubah informasi kontak"
+
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#, fuzzy
+#| msgid "Additional information"
+msgid "Additional order information"
+msgstr "Informasi tambahan"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Confirmations"
@@ -36098,10 +36408,6 @@ msgid "This ticket has been used once."
 msgid_plural "This ticket has been used %(count)s times."
 msgstr[0] ""
 "Tiket ini telah digunakan satu kali.Tiket ini telah digunakan %(count)s kali."
-
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-msgid "No attendee name provided"
-msgstr "Tidak ada nama peserta yang disediakan"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -38384,6 +38690,195 @@ msgstr "Akses tulis"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "Only admission products can currently be personalized."
+#~ msgstr "Hanya produk tiket masuk yang saat ini dapat dipersonalisasi."
+
+#~ msgid "Circular dependency between questions detected."
+#~ msgstr "Ketergantungan melingkar antar pertanyaan terdeteksi."
+
+#~ msgid "This type of question cannot be asked during check-in."
+#~ msgstr "Pertanyaan seperti ini tidak dapat ditanyakan pada saat check-in."
+
+#, fuzzy, python-brace-format
+#~| msgid "Question: %(name)s"
+#~ msgid "Question: {name}"
+#~ msgstr "Pertanyaan: %(name)s"
+
+#, python-brace-format
+#~ msgid "Question {val}"
+#~ msgstr "Pertanyaan {val}"
+
+#~ msgid "Ask for attendee names"
+#~ msgstr "Tanyakan nama peserta"
+
+#~ msgid "Ask for a name for all personalized tickets."
+#~ msgstr "Mintalah nama untuk semua tiket yang dipersonalisasi."
+
+#~ msgid "Require attendee names"
+#~ msgstr "Membutuhkan nama peserta"
+
+#~ msgid "Require customers to fill in the names of all attendees."
+#~ msgstr "Mewajibkan pelanggan untuk mengisi nama semua peserta."
+
+#~ msgid "Ask for email addresses per ticket"
+#~ msgstr "Mintalah alamat email per tiket"
+
+#~ msgid ""
+#~ "Normally, pretix asks for one email address per order and the order "
+#~ "confirmation will be sent only to that email address. If you enable this "
+#~ "option, the system will additionally ask for individual email addresses "
+#~ "for every personalized ticket. This might be useful if you want to obtain "
+#~ "individual addresses for every attendee even in case of group orders. "
+#~ "However, pretix will send the order confirmation by default only to the "
+#~ "one primary email address, not to the per-attendee addresses. You can "
+#~ "however enable this in the email settings."
+#~ msgstr ""
+#~ "Biasanya, pretix meminta satu alamat email per pesanan dan konfirmasi "
+#~ "pesanan hanya akan dikirim ke alamat email tersebut. Jika kamu "
+#~ "mengaktifkan opsi ini, sistem juga akan meminta alamat email individual "
+#~ "untuk setiap tiket yang dipersonalisasi. Ini mungkin berguna jika kamu "
+#~ "ingin mendapatkan alamat individual untuk setiap peserta bahkan dalam "
+#~ "kasus pesanan kelompok. Namun, pretix akan mengirimkan konfirmasi pesanan "
+#~ "secara default hanya ke satu alamat email utama, bukan ke alamat per "
+#~ "peserta. Namun kamu dapat mengaktifkannya di pengaturan email."
+
+#~ msgid "Require email addresses per ticket"
+#~ msgstr "Memerlukan alamat email per tiket"
+
+#~ msgid ""
+#~ "Require customers to fill in individual email addresses for all "
+#~ "personalized tickets. See the above option for more details. One email "
+#~ "address for the order confirmation will always be required regardless of "
+#~ "this setting."
+#~ msgstr ""
+#~ "Wajibkan pelanggan untuk mengisi alamat email individual untuk semua "
+#~ "tiket yang dipersonalisasi. Lihat opsi di atas untuk lebih jelasnya. Satu "
+#~ "alamat email untuk konfirmasi pesanan akan selalu diperlukan terlepas "
+#~ "dari pengaturan ini."
+
+#~ msgid "Ask for company per ticket"
+#~ msgstr "Mintalah perusahaan per tiket"
+
+#~ msgid "Require company per ticket"
+#~ msgstr "Membutuhkan perusahaan per tiket"
+
+#~ msgid "Ask for postal addresses per ticket"
+#~ msgstr "Mintalah alamat pos per tiket"
+
+#~ msgid "Require postal addresses per ticket"
+#~ msgstr "Memerlukan alamat pos per tiket"
+
+#~ msgid "Attendee data explanation"
+#~ msgstr "Penjelasan data peserta"
+
+#~ msgid ""
+#~ "This text will be shown above the questions asked for every personalized "
+#~ "product. You can use it e.g. to explain why you need information from "
+#~ "them."
+#~ msgstr ""
+#~ "Teks ini akan ditampilkan di atas pertanyaan yang diajukan untuk setiap "
+#~ "produk yang dipersonalisasi. Kamu dapat menggunakannya mis. untuk "
+#~ "menjelaskan mengapa kamu memerlukan informasi dari mereka."
+
+#~ msgid ""
+#~ "You cannot require specifying attendee names if you do not ask for them."
+#~ msgstr ""
+#~ "Anda tidak dapat meminta untuk menyebutkan nama peserta jika kamu tidak "
+#~ "memintanya."
+
+#~ msgid ""
+#~ "You have to ask for attendee emails if you want to make them required."
+#~ msgstr "Anda harus meminta email peserta jika kamu ingin mewajibkannya."
+
+#~ msgid "Generate invoices for Sales channels"
+#~ msgstr "Hasilkan faktur untuk saluran Penjualan"
+
+#~ msgid "The question has been added."
+#~ msgstr "Pertanyaannya telah ditambahkan."
+
+#~ msgid "The question has been reordered."
+#~ msgstr "Pertanyaannya telah disusun ulang."
+
+#~ msgid "Name and address"
+#~ msgstr "Nama dan alamat"
+
+#~ msgid "See invoice settings"
+#~ msgstr "Lihat pengaturan faktur"
+
+#~ msgid "Attendee data (once per personalized ticket)"
+#~ msgstr "Data peserta (sekali per tiket yang dipersonalisasi)"
+
+#~ msgid "Personalization"
+#~ msgstr "Personalisasi"
+
+#~ msgid ""
+#~ "When this ticket is purchased, the system will ask for a name or other "
+#~ "details according to your event settings."
+#~ msgstr ""
+#~ "Saat tiket ini dibeli, sistem akan menanyakan nama atau detail lainnya "
+#~ "sesuai dengan pengaturan acara Anda."
+
+#~ msgid ""
+#~ "This will currently have no effect since all data fields are turned off "
+#~ "in event settings."
+#~ msgstr ""
+#~ "Saat ini hal ini tidak akan berpengaruh karena semua bidang data "
+#~ "dinonaktifkan di pengaturan peristiwa."
+
+#~ msgid "Change settings"
+#~ msgstr "Ubah pengaturanUbah pengaturan"
+
+#~ msgid "Non-personalized ticket"
+#~ msgstr "Tiket yang tidak dipersonalisasi"
+
+#~ msgid ""
+#~ "The system will not ask for a name or other attendee details. This only "
+#~ "affects system-provided fields, you can still add your own questions."
+#~ msgstr ""
+#~ "Sistem tidak akan menanyakan nama atau detail peserta lainnya. Ini hanya "
+#~ "memengaruhi kolom yang disediakan sistem, kamu masih dapat menambahkan "
+#~ "pertanyaan kamu sendiri."
+
+#~ msgid "Personalized admission ticket"
+#~ msgstr "Tiket masuk yang dipersonalisasi"
+
+#~ msgid "Admission ticket without personalization"
+#~ msgstr "Tiket masuk tanpa personalisasi"
+
+#, python-format
+#~ msgid "Question: %(name)s"
+#~ msgstr "Pertanyaan: %(name)s"
+
+#~ msgid "Question history"
+#~ msgstr "Sejarah pertanyaan"
+
+#~ msgid "Delete question"
+#~ msgstr "Hapus pertanyaan"
+
+#~ msgid ""
+#~ "If you mark a Yes/No question as required, it means that the user has to "
+#~ "select Yes and No is not accepted. If you want to allow both options, do "
+#~ "not make this field required."
+#~ msgstr ""
+#~ "Jika kamu menandai pertanyaan Ya/Tidak sebagai wajib, berarti pengguna "
+#~ "harus memilih Ya dan Tidak diterima. Jika kamu ingin mengizinkan kedua "
+#~ "opsi, jangan jadikan bidang ini wajib diisi."
+
+#~ msgid "Question dependency"
+#~ msgstr "Ketergantungan pertanyaan"
+
+#~ msgid "Ask during check-in"
+#~ msgstr "Tanyakan saat check-in"
+
+#~ msgid "The requested question does not exist."
+#~ msgstr "Pertanyaan yang diminta tidak ada."
+
+#~ msgid "The selected question has been deleted."
+#~ msgstr "Pertanyaan yang dipilih telah dihapus."
+
+#~ msgid "No attendee name provided"
+#~ msgstr "Tidak ada nama peserta yang disediakan"
 
 #~ msgid "State"
 #~ msgstr "Negara"

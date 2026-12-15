@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"POT-Creation-Date: 2026-12-15 12:06+0000\n"
 "PO-Revision-Date: 2025-11-14 06:00+0000\n"
 "Last-Translator: Andrii Andriiashyn <andr_andrey@ukr.net>\n"
 "Language-Team: Ukrainian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -19,6 +19,38 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 5.14.3\n"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Магазин вимкнено"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Попередній продаж закінчено"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Передпродаж не розпочато"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "Продається"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -107,6 +139,10 @@ msgstr "Італійська"
 #: pretix/_base_settings.py
 msgid "Japanese"
 msgstr "Японська"
+
+#: pretix/_base_settings.py
+msgid "Korean"
+msgstr ""
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -254,7 +290,7 @@ msgid "One or more items do not belong to this event."
 msgstr "Один або кілька елементів не належать до цієї події."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
-#: pretix/base/models/waitinglist.py
+#: pretix/base/models/vouchers.py pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
 msgstr "Підподія не належить до цієї події."
 
@@ -318,6 +354,14 @@ msgid "You cannot use program times on an event series."
 msgstr "Ви не можете вибрати підподію, якщо ваша подія не є серією подій."
 
 #: pretix/api/serializers/item.py
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#: pretix/base/models/event.py
+#, fuzzy
+#| msgid "Attendee email"
+msgid "Attendee data"
+msgstr "Адреса електронної пошти відвідувача"
+
+#: pretix/api/serializers/item.py
 #, fuzzy
 #| msgid ""
 #| "Updating add-ons, bundles, or variations via PATCH/PUT is not supported. "
@@ -328,10 +372,6 @@ msgid ""
 msgstr ""
 "Оновлення доповнень, пакетів або варіантів за допомогою PATCH/PUT не "
 "підтримується. Будь ласка, використовуйте виділену вкладену кінцеву точку."
-
-#: pretix/api/serializers/item.py
-msgid "Only admission products can currently be personalized."
-msgstr ""
 
 #: pretix/api/serializers/item.py
 msgid ""
@@ -349,6 +389,15 @@ msgstr ""
 "входу."
 
 #: pretix/api/serializers/item.py
+msgid "is_addon and cross_selling_mode are mutually exclusive"
+msgstr ""
+
+#: pretix/api/serializers/item.py pretix/api/serializers/order.py
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" не є валідним вибором."
+
+#: pretix/api/serializers/item.py
 msgid ""
 "Updating options via PATCH/PUT is not supported. Please use the dedicated "
 "nested endpoint."
@@ -357,20 +406,38 @@ msgstr ""
 "використовуйте виділену вкладену кінцеву точку."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Question cannot depend on a question asked during check-in."
-msgstr "Питання не може залежати від запитання, заданого під час реєстрації."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Circular dependency between questions detected."
-msgstr "Виявлено кругову залежність між запитаннями."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be asked during check-in."
-msgstr "Питання такого типу не можна задавати під час реєстрації."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "This type of question cannot be shown during check-in."
 msgstr "Питання такого типу не можна показувати під час реєстрації."
+
+#: pretix/api/serializers/item.py
+msgid "Question dependencies can only be set to boolean or choice questions."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
+"only be used in combination with the \"country\" field."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
+"only be required if the \"country\" field is also required."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid ""
+"A question can only depend on a previous question from the same "
+"questionnaire."
+msgstr "Питання не може залежати від запитання, заданого під час реєстрації."
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid "A question can only depend on a boolean or choice question."
+msgstr "Питання не може залежати від запитання, заданого під час реєстрації."
 
 #: pretix/api/serializers/media.py
 msgid ""
@@ -379,11 +446,6 @@ msgid ""
 msgstr ""
 "Носій з вказаним ідентифікатором і типом вже існує у вашому акаунті "
 "організатора."
-
-#: pretix/api/serializers/order.py
-#, python-brace-format
-msgid "\"{input}\" is not a valid choice."
-msgstr "\"{input}\" не є валідним вибором."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
 #: pretix/base/services/orders.py
@@ -756,7 +818,7 @@ msgstr "{system} Користувач"
 #: pretix/base/models/notifications.py pretix/base/models/orders.py
 #: pretix/base/pdf.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customers.html
@@ -893,11 +955,11 @@ msgstr "Позиції замовлення"
 msgid "Attendee details"
 msgstr "Адреса електронної пошти відвідувача"
 
-#: pretix/base/datasync/sourcefields.py pretix/base/exporters/answers.py
-#: pretix/base/models/items.py pretix/control/navigation.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Questions"
-msgstr "Запитання"
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order positions"
+msgid "Order position data fields"
+msgstr "Позиції замовлення"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy
@@ -909,6 +971,12 @@ msgstr "Назва продукту"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
+msgstr "Деталі замовлення"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order details"
+msgid "Order data fields"
 msgstr "Деталі замовлення"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
@@ -930,15 +998,13 @@ msgid "Event or date information"
 msgstr "Надіслати інформацію про відновлення"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/pdf.py pretix/control/forms/filter.py
-#: pretix/control/forms/organizer.py
-#: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/event.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/pdf.py
+#: pretix/control/forms/filter.py pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/plugins/badges/exporters.py pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_change_form.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
@@ -952,10 +1018,8 @@ msgid "Attendee"
 msgstr "Ім'я учасника"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/models/customers.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
 msgstr "Адреса електронної пошти відвідувача"
 
@@ -966,10 +1030,8 @@ msgid "Attendee or order email"
 msgstr "Адреса електронної пошти відвідувача"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/pdf.py pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/plugins/badges/exporters.py
+#: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
 msgstr "Компанія-учасник"
 
@@ -1191,9 +1253,16 @@ msgstr "Список реєстрацій"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy, python-brace-format
-#| msgid "Question: %(name)s"
-msgid "Question: {name}"
-msgstr "Запитання: %(name)s"
+#| msgctxt "invoice"
+#| msgid "Attendee: {name}"
+msgid "Data field: {name}"
+msgstr "Учасник:{name}"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy, python-brace-format
+#| msgid "Order denied: {code}"
+msgid "Order data field: {name}"
+msgstr "Замовлення відхилено: {code}"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -1262,6 +1331,10 @@ msgid ""
 "Download a ZIP file including all files that have been uploaded by your "
 "customers while creating an order."
 msgstr ""
+
+#: pretix/base/exporters/answers.py
+msgid "Questions"
+msgstr "Запитання"
 
 #: pretix/base/exporters/answers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/checkin.py pretix/base/models/items.py
@@ -1762,16 +1835,16 @@ msgid "Address"
 msgstr "Адреса"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "ZIP code"
 msgstr "Поштовий індекс"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "City"
@@ -1779,9 +1852,9 @@ msgstr "Місто"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/settings.py pretix/base/views/js_helpers.py
-#: pretix/control/forms/event.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/settings.py
+#: pretix/base/views/js_helpers.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -1791,8 +1864,8 @@ msgid "State"
 msgstr "Штат"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -1821,7 +1894,7 @@ msgid "Invoice recipient:"
 msgstr "Одержувач рахунка-фактури:"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/items.py
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
@@ -1973,6 +2046,7 @@ msgstr "Категорія продукту"
 #: pretix/base/models/items.py pretix/base/models/tax.py
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/items/discounts.html
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Internal name"
 msgstr "Внутрішнє ім'я"
 
@@ -2026,8 +2100,6 @@ msgid "Is an admission ticket"
 msgstr "Є вхідним квитком"
 
 #: pretix/base/exporters/items.py
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
 #, fuzzy
 #| msgid "Generate tickets"
 msgid "Personalized ticket"
@@ -2234,7 +2306,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/items/base.html
 #: pretix/control/templates/pretixcontrol/items/discounts.html
 #: pretix/control/templates/pretixcontrol/items/index.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/autocheckin/forms.py pretix/plugins/autocheckin/models.py
@@ -2675,8 +2746,9 @@ msgstr "Стан платежу"
 msgid "Refund states"
 msgstr "Стан повернення"
 
-#: pretix/base/exporters/orderlist.py pretix/base/models/items.py
-#: pretix/base/models/orders.py
+#: pretix/base/exporters/orderlist.py
+#: pretix/base/management/commands/check_translations_loadable.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
@@ -3210,10 +3282,6 @@ msgstr ""
 "або був пошкодженим."
 
 #: pretix/base/forms/questions.py
-msgid "Street"
-msgstr ""
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3247,6 +3315,16 @@ msgstr "Введіть дійсний канал продажу."
 #| msgid "Please enter the correct result."
 msgid "Please enter a date and time no later than {max}."
 msgstr "Будь ласка вкажіть правильну відповідь."
+
+#: pretix/base/forms/questions.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "This question will be asked during check-in."
+msgstr "Це питання буде задано під час реєстрації."
+
+#: pretix/base/forms/questions.py pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "Hidden question"
+msgstr "Приховане запитання"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3856,9 +3934,11 @@ msgid "Category {val}"
 msgstr "Категорія {val}"
 
 #: pretix/base/logentrytypes.py
-#, python-brace-format
-msgid "Question {val}"
-msgstr "Запитання {val}"
+#, fuzzy, python-brace-format
+#| msgctxt "subevent"
+#| msgid "Date {val}"
+msgid "Data field {val}"
+msgstr "Дата {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3878,6 +3958,36 @@ msgstr ""
 #: pretix/base/migrations/0077_auto_20171124_1629_squashed_0088_auto_20180328_1217.py
 msgid "Default list"
 msgstr "Список за замовчуванням"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "All products"
+msgid "personalized products"
+msgstr "Усі продукти"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Check-in history"
+msgid "Check-in questions for"
+msgstr "Історія реєстрації"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden questions for"
+msgstr "Приховане запитання"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Per-order questions"
+msgstr "Враховувати запитання"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Hidden per-order questions"
+msgstr "Враховувати запитання"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3941,7 +4051,13 @@ msgstr "Вам потрібно вибрати дату."
 
 #: pretix/base/modelimport_orders.py
 msgid ""
-"The product can be specified by its internal ID, full name or internal name."
+"The product can be specified by its internal ID, full name or internal name. "
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
+
+#: pretix/base/modelimport_orders.py
+msgid " (as normal product, not addon)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
@@ -4002,7 +4118,6 @@ msgstr "Адреса електронної пошти учасника"
 
 #: pretix/base/modelimport_orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
 msgstr "Адреса учасника"
 
@@ -4063,9 +4178,6 @@ msgid "You need to select a specific seat."
 msgstr "Вам потрібно вибрати конкретне місце."
 
 #: pretix/base/modelimport_orders.py pretix/base/models/items.py
-#: pretix/control/forms/item.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Question"
 msgstr "Запитання"
 
@@ -6022,19 +6134,10 @@ msgstr ""
 "Назва властивості може містити лише літери, цифри та символи підкреслення."
 
 #: pretix/base/models/items.py
-msgid "Help text"
-msgstr "Текст довідки"
-
-#: pretix/base/models/items.py
-msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "Якщо питання потрібно пояснити чи уточнити, зробіть це тут!"
-
-#: pretix/base/models/items.py
 msgid "Question type"
 msgstr "Тип запитання"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Required question"
 msgstr "Обов'язкове запитання"
 
@@ -6052,23 +6155,26 @@ msgstr ""
 "Не підтримується всіма програмами для реєстрації для всіх типів запитань."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "This question will be asked during check-in."
 msgid "Show answer during check-in"
 msgstr "Це питання буде задано під час реєстрації."
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Hidden question"
-msgstr "Приховане запитання"
-
-#: pretix/base/models/items.py
 msgid "This question will only show up in the backend."
 msgstr "Це питання відображатиметься лише у серверній частині."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Print answer on invoices"
 msgstr "Роздрукувати відповідь на рахунках"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Text on invoice"
+msgid "Label on invoice"
+msgstr "Текст у рахунку"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -6107,12 +6213,19 @@ msgstr ""
 "Це зазвичай використовується для фотографій, надрукованих на значках."
 
 #: pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
-msgstr "Цей ідентифікатор уже використовується для іншого запитання."
+#, fuzzy
+msgid "Data field"
+msgstr "Надіслати рахунки"
+
+#: pretix/base/models/items.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+msgid "Data fields"
+msgstr "Надіслати рахунки"
 
 #: pretix/base/models/items.py
-msgid "An answer to this question is required to proceed."
-msgstr "Щоб продовжити, потрібна відповідь на це запитання."
+msgid "This identifier is already used for a different question."
+msgstr "Цей ідентифікатор уже використовується для іншого запитання."
 
 #: pretix/base/models/items.py
 #, fuzzy
@@ -6200,6 +6313,96 @@ msgstr "Варіант запитань"
 #: pretix/base/models/items.py
 msgid "Question options"
 msgstr "Варіанти запитань"
+
+#: pretix/base/models/items.py
+msgid "Order-wide, before purchase"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "Order-wide, hidden"
+msgstr "Замовлення відхилено"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "The product has been changed."
+msgid "Per product, before purchase"
+msgstr "Продукт змінено."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Perform update checks"
+msgid "Per product, at check-in"
+msgstr "Виконати перевірку оновлень"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Set product price to"
+msgid "Per product, hidden"
+msgstr "Встановити ціну продукту до"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Question type"
+msgid "Questionnaire type"
+msgstr "Тип запитання"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "This question will be asked to buyers of the selected products"
+msgid "This questionnaire will be asked to buyers of the selected products"
+msgstr "Це питання буде поставлене покупцям обраної продукції"
+
+#: pretix/base/models/items.py
+msgid "System data field"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+msgid "User-defined data field"
+msgstr "Тільки профіль користувача"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to order-level questions via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Enabled"
+msgid "and"
+msgstr "Увімкнено"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to the same product \"{item}\" via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Street"
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Help text"
+msgstr "Текст довідки"
+
+#: pretix/base/models/items.py
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr "Якщо питання потрібно пояснити чи уточнити, зробіть це тут!"
+
+#: pretix/base/models/items.py
+msgid "An answer to this question is required to proceed."
+msgstr "Щоб продовжити, потрібна відповідь на це запитання."
 
 #: pretix/base/models/items.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -8291,14 +8494,21 @@ msgstr "Подарунковий сертифікат: дата закінчен
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#, python-brace-format
-msgid "Question: {question}"
+#, fuzzy, python-brace-format
+#| msgid "Question: {question}"
+msgid "Data field: {question}"
 msgstr "Запитання: {question}"
 
 #: pretix/base/pdf.py
 #, python-brace-format
 msgid "<Answer: {question}>"
 msgstr "<Відповідь: {question}>"
+
+#: pretix/base/pdf.py
+#, fuzzy, python-brace-format
+#| msgid "Create a new question"
+msgid "Order data field: {question}"
+msgstr "Створити нове запитання"
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -9979,6 +10189,10 @@ msgstr ""
 "інформацією звертайтеся до організатора події."
 
 #: pretix/base/services/placeholders.py
+msgid "anonymous user"
+msgstr ""
+
+#: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "View registration details"
 msgstr "Переглянути деталі реєстрації"
@@ -10328,95 +10542,6 @@ msgid ""
 "page of the individual attendees. The ticket buyer will of course see the "
 "price."
 msgstr ""
-
-#: pretix/base/settings.py
-msgid "Ask for attendee names"
-msgstr "Запитувати імена учасників"
-
-#: pretix/base/settings.py
-#, fuzzy
-#| msgid "Ask for a name for all tickets which include admission to the event."
-msgid "Ask for a name for all personalized tickets."
-msgstr "Запитувати ім’я для всіх квитків, які включають вхід на подію."
-
-#: pretix/base/settings.py
-msgid "Require attendee names"
-msgstr "Вимагати імена учасників"
-
-#: pretix/base/settings.py
-msgid "Require customers to fill in the names of all attendees."
-msgstr "Вимагати від клієнтів заповнювати імена всіх учасників."
-
-#: pretix/base/settings.py
-msgid "Ask for email addresses per ticket"
-msgstr "Запитувати електронні адреси для кожного квитка"
-
-#: pretix/base/settings.py
-#, fuzzy
-#| msgid ""
-#| "Normally, pretix asks for one email address per order and the order "
-#| "confirmation will be sent only to that email address. If you enable this "
-#| "option, the system will additionally ask for individual email addresses "
-#| "for every admission ticket. This might be useful if you want to obtain "
-#| "individual addresses for every attendee even in case of group orders. "
-#| "However, pretix will send the order confirmation by default only to the "
-#| "one primary email address, not to the per-attendee addresses. You can "
-#| "however enable this in the Email settings."
-msgid ""
-"Normally, pretix asks for one email address per order and the order "
-"confirmation will be sent only to that email address. If you enable this "
-"option, the system will additionally ask for individual email addresses for "
-"every personalized ticket. This might be useful if you want to obtain "
-"individual addresses for every attendee even in case of group orders. "
-"However, pretix will send the order confirmation by default only to the one "
-"primary email address, not to the per-attendee addresses. You can however "
-"enable this in the email settings."
-msgstr ""
-"Зазвичай pretix запитує одну адресу електронної пошти для кожного "
-"замовлення, і підтвердження замовлення буде надіслано лише на цю адресу "
-"електронної пошти. Якщо ввімкнути цю опцію, система додатково запитуватиме "
-"індивідуальні адреси електронної пошти для кожного вхідного квитка. Це може "
-"бути корисно, якщо ви хочете отримати індивідуальні адреси для кожного "
-"відвідувача навіть у разі групових замовлень. Однак за замовчуванням pretix "
-"надсилає підтвердження замовлення лише на одну основну адресу електронної "
-"пошти, а не на адреси кожного відвідувача. Однак ви можете ввімкнути це в "
-"налаштуваннях електронної пошти."
-
-#: pretix/base/settings.py
-msgid "Require email addresses per ticket"
-msgstr "Вимагати адреси електронної пошти для кожного квитка"
-
-#: pretix/base/settings.py
-#, fuzzy
-#| msgid ""
-#| "Require customers to fill in individual email addresses for all admission "
-#| "tickets. See the above option for more details. One email address for the "
-#| "order confirmation will always be required regardless of this setting."
-msgid ""
-"Require customers to fill in individual email addresses for all personalized "
-"tickets. See the above option for more details. One email address for the "
-"order confirmation will always be required regardless of this setting."
-msgstr ""
-"Вимагати від клієнтів заповнювати індивідуальні адреси електронної пошти для "
-"всіх вхідних квитків. Додаткову інформацію дивіться у наведеному вище "
-"варіанті. Незалежно від цього налаштування завжди буде потрібна одна адреса "
-"електронної пошти для підтвердження замовлення."
-
-#: pretix/base/settings.py
-msgid "Ask for company per ticket"
-msgstr "Запитувати ім’я компанії на кожен квиток"
-
-#: pretix/base/settings.py
-msgid "Require company per ticket"
-msgstr "Вимагає компанію на один квиток"
-
-#: pretix/base/settings.py
-msgid "Ask for postal addresses per ticket"
-msgstr "Вказати поштову адресу квитка"
-
-#: pretix/base/settings.py
-msgid "Require postal addresses per ticket"
-msgstr "Вказати поштову адресу за кожним квитком"
 
 #: pretix/base/settings.py
 msgid "Ask for the order email address twice"
@@ -10944,6 +11069,27 @@ msgid ""
 "If postponed payment is allowed on a sales channel, customers can complete "
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"Only allow payment methods available for an order's original sales channel"
+msgstr ""
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgctxt "payment_state"
+#| msgid "created"
+msgid "Deprecated"
+msgstr "створено"
+
+#: pretix/base/settings.py
+msgid ""
+"If this option is set, an order will always only have payment methods "
+"available based on the sales channel it was created on. Otherwise, the "
+"payment methods will be based on the sales channel used to access the order. "
+"We plan to remove this option, please contact us for alternatives if you "
+"rely on this."
 msgstr ""
 
 #: pretix/base/settings.py
@@ -13287,24 +13433,6 @@ msgstr ""
 "можете використовувати його, наприклад для пояснень як отримати ваучер."
 
 #: pretix/base/settings.py
-msgid "Attendee data explanation"
-msgstr "Пояснення даних учасників"
-
-#: pretix/base/settings.py
-#, fuzzy
-#| msgid ""
-#| "This text will be shown above the questions asked for every admission "
-#| "product. You can use it e.g. to explain why you need information from "
-#| "them."
-msgid ""
-"This text will be shown above the questions asked for every personalized "
-"product. You can use it e.g. to explain why you need information from them."
-msgstr ""
-"Цей текст буде відображатись над запитаннями, які ставлять для вступу до "
-"кожного продукту. Ви можете використовувати його, наприклад щоб пояснити, "
-"чому вам потрібна саме така інформація від них."
-
-#: pretix/base/settings.py
 msgid "Additional success message"
 msgstr "Додаткове успішне повідомлення"
 
@@ -13579,19 +13707,6 @@ msgid ""
 msgstr ""
 "Ваша мова за замовчуванням також має бути ввімкнена для вашої події (див. "
 "поле вище)."
-
-#: pretix/base/settings.py
-msgid ""
-"You cannot require specifying attendee names if you do not ask for them."
-msgstr ""
-"Ви не можете вимагати уточнення імен учасників, якщо ви їх про це не "
-"запитували."
-
-#: pretix/base/settings.py
-msgid "You have to ask for attendee emails if you want to make them required."
-msgstr ""
-"Ви повинні запитати електронні адреси відвідувачів, якщо ви хочете зробити "
-"їх обов'язковими."
 
 #: pretix/base/settings.py
 msgid ""
@@ -14787,42 +14902,6 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Name format"
-msgstr "Формат імені"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"This defines how pretix will ask for human names. Changing this after you "
-"already received orders might lead to unexpected behavior when sorting or "
-"changing names."
-msgstr ""
-"Це визначає, як pretix запитуватиме людські імена. Зміна цього параметра "
-"після того, як ви вже отримали замовлення, може призвести до несподіваної "
-"поведінки під час сортування або зміни імен."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Allowed titles"
-msgstr "Дозволити звертання"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"If the naming scheme you defined above allows users to input a title, you "
-"can use this to restrict the set of selectable titles."
-msgstr ""
-"Якщо схема назв, яку ви визначили вище, дозволяє користувачам вводити "
-"заголовок, ви можете використовувати це, щоб обмежити набір заголовків, які "
-"можна вибрати."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-#, python-brace-format
-msgid "Ask for {fields}, display like {example}"
-msgstr "Запитувати {fields}, відображати як {example}"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Free text input"
-msgstr "Вільне введення тексту"
-
 #: pretix/control/forms/event.py
 msgid "Do not ask"
 msgstr "Не запитувати"
@@ -14832,7 +14911,7 @@ msgid "Ask, but do not require input"
 msgstr "Запитувати, але опційно"
 
 #: pretix/control/forms/event.py
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Ask and require input"
 msgstr "Запитувати та вимагати введення"
 
@@ -14943,8 +15022,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/forms/event.py
-msgid "Generate invoices for Sales channels"
-msgstr "Згенерувати рахунки для каналів продажу"
+#, fuzzy
+#| msgid "Do not generate invoices"
+msgid "Sales channels to generate invoices for"
+msgstr "Не генерувати рахунки"
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -14984,6 +15065,42 @@ msgstr ""
 #| msgid "Attachment for new orders"
 msgid "Recommended"
 msgstr "Додаток для нових замовлень"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Name format"
+msgstr "Формат імені"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"This defines how pretix will ask for human names. Changing this after you "
+"already received orders might lead to unexpected behavior when sorting or "
+"changing names."
+msgstr ""
+"Це визначає, як pretix запитуватиме людські імена. Зміна цього параметра "
+"після того, як ви вже отримали замовлення, може призвести до несподіваної "
+"поведінки під час сортування або зміни імен."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Allowed titles"
+msgstr "Дозволити звертання"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"If the naming scheme you defined above allows users to input a title, you "
+"can use this to restrict the set of selectable titles."
+msgstr ""
+"Якщо схема назв, яку ви визначили вище, дозволяє користувачам вводити "
+"заголовок, ви можете використовувати це, щоб обмежити набір заголовків, які "
+"можна вибрати."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+#, python-brace-format
+msgid "Ask for {fields}, display like {example}"
+msgstr "Запитувати {fields}, відображати як {example}"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Free text input"
+msgstr "Вільне введення тексту"
 
 #: pretix/control/forms/event.py
 msgid "The online shop must be selected to receive these emails."
@@ -15345,9 +15462,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Вимагати у всіх учасників заповнити поле зі своїми іменами"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "By default, we will ask for names but not require them. You can turn this "
+#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
-"off completely in the settings."
+"off completely by changing the attendee data questionnaire."
 msgstr ""
 "За замовчуванням, ми просимо вказати ім'я, але це не обов'язкова умова. Ви "
 "зможете повністю виключити цю фунцію у налаштуваннях."
@@ -15619,22 +15740,6 @@ msgstr "Купуйте в прямому ефірі та передпродаж�
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Неактивний"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Передпродаж не розпочато"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Попередній продаж закінчено"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -16233,6 +16338,14 @@ msgstr ""
 "Виберіть цей параметр, наприклад для футболок різних розмірів. Ви можете "
 "вибрати варіанти у наступному кроці."
 
+#: pretix/control/forms/item.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/index.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Questions"
+msgid "Questionnaires"
+msgstr "Запитання"
+
 #: pretix/control/forms/item.py
 msgid "No category"
 msgstr "Без категорії"
@@ -16351,10 +16464,10 @@ msgstr ""
 
 #: pretix/control/forms/item.py
 msgid ""
-"Your product grants a non-transferable membership and should therefore be a "
-"personalized admission ticket. Otherwise customers might not be able to use "
-"the membership later. If you want the membership to be non-personalized, set "
-"the membership type to be transferable."
+"Your product grants a non-transferable membership and should therefore ask "
+"for attendee name. Otherwise customers might not be able to use the "
+"membership later. If you want the membership to be non-personalized, set the "
+"membership type to be transferable."
 msgstr ""
 
 #: pretix/control/forms/item.py
@@ -16393,6 +16506,12 @@ msgstr "Доповнення"
 #: pretix/control/forms/item.py
 msgid "You added the same add-on category twice"
 msgstr "Ви двічі додали одну і ту ж додаткову категорію"
+
+#: pretix/control/forms/item.py
+#: pretix/control/templates/pretixcontrol/items/categories.html
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Create a new category"
+msgstr "Створити нову категорію"
 
 #: pretix/control/forms/item.py
 msgid ""
@@ -17318,7 +17437,6 @@ msgid "Events with active plugin"
 msgstr ""
 
 #: pretix/control/forms/renderers.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgctxt "form"
 msgid "Optional"
 msgstr "Необов'язково"
@@ -19088,16 +19206,38 @@ msgid "The event details have been changed."
 msgstr "Деталі події були змінені."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been added to the question."
+#, fuzzy
+#| msgid "An answer option has been added to the question."
+msgid "An answer option has been added to the data field."
 msgstr "До запитання додано варіант відповіді."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been removed from the question."
+#, fuzzy
+#| msgid "An answer option has been removed from the question."
+msgid "An answer option has been removed from the data field."
 msgstr "Варіант відповіді вилучено із запитання."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Варіант відповіді змінено."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been created."
+msgstr "Питання видалено."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been deleted."
+msgstr "Питання видалено."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been changed."
+msgid "A questionnaire has been changed."
+msgstr "Питання було змінено."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -19292,22 +19432,28 @@ msgid "The quota has been re-opened."
 msgstr "Квоту знову відкрито."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been added."
-msgstr "Питання додано."
-
-#: pretix/control/logdisplay.py
-msgid "The question has been deleted."
-msgstr "Питання видалено."
-
-#: pretix/control/logdisplay.py
-msgid "The question has been changed."
-msgstr "Питання було змінено."
+#, fuzzy
+#| msgid "The tax rule has been added."
+msgid "The data field has been added."
+msgstr "Додано податкове правило."
 
 #: pretix/control/logdisplay.py
 #, fuzzy
-#| msgid "The question has been deleted."
-msgid "The question has been reordered."
-msgstr "Питання видалено."
+#| msgid "The gate has been deleted."
+msgid "The data field has been deleted."
+msgstr "Ворота видалено."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The gate has been changed."
+msgid "The data field has been changed."
+msgstr "Ворота були змінені."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The category has been deleted."
+msgid "The data field has been reordered."
+msgstr "Категорію видалено."
 
 #: pretix/control/logdisplay.py
 #, fuzzy
@@ -19374,7 +19520,6 @@ msgstr "Панель керування"
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 #: pretix/control/templates/pretixcontrol/item/index.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -19661,6 +19806,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/auth/login_2fa.html
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/events/create_base.html
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 #: pretix/control/templates/pretixcontrol/shredder/index.html
@@ -19813,6 +19959,9 @@ msgstr "Встановити новий пароль"
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
 #: pretix/control/templates/pretixcontrol/event/cancel.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
@@ -20455,7 +20604,6 @@ msgstr "Видалити запитання"
 #: pretix/control/templates/pretixcontrol/checkin/list_edit.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Advanced"
 msgstr "Розширенi"
 
@@ -21438,6 +21586,45 @@ msgid ""
 "team according to the permissions you configured."
 msgstr ""
 
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#, fuzzy
+#| msgid "Ask for invoice address"
+msgid "Customer name and invoice address"
+msgstr "Запитувати адресу для виставлення рахунку"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Cancel order"
+msgid "(once per order)"
+msgstr "Скасувати замовлення"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#, fuzzy
+#| msgid "Payment settings"
+msgid "Name settings"
+msgstr "Налаштування оплати"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+msgid ""
+"\n"
+"                These settings apply to the names in invoice addresses as "
+"well as on tickets.\n"
+"            "
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Контактна інформація"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info"
+msgstr "Контактна інформація"
+
 #: pretix/control/templates/pretixcontrol/event/fragment_geodata.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Geo coordinates"
@@ -21543,6 +21730,20 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Address form"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+msgid "We moved some settings to a new place."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#, python-format
+msgid ""
+"\n"
+"                            To customize the information requested from your "
+"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                        "
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
@@ -21916,7 +22117,6 @@ msgid "Top recommendation"
 msgstr "Найкраща рекомендація"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Experimental feature"
 msgstr "Експериментальна функція"
@@ -22107,30 +22307,46 @@ msgid "Customer and attendee data"
 msgstr "Дані про клієнтів і відвідувачів"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Customer data (once per order)"
+#, fuzzy
+#| msgid "Product name and variation"
+msgid "Contact details and custom questions"
+msgstr "Назва продукту та його варіант"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"\n"
+"                                    To customise the information requested "
+"from your customers during checkout, use the %(link)squestionnaire "
+"editor%(endlink)s.\n"
+"                                "
 msgstr ""
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Name and address"
-msgstr "Ім'я та адреса"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "See invoice settings"
-msgstr "Перегляньте налаштування рахунка-фактури"
+"\n"
+"                                        від %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #, fuzzy
-#| msgid "Attendee data (once per admission ticket)"
-msgid "Attendee data (once per personalized ticket)"
-msgstr "Дані про відвідувачів (один раз на кожен вхідний квиток)"
+#| msgid "More quotas"
+msgid "Manage questionnaires"
+msgstr "Більше квот"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Custom fields"
-msgstr ""
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Change details"
+msgid "Manage data fields"
+msgstr "Змінити деталі"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Manage questions"
-msgstr ""
+#, fuzzy
+#| msgid "Invoice address name"
+msgid "Manage invoice address form"
+msgstr "Платіжна адреса: Ім'я"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #, fuzzy
@@ -22163,6 +22379,22 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Add confirmation text"
 msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"\n"
+"                                To change the help texts of questions asked "
+"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                            "
+msgstr ""
+"\n"
+"                                        від %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -22679,20 +22911,6 @@ msgstr "Більше квот"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Магазин вимкнено"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "Продається"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
 msgid "Open event dashboard"
 msgstr "Відкрити інформаційну панель подій"
 
@@ -23044,48 +23262,6 @@ msgid "Examples: Merchandise, donations, gift cards, add-ons to a main ticket."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-#, fuzzy
-#| msgid "Pseudonymization ID"
-msgid "Personalization"
-msgstr "ID псевдонімізації"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"When this ticket is purchased, the system will ask for a name or other "
-"details according to your event settings."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"This will currently have no effect since all data fields are turned off in "
-"event settings."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-#, fuzzy
-#| msgid "Change details"
-msgid "Change settings"
-msgstr "Змінити деталі"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-#, fuzzy
-#| msgid "Generate tickets"
-msgid "Non-personalized ticket"
-msgstr "Створити квитки"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"The system will not ask for a name or other attendee details. This only "
-"affects system-provided fields, you can still add your own questions."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/item/create.html
 msgid "Product without variations"
 msgstr "Продукт без варіацій"
 
@@ -23325,10 +23501,6 @@ msgid "You haven't created any categories yet."
 msgstr "Ви ще не створили жодної категорії."
 
 #: pretix/control/templates/pretixcontrol/items/categories.html
-msgid "Create a new category"
-msgstr "Створити нову категорію"
-
-#: pretix/control/templates/pretixcontrol/items/categories.html
 #, fuzzy
 #| msgid "Category name"
 msgid "Category type"
@@ -23553,13 +23725,21 @@ msgid "Create a new product"
 msgstr "Створити новий продукт"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-#, fuzzy
-#| msgid "Is an admission ticket"
-msgid "Personalized admission ticket"
-msgstr "Є вхідним квитком"
+msgid "Admission ticket"
+msgstr "Вхідний квиток"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Admission ticket without personalization"
+msgid "Personal data of attendees required"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+#, fuzzy
+#| msgid "Question: {question}"
+msgid "Custom questions asked"
+msgstr "Запитання: {question}"
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Personal data of attendees asked"
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/index.html
@@ -23603,13 +23783,15 @@ msgstr "враховуючи %(rate)s%% %(taxname)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, python-format
-msgid "Question: %(name)s"
-msgstr "Запитання: %(name)s"
+#, fuzzy, python-format
+#| msgid "Quota: %(name)s"
+msgid "Data field: %(name)s"
+msgstr "Квота: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Edit question"
-msgstr "Редагувати запитання"
+#, fuzzy
+msgid "Edit data field"
+msgstr "Надіслати рахунки"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
@@ -23622,8 +23804,16 @@ msgid "No matching answers found."
 msgstr "Не знайдено відповідних відповідей."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "You need to assign the question to a product to collect answers."
+#, fuzzy
+#| msgid "You need to assign the question to a product to collect answers."
+msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "Щоб отримати відповіді, потрібно призначити запитання продукту."
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy
+#| msgid "Edit question"
+msgid "Edit questionnaires"
+msgstr "Редагувати запитання"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
@@ -23634,6 +23824,12 @@ msgstr "Кількість"
 #| msgid "Copy answers"
 msgid "%% of answers"
 msgstr "Скопіювати відповіді"
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy, python-format
+#| msgid "Modify order"
+msgid "%% of orders"
+msgstr "Змінити замовлення"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy, python-format
@@ -23648,50 +23844,90 @@ msgid "Sum"
 msgstr "Сума"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Question history"
-msgstr "Історія питань"
+#, fuzzy
+#| msgid "Email history"
+msgid "Data field history"
+msgstr "Історія електронної пошти"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question"
-msgstr "Видалити запитання"
+#, fuzzy
+#| msgid "Delete gate:"
+msgid "Delete data field"
+msgstr "Видалити ворота:"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete the question <strong>%(question)s</"
+#| "strong>?"
 msgid ""
-"Are you sure you want to delete the question <strong>%(question)s</strong>?"
+"Are you sure you want to delete the data field <strong>%(question)s</strong>?"
 msgstr ""
 "Ви впевнені, що хочете видалити запитання <strong>%(question)s</strong>?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy, python-format
+#| msgid ""
+#| "All answers to the question given by the buyers of the following products "
+#| "will be <strong>lost</strong>."
 msgid ""
-"All answers to the question given by the buyers of the following products "
-"will be <strong>lost</strong>."
+"All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
 "Усі відповіді на запитання покупців наступних товарів будуть "
 "<strong>втрачені</strong>."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
 msgid ""
-"If you want to keep the answers, <a href=\"%(url)s\">edit the question</a> "
-"and set it to hidden."
+"If you want to keep the answers, remove the data field from its "
+"questionnaires or set them to hidden."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#: pretix/control/views/item.py
+msgid ""
+"This data field is referenced by a dependent question and can therefore not "
+"be deleted."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"To delete it, remove it manually from the following questionnaires first:"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"This data field is currently referenced by the following questionnaires. If "
+"you delete it, it will be removed from these questionnaires."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 #, fuzzy
 #| msgid "Delete question"
-msgid "Delete question and all answers"
+msgid "Delete data field and all answers"
 msgstr "Видалити запитання"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
+#, fuzzy
+#| msgid "Create a new gate"
+msgid "Create new data field"
+msgstr "Створити нові ворота"
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"If you mark a Yes/No question as required, it means that the user has to "
-"select Yes and No is not accepted. If you want to allow both options, do not "
-"make this field required."
+"\n"
+"                In this step, you create the data field in which answers are "
+"stored. After clicking \"Continue\", there is a\n"
+"                second step where you enter the question and help text that "
+"are displayed to your customers.\n"
+"                "
 msgstr ""
-"Якщо ви позначите запитання «Так/Ні» як потрібне, це означає, що користувач "
-"повинен вибрати «Так», а «Ні» не приймається. Якщо ви хочете дозволити "
-"обидва параметри, не робіть це поле обов’язковим."
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
+#, fuzzy
+#| msgid "Variation"
+msgid "Validation"
+msgstr "Варіанти"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Answer options"
@@ -23723,9 +23959,33 @@ msgstr "Новий варіант відповіді"
 msgid "Add a new option"
 msgstr "Додати нову опцію"
 
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-msgid "Question dependency"
-msgstr "Залежність питання"
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "NEW"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"With questionnaires, you can collect additional information about complete "
+"orders or individual order positions."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"For each questionnaire, you can assign related products for which the "
+"questions are asked and decide when the questionnaire will be shown – at "
+"checkout, in the ticket details for each attendee individually, or during "
+"check-in at the venue."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"You can create new questionnaires or manage custom and system data fields "
+"using the buttons below."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "Changes you make are saved instantly."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -23736,69 +23996,43 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new per-ticket question"
-msgstr "Створити нове запитання"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new order-level question"
-msgstr "Створити нове запитання"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Delete question"
-msgid "Per-ticket questions"
-msgstr "Видалити запитання"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"These questions are asked for every ticket, so possibly multiple times in "
-"the same order."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Create a new question"
-msgstr "Створити нове запитання"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "System question"
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Ask during check-in"
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "All products"
-msgid "All personalized products"
-msgstr "Усі продукти"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Include questions"
-msgid "Per-order questions"
-msgstr "Враховувати запитання"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"This functionality is in active development and expected to change "
-"significantly over the coming months."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"Per-order questions are currently not supported and will not be displayed in "
-"pretixPOS."
-msgstr ""
+#| msgid "View order details"
+msgid "Per-order data fields"
+msgstr "Переглянути деталі замовлення"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "The question has been deleted."
-msgid "These questions are asked once per order."
+msgid "These data fields can be used on orders."
 msgstr "Питання видалено."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new order-level data field"
+msgstr "Створити нове запитання"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "This question will be asked during check-in."
+msgid "Show during check-in"
+msgstr "Це питання буде задано під час реєстрації."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Delete question"
+msgid "Per-ticket data fields"
+msgstr "Видалити запитання"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+msgid "These data field can be used on individual tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new per-ticket data field"
+msgstr "Створити нове запитання"
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -23973,6 +24207,10 @@ msgid ""
 "This percentage of texts is translated across all parts of the system "
 "including most plugins. Even a low value might be enough if you only use "
 "specific features. Untranslated texts will show up in English."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/notify_parent.html
+msgid "Please wait..."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
@@ -24369,6 +24607,13 @@ msgid "Change order information"
 msgstr "Змінити інформацію про замовлення"
 
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
+#: pretix/presale/templates/pretixpresale/event/order_modify.html
+msgid "Contact information"
+msgstr "Контактна інформація"
+
+#: pretix/control/templates/pretixcontrol/order/change_questions.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
@@ -24381,15 +24626,6 @@ msgstr "Інформація про рахунок-фактуру"
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
 msgid "(optional)"
 msgstr "(необов'язково)"
-
-#: pretix/control/templates/pretixcontrol/order/change_questions.html
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
-#| msgid "Additional information"
-msgid "Additional order information"
-msgstr "Додаткова інформація"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 msgid "Delete order"
@@ -24551,6 +24787,12 @@ msgid "Delete request"
 msgstr "Видалити запит"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/presale/templates/pretixpresale/event/base.html
+#: pretix/presale/templates/pretixpresale/event/timemachine.html
+msgid "Change"
+msgstr "Змінити"
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Cancellation date"
 msgstr "Дата скасування"
 
@@ -24669,6 +24911,11 @@ msgid "Cancel and reissue"
 msgstr "Скасувати та повторно випустити"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+msgid ""
+"This data field is not asked for this product, but an answer exists anyway."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
 msgstr "Змінити відповіді"
 
@@ -24723,10 +24970,6 @@ msgstr "Прийом: %(datetime)s"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
 msgstr "Сторінка з квитками"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-msgid "This question will be asked during check-in."
-msgstr "Це питання буде задано під час реєстрації."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/orders/overview.html
@@ -24797,12 +25040,6 @@ msgstr "Ігнорувати"
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 msgid "Process refund"
 msgstr "Процес повернення коштів"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/base.html
-#: pretix/presale/templates/pretixpresale/event/timemachine.html
-msgid "Change"
-msgstr "Змінити"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -25546,6 +25783,12 @@ msgstr "Попередній перегляд даних"
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
 msgstr "Налаштування імпорту"
+
+#: pretix/control/templates/pretixcontrol/orders/import_process.html
+msgid ""
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -26741,12 +26984,6 @@ msgstr "Чи ви впевнені, що хочете видалити цю вл
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Property:"
 msgstr "Властивість:"
-
-#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
-#, fuzzy
-#| msgid "Variation"
-msgid "Validation"
-msgstr "Варіанти"
 
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 #, fuzzy
@@ -29264,6 +29501,12 @@ msgid "Your event is not empty, you need to set it up manually."
 msgstr ""
 
 #: pretix/control/views/event.py
+#, fuzzy
+#| msgid "You do not have permission to view this content."
+msgid "You do not have sufficient permission to use this feature."
+msgstr "Ви не маєте дозволу переглядати цей контент."
+
+#: pretix/control/views/event.py
 msgid ""
 "Your changes have been saved. You can now go on with looking at the details "
 "or take your event live to start selling!"
@@ -29382,20 +29625,27 @@ msgid "Not all objects have been selected."
 msgstr ""
 
 #: pretix/control/views/item.py
-msgid "The requested question does not exist."
-msgstr ""
+#, fuzzy
+#| msgid "The given voucher code does not exist."
+msgid "The requested data field does not exist."
+msgstr "Наведений код ваучера не існує."
 
 #: pretix/control/views/item.py
-msgid "The selected question has been deleted."
-msgstr ""
+#, fuzzy
+#| msgid "The account has been created."
+msgid "The selected data field has been deleted."
+msgstr "Обліковий запис створено."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr ""
 
 #: pretix/control/views/item.py
-msgid "The new question has been created."
-msgstr ""
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The event date has been created."
+msgid "The new data field has been created."
+msgstr "Дата події створена."
 
 #: pretix/control/views/item.py
 #, fuzzy
@@ -35060,14 +35310,14 @@ msgid "Modify invoice information"
 msgstr "Змінити інформацію рахунка-фактури"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-msgid "Contact information"
-msgstr "Контактна інформація"
-
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Modify contact information"
 msgstr "Змінити контактну інформацію"
+
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#, fuzzy
+#| msgid "Additional information"
+msgid "Additional order information"
+msgstr "Додаткова інформація"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Confirmations"
@@ -35569,10 +35819,6 @@ msgstr[0] ""
 "разів.Цей квиток було використано %(count)s разів."
 msgstr[1] ""
 msgstr[2] ""
-
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-msgid "No attendee name provided"
-msgstr "Ім’я учасника не вказано"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -37840,6 +38086,197 @@ msgstr "Доступ до запису"
 msgid "Kosovo"
 msgstr "Косово"
 
+#~ msgid "Circular dependency between questions detected."
+#~ msgstr "Виявлено кругову залежність між запитаннями."
+
+#~ msgid "This type of question cannot be asked during check-in."
+#~ msgstr "Питання такого типу не можна задавати під час реєстрації."
+
+#, fuzzy, python-brace-format
+#~| msgid "Question: %(name)s"
+#~ msgid "Question: {name}"
+#~ msgstr "Запитання: %(name)s"
+
+#, python-brace-format
+#~ msgid "Question {val}"
+#~ msgstr "Запитання {val}"
+
+#~ msgid "Ask for attendee names"
+#~ msgstr "Запитувати імена учасників"
+
+#, fuzzy
+#~| msgid ""
+#~| "Ask for a name for all tickets which include admission to the event."
+#~ msgid "Ask for a name for all personalized tickets."
+#~ msgstr "Запитувати ім’я для всіх квитків, які включають вхід на подію."
+
+#~ msgid "Require attendee names"
+#~ msgstr "Вимагати імена учасників"
+
+#~ msgid "Require customers to fill in the names of all attendees."
+#~ msgstr "Вимагати від клієнтів заповнювати імена всіх учасників."
+
+#~ msgid "Ask for email addresses per ticket"
+#~ msgstr "Запитувати електронні адреси для кожного квитка"
+
+#, fuzzy
+#~| msgid ""
+#~| "Normally, pretix asks for one email address per order and the order "
+#~| "confirmation will be sent only to that email address. If you enable this "
+#~| "option, the system will additionally ask for individual email addresses "
+#~| "for every admission ticket. This might be useful if you want to obtain "
+#~| "individual addresses for every attendee even in case of group orders. "
+#~| "However, pretix will send the order confirmation by default only to the "
+#~| "one primary email address, not to the per-attendee addresses. You can "
+#~| "however enable this in the Email settings."
+#~ msgid ""
+#~ "Normally, pretix asks for one email address per order and the order "
+#~ "confirmation will be sent only to that email address. If you enable this "
+#~ "option, the system will additionally ask for individual email addresses "
+#~ "for every personalized ticket. This might be useful if you want to obtain "
+#~ "individual addresses for every attendee even in case of group orders. "
+#~ "However, pretix will send the order confirmation by default only to the "
+#~ "one primary email address, not to the per-attendee addresses. You can "
+#~ "however enable this in the email settings."
+#~ msgstr ""
+#~ "Зазвичай pretix запитує одну адресу електронної пошти для кожного "
+#~ "замовлення, і підтвердження замовлення буде надіслано лише на цю адресу "
+#~ "електронної пошти. Якщо ввімкнути цю опцію, система додатково "
+#~ "запитуватиме індивідуальні адреси електронної пошти для кожного вхідного "
+#~ "квитка. Це може бути корисно, якщо ви хочете отримати індивідуальні "
+#~ "адреси для кожного відвідувача навіть у разі групових замовлень. Однак за "
+#~ "замовчуванням pretix надсилає підтвердження замовлення лише на одну "
+#~ "основну адресу електронної пошти, а не на адреси кожного відвідувача. "
+#~ "Однак ви можете ввімкнути це в налаштуваннях електронної пошти."
+
+#~ msgid "Require email addresses per ticket"
+#~ msgstr "Вимагати адреси електронної пошти для кожного квитка"
+
+#, fuzzy
+#~| msgid ""
+#~| "Require customers to fill in individual email addresses for all "
+#~| "admission tickets. See the above option for more details. One email "
+#~| "address for the order confirmation will always be required regardless of "
+#~| "this setting."
+#~ msgid ""
+#~ "Require customers to fill in individual email addresses for all "
+#~ "personalized tickets. See the above option for more details. One email "
+#~ "address for the order confirmation will always be required regardless of "
+#~ "this setting."
+#~ msgstr ""
+#~ "Вимагати від клієнтів заповнювати індивідуальні адреси електронної пошти "
+#~ "для всіх вхідних квитків. Додаткову інформацію дивіться у наведеному вище "
+#~ "варіанті. Незалежно від цього налаштування завжди буде потрібна одна "
+#~ "адреса електронної пошти для підтвердження замовлення."
+
+#~ msgid "Ask for company per ticket"
+#~ msgstr "Запитувати ім’я компанії на кожен квиток"
+
+#~ msgid "Require company per ticket"
+#~ msgstr "Вимагає компанію на один квиток"
+
+#~ msgid "Ask for postal addresses per ticket"
+#~ msgstr "Вказати поштову адресу квитка"
+
+#~ msgid "Require postal addresses per ticket"
+#~ msgstr "Вказати поштову адресу за кожним квитком"
+
+#~ msgid "Attendee data explanation"
+#~ msgstr "Пояснення даних учасників"
+
+#, fuzzy
+#~| msgid ""
+#~| "This text will be shown above the questions asked for every admission "
+#~| "product. You can use it e.g. to explain why you need information from "
+#~| "them."
+#~ msgid ""
+#~ "This text will be shown above the questions asked for every personalized "
+#~ "product. You can use it e.g. to explain why you need information from "
+#~ "them."
+#~ msgstr ""
+#~ "Цей текст буде відображатись над запитаннями, які ставлять для вступу до "
+#~ "кожного продукту. Ви можете використовувати його, наприклад щоб пояснити, "
+#~ "чому вам потрібна саме така інформація від них."
+
+#~ msgid ""
+#~ "You cannot require specifying attendee names if you do not ask for them."
+#~ msgstr ""
+#~ "Ви не можете вимагати уточнення імен учасників, якщо ви їх про це не "
+#~ "запитували."
+
+#~ msgid ""
+#~ "You have to ask for attendee emails if you want to make them required."
+#~ msgstr ""
+#~ "Ви повинні запитати електронні адреси відвідувачів, якщо ви хочете "
+#~ "зробити їх обов'язковими."
+
+#~ msgid "Generate invoices for Sales channels"
+#~ msgstr "Згенерувати рахунки для каналів продажу"
+
+#~ msgid "The question has been added."
+#~ msgstr "Питання додано."
+
+#, fuzzy
+#~| msgid "The question has been deleted."
+#~ msgid "The question has been reordered."
+#~ msgstr "Питання видалено."
+
+#~ msgid "Name and address"
+#~ msgstr "Ім'я та адреса"
+
+#~ msgid "See invoice settings"
+#~ msgstr "Перегляньте налаштування рахунка-фактури"
+
+#, fuzzy
+#~| msgid "Attendee data (once per admission ticket)"
+#~ msgid "Attendee data (once per personalized ticket)"
+#~ msgstr "Дані про відвідувачів (один раз на кожен вхідний квиток)"
+
+#, fuzzy
+#~| msgid "Pseudonymization ID"
+#~ msgid "Personalization"
+#~ msgstr "ID псевдонімізації"
+
+#, fuzzy
+#~| msgid "Change details"
+#~ msgid "Change settings"
+#~ msgstr "Змінити деталі"
+
+#, fuzzy
+#~| msgid "Generate tickets"
+#~ msgid "Non-personalized ticket"
+#~ msgstr "Створити квитки"
+
+#, fuzzy
+#~| msgid "Is an admission ticket"
+#~ msgid "Personalized admission ticket"
+#~ msgstr "Є вхідним квитком"
+
+#, python-format
+#~ msgid "Question: %(name)s"
+#~ msgstr "Запитання: %(name)s"
+
+#~ msgid "Question history"
+#~ msgstr "Історія питань"
+
+#~ msgid "Delete question"
+#~ msgstr "Видалити запитання"
+
+#~ msgid ""
+#~ "If you mark a Yes/No question as required, it means that the user has to "
+#~ "select Yes and No is not accepted. If you want to allow both options, do "
+#~ "not make this field required."
+#~ msgstr ""
+#~ "Якщо ви позначите запитання «Так/Ні» як потрібне, це означає, що "
+#~ "користувач повинен вибрати «Так», а «Ні» не приймається. Якщо ви хочете "
+#~ "дозволити обидва параметри, не робіть це поле обов’язковим."
+
+#~ msgid "Question dependency"
+#~ msgstr "Залежність питання"
+
+#~ msgid "No attendee name provided"
+#~ msgstr "Ім’я учасника не вказано"
+
 #~ msgid "State"
 #~ msgstr "Штат"
 
@@ -38647,9 +39084,6 @@ msgstr "Косово"
 
 #~ msgid "Email was sent"
 #~ msgstr "Електронний лист надіслано"
-
-#~ msgid "Admission ticket"
-#~ msgstr "Вхідний квиток"
 
 #, fuzzy, python-format
 #~| msgid ""

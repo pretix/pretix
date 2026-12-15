@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
-"PO-Revision-Date: 2026-10-13 14:40+0000\n"
-"Last-Translator: Martin Gross <gross@rami.io>\n"
+"POT-Creation-Date: 2026-12-15 12:07+0000\n"
+"PO-Revision-Date: 2026-12-15 13:24+0000\n"
+"Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix-js/"
 "de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
 msgid "Marked as paid"
@@ -248,6 +248,8 @@ msgid "Redeemed"
 msgstr "Eingelöst"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -329,12 +331,14 @@ msgstr "Derzeit anwesend"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "Yes"
 msgstr "Ja"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "No"
 msgstr "Nein"
@@ -343,7 +347,14 @@ msgstr "Nein"
 msgid "close"
 msgstr "schließen"
 
+#: pretix/static/pretixbase/components/i18n-input.vue
+msgid "This field is required"
+msgstr "Dieses Feld ist verpflichtend"
+
 #: pretix/static/pretixbase/js/addressform.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "required"
 msgstr "erforderlich"
@@ -727,6 +738,328 @@ msgstr "Sonstige"
 #: pretix/static/pretixcontrol/js/ui/question.js
 msgid "Count"
 msgstr "Anzahl"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/App.vue
+msgid "Uncategorized"
+msgstr "Unkategorisiert"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Contact information"
+msgstr "Kontaktinformationen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per order)"
+msgstr "(einmal pro Bestellung)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "New questionnaire"
+msgstr "Neuer Fragebogen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Invoice information"
+msgstr "Rechnungsinformationen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "optional"
+msgstr "optional"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#, fuzzy
+#| msgctxt "widget"
+#| msgid "Back"
+msgid "Back"
+msgstr "Zurück"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview of questionnaires for product:"
+msgstr "Vorschau der Fragebögen für Produkt:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Attendee data"
+msgstr "Details Teilnehmer*in"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per ticket)"
+msgstr "(einmal pro Ticket)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Manage questionnaires for product:"
+msgstr "Fragebögen verwalten für:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview"
+msgstr "Vorschau"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Create"
+msgstr "Erstellen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email and phone number"
+msgstr "E-Mail und Telefonnummer"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email"
+msgstr "E-Mail"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email address (repeated)"
+msgstr "E-Mail-Adresse wiederholen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid ""
+"Please enter the same email address again to make sure you typed it "
+"correctly."
+msgstr ""
+"Bitte geben Sie dieselbe E-Mail-Adresse erneut ein, um sicherzustellen, dass "
+"Sie sich nicht vertippt haben."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
+msgid "Your changes could not be saved due to the following errors:"
+msgstr ""
+"Ihre Änderungen konnten aufgrund der folgenden Fehler nicht gespeichert "
+"werden:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Customer name and invoice address"
+msgstr "Kund*innen-Name und Rechnungsadresse"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "(No customer name or invoice address asked)"
+msgstr "(Kund*innen-Name und Rechnungsadresse wird nicht abgefragt)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Company name"
+msgstr "Firmenname"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Name"
+msgstr "Name"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Address"
+msgstr "Adresse"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "ZIP code"
+msgstr "Postleitzahl"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "City"
+msgstr "Stadt"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Country"
+msgstr "Land"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "VAT ID"
+msgstr "USt-ID-Nr."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"Optional, but depending on the country you reside in we might need to charge "
+"you additional taxes if you do not enter it."
+msgstr ""
+"Optional, jedoch müssen wir abhängig vom Land, in dem Sie sich befinden, "
+"zusätzliche Steuern erheben, wenn Sie keine USt-ID-Nummer angeben."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Internal reference"
+msgstr "Interne Referenz"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "This reference will be printed on your invoice for your convenience."
+msgstr ""
+"Diese Referenz wird auf Ihre Rechnung gedruckt, damit Sie die Rechnung "
+"später zuordnen können."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Beneficiary"
+msgstr "Leistungsempfänger"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"More fields regarding invoice transmission might show up depending on "
+"invoicing settings and country."
+msgstr ""
+"Weitere Felder bezüglich der Rechnungsübertragung können angezeigt werden, "
+"abhängig von Rechnungseinstellungen und Land."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Internal name"
+msgstr "Interner Name"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "When to ask"
+msgstr "In welchem Schritt?"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Sales channels"
+msgstr "Verkaufskanäle"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "All sales channels"
+msgstr "Alle Verkaufskanäle"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Visible on products"
+msgstr "Anzeigen bei Produkten"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Unsaved"
+msgstr "Nicht gespeichert"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Check-in"
+msgstr "Check-in"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Attendee link"
+msgstr "Link für Teilnehmende"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden"
+msgstr "Versteckt"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from existing data field"
+msgstr "Frage aus bestehendem Datenfeld"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from new data field"
+msgstr "Frage aus neuem Datenfeld"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Text"
+msgstr "Text"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Save and close"
+msgstr "Speichern"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Delete"
+msgstr "Löschen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "System fields"
+msgstr "System-Datenfelder"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "No fields available."
+msgstr "Keine Datenfelder verfügbar."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Attendee address"
+msgstr "Teilnehmer*innen-Adresse"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Individual address fields ..."
+msgstr "Einzelne Adressfelder ..."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "User-defined data fields"
+msgstr "Benutzerdefinierte Datenfelder"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Title"
+msgstr "Titel"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Are you sure?"
+msgstr "Sind Sie sicher?"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Shown conditionally"
+msgstr "Abhängigkeit"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question"
+msgstr "Frage"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Headline"
+msgstr "Überschrift"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Help text"
+msgstr "Beschreibungstext"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr ""
+"Wenn diese Frage noch weitere Erklärung braucht, können Sie sie hier "
+"eintragen."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Data field"
+msgstr "Datenfeld"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "System-defined field"
+msgstr "System-Datenfeld"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question type"
+msgstr "Art der Antwort"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Manage data field details"
+msgstr "Datenfeld bearbeiten"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "View answers"
+msgstr "Antworten anzeigen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Configure name format"
+msgstr "Namensformat einstellen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Required question"
+msgstr "Antwort erforderlich"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"Always optional if a country is selected where street addresses are not "
+"guaranteed to have this field."
+msgstr ""
+"Immer optional, wenn ein Land ausgewählt wird, in dem Postanschriften nicht "
+"zwangsläufig dieses Feld haben müssen."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Only visible if..."
+msgstr "Nur sichtbar wenn..."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "(always visible)"
+msgstr "(immer sichtbar)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"No yes/no questions or choice questions are on this questionnaire before "
+"this question, therefore it cannot be dependent on other questions."
+msgstr ""
+"Es gibt in diesem Fragebogen keine vorangehenden Ja/Nein- und Auswahl-"
+"Fragen, daher kann keine Frageabhängigkeit eingestellt werden."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"the user selects a country where street addresses usually contain a state."
+msgstr ""
+"ein Land ausgewählt wird, in dem Postanschriften üblicherweise einen "
+"Bundesstaat enthalten."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Remove from questionnaire"
+msgstr "Entfernen"
 
 #: pretix/static/pretixcontrol/js/ui/subevent.js
 msgid "(one more date)"

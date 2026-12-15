@@ -74,7 +74,7 @@ from pretix.base.decimal import round_decimal
 from pretix.base.i18n import language
 from pretix.base.models import (
     CachedCombinedTicket, CachedTicket, Checkin, Device, EventMetaValue,
-    Invoice, InvoiceAddress, ItemMetaValue, ItemVariation,
+    Invoice, InvoiceAddress, Item, ItemMetaValue, ItemVariation,
     ItemVariationMetaValue, Order, OrderFee, OrderPayment, OrderPosition,
     OrderRefund, Quota, ReusableMedium, SubEvent, SubEventMetaValue, TaxRule,
     TeamAPIToken, generate_secret,
@@ -103,6 +103,7 @@ from pretix.base.signals import (
 )
 from pretix.control.signals import order_search_filter_q
 from pretix.helpers import OF_SELF
+from pretix.presale.views import prefetch_relevant_questionnaires
 
 logger = logging.getLogger(__name__)
 
@@ -241,7 +242,9 @@ class OrderViewSetMixin:
             qs = qs.select_related('invoice_address')
         if 'customer' not in self.request.GET.getlist('exclude'):
             qs = qs.select_related('customer')
-
+        qs = qs.prefetch_related(
+            'answers', 'answers__options', 'answers__question',  # answers to order-level questions
+        )
         qs = qs.select_related('sales_channel').prefetch_related(self._positions_prefetch(self.request))
         return qs
 
@@ -250,7 +253,14 @@ class OrderViewSetMixin:
             opq = OrderPosition.all
         else:
             opq = OrderPosition.objects
+        serializer = self.get_serializer()
+        if ('positions' in serializer.fields and 'answers' in serializer.fields['positions'].child.fields
+                and serializer.fields['positions'].child.fields['answers'].is_compat_request()):
+            item_prefetch = [prefetch_relevant_questionnaires(None, None)]
+        else:
+            item_prefetch = []
         if request.query_params.get('pdf_data', 'false').lower() == 'true' and getattr(request, 'event', None):
+            # This can somehow trigger a 404!
             prefetch_related_objects([request.organizer], 'meta_properties')
             prefetch_related_objects(
                 [request.event],
@@ -265,13 +275,14 @@ class OrderViewSetMixin:
                     Prefetch('checkins', queryset=Checkin.objects.select_related('device')),
                     Prefetch('print_logs', queryset=PrintLog.objects.select_related('device')),
                     Prefetch('item', queryset=self.request.event.items.prefetch_related(
-                        Prefetch('meta_values', ItemMetaValue.objects.select_related('property'), to_attr='meta_values_cached')
+                        Prefetch('meta_values', ItemMetaValue.objects.select_related('property'), to_attr='meta_values_cached'),
+                        *item_prefetch,
                     )),
                     Prefetch('variation', queryset=ItemVariation.objects.prefetch_related(
                         Prefetch('meta_values', ItemVariationMetaValue.objects.select_related('property'), to_attr='meta_values_cached')
                     )),
                     'answers', 'answers__options', 'answers__question',
-                    'item__category',
+                    'item__category', 'item__program_times',
                     'addon_to__answers', 'addon_to__answers__options', 'addon_to__answers__question',
                     Prefetch('subevent', queryset=self.request.event.subevents.prefetch_related(
                         Prefetch('meta_values', to_attr='meta_values_cached', queryset=SubEventMetaValue.objects.select_related('property'))
@@ -286,8 +297,11 @@ class OrderViewSetMixin:
                 opq.all().prefetch_related(
                     Prefetch('checkins', queryset=Checkin.objects.select_related('device')),
                     Prefetch('print_logs', queryset=PrintLog.objects.select_related('device')),
-                    'item', 'variation',
-                    Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options', 'question').order_by('question__position')),
+                    Prefetch('item', queryset=Item.objects.prefetch_related(
+                        *item_prefetch,
+                    )),
+                    'variation',
+                    Prefetch('answers', queryset=QuestionAnswer.objects.prefetch_related('options', 'question')),
                     'seat',
                 )
             )
@@ -706,6 +720,29 @@ class EventOrderViewSet(OrderViewSetMixin, viewsets.ModelViewSet):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+    @action(detail=True, url_name='answer', url_path=r'answer/(?P<question>\d+)')
+    def answer(self, request, **kwargs):
+        order = self.get_object()
+        answer = get_object_or_404(
+            QuestionAnswer,
+            order=order,
+            question_id=kwargs.get('question')
+        )
+        if not answer.file:
+            raise NotFound()
+
+        ftype, ignored = mimetypes.guess_type(answer.file.name)
+        return FileResponse(
+            answer.file,
+            filename='{}-{}-{}'.format(
+                self.request.event.slug.upper(),
+                order.code,
+                os.path.basename(answer.file.name).split('.', 1)[1]
+            ),
+            as_attachment=True,
+            content_type=ftype or 'application/binary'
+        )
+
     def create(self, request, *args, **kwargs):
         if 'send_mail' in request.data and 'send_email' not in request.data and isinstance(request.data, dict):
             request.data['send_email'] = request.data['send_mail']
@@ -1098,6 +1135,10 @@ class OrderPositionViewSetMixin:
         else:
             qs = OrderPosition.objects
         qs = qs.filter(order__event__organizer=self.request.organizer)
+        if self.get_serializer().fields['answers'].is_compat_request():
+            item_prefetch = [prefetch_relevant_questionnaires(None, None)]
+        else:
+            item_prefetch = []
         if self.request.query_params.get('pdf_data', 'false').lower() == 'true' and getattr(self.request, 'event', None):
             prefetch_related_objects([self.request.organizer], 'meta_properties')
             prefetch_related_objects(
@@ -1111,11 +1152,12 @@ class OrderPositionViewSetMixin:
                 Prefetch('print_logs', queryset=PrintLog.objects.select_related('device')),
                 Prefetch('item', queryset=self.request.event.items.prefetch_related(
                     Prefetch('meta_values', ItemMetaValue.objects.select_related('property'),
-                             to_attr='meta_values_cached')
+                             to_attr='meta_values_cached'),
+                    *item_prefetch,
                 )),
                 'variation',
                 'answers', 'answers__options', 'answers__question',
-                'item__category',
+                'item__category', 'item__program_times',
                 'addon_to__answers', 'addon_to__answers__options', 'addon_to__answers__question',
                 Prefetch('addons', qs.select_related('item', 'variation')),
                 Prefetch('subevent', queryset=self.request.event.subevents.prefetch_related(
@@ -1124,6 +1166,7 @@ class OrderPositionViewSetMixin:
                 )),
                 'linked_media',
                 Prefetch('order', self.request.event.orders.select_related('invoice_address').prefetch_related(
+                    'answers', 'answers__options', 'answers__question',
                     Prefetch(
                         'positions',
                         qs.prefetch_related(
@@ -1299,7 +1342,7 @@ class EventOrderPositionViewSet(OrderPositionViewSetMixin, viewsets.ModelViewSet
         pos = self.get_object()
         answer = get_object_or_404(
             QuestionAnswer,
-            orderposition=self.get_object(),
+            orderposition=pos,
             question_id=kwargs.get('question')
         )
         if not answer.file:

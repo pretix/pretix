@@ -4,6 +4,8 @@
 {% load static %}
 {% load hierarkey_form %}
 {% load formset_tags %}
+{% load icon %}
+{% load wrap_in %}
 {% block title %}{% trans "General settings" %}{% endblock %}
 {% block custom_header %}
     {{ block.super }}
@@ -66,59 +68,40 @@
             </fieldset>
             <fieldset>
                 <legend>{% trans "Customer and attendee data" %}</legend>
-                <h4>{% trans "Customer data (once per order)" %}</h4>
+                <h4>{% trans "Contact details and custom questions" %}</h4>
+
                 <div class="form-group">
                     <label class="control-label col-md-3">
-                        {% trans "Email" %}
                     </label>
-                    <div class="col-md-9">
-                        <div class="checkbox">
-                            <label><input type="checkbox" checked="checked"
-                                          disabled="disabled"> {% trans "Ask and require input" %}</label>
+                    <div class="col-md-9 static-form-row">
+                        <div class="alert alert-primary alert-fa-icon">
+                            {% icon "hand-o-right" %}
+                            <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
+                            {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
+                            <p>
+                                {% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                                    To customise the information requested from your customers during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                                {% endblocktrans %}
+                            </p>
                         </div>
-                    </div>
-                </div>
-                {% bootstrap_field sform.order_email_asked_twice layout="control" %}
-                {% bootstrap_field sform.order_phone_asked_required layout="control" %}
-                <div class="form-group">
-                    <label class="control-label col-md-3">
-                        {% trans "Name and address" %}
-                    </label>
-                    <div class="col-md-9 static-form-row">
                         <p>
-                            <a href="{% url "control:event.settings.invoice" event=request.event.slug organizer=request.organizer.slug %}#tab-0-1-open"
-                               target="_blank">
-                                {% trans "See invoice settings" %}
+                            <a href="{% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug %}"
+                               target="_blank" class="btn btn-default">
+                                {% icon "comments" %} {% trans "Manage questionnaires" %}
                             </a>
-                        </p>
-                    </div>
-                </div>
-
-                <h4>{% trans "Attendee data (once per personalized ticket)" %}</h4>
-
-                {% bootstrap_field sform.attendee_names_asked_required layout="control" %}
-                {% bootstrap_field sform.attendee_emails_asked_required layout="control" %}
-                {% bootstrap_field sform.attendee_company_asked_required layout="control" %}
-                {% bootstrap_field sform.attendee_addresses_asked_required layout="control" %}
-
-                <div class="form-group">
-                    <label class="control-label col-md-3">
-                        {% trans "Custom fields" %}
-                    </label>
-                    <div class="col-md-9 static-form-row">
-                        <p>
                             <a href="{% url "control:event.items.questions" event=request.event.slug organizer=request.organizer.slug %}"
-                               target="_blank">
-                                {% trans "Manage questions" %}
+                               target="_blank" class="btn btn-default">
+                                {% icon "wrench" %} {% trans "Manage data fields" %}
+                            </a>
+                            <a href="{% url "control:event.settings.invoice.address" event=request.event.slug organizer=request.organizer.slug %}"
+                               target="_blank" class="btn btn-default" data-iframe-dialog="true">
+                                {% icon "wrench" %} {% trans "Manage invoice address form" %}
                             </a>
                         </p>
                     </div>
                 </div>
-                {% bootstrap_field sform.attendee_data_explanation_text layout="control" %}
 
                 <h4>{% trans "Form settings" %}</h4>
-                {% bootstrap_field sform.name_scheme layout="control" %}
-                {% bootstrap_field sform.name_scheme_titles layout="control" %}
                 {% bootstrap_field sform.checkout_show_copy_answers_button layout="control" %}
 
                 <h4>{% trans "Changes to existing orders" %}</h4>
@@ -205,8 +188,20 @@
                 </div>
 
                 {% bootstrap_field sform.checkout_success_text layout="control" %}
-                {% bootstrap_field sform.checkout_email_helptext layout="control" %}
-                {% bootstrap_field sform.checkout_phone_helptext layout="control" %}
+                <div class="form-group">
+                    <label class="control-label col-md-3">
+                    </label>
+                    <div class="col-md-9 static-form-row">
+                        <div class="alert alert-primary alert-fa-icon">
+                            {% icon "hand-o-right" %}
+                            <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
+                            {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
+                            <p>{% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                                To change the help texts of questions asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                            {% endblocktrans %}</p>
+                        </div>
+                    </div>
+                </div>
                 {% bootstrap_field sform.banner_text layout="control" %}
                 {% bootstrap_field sform.banner_text_bottom layout="control" %}
                 {% bootstrap_field sform.event_info_text layout="control" %}

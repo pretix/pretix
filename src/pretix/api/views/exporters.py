@@ -361,7 +361,7 @@ class ScheduledOrganizerExportViewSet(ScheduledExportersViewSet):
             ):
                 raise PermissionDenied("No permission to edit exports you could not run.")
         else:
-            if form_data.get("all_events", False):
+            if form_data.get("all_events", False) or form_data.get("events") is None:
                 if isinstance(self.request.auth, Device):
                     if not self.request.auth.all_events:
                         raise PermissionDenied("No permission to edit exports you could not run.")

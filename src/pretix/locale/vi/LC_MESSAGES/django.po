@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"POT-Creation-Date: 2026-12-15 12:06+0000\n"
 "PO-Revision-Date: 2025-06-11 02:00+0000\n"
 "Last-Translator: Michael Dao <garudong89@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.pretix.eu/projects/pretix/"
@@ -18,6 +18,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.11.4\n"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Cửa hàng vô hiệu hóa"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Trò chơi trước"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Không bắt đầu"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "Bán"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -106,6 +138,10 @@ msgstr "Tiếng Ý"
 #: pretix/_base_settings.py
 msgid "Japanese"
 msgstr "Tiếng Nhật"
+
+#: pretix/_base_settings.py
+msgid "Korean"
+msgstr ""
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -249,7 +285,7 @@ msgid "One or more items do not belong to this event."
 msgstr "Một hoặc một vài mục không thuộc sự kiện này."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
-#: pretix/base/models/waitinglist.py
+#: pretix/base/models/vouchers.py pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
 msgstr "Sự kiện phụ không thuộc về sự kiện này."
 
@@ -321,6 +357,14 @@ msgstr ""
 "Bạn không thể chọn Subevent nếu sự kiện của bạn không phải là chuỗi sự kiện."
 
 #: pretix/api/serializers/item.py
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#: pretix/base/models/event.py
+#, fuzzy
+#| msgid "Attendee email"
+msgid "Attendee data"
+msgstr "Email người tham dự"
+
+#: pretix/api/serializers/item.py
 #, fuzzy
 #| msgid ""
 #| "Updating add-ons, bundles, or variations via PATCH/PUT is not supported. "
@@ -332,10 +376,6 @@ msgstr ""
 "Cập nhật các tiện ích bổ sung, gói hoặc biến thể thông qua bản vá/đặt không "
 "được hỗ trợ. Không hỗ trợ cập nhật tiện ích bổ sung, gói hoặc biến thể thông "
 "qua PATCH/PUT. Vui lòng sử dụng điểm cuối lồng nhau chuyên dụng."
-
-#: pretix/api/serializers/item.py
-msgid "Only admission products can currently be personalized."
-msgstr "Hiện tại chỉ có thể cá nhân hóa các sản phẩm nhập học."
 
 #: pretix/api/serializers/item.py
 msgid ""
@@ -352,6 +392,15 @@ msgid "Gift card products should not be admission products at the same time."
 msgstr "Sản phẩm thẻ quà tặng không nên đồng thời là sản phẩm vé vào cửa."
 
 #: pretix/api/serializers/item.py
+msgid "is_addon and cross_selling_mode are mutually exclusive"
+msgstr ""
+
+#: pretix/api/serializers/item.py pretix/api/serializers/order.py
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" không phải là lựa chọn hợp lệ."
+
+#: pretix/api/serializers/item.py
 msgid ""
 "Updating options via PATCH/PUT is not supported. Please use the dedicated "
 "nested endpoint."
@@ -361,20 +410,38 @@ msgstr ""
 "dụng."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Question cannot depend on a question asked during check-in."
-msgstr "Câu hỏi không thể phụ thuộc vào câu hỏi được hỏi khi làm check-in."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Circular dependency between questions detected."
-msgstr "Đã phát hiện sự phụ thuộc tuần hoàn giữa các câu hỏi."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be asked during check-in."
-msgstr "Không được hỏi loại câu hỏi này khi làm thủ tục nhận phòng."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "This type of question cannot be shown during check-in."
 msgstr "Loại câu hỏi này không thể được hiển thị trong quá trình check-in."
+
+#: pretix/api/serializers/item.py
+msgid "Question dependencies can only be set to boolean or choice questions."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
+"only be used in combination with the \"country\" field."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
+"only be required if the \"country\" field is also required."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid ""
+"A question can only depend on a previous question from the same "
+"questionnaire."
+msgstr "Câu hỏi không thể phụ thuộc vào câu hỏi được hỏi khi làm check-in."
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid "A question can only depend on a boolean or choice question."
+msgstr "Câu hỏi không thể phụ thuộc vào câu hỏi được hỏi khi làm check-in."
 
 #: pretix/api/serializers/media.py
 msgid ""
@@ -384,11 +451,6 @@ msgstr ""
 "Một phương tiện có cùng một định danh và loại đã tồn tại trong tài khoản nhà "
 "tổ chức của bạn.Một phương tiện có cùng mã định danh và loại đã tồn tại "
 "trong tài khoản người tổ chức của bạn."
-
-#: pretix/api/serializers/order.py
-#, python-brace-format
-msgid "\"{input}\" is not a valid choice."
-msgstr "\"{input}\" không phải là lựa chọn hợp lệ."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
 #: pretix/base/services/orders.py
@@ -742,7 +804,7 @@ msgstr "{system} Người dùng"
 #: pretix/base/models/notifications.py pretix/base/models/orders.py
 #: pretix/base/pdf.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customers.html
@@ -877,11 +939,11 @@ msgstr "Vị trí đặt hàng"
 msgid "Attendee details"
 msgstr "Email người tham dự"
 
-#: pretix/base/datasync/sourcefields.py pretix/base/exporters/answers.py
-#: pretix/base/models/items.py pretix/control/navigation.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Questions"
-msgstr "Câu hỏi"
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order positions"
+msgid "Order position data fields"
+msgstr "Vị trí đặt hàng"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy
@@ -894,6 +956,12 @@ msgstr "Dữ liệu sản phẩm"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
+msgstr "Chi tiết đặt hàng"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order details"
+msgid "Order data fields"
 msgstr "Chi tiết đặt hàng"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
@@ -915,15 +983,13 @@ msgid "Event or date information"
 msgstr "Gửi thông tin phục hồi"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/pdf.py pretix/control/forms/filter.py
-#: pretix/control/forms/organizer.py
-#: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/event.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/pdf.py
+#: pretix/control/forms/filter.py pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/plugins/badges/exporters.py pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_change_form.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
@@ -937,10 +1003,8 @@ msgid "Attendee"
 msgstr "Tên người tham dự"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/models/customers.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
 msgstr "Email người tham dự"
 
@@ -951,10 +1015,8 @@ msgid "Attendee or order email"
 msgstr "Email người tham dự"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/pdf.py pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/plugins/badges/exporters.py
+#: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
 msgstr "Công ty tham dự"
 
@@ -1175,8 +1237,16 @@ msgstr "ID người dùng"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy, python-brace-format
-msgid "Question: {name}"
-msgstr "Câu hỏi: %(Tên) s"
+#| msgctxt "invoice"
+#| msgid "Attendee: {name}"
+msgid "Data field: {name}"
+msgstr "Người tham dự: {name}"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy, python-brace-format
+#| msgid "Order denied: {code}"
+msgid "Order data field: {name}"
+msgstr "Lệnh bị từ chối: {code}"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -1243,6 +1313,10 @@ msgid ""
 msgstr ""
 "Tải xuống tệp zip bao gồm tất cả các tệp đã được khách hàng của bạn tải lên "
 "trong khi tạo đơn đặt hàng."
+
+#: pretix/base/exporters/answers.py
+msgid "Questions"
+msgstr "Câu hỏi"
 
 #: pretix/base/exporters/answers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/checkin.py pretix/base/models/items.py
@@ -1734,16 +1808,16 @@ msgid "Address"
 msgstr "Địa chỉ"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "ZIP code"
 msgstr "Mã zip"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "City"
@@ -1751,9 +1825,9 @@ msgstr "Thành phố"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/settings.py pretix/base/views/js_helpers.py
-#: pretix/control/forms/event.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/settings.py
+#: pretix/base/views/js_helpers.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -1763,8 +1837,8 @@ msgid "State"
 msgstr "Nhà nước"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -1793,7 +1867,7 @@ msgid "Invoice recipient:"
 msgstr "Người nhận hóa đơn:"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/items.py
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
@@ -1943,6 +2017,7 @@ msgstr "Danh mục sản phẩm"
 #: pretix/base/models/items.py pretix/base/models/tax.py
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/items/discounts.html
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Internal name"
 msgstr "Tên nội bộ"
 
@@ -1996,8 +2071,6 @@ msgid "Is an admission ticket"
 msgstr "là một vé nhập học"
 
 #: pretix/base/exporters/items.py
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
 msgid "Personalized ticket"
 msgstr "Vé cá nhân"
 
@@ -2196,7 +2269,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/items/base.html
 #: pretix/control/templates/pretixcontrol/items/discounts.html
 #: pretix/control/templates/pretixcontrol/items/index.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/autocheckin/forms.py pretix/plugins/autocheckin/models.py
@@ -2620,8 +2692,9 @@ msgstr "trạng thái thanh toán"
 msgid "Refund states"
 msgstr "Trạng thái hoàn trả"
 
-#: pretix/base/exporters/orderlist.py pretix/base/models/items.py
-#: pretix/base/models/orders.py
+#: pretix/base/exporters/orderlist.py
+#: pretix/base/management/commands/check_translations_loadable.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
@@ -3142,10 +3215,6 @@ msgid ""
 msgstr "Tải lên một hình ảnh hợp lệ."
 
 #: pretix/base/forms/questions.py
-msgid "Street"
-msgstr "Đường phố"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3179,6 +3248,16 @@ msgstr "Vui lòng nhập một kênh bán hàng hợp lệ."
 #| msgid "Please enter the code of your gift card."
 msgid "Please enter a date and time no later than {max}."
 msgstr "Vui lòng nhập mã thẻ quà tặng của bạn."
+
+#: pretix/base/forms/questions.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "This question will be asked during check-in."
+msgstr "Câu hỏi này sẽ được hỏi trong khi nhận phòng."
+
+#: pretix/base/forms/questions.py pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "Hidden question"
+msgstr "Câu hỏi ẩn"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3769,9 +3848,11 @@ msgid "Category {val}"
 msgstr "Thể loại {val}"
 
 #: pretix/base/logentrytypes.py
-#, python-brace-format
-msgid "Question {val}"
-msgstr "câu hỏi {val}"
+#, fuzzy, python-brace-format
+#| msgctxt "subevent"
+#| msgid "Date {val}"
+msgid "Data field {val}"
+msgstr "Ngày {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3791,6 +3872,36 @@ msgstr "dựa trên NFC UID"
 #: pretix/base/migrations/0077_auto_20171124_1629_squashed_0088_auto_20180328_1217.py
 msgid "Default list"
 msgstr "Danh sách mặc định"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "All personalized products"
+msgid "personalized products"
+msgstr "Tất cả các sản phẩm được cá nhân hóa"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Check-in history"
+msgid "Check-in questions for"
+msgstr "Lịch sử nhận phòng"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden questions for"
+msgstr "Câu hỏi ẩn"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Per-order questions"
+msgstr "Bao gồm các câu hỏi"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Hidden per-order questions"
+msgstr "Bao gồm các câu hỏi"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3854,7 +3965,13 @@ msgstr "Bạn cần chọn một ngày."
 
 #: pretix/base/modelimport_orders.py
 msgid ""
-"The product can be specified by its internal ID, full name or internal name."
+"The product can be specified by its internal ID, full name or internal name. "
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
+
+#: pretix/base/modelimport_orders.py
+msgid " (as normal product, not addon)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
@@ -3915,7 +4032,6 @@ msgstr "Địa chỉ email của người tham dự"
 
 #: pretix/base/modelimport_orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
 msgstr "Địa chỉ người tham dự"
 
@@ -3976,9 +4092,6 @@ msgid "You need to select a specific seat."
 msgstr "Bạn cần chọn một chỗ ngồi cụ thể."
 
 #: pretix/base/modelimport_orders.py pretix/base/models/items.py
-#: pretix/control/forms/item.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Question"
 msgstr "Câu hỏi"
 
@@ -5824,19 +5937,10 @@ msgstr ""
 "dưới."
 
 #: pretix/base/models/items.py
-msgid "Help text"
-msgstr "Văn bản trợ giúp"
-
-#: pretix/base/models/items.py
-msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "Nếu câu hỏi cần được giải thích hoặc làm rõ, hãy làm điều đó ở đây!"
-
-#: pretix/base/models/items.py
 msgid "Question type"
 msgstr "Loại câu hỏi"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Required question"
 msgstr "Câu hỏi cần thiết"
 
@@ -5855,21 +5959,24 @@ msgstr ""
 "hỏi."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Show answer during check-in"
 msgstr "Hiển thị câu trả lời trong khi nhận phòng"
-
-#: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Hidden question"
-msgstr "Câu hỏi ẩn"
 
 #: pretix/base/models/items.py
 msgid "This question will only show up in the backend."
 msgstr "Câu hỏi này sẽ chỉ hiển thị trong phần phụ trợ."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Print answer on invoices"
 msgstr "in câu trả lời trên hóa đơn"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Text on invoice"
+msgid "Label on invoice"
+msgstr "Văn bản trên hóa đơn"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -5907,12 +6014,22 @@ msgstr ""
 "Nếu được kiểm tra, các tệp phải là hình ảnh có tỷ lệ khung hình là 3: 4."
 
 #: pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
-msgstr "Mã định danh này đã được sử dụng cho một câu hỏi khác."
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Data field"
+msgstr "Trường email"
+
+#: pretix/base/models/items.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Custom fields"
+msgid "Data fields"
+msgstr "Trường tùy chỉnh"
 
 #: pretix/base/models/items.py
-msgid "An answer to this question is required to proceed."
-msgstr "Một câu trả lời cho câu hỏi này là bắt buộc để tiến hành."
+msgid "This identifier is already used for a different question."
+msgstr "Mã định danh này đã được sử dụng cho một câu hỏi khác."
 
 #: pretix/base/models/items.py
 msgid "Invalid input type."
@@ -5992,6 +6109,100 @@ msgstr "Tùy chọn câu hỏi"
 #: pretix/base/models/items.py
 msgid "Question options"
 msgstr "Tùy chọn câu hỏi"
+
+#: pretix/base/models/items.py
+msgid "Order-wide, before purchase"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "Order-wide, hidden"
+msgstr "Đơn hàng bị từ chối"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "The product has been changed."
+msgid "Per product, before purchase"
+msgstr "Sản phẩm đã được thay đổi."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Perform update checks"
+msgid "Per product, at check-in"
+msgstr "Thực hiện kiểm tra cập nhật"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Set product price to"
+msgid "Per product, hidden"
+msgstr "Đặt giá sản phẩm thành"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Question type"
+msgid "Questionnaire type"
+msgstr "Loại câu hỏi"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "This question will be asked to buyers of the selected products"
+msgid "This questionnaire will be asked to buyers of the selected products"
+msgstr "Câu hỏi này sẽ được yêu cầu cho người mua các sản phẩm được chọn"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Custom fields"
+msgid "System data field"
+msgstr "Trường tùy chỉnh"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "User ID field"
+msgid "User-defined data field"
+msgstr "Trường ID người dùng"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to order-level questions via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "End"
+msgid "and"
+msgstr "Kết thúc"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to the same product \"{item}\" via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Street"
+msgstr "Đường phố"
+
+#: pretix/base/models/items.py
+msgid "Help text"
+msgstr "Văn bản trợ giúp"
+
+#: pretix/base/models/items.py
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr "Nếu câu hỏi cần được giải thích hoặc làm rõ, hãy làm điều đó ở đây!"
+
+#: pretix/base/models/items.py
+msgid "An answer to this question is required to proceed."
+msgstr "Một câu trả lời cho câu hỏi này là bắt buộc để tiến hành."
 
 #: pretix/base/models/items.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -7978,13 +8189,19 @@ msgstr "Thẻ quà tặng: Ngày hết hạn"
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
 #, fuzzy, python-brace-format
-msgid "Question: {question}"
+msgid "Data field: {question}"
 msgstr "Câu hỏi: {câu hỏi}"
 
 #: pretix/base/pdf.py
 #, fuzzy, python-brace-format
 msgid "<Answer: {question}>"
 msgstr "<Trả lời: {câu hỏi}>"
+
+#: pretix/base/pdf.py
+#, fuzzy, python-brace-format
+#| msgid "Create a new question"
+msgid "Order data field: {question}"
+msgstr "Tạo một câu hỏi mới"
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -9487,6 +9704,12 @@ msgid ""
 msgstr "Có một lỗi trong khi cố gắng gửi lại tiền cho bạn."
 
 #: pretix/base/services/placeholders.py
+#, fuzzy
+#| msgid "Anonymize user"
+msgid "anonymous user"
+msgstr "Người dùng ẩn danh"
+
+#: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "View registration details"
 msgstr "Xem chi tiết đăng ký"
@@ -9818,69 +10041,6 @@ msgstr ""
 "Nếu một người mua nhiều vé và bạn gửi email cho tất cả những người tham dự, "
 "với tùy chọn này, giá vé sẽ không được hiển thị trên trang vé của từng người "
 "tham dự."
-
-#: pretix/base/settings.py
-msgid "Ask for attendee names"
-msgstr "Yêu cầu tên người tham dự"
-
-#: pretix/base/settings.py
-msgid "Ask for a name for all personalized tickets."
-msgstr "Yêu cầu một tên cho tất cả các vé được cá nhân hóa."
-
-#: pretix/base/settings.py
-msgid "Require attendee names"
-msgstr "Yêu cầu tên người tham dự"
-
-#: pretix/base/settings.py
-msgid "Require customers to fill in the names of all attendees."
-msgstr "Yêu cầu khách hàng điền vào tên của tất cả những người tham dự."
-
-#: pretix/base/settings.py
-msgid "Ask for email addresses per ticket"
-msgstr "Yêu cầu địa chỉ email cho mỗi vé"
-
-#: pretix/base/settings.py
-msgid ""
-"Normally, pretix asks for one email address per order and the order "
-"confirmation will be sent only to that email address. If you enable this "
-"option, the system will additionally ask for individual email addresses for "
-"every personalized ticket. This might be useful if you want to obtain "
-"individual addresses for every attendee even in case of group orders. "
-"However, pretix will send the order confirmation by default only to the one "
-"primary email address, not to the per-attendee addresses. You can however "
-"enable this in the email settings."
-msgstr ""
-"Thông thường, Pretix yêu cầu một địa chỉ email cho mỗi đơn đặt hàng và xác "
-"nhận đặt hàng sẽ chỉ được gửi đến địa chỉ email đó."
-
-#: pretix/base/settings.py
-msgid "Require email addresses per ticket"
-msgstr "Yêu cầu địa chỉ email cho mỗi vé"
-
-#: pretix/base/settings.py
-msgid ""
-"Require customers to fill in individual email addresses for all personalized "
-"tickets. See the above option for more details. One email address for the "
-"order confirmation will always be required regardless of this setting."
-msgstr ""
-"Yêu cầu khách hàng điền vào địa chỉ email riêng lẻ cho tất cả các vé được cá "
-"nhân hóa."
-
-#: pretix/base/settings.py
-msgid "Ask for company per ticket"
-msgstr "Yêu cầu công ty cho mỗi vé"
-
-#: pretix/base/settings.py
-msgid "Require company per ticket"
-msgstr "Yêu cầu công ty mỗi vé"
-
-#: pretix/base/settings.py
-msgid "Ask for postal addresses per ticket"
-msgstr "Yêu cầu địa chỉ bưu chính cho mỗi vé"
-
-#: pretix/base/settings.py
-msgid "Require postal addresses per ticket"
-msgstr "Yêu cầu địa chỉ bưu chính cho mỗi vé"
 
 #: pretix/base/settings.py
 msgid "Ask for the order email address twice"
@@ -10363,6 +10523,27 @@ msgid ""
 "If postponed payment is allowed on a sales channel, customers can complete "
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"Only allow payment methods available for an order's original sales channel"
+msgstr ""
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgctxt "payment_state"
+#| msgid "created"
+msgid "Deprecated"
+msgstr "Được tạo ra"
+
+#: pretix/base/settings.py
+msgid ""
+"If this option is set, an order will always only have payment methods "
+"available based on the sales channel it was created on. Otherwise, the "
+"payment methods will be based on the sales channel used to access the order. "
+"We plan to remove this option, please contact us for alternatives if you "
+"rely on this."
 msgstr ""
 
 #: pretix/base/settings.py
@@ -12202,18 +12383,6 @@ msgid ""
 msgstr "Văn bản này sẽ được hiển thị bên cạnh đầu vào cho mã chứng từ."
 
 #: pretix/base/settings.py
-msgid "Attendee data explanation"
-msgstr "Giải thích dữ liệu người tham dự"
-
-#: pretix/base/settings.py
-msgid ""
-"This text will be shown above the questions asked for every personalized "
-"product. You can use it e.g. to explain why you need information from them."
-msgstr ""
-"Văn bản này sẽ được hiển thị ở trên các câu hỏi được yêu cầu cho mọi sản "
-"phẩm được cá nhân hóa."
-
-#: pretix/base/settings.py
 msgid "Additional success message"
 msgstr "Thông điệp thành công bổ sung"
 
@@ -12474,16 +12643,6 @@ msgid ""
 msgstr ""
 "Địa điểm mặc định của bạn cũng phải được bật cho sự kiện của bạn (xem hộp ở "
 "trên)."
-
-#: pretix/base/settings.py
-msgid ""
-"You cannot require specifying attendee names if you do not ask for them."
-msgstr ""
-"Bạn không thể yêu cầu chỉ định tên người tham dự nếu bạn không yêu cầu họ."
-
-#: pretix/base/settings.py
-msgid "You have to ask for attendee emails if you want to make them required."
-msgstr "Bạn phải yêu cầu email người tham dự nếu bạn muốn yêu cầu chúng."
 
 #: pretix/base/settings.py
 msgid ""
@@ -13601,39 +13760,6 @@ msgstr ""
 "Đã xảy ra lỗi xác thực trên cài đặt không phải là một phần của biểu mẫu này: "
 "{ERROR}"
 
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Name format"
-msgstr "Định dạng tên"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"This defines how pretix will ask for human names. Changing this after you "
-"already received orders might lead to unexpected behavior when sorting or "
-"changing names."
-msgstr "Điều này định nghĩa làm thế nào Pretix sẽ yêu cầu tên người."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Allowed titles"
-msgstr "Tiêu đề cho phép"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"If the naming scheme you defined above allows users to input a title, you "
-"can use this to restrict the set of selectable titles."
-msgstr ""
-"Nếu sơ đồ đặt tên mà bạn đã xác định ở trên cho phép người dùng nhập tiêu "
-"đề, bạn có thể sử dụng điều này để hạn chế tập hợp các tiêu đề có thể lựa "
-"chọn."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-#, fuzzy, python-brace-format
-msgid "Ask for {fields}, display like {example}"
-msgstr "Yêu cầu {trường}, hiển thị như {example}"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Free text input"
-msgstr "Đầu vào văn bản miễn phí"
-
 #: pretix/control/forms/event.py
 msgid "Do not ask"
 msgstr "Không hỏi"
@@ -13643,7 +13769,7 @@ msgid "Ask, but do not require input"
 msgstr "Hỏi, nhưng không yêu cầu đầu vào"
 
 #: pretix/control/forms/event.py
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Ask and require input"
 msgstr "Hỏi và yêu cầu đầu vào"
 
@@ -13755,8 +13881,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/forms/event.py
-msgid "Generate invoices for Sales channels"
-msgstr "Tạo hóa đơn cho các kênh bán hàng"
+#, fuzzy
+#| msgid "Do not generate invoices"
+msgid "Sales channels to generate invoices for"
+msgstr "Không tạo hóa đơn"
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -13798,6 +13926,39 @@ msgstr ""
 #: pretix/control/forms/event.py
 msgid "Recommended"
 msgstr "Khuyến nghị"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Name format"
+msgstr "Định dạng tên"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"This defines how pretix will ask for human names. Changing this after you "
+"already received orders might lead to unexpected behavior when sorting or "
+"changing names."
+msgstr "Điều này định nghĩa làm thế nào Pretix sẽ yêu cầu tên người."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Allowed titles"
+msgstr "Tiêu đề cho phép"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"If the naming scheme you defined above allows users to input a title, you "
+"can use this to restrict the set of selectable titles."
+msgstr ""
+"Nếu sơ đồ đặt tên mà bạn đã xác định ở trên cho phép người dùng nhập tiêu "
+"đề, bạn có thể sử dụng điều này để hạn chế tập hợp các tiêu đề có thể lựa "
+"chọn."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+#, fuzzy, python-brace-format
+msgid "Ask for {fields}, display like {example}"
+msgstr "Yêu cầu {trường}, hiển thị như {example}"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Free text input"
+msgstr "Đầu vào văn bản miễn phí"
 
 #: pretix/control/forms/event.py
 msgid "The online shop must be selected to receive these emails."
@@ -14120,9 +14281,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Yêu cầu tất cả người tham dự điền vào tên của họ"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "By default, we will ask for names but not require them. You can turn this "
+#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
-"off completely in the settings."
+"off completely by changing the attendee data questionnaire."
 msgstr "Theo mặc định, chúng tôi sẽ yêu cầu tên nhưng không yêu cầu chúng."
 
 #: pretix/control/forms/event.py
@@ -14380,22 +14545,6 @@ msgstr "Mua sắm trực tiếp và chạy trước"
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Không hoạt động"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Không bắt đầu"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Trò chơi trước"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -14999,6 +15148,14 @@ msgid ""
 "select the variations in the next step."
 msgstr "Chọn tùy chọn này, ví dụ:"
 
+#: pretix/control/forms/item.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/index.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Questions"
+msgid "Questionnaires"
+msgstr "Câu hỏi"
+
 #: pretix/control/forms/item.py
 msgid "No category"
 msgstr "Không có thể loại"
@@ -15115,11 +15272,17 @@ msgstr ""
 "chọn."
 
 #: pretix/control/forms/item.py
+#, fuzzy
+#| msgid ""
+#| "Your product grants a non-transferable membership and should therefore be "
+#| "a personalized admission ticket. Otherwise customers might not be able to "
+#| "use the membership later. If you want the membership to be non-"
+#| "personalized, set the membership type to be transferable."
 msgid ""
-"Your product grants a non-transferable membership and should therefore be a "
-"personalized admission ticket. Otherwise customers might not be able to use "
-"the membership later. If you want the membership to be non-personalized, set "
-"the membership type to be transferable."
+"Your product grants a non-transferable membership and should therefore ask "
+"for attendee name. Otherwise customers might not be able to use the "
+"membership later. If you want the membership to be non-personalized, set the "
+"membership type to be transferable."
 msgstr ""
 "Sản phẩm của bạn cấp một thành viên không thể chuyển nhượng và do đó nên là "
 "một vé nhập học được cá nhân hóa."
@@ -15155,6 +15318,12 @@ msgstr "Bổ sung"
 #: pretix/control/forms/item.py
 msgid "You added the same add-on category twice"
 msgstr "Bạn đã thêm cùng một danh mục bổ trợ hai lần"
+
+#: pretix/control/forms/item.py
+#: pretix/control/templates/pretixcontrol/items/categories.html
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Create a new category"
+msgstr "Tạo một danh mục mới"
 
 #: pretix/control/forms/item.py
 msgid ""
@@ -16034,7 +16203,6 @@ msgid "Events with active plugin"
 msgstr ""
 
 #: pretix/control/forms/renderers.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgctxt "form"
 msgid "Optional"
 msgstr "Tùy chọn"
@@ -17659,16 +17827,38 @@ msgid "The event details have been changed."
 msgstr "Các chi tiết sự kiện đã được thay đổi."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been added to the question."
+#, fuzzy
+#| msgid "An answer option has been added to the question."
+msgid "An answer option has been added to the data field."
 msgstr "Một tùy chọn trả lời đã được thêm vào câu hỏi."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been removed from the question."
+#, fuzzy
+#| msgid "An answer option has been removed from the question."
+msgid "An answer option has been removed from the data field."
 msgstr "Tùy chọn trả lời đã bị xóa khỏi câu hỏi."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Một tùy chọn trả lời đã được thay đổi."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The new question has been created."
+msgid "A questionnaire has been created."
+msgstr "Câu hỏi mới đã được tạo ra."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been deleted."
+msgstr "Câu hỏi đã bị xóa."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been changed."
+msgid "A questionnaire has been changed."
+msgstr "Câu hỏi đã được thay đổi."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -17861,20 +18051,28 @@ msgid "The quota has been re-opened."
 msgstr "Hạn ngạch đã được mở lại."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been added."
-msgstr "Câu hỏi đã được thêm vào."
+#, fuzzy
+#| msgid "The tax rule has been added."
+msgid "The data field has been added."
+msgstr "Quy tắc thuế đã được thêm vào."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been deleted."
-msgstr "Câu hỏi đã bị xóa."
+#, fuzzy
+#| msgid "The gate has been deleted."
+msgid "The data field has been deleted."
+msgstr "Cổng đã bị xóa."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been changed."
-msgstr "Câu hỏi đã được thay đổi."
+#, fuzzy
+#| msgid "The gate has been changed."
+msgid "The data field has been changed."
+msgstr "Cổng đã được thay đổi."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been reordered."
-msgstr "Câu hỏi đã được sắp xếp lại."
+#, fuzzy
+#| msgid "The category has been reordered."
+msgid "The data field has been reordered."
+msgstr "Danh mục đã được sắp xếp lại."
 
 #: pretix/control/logdisplay.py
 msgid "The discount has been added."
@@ -17935,7 +18133,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 #: pretix/control/templates/pretixcontrol/item/index.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -18216,6 +18413,7 @@ msgstr "Ngoài ra, hãy kết nối thiết bị WebAuthn của bạn."
 #: pretix/control/templates/pretixcontrol/auth/login_2fa.html
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/events/create_base.html
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 #: pretix/control/templates/pretixcontrol/shredder/index.html
@@ -18369,6 +18567,9 @@ msgstr "Đặt mật khẩu mới"
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
 #: pretix/control/templates/pretixcontrol/event/cancel.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
@@ -18989,7 +19190,6 @@ msgstr "Xóa danh sách và tất cả các lần kiểm tra"
 #: pretix/control/templates/pretixcontrol/checkin/list_edit.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Advanced"
 msgstr "Nâng cao"
 
@@ -19906,6 +20106,45 @@ msgstr ""
 "Tuy nhiên, vì cửa hàng của bạn ngoại tuyến, nên chỉ có thể nhìn thấy nhóm tổ "
 "chức theo các quyền bạn được cấu hình."
 
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#, fuzzy
+#| msgid "Ask for invoice address"
+msgid "Customer name and invoice address"
+msgstr "Yêu cầu địa chỉ hóa đơn"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Customer data (once per order)"
+msgid "(once per order)"
+msgstr "Dữ liệu khách hàng (một lần cho mỗi đơn hàng)"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#, fuzzy
+#| msgid "Base settings"
+msgid "Name settings"
+msgstr "Cài đặt cơ sở"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+msgid ""
+"\n"
+"                These settings apply to the names in invoice addresses as "
+"well as on tickets.\n"
+"            "
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Thông tin liên hệ"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info"
+msgstr "Thông tin liên hệ"
+
 #: pretix/control/templates/pretixcontrol/event/fragment_geodata.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Geo coordinates"
@@ -20011,6 +20250,20 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Address form"
 msgstr "Mẫu địa chỉ"
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+msgid "We moved some settings to a new place."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#, python-format
+msgid ""
+"\n"
+"                            To customize the information requested from your "
+"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                        "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -20385,7 +20638,6 @@ msgid "Top recommendation"
 msgstr "Khuyến nghị hàng đầu"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Experimental feature"
 msgstr "Tính năng thử nghiệm"
@@ -20588,28 +20840,42 @@ msgid "Customer and attendee data"
 msgstr "Dữ liệu của khách hàng và người tham dự"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Customer data (once per order)"
-msgstr "Dữ liệu khách hàng (một lần cho mỗi đơn hàng)"
+#, fuzzy
+#| msgid "Product name and variation"
+msgid "Contact details and custom questions"
+msgstr "Tên sản phẩm và biến thể"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Name and address"
-msgstr "Tên và địa chỉ"
+#, fuzzy, python-format
+msgid ""
+"\n"
+"                                    To customise the information requested "
+"from your customers during checkout, use the %(link)squestionnaire "
+"editor%(endlink)s.\n"
+"                                "
+msgstr ""
+"\n"
+"                                        n từ %(start_date) s  n\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "See invoice settings"
-msgstr "Xem Cài đặt hóa đơn"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Attendee data (once per personalized ticket)"
-msgstr "Dữ liệu người tham dự (một lần mỗi vé được cá nhân hóa)"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Custom fields"
-msgstr "Trường tùy chỉnh"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Manage questions"
+#, fuzzy
+#| msgid "Manage questions"
+msgid "Manage questionnaires"
 msgstr "Quản lý câu hỏi"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Change details"
+msgid "Manage data fields"
+msgstr "Thay đổi chi tiết"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy
+#| msgid "Invoice address name"
+msgid "Manage invoice address form"
+msgstr "Tên địa chỉ hóa đơn"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Form settings"
@@ -20638,6 +20904,18 @@ msgstr "Những văn bản này cần được người dùng xác nhận trư�
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Add confirmation text"
 msgstr "Thêm văn bản xác nhận"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+msgid ""
+"\n"
+"                                To change the help texts of questions asked "
+"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                            "
+msgstr ""
+"\n"
+"                                        n từ %(start_date) s  n\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -21151,20 +21429,6 @@ msgstr "Thêm hạn ngạch"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Cửa hàng vô hiệu hóa"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "Bán"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
 msgid "Open event dashboard"
 msgstr "Bảng điều khiển sự kiện mở"
 
@@ -21514,46 +21778,6 @@ msgstr ""
 "Ví dụ: hàng hóa, quyên góp, thẻ quà tặng, tiện ích bổ sung cho một vé chính."
 
 #: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Personalization"
-msgstr "Cá nhân hóa"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"When this ticket is purchased, the system will ask for a name or other "
-"details according to your event settings."
-msgstr ""
-"Khi vé này được mua, hệ thống sẽ yêu cầu một tên hoặc các chi tiết khác theo "
-"cài đặt sự kiện của bạn."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"This will currently have no effect since all data fields are turned off in "
-"event settings."
-msgstr ""
-"Điều này hiện sẽ không có hiệu lực vì tất cả các trường dữ liệu bị tắt trong "
-"cài đặt sự kiện."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Change settings"
-msgstr "Thay đổi cài đặt"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Non-personalized ticket"
-msgstr "Vé không được cá nhân hóa"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"The system will not ask for a name or other attendee details. This only "
-"affects system-provided fields, you can still add your own questions."
-msgstr "Hệ thống sẽ không yêu cầu một tên hoặc chi tiết người tham dự khác."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
 msgid "Product without variations"
 msgstr "Sản phẩm không có biến thể"
 
@@ -21793,10 +22017,6 @@ msgid "You haven't created any categories yet."
 msgstr "Bạn chưa tạo ra bất kỳ danh mục nào."
 
 #: pretix/control/templates/pretixcontrol/items/categories.html
-msgid "Create a new category"
-msgstr "Tạo một danh mục mới"
-
-#: pretix/control/templates/pretixcontrol/items/categories.html
 #, fuzzy
 #| msgid "Client ID"
 msgid "Category type"
@@ -22014,12 +22234,24 @@ msgid "Create a new product"
 msgstr "Tạo một sản phẩm mới"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Personalized admission ticket"
-msgstr "Vé vào cửa được cá nhân hóa"
+#, fuzzy
+#| msgid "Admission time"
+msgid "Admission ticket"
+msgstr "Thời gian nhập học"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Admission ticket without personalization"
-msgstr "Vé vào cửa mà không cần cá nhân hóa"
+msgid "Personal data of attendees required"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+#, fuzzy
+#| msgid "System question"
+msgid "Custom questions asked"
+msgstr "Câu hỏi hệ thống"
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Personal data of attendees asked"
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -22063,12 +22295,15 @@ msgstr "bao gồm."
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 #, fuzzy, python-format
-msgid "Question: %(name)s"
-msgstr "Câu hỏi: %(Tên) s"
+msgid "Data field: %(name)s"
+msgstr "Hạn ngạch: %(tên) s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Edit question"
-msgstr "Chỉnh sửa câu hỏi"
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Edit data field"
+msgstr "Trường email"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
@@ -22081,8 +22316,16 @@ msgid "No matching answers found."
 msgstr "Không tìm thấy câu trả lời phù hợp."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "You need to assign the question to a product to collect answers."
+#, fuzzy
+#| msgid "You need to assign the question to a product to collect answers."
+msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "Bạn cần gán câu hỏi cho sản phẩm để thu thập câu trả lời."
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy
+#| msgid "Edit question"
+msgid "Edit questionnaires"
+msgstr "Chỉnh sửa câu hỏi"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
@@ -22093,6 +22336,12 @@ msgstr "Số lượng"
 #| msgid "Copy answers"
 msgid "%% of answers"
 msgstr "Sao chép câu trả lời"
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy, python-format
+#| msgid "Modify orders"
+msgid "%% of orders"
+msgstr "Sửa đổi đơn đặt hàng"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy, python-format
@@ -22107,49 +22356,87 @@ msgid "Sum"
 msgstr "tổng"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Question history"
-msgstr "Lịch sử câu hỏi"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Date history"
+msgid "Data field history"
+msgstr "Lịch sử ngày"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question"
-msgstr "Xóa câu hỏi"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Delete date"
+msgid "Delete data field"
+msgstr "Xóa ngày"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 #, fuzzy, python-format
 msgid ""
-"Are you sure you want to delete the question <strong>%(question)s</strong>?"
+"Are you sure you want to delete the data field <strong>%(question)s</strong>?"
 msgstr "Bạn có chắc là bạn muốn xóa câu hỏi <strong>%(câu hỏi) s </strong>?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy
+#, fuzzy, python-format
 msgid ""
-"All answers to the question given by the buyers of the following products "
-"will be <strong>lost</strong>."
+"All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
 "Tất cả các câu trả lời cho câu hỏi được đưa ra bởi người mua các sản phẩm "
 "sau đây sẽ bị mất </strong>."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy, python-format
+#, fuzzy
 msgid ""
-"If you want to keep the answers, <a href=\"%(url)s\">edit the question</a> "
-"and set it to hidden."
+"If you want to keep the answers, remove the data field from its "
+"questionnaires or set them to hidden."
 msgstr ""
 "Nếu bạn muốn giữ câu trả lời, <a href =  \"%(url) s \"> chỉnh sửa câu hỏi </"
 "a> và đặt nó thành ẩn."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question and all answers"
+#: pretix/control/views/item.py
+msgid ""
+"This data field is referenced by a dependent question and can therefore not "
+"be deleted."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"To delete it, remove it manually from the following questionnaires first:"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"This data field is currently referenced by the following questionnaires. If "
+"you delete it, it will be removed from these questionnaires."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy
+#| msgid "Delete question and all answers"
+msgid "Delete data field and all answers"
 msgstr "Xóa câu hỏi và tất cả các câu trả lời"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Create a new date"
+msgid "Create new data field"
+msgstr "Tạo một ngày mới"
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"If you mark a Yes/No question as required, it means that the user has to "
-"select Yes and No is not accepted. If you want to allow both options, do not "
-"make this field required."
+"\n"
+"                In this step, you create the data field in which answers are "
+"stored. After clicking \"Continue\", there is a\n"
+"                second step where you enter the question and help text that "
+"are displayed to your customers.\n"
+"                "
 msgstr ""
-"Nếu bạn đánh dấu câu hỏi có/không theo yêu cầu, điều đó có nghĩa là người "
-"dùng phải chọn Có và Không được chấp nhận."
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
+msgid "Validation"
+msgstr "Xác nhận"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Answer options"
@@ -22182,9 +22469,33 @@ msgstr "Tùy chọn trả lời mới"
 msgid "Add a new option"
 msgstr "Thêm một tùy chọn mới"
 
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-msgid "Question dependency"
-msgstr "Sự phụ thuộc câu hỏi"
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "NEW"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"With questionnaires, you can collect additional information about complete "
+"orders or individual order positions."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"For each questionnaire, you can assign related products for which the "
+"questions are asked and decide when the questionnaire will be shown – at "
+"checkout, in the ticket details for each attendee individually, or during "
+"check-in at the venue."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"You can create new questionnaires or manage custom and system data fields "
+"using the buttons below."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "Changes you make are saved instantly."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -22196,67 +22507,43 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new per-ticket question"
-msgstr "Tạo một câu hỏi mới"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new order-level question"
-msgstr "Tạo một câu hỏi mới"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Delete question"
-msgid "Per-ticket questions"
-msgstr "Xóa câu hỏi"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"These questions are asked for every ticket, so possibly multiple times in "
-"the same order."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Create a new question"
-msgstr "Tạo một câu hỏi mới"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "System question"
-msgstr "Câu hỏi hệ thống"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Ask during check-in"
-msgstr "Hỏi trong khi nhận phòng"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "All personalized products"
-msgstr "Tất cả các sản phẩm được cá nhân hóa"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Include questions"
-msgid "Per-order questions"
-msgstr "Bao gồm các câu hỏi"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"This functionality is in active development and expected to change "
-"significantly over the coming months."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"Per-order questions are currently not supported and will not be displayed in "
-"pretixPOS."
-msgstr ""
+#| msgid "View order details"
+msgid "Per-order data fields"
+msgstr "Xem chi tiết đơn hàng"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "The question has been reordered."
-msgid "These questions are asked once per order."
+msgid "These data fields can be used on orders."
 msgstr "Câu hỏi đã được sắp xếp lại."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new order-level data field"
+msgstr "Tạo một câu hỏi mới"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Show answer during check-in"
+msgid "Show during check-in"
+msgstr "Hiển thị câu trả lời trong khi nhận phòng"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Delete question"
+msgid "Per-ticket data fields"
+msgstr "Xóa câu hỏi"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+msgid "These data field can be used on individual tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new per-ticket data field"
+msgstr "Tạo một câu hỏi mới"
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -22439,6 +22726,12 @@ msgid ""
 msgstr ""
 "Tỷ lệ phần trăm của các văn bản được dịch trên tất cả các phần của hệ thống "
 "bao gồm hầu hết các plugin."
+
+#: pretix/control/templates/pretixcontrol/notify_parent.html
+#, fuzzy
+#| msgid "Please try again."
+msgid "Please wait..."
+msgstr "Vui lòng thử lại."
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
 msgid "Disable application"
@@ -22811,6 +23104,13 @@ msgid "Change order information"
 msgstr "Thay đổi thông tin đặt hàng"
 
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
+#: pretix/presale/templates/pretixpresale/event/order_modify.html
+msgid "Contact information"
+msgstr "Thông tin liên hệ"
+
+#: pretix/control/templates/pretixcontrol/order/change_questions.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
@@ -22823,15 +23123,6 @@ msgstr "Thông tin hóa đơn"
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
 msgid "(optional)"
 msgstr "(Tùy chọn)"
-
-#: pretix/control/templates/pretixcontrol/order/change_questions.html
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
-#| msgid "Additional information"
-msgid "Additional order information"
-msgstr "Thông tin bổ sung"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 msgid "Delete order"
@@ -22993,6 +23284,12 @@ msgid "Delete request"
 msgstr "Xóa yêu cầu"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/presale/templates/pretixpresale/event/base.html
+#: pretix/presale/templates/pretixpresale/event/timemachine.html
+msgid "Change"
+msgstr "Thay đổi"
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Cancellation date"
 msgstr "Ngày hủy bỏ"
 
@@ -23112,6 +23409,11 @@ msgid "Cancel and reissue"
 msgstr "Hủy và phát hành lại"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+msgid ""
+"This data field is not asked for this product, but an answer exists anyway."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
 msgstr "Thay đổi câu trả lời"
 
@@ -23167,10 +23469,6 @@ msgstr "Hợp lệ %(datetime_range) s"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
 msgstr "Trang vé"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-msgid "This question will be asked during check-in."
-msgstr "Câu hỏi này sẽ được hỏi trong khi nhận phòng."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/orders/overview.html
@@ -23241,12 +23539,6 @@ msgstr "Bỏ qua"
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 msgid "Process refund"
 msgstr "Hoàn trả quá trình"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/base.html
-#: pretix/presale/templates/pretixpresale/event/timemachine.html
-msgid "Change"
-msgstr "Thay đổi"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -23964,6 +24256,12 @@ msgstr "Xem trước dữ liệu"
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
 msgstr "Cài đặt nhập khẩu"
+
+#: pretix/control/templates/pretixcontrol/orders/import_process.html
+msgid ""
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -25134,10 +25432,6 @@ msgstr "Bạn có chắc mình muốn xóa tài sản không?"
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Property:"
 msgstr "Tài sản:"
-
-#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
-msgid "Validation"
-msgstr "Xác nhận"
 
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Allowed values"
@@ -27644,6 +27938,12 @@ msgid "Your event is not empty, you need to set it up manually."
 msgstr "Sự kiện của bạn không trống, bạn cần thiết lập nó theo cách thủ công."
 
 #: pretix/control/views/event.py
+#, fuzzy
+#| msgid "You do not have permission to clone this event."
+msgid "You do not have sufficient permission to use this feature."
+msgstr "Bạn không có quyền sao chép sự kiện này."
+
+#: pretix/control/views/event.py
 msgid ""
 "Your changes have been saved. You can now go on with looking at the details "
 "or take your event live to start selling!"
@@ -27782,20 +28082,29 @@ msgid "Not all objects have been selected."
 msgstr "Không phải tất cả các đối tượng đã được chọn."
 
 #: pretix/control/views/item.py
-msgid "The requested question does not exist."
-msgstr "Câu hỏi được yêu cầu không tồn tại."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The requested date does not exist."
+msgid "The requested data field does not exist."
+msgstr "Ngày được yêu cầu không tồn tại."
 
 #: pretix/control/views/item.py
-msgid "The selected question has been deleted."
-msgstr "Câu hỏi đã chọn đã bị xóa."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The selected date has been deleted."
+msgid "The selected data field has been deleted."
+msgstr "Ngày được chọn đã bị xóa."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr "Tập tin được tải lên"
 
 #: pretix/control/views/item.py
-msgid "The new question has been created."
-msgstr "Câu hỏi mới đã được tạo ra."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The new date has been created."
+msgid "The new data field has been created."
+msgstr "Ngày mới đã được tạo ra."
 
 #: pretix/control/views/item.py
 #, fuzzy
@@ -33391,14 +33700,14 @@ msgid "Modify invoice information"
 msgstr "Sửa đổi thông tin hóa đơn"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-msgid "Contact information"
-msgstr "Thông tin liên hệ"
-
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Modify contact information"
 msgstr "Sửa đổi thông tin liên hệ"
+
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#, fuzzy
+#| msgid "Additional information"
+msgid "Additional order information"
+msgstr "Thông tin bổ sung"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Confirmations"
@@ -33852,10 +34161,6 @@ msgid "This ticket has been used once."
 msgid_plural "This ticket has been used %(count)s times."
 msgstr[0] ""
 msgstr[1] ""
-
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-msgid "No attendee name provided"
-msgstr "Không có tên người tham dự được cung cấp"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -35955,6 +36260,180 @@ msgstr "Viết quyền truy cập"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "Only admission products can currently be personalized."
+#~ msgstr "Hiện tại chỉ có thể cá nhân hóa các sản phẩm nhập học."
+
+#~ msgid "Circular dependency between questions detected."
+#~ msgstr "Đã phát hiện sự phụ thuộc tuần hoàn giữa các câu hỏi."
+
+#~ msgid "This type of question cannot be asked during check-in."
+#~ msgstr "Không được hỏi loại câu hỏi này khi làm thủ tục nhận phòng."
+
+#, fuzzy, python-brace-format
+#~ msgid "Question: {name}"
+#~ msgstr "Câu hỏi: %(Tên) s"
+
+#, python-brace-format
+#~ msgid "Question {val}"
+#~ msgstr "câu hỏi {val}"
+
+#~ msgid "Ask for attendee names"
+#~ msgstr "Yêu cầu tên người tham dự"
+
+#~ msgid "Ask for a name for all personalized tickets."
+#~ msgstr "Yêu cầu một tên cho tất cả các vé được cá nhân hóa."
+
+#~ msgid "Require attendee names"
+#~ msgstr "Yêu cầu tên người tham dự"
+
+#~ msgid "Require customers to fill in the names of all attendees."
+#~ msgstr "Yêu cầu khách hàng điền vào tên của tất cả những người tham dự."
+
+#~ msgid "Ask for email addresses per ticket"
+#~ msgstr "Yêu cầu địa chỉ email cho mỗi vé"
+
+#~ msgid ""
+#~ "Normally, pretix asks for one email address per order and the order "
+#~ "confirmation will be sent only to that email address. If you enable this "
+#~ "option, the system will additionally ask for individual email addresses "
+#~ "for every personalized ticket. This might be useful if you want to obtain "
+#~ "individual addresses for every attendee even in case of group orders. "
+#~ "However, pretix will send the order confirmation by default only to the "
+#~ "one primary email address, not to the per-attendee addresses. You can "
+#~ "however enable this in the email settings."
+#~ msgstr ""
+#~ "Thông thường, Pretix yêu cầu một địa chỉ email cho mỗi đơn đặt hàng và "
+#~ "xác nhận đặt hàng sẽ chỉ được gửi đến địa chỉ email đó."
+
+#~ msgid "Require email addresses per ticket"
+#~ msgstr "Yêu cầu địa chỉ email cho mỗi vé"
+
+#~ msgid ""
+#~ "Require customers to fill in individual email addresses for all "
+#~ "personalized tickets. See the above option for more details. One email "
+#~ "address for the order confirmation will always be required regardless of "
+#~ "this setting."
+#~ msgstr ""
+#~ "Yêu cầu khách hàng điền vào địa chỉ email riêng lẻ cho tất cả các vé được "
+#~ "cá nhân hóa."
+
+#~ msgid "Ask for company per ticket"
+#~ msgstr "Yêu cầu công ty cho mỗi vé"
+
+#~ msgid "Require company per ticket"
+#~ msgstr "Yêu cầu công ty mỗi vé"
+
+#~ msgid "Ask for postal addresses per ticket"
+#~ msgstr "Yêu cầu địa chỉ bưu chính cho mỗi vé"
+
+#~ msgid "Require postal addresses per ticket"
+#~ msgstr "Yêu cầu địa chỉ bưu chính cho mỗi vé"
+
+#~ msgid "Attendee data explanation"
+#~ msgstr "Giải thích dữ liệu người tham dự"
+
+#~ msgid ""
+#~ "This text will be shown above the questions asked for every personalized "
+#~ "product. You can use it e.g. to explain why you need information from "
+#~ "them."
+#~ msgstr ""
+#~ "Văn bản này sẽ được hiển thị ở trên các câu hỏi được yêu cầu cho mọi sản "
+#~ "phẩm được cá nhân hóa."
+
+#~ msgid ""
+#~ "You cannot require specifying attendee names if you do not ask for them."
+#~ msgstr ""
+#~ "Bạn không thể yêu cầu chỉ định tên người tham dự nếu bạn không yêu cầu họ."
+
+#~ msgid ""
+#~ "You have to ask for attendee emails if you want to make them required."
+#~ msgstr "Bạn phải yêu cầu email người tham dự nếu bạn muốn yêu cầu chúng."
+
+#~ msgid "Generate invoices for Sales channels"
+#~ msgstr "Tạo hóa đơn cho các kênh bán hàng"
+
+#~ msgid "The question has been added."
+#~ msgstr "Câu hỏi đã được thêm vào."
+
+#~ msgid "The question has been reordered."
+#~ msgstr "Câu hỏi đã được sắp xếp lại."
+
+#~ msgid "Name and address"
+#~ msgstr "Tên và địa chỉ"
+
+#~ msgid "See invoice settings"
+#~ msgstr "Xem Cài đặt hóa đơn"
+
+#~ msgid "Attendee data (once per personalized ticket)"
+#~ msgstr "Dữ liệu người tham dự (một lần mỗi vé được cá nhân hóa)"
+
+#~ msgid "Personalization"
+#~ msgstr "Cá nhân hóa"
+
+#~ msgid ""
+#~ "When this ticket is purchased, the system will ask for a name or other "
+#~ "details according to your event settings."
+#~ msgstr ""
+#~ "Khi vé này được mua, hệ thống sẽ yêu cầu một tên hoặc các chi tiết khác "
+#~ "theo cài đặt sự kiện của bạn."
+
+#~ msgid ""
+#~ "This will currently have no effect since all data fields are turned off "
+#~ "in event settings."
+#~ msgstr ""
+#~ "Điều này hiện sẽ không có hiệu lực vì tất cả các trường dữ liệu bị tắt "
+#~ "trong cài đặt sự kiện."
+
+#~ msgid "Change settings"
+#~ msgstr "Thay đổi cài đặt"
+
+#~ msgid "Non-personalized ticket"
+#~ msgstr "Vé không được cá nhân hóa"
+
+#~ msgid ""
+#~ "The system will not ask for a name or other attendee details. This only "
+#~ "affects system-provided fields, you can still add your own questions."
+#~ msgstr "Hệ thống sẽ không yêu cầu một tên hoặc chi tiết người tham dự khác."
+
+#~ msgid "Personalized admission ticket"
+#~ msgstr "Vé vào cửa được cá nhân hóa"
+
+#~ msgid "Admission ticket without personalization"
+#~ msgstr "Vé vào cửa mà không cần cá nhân hóa"
+
+#, fuzzy, python-format
+#~ msgid "Question: %(name)s"
+#~ msgstr "Câu hỏi: %(Tên) s"
+
+#~ msgid "Question history"
+#~ msgstr "Lịch sử câu hỏi"
+
+#~ msgid "Delete question"
+#~ msgstr "Xóa câu hỏi"
+
+#~ msgid ""
+#~ "If you mark a Yes/No question as required, it means that the user has to "
+#~ "select Yes and No is not accepted. If you want to allow both options, do "
+#~ "not make this field required."
+#~ msgstr ""
+#~ "Nếu bạn đánh dấu câu hỏi có/không theo yêu cầu, điều đó có nghĩa là người "
+#~ "dùng phải chọn Có và Không được chấp nhận."
+
+#~ msgid "Question dependency"
+#~ msgstr "Sự phụ thuộc câu hỏi"
+
+#~ msgid "Ask during check-in"
+#~ msgstr "Hỏi trong khi nhận phòng"
+
+#~ msgid "The requested question does not exist."
+#~ msgstr "Câu hỏi được yêu cầu không tồn tại."
+
+#~ msgid "The selected question has been deleted."
+#~ msgstr "Câu hỏi đã chọn đã bị xóa."
+
+#~ msgid "No attendee name provided"
+#~ msgstr "Không có tên người tham dự được cung cấp"
 
 #~ msgid "State"
 #~ msgstr "Nhà nước"

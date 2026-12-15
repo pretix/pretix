@@ -612,6 +612,8 @@ PRIVATE_IPS_RES = [
     [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('ff00::1', 443, 0, 0))],
     [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('fc00::1', 443, 0, 0))],
     [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('::ffff:100.64.0.1', 443, 0, 0))],
+    [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('64:ff9b::c0a8:503', 443, 0, 0))],
+    [(socket.AF_INET6, socket.SOCK_STREAM, 6, '', ('64:ff9b:1::0a00:1', 443, 0, 0))],
 ]
 
 
@@ -737,7 +739,7 @@ def test_mail_encoding(env, mailoutbox):
     assert m.status == OutgoingMail.STATUS_SENT
 
     assert len(mailoutbox) == 1
-    mail_plain = mailoutbox[0].message().as_string()
+    headers, mail_plain = mailoutbox[0].message().as_string().split('\n\n', 1)
 
     assert "ä" not in mail_plain
     assert "Ä" not in mail_plain

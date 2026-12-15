@@ -48,6 +48,9 @@ event_urls = [
     ('event.orders:read', 'orders/'),
     ('event.orders:read', 'orderpositions/'),
     (None, 'questions/'),
+    (None, 'questionnaires/'),
+    (None, 'datafields/order/'),
+    (None, 'datafields/position/'),
     (None, 'quotas/'),
     ('event.vouchers:read', 'vouchers/'),
     (None, 'subevents/'),
@@ -145,17 +148,46 @@ event_permission_sub_urls = [
     ('put', 'event.items:write', 'quotas/1/', 404),
     ('patch', 'event.items:write', 'quotas/1/', 404),
     ('delete', 'event.items:write', 'quotas/1/', 404),
+
     ('get', None, 'questions/', 200),
     ('get', None, 'questions/1/', 404),
-    ('post', 'event.items:write', 'questions/', 400),
-    ('put', 'event.items:write', 'questions/1/', 404),
-    ('patch', 'event.items:write', 'questions/1/', 404),
-    ('delete', 'event.items:write', 'questions/1/', 404),
     ('get', None, 'questions/1/options/', 404),
     ('get', None, 'questions/1/options/1/', 404),
     ('put', 'event.items:write', 'questions/1/options/1/', 404),
     ('patch', 'event.items:write', 'questions/1/options/1/', 404),
     ('delete', 'event.items:write', 'questions/1/options/1/', 404),
+
+    ('get', None, 'datafields/position/', 200),
+    ('get', None, 'datafields/position/1/', 404),
+    ('post', 'event.items:write', 'datafields/position/', 400),
+    ('put', 'event.items:write', 'datafields/position/1/', 404),
+    ('patch', 'event.items:write', 'datafields/position/1/', 404),
+    ('delete', 'event.items:write', 'datafields/position/1/', 404),
+    ('get', None, 'datafields/position/1/options/', 404),
+    ('get', None, 'datafields/position/1/options/1/', 404),
+    ('put', 'event.items:write', 'datafields/position/1/options/1/', 404),
+    ('patch', 'event.items:write', 'datafields/position/1/options/1/', 404),
+    ('delete', 'event.items:write', 'datafields/position/1/options/1/', 404),
+
+    ('get', None, 'datafields/order/', 200),
+    ('get', None, 'datafields/order/1/', 404),
+    ('post', 'event.items:write', 'datafields/order/', 400),
+    ('put', 'event.items:write', 'datafields/order/1/', 404),
+    ('patch', 'event.items:write', 'datafields/order/1/', 404),
+    ('delete', 'event.items:write', 'datafields/order/1/', 404),
+    ('get', None, 'datafields/order/1/options/', 404),
+    ('get', None, 'datafields/order/1/options/1/', 404),
+    ('put', 'event.items:write', 'datafields/order/1/options/1/', 404),
+    ('patch', 'event.items:write', 'datafields/order/1/options/1/', 404),
+    ('delete', 'event.items:write', 'datafields/order/1/options/1/', 404),
+
+    ('get', None, 'questionnaires/', 200),
+    ('get', None, 'questionnaires/1/', 404),
+    ('post', 'event.items:write', 'questionnaires/', 400),
+    ('put', 'event.items:write', 'questionnaires/1/', 404),
+    ('patch', 'event.items:write', 'questionnaires/1/', 404),
+    ('delete', 'event.items:write', 'questionnaires/1/', 404),
+
     ('post', 'event.orders:write', 'orders/', 400),
     ('patch', 'event.orders:write', 'orders/ABC12/', 404),
     ('post', 'event.orders:write', 'orders/ABC12/mark_paid/', 404),
@@ -580,6 +612,8 @@ def test_update_session_activity(user_client, team, organizer, event):
 def test_device_subresource_permission_check(device_client, device, organizer, event, urlset):
     if urlset == ('get', 'event.settings.general:write', 'settings/', 200):
         return
+    if urlset == ('post', 'event.orders:read', 'exporters/invoicedata/run/', 400):
+        return  # Not supported on device tokens right now
     resp = getattr(device_client, urlset[0])('/api/v1/organizers/{}/events/{}/{}'.format(
         organizer.slug, event.slug, urlset[2]))
     if urlset[1] is None or urlset[1] in device._event_permission_set():
