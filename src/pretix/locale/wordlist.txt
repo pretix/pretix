@@ -29,6 +29,7 @@ blocklist
 BN
 Bokmål
 Boleto
+boolean
 Bundles
 Ceuta
 chardet
@@ -56,6 +57,7 @@ DNS
 EEA
 eInvoices
 EN
+endlink
 enqueued
 EPC
 EPS
