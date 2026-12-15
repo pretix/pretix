@@ -3503,6 +3503,17 @@ class InvoiceAddress(models.Model):
         )
 
     @property
+    def has_address(self):
+        return (
+            self.company
+            or self.street
+            or self.zipcode
+            or self.city
+            or self.internal_reference
+            or self.beneficiary
+        )
+
+    @property
     def state_name(self):
         sd = pycountry.subdivisions.get(code='{}-{}'.format(self.country, self.state))
         if sd:
