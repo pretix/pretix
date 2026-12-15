@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:06+0000\n"
+"POT-Creation-Date: 2026-12-15 13:54+0000\n"
 "PO-Revision-Date: 2026-02-25 23:00+0000\n"
 "Last-Translator: David Ibáñez Cerdeira <dibanez@gmail.com>\n"
 "Language-Team: Greek <https://translate.pretix.eu/projects/pretix/pretix/el/"
@@ -18,38 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.16\n"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Κατάστημα ανενεργό"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Η προπώληση τελείωσε"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Η προεργασία δεν ξεκίνησε"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "Σε έκπτωση"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -283,7 +251,6 @@ msgid "Comment"
 msgstr "Σχόλιο"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "Το προϊόν \"{}\" δεν έχει αντιστοιχηθεί σε μια ποσόστωση."
 
@@ -474,13 +441,12 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "Η επιλεγμένη ημερομηνία της εκδήλωσης δεν είναι ενεργή."
 
 #: pretix/api/serializers/order.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "The product \"{}\" is not assigned to a quota."
 msgid "The product \"{}\" is not available on this date."
 msgstr "Το προϊόν \"{}\" δεν έχει αντιστοιχηθεί σε μια ποσόστωση."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr ""
@@ -1319,7 +1285,7 @@ msgid "Ticket link"
 msgstr "Το layout του εισιτηρίου"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Check-in list"
 msgid "Check-in datetime on list {}"
 msgstr "Λίστα check-in"
@@ -3458,7 +3424,7 @@ msgid ""
 "image no larger than 10000 x 10000 pixels."
 msgstr ""
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
@@ -6668,7 +6634,6 @@ msgid "Answer"
 msgstr "Απάντηση"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr ""
 "Το αναγνωριστικό \"{}\" χρησιμοποιείται ήδη για μια διαφορετική επιλογή."
@@ -7419,7 +7384,6 @@ msgid "Your layout file is not a valid JSON file."
 msgstr ""
 
 #: pretix/base/models/seating.py
-#, python-brace-format
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr ""
 
@@ -7591,7 +7555,6 @@ msgid ""
 msgstr ""
 
 #: pretix/base/models/tax.py
-#, python-brace-format
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr ""
 
@@ -8996,7 +8959,6 @@ msgid "Invoice address name: {part}"
 msgstr "Διεύθυνση τιμολογίου: {part}"
 
 #: pretix/base/pdf.py
-#, python-brace-format
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr ""
 
@@ -9291,22 +9253,18 @@ msgid "Not set"
 msgstr "Δεν ρυθμίστηκε"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
@@ -10039,7 +9997,6 @@ msgid "Attendee: {name}"
 msgstr "Συμμετέχων: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "Ημερομηνία: {}"
@@ -10057,7 +10014,6 @@ msgid "012345"
 msgstr "012345"
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "Δείγμα προϊόντος {}"
 
@@ -13947,7 +13903,6 @@ msgid "Length of gift card codes"
 msgstr "Δωροκάρτα"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -14168,7 +14123,6 @@ msgid "You have to require invoice addresses to require for company names."
 msgstr "Αυτό θα απαιτήσει από τους χρήστες να εισάγουν ένα όνομα εταιρείας."
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr ""
 
@@ -15442,7 +15396,6 @@ msgid "Ask and require input"
 msgstr ""
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -16341,6 +16294,22 @@ msgstr ""
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Αδρανής"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Η προεργασία δεν ξεκίνησε"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Η προπώληση τελείωσε"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -17689,7 +17658,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "Μην κάνετε τίποτα και κρατήστε την παραγγελία όπως είναι."
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr ""
 "Το ποσό επιστροφής χρημάτων πρέπει να είναι θετικό και μικρότερο από {}."
@@ -18846,7 +18814,6 @@ msgstr ""
 "τη λίστα \"{list}\"."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr "Ο χρήστης επιβεβαίωσε το ακόλουθο μήνυμα: \"{}\""
 
@@ -19382,12 +19349,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "Το καλάθι σας έχει ενημερωθεί."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "Προέβαλαν(impersonated) {}."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "Σταματήσατε να μοιράζεστε {}."
 
@@ -22559,10 +22524,7 @@ msgstr "Βασικές ρυθμίσεις"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
-"\n"
-"                These settings apply to the names in invoice addresses as "
-"well as on tickets.\n"
-"            "
+"These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
@@ -22717,13 +22679,20 @@ msgid "We moved some settings to a new place."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
-#, python-format
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                                        from "
+#| "%(start_date)s\n"
+#| "                                                    "
 msgid ""
-"\n"
-"                            To customize the information requested from your "
-"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                        "
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
+"\n"
+"                                                        απο %(start_date)s\n"
+"                                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #, fuzzy
@@ -23361,24 +23330,7 @@ msgid "Contact details and custom questions"
 msgstr "Όνομα προϊόντος και παραλλαγή"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                                                        from "
-#| "%(start_date)s\n"
-#| "                                                    "
-msgid ""
-"\n"
-"                                    To customise the information requested "
-"from your customers during checkout, use the %(link)squestionnaire "
-"editor%(endlink)s.\n"
-"                                "
-msgstr ""
-"\n"
-"                                                        απο %(start_date)s\n"
-"                                                    "
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
 #| msgid "Include questions"
 msgid "Manage questionnaires"
@@ -23452,10 +23404,8 @@ msgstr "Κείμενο επιβεβαίωσης"
 #| "%(start_date)s\n"
 #| "                                                    "
 msgid ""
-"\n"
-"                                To change the help texts of questions asked "
-"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                            "
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
 msgstr ""
 "\n"
 "                                                        απο %(start_date)s\n"
@@ -24063,6 +24013,20 @@ msgstr "Δεν υπάρχουν ημερομηνίες"
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 msgid "More quotas"
 msgstr "Περισσότερες ποσοστώσεις(quotas)"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Κατάστημα ανενεργό"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "Σε έκπτωση"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
@@ -25061,12 +25025,6 @@ msgstr ""
 "Πρέπει να ορίσετε την ερώτηση σε ένα προϊόν για να συλλέξετε απαντήσεις."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgid "Edit question"
-msgid "Edit questionnaires"
-msgstr "Επεξεργασία ερωτήματος"
-
-#: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
 msgstr "Λογαριασμός"
 
@@ -25169,12 +25127,9 @@ msgstr "Δημιουργία νέας ημερομηνίας"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"\n"
-"                In this step, you create the data field in which answers are "
-"stored. After clicking \"Continue\", there is a\n"
-"                second step where you enter the question and help text that "
-"are displayed to your customers.\n"
-"                "
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
@@ -30804,7 +30759,6 @@ msgstr ""
 "ο σύνδεσμος δεν έχει χρησιμοποιηθεί πριν."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -30812,12 +30766,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "You are now part of the team \"{}\"."
 msgstr "Είστε τώρα μέλος της ομάδας \"{}\"."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "Καλώς ήρθατε στο pretix! Είστε τώρα μέλος της ομάδας \"{}\"."
 
@@ -31134,12 +31086,11 @@ msgid ""
 msgstr "Δεν έχετε άδεια να εκτελέσετε αυτήν την ενέργεια."
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr ""
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "The selected ticket shop is currently not available."
 msgid "The plugin {} is now active."
 msgstr "Το επιλεγμένο κατάστημα εισιτηρίων δεν είναι διαθέσιμο προς το παρόν."
@@ -31828,7 +31779,6 @@ msgstr ""
 "συνολικό ποσό επιστροφής χρημάτων."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "One of the refunds failed to be processed. You should retry to refund in a "
 "different way. The error message was: {}"
@@ -31837,12 +31787,10 @@ msgstr ""
 "ξανά για επιστροφή χρημάτων με διαφορετικό τρόπο. Το μήνυμα λάθους ήταν: {}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "A refund of {} has been processed."
 msgstr "Η επιστροφή χρημάτων {} έχει υποβληθεί σε επεξεργασία."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -32046,7 +31994,6 @@ msgid "Subject: {subject}"
 msgstr "Θέμα: {subject}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "Your message has been queued and will be sent to {}."
 msgstr "Το μήνυμά σας έχει τεθεί σε αναμονή και θα σταλεί στο {}."
 
@@ -32194,7 +32141,7 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "Αυτή τη στιγμή εκκρεμεί πληρωμή για αυτήν την παραγγελία."
 
 #: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "This plugin cannot be enabled for the following reasons:"
 msgid "This plugin cannot be activated for event {}."
 msgstr ""
@@ -32280,7 +32227,6 @@ msgid "The new member has been added to the team."
 msgstr "Το νέο μέλος έχει προστεθεί στην ομάδα."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -32561,7 +32507,6 @@ msgid "All dates would be skipped because they conflict with existing dates."
 msgstr ""
 
 #: pretix/control/views/subevents.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "{} νέες ημερομηνίες έχουν δημιουργηθεί."
@@ -32571,13 +32516,13 @@ msgid "Series:"
 msgstr "Σειρά:"
 
 #: pretix/control/views/typeahead.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Order {val}"
 msgid "Order {}"
 msgstr "Παραγγελία {val}"
 
 #: pretix/control/views/typeahead.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Voucher"
 msgid "Voucher {}"
 msgstr "Voucher"
@@ -32883,51 +32828,6 @@ msgstr "Η επιλεγμένη καταχώρηση έχει διαγραφεί
 #| msgid "The waiting list entry has been moved to the top."
 msgid "The waitinglist entry has been changed."
 msgstr "Η καταχώρηση της λίστας αναμονής μετακινήθηκε προς τα πάνω."
-
-#: pretix/helpers/countries.py
-msgid "Belarus"
-msgstr ""
-
-#: pretix/helpers/countries.py
-#, fuzzy
-#| msgid "French"
-msgid "French Guiana"
-msgstr "Γαλλικά"
-
-#: pretix/helpers/countries.py
-msgid "North Macedonia"
-msgstr ""
-
-#: pretix/helpers/countries.py
-msgid "Macao"
-msgstr ""
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-#, fuzzy
-#| msgid "Date and time"
-msgctxt "timerange"
-msgid "until"
-msgstr "Ημερομηνία και ώρα"
-
-#: pretix/helpers/images.py
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr ""
-
-#: pretix/helpers/payment.py
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr ""
-
-#: pretix/helpers/security.py
-#, fuzzy
-#| msgid "Internal comment"
-msgid "New sign-in to your account"
-msgstr "Εσωτερικό σχόλιο"
 
 #: pretix/multidomain/models.py
 #, fuzzy
@@ -33389,7 +33289,6 @@ msgid "The selected badge layout been deleted."
 msgstr "Η επιλεγμένη διάταξη badge διαγράφηκε."
 
 #: pretix/plugins/badges/views.py
-#, python-brace-format
 msgid "Badge layout: {}"
 msgstr "Διάταξη badge: {}"
 
@@ -34573,7 +34472,6 @@ msgid ""
 msgstr ""
 
 #: pretix/plugins/paypal2/payment.py
-#, python-brace-format
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "Η επιστροφή χρημάτων μέσω του PayPal απέτυχε: {}"
 
@@ -34657,7 +34555,6 @@ msgid "Capture pending."
 msgstr "Εκκρεμής χρέωση"
 
 #: pretix/plugins/paypal2/signals.py
-#, python-brace-format
 msgid "PayPal reported an event: {}"
 msgstr "Το PayPal ανέφερε μία εκδήλωση: {}"
 
@@ -36604,27 +36501,22 @@ msgid "Payment authorization failed."
 msgstr "Η εντολή πληρωμής απέτυχε."
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Charge failed. Reason: {}"
 msgstr "Η χρέωση απέτυχε. Αιτία: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute created. Reason: {}"
 msgstr "Δημιουργήθηκε διαφορά. Αιτία: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute updated. Reason: {}"
 msgstr "Η διαφορά ενημερώθηκε. Αιτία: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute closed. Status: {}"
 msgstr "Η διαφορά έκλεισε. Κατάσταση: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Stripe reported an event: {}"
 msgstr "Η Stripe ανέφερε ένα γεγονός: {}"
 
@@ -36892,7 +36784,6 @@ msgid "An error occurred during connecting with Stripe, please try again."
 msgstr "Παρουσιάστηκε σφάλμα κατά τη σύνδεση με την Stripe, δοκιμάστε ξανά."
 
 #: pretix/plugins/stripe/views.py
-#, python-brace-format
 msgid "Stripe returned an error: {}"
 msgstr "Η Stripe επέστρεψε ένα σφάλμα: {}"
 
@@ -37071,7 +36962,6 @@ msgid "The selected ticket layout been deleted."
 msgstr "Το ζητούμενο layout εισιτηρίου διαγράφηκε."
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, python-brace-format
 msgid "Ticket PDF layout: {}"
 msgstr "Σχέδιο εισιτηρίου PDF: {}"
 
@@ -37177,7 +37067,6 @@ msgid "Payment"
 msgstr "Πληρωμή"
 
 #: pretix/presale/checkoutflow.py
-#, python-brace-format
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -38809,6 +38698,16 @@ msgstr "Εμφάνιση ανά σελίδα:"
 #, python-format
 msgid "Show next week, %(week)s"
 msgstr ""
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+#, fuzzy
+#| msgid "Date and time"
+msgctxt "timerange"
+msgid "until"
+msgstr "Ημερομηνία και ώρα"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -40703,6 +40602,21 @@ msgstr "Πρόσβαση για εγγραφή"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Edit question"
+#~ msgid "Edit questionnaires"
+#~ msgstr "Επεξεργασία ερωτήματος"
+
+#, fuzzy
+#~| msgid "French"
+#~ msgid "French Guiana"
+#~ msgstr "Γαλλικά"
+
+#, fuzzy
+#~| msgid "Internal comment"
+#~ msgid "New sign-in to your account"
+#~ msgstr "Εσωτερικό σχόλιο"
 
 #~ msgid "Circular dependency between questions detected."
 #~ msgstr "Κυκλική εξάρτηση μεταξύ των ερωτήσεων που εντοπίστηκαν."

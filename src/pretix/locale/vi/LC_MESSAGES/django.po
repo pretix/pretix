@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:06+0000\n"
+"POT-Creation-Date: 2026-12-15 13:54+0000\n"
 "PO-Revision-Date: 2025-06-11 02:00+0000\n"
 "Last-Translator: Michael Dao <garudong89@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.pretix.eu/projects/pretix/"
@@ -18,38 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.11.4\n"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Cửa hàng vô hiệu hóa"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Trò chơi trước"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Không bắt đầu"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "Bán"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -275,7 +243,6 @@ msgid "Comment"
 msgstr "Bình luận"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "Mặt hàng \"{}\" chưa được chỉ định số hàng tồn."
 
@@ -459,12 +426,10 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "Ghế đã chọn \"{seat}\" không còn chỗ."
 
 #: pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not available on this date."
 msgstr "Sản phẩm \"{}\" không có sẵn vào ngày này."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr "Không có đủ hạn ngạch trên hạn ngạch \"{}\" để thực hiện thao tác."
@@ -1230,7 +1195,7 @@ msgid "Ticket link"
 msgstr "Khối vé"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Client ID"
 msgid "Check-in datetime on list {}"
 msgstr "ID người dùng"
@@ -3208,7 +3173,7 @@ msgstr ""
 "Tệp bạn đã tải lên có số lượng pixel rất lớn, vui lòng tải lên một hình ảnh "
 "không lớn hơn 10000 x 10000 pixel."
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
@@ -6098,7 +6063,6 @@ msgid "Answer"
 msgstr "Trả lời"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr "Định danh  \"{} \" đã được sử dụng cho một tùy chọn khác."
 
@@ -6822,7 +6786,7 @@ msgid "Your layout file is not a valid JSON file."
 msgstr "Tệp bố cục của bạn không phải là tệp JSON hợp lệ."
 
 #: pretix/base/models/seating.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr "Tệp bố cục của bạn không phải là một gói chỗ ngồi hợp lệ."
@@ -6990,7 +6954,7 @@ msgstr ""
 "tịch thu VAT để giảm giá"
 
 #: pretix/base/models/tax.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Your set of rules is not valid. Error message: {}"
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr "Bộ quy tắc của bạn không hợp lệ."
@@ -8233,7 +8197,7 @@ msgid "Invoice address name: {part}"
 msgstr "Tên địa chỉ hóa đơn: {phần}"
 
 #: pretix/base/pdf.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Your layout file is not a valid layout. Error message: {}"
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr "Tệp bố cục của bạn không phải là bố cục hợp lệ."
@@ -8518,22 +8482,18 @@ msgid "Not set"
 msgstr "Không được đặt"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
@@ -9118,7 +9078,6 @@ msgid "Attendee: {name}"
 msgstr "Người tham dự: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "Ngày: {}"
@@ -9136,7 +9095,6 @@ msgid "012345"
 msgstr ""
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "Sản phẩm mẫu {}"
 
@@ -12453,7 +12411,6 @@ msgid "Length of gift card codes"
 msgstr "chiều dài mã thẻ quà tặng"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -12654,7 +12611,6 @@ msgid "You have to require invoice addresses to require for company names."
 msgstr "Bạn phải yêu cầu địa chỉ hóa đơn để yêu cầu tên công ty."
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr ""
 
@@ -13774,7 +13730,6 @@ msgid "Ask and require input"
 msgstr "Hỏi và yêu cầu đầu vào"
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -14545,6 +14500,22 @@ msgstr "Mua sắm trực tiếp và chạy trước"
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Không hoạt động"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Không bắt đầu"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Trò chơi trước"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -15820,7 +15791,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "Không làm gì và giữ trật tự như nó là."
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr "Số tiền hoàn lại cần phải dương và nhỏ hơn {}."
 
@@ -16807,7 +16777,6 @@ msgid ""
 msgstr "Vị trí"
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr ""
 
@@ -17288,12 +17257,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "Địa chỉ email của bạn đã được cập nhật."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "Bạn đã mạo danh {}."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "Bạn đã ngừng mạo danh {}."
 
@@ -20127,10 +20094,7 @@ msgstr "Cài đặt cơ sở"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
-"\n"
-"                These settings apply to the names in invoice addresses as "
-"well as on tickets.\n"
-"            "
+"These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
@@ -20257,13 +20221,15 @@ msgid "We moved some settings to a new place."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
-#, python-format
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
 msgid ""
-"\n"
-"                            To customize the information requested from your "
-"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                        "
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
+"\n"
+"                                        n từ %(start_date) s  n\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -20846,19 +20812,7 @@ msgid "Contact details and custom questions"
 msgstr "Tên sản phẩm và biến thể"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-msgid ""
-"\n"
-"                                    To customise the information requested "
-"from your customers during checkout, use the %(link)squestionnaire "
-"editor%(endlink)s.\n"
-"                                "
-msgstr ""
-"\n"
-"                                        n từ %(start_date) s  n\n"
-"                                    "
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
 #| msgid "Manage questions"
 msgid "Manage questionnaires"
@@ -20908,10 +20862,8 @@ msgstr "Thêm văn bản xác nhận"
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #, fuzzy, python-format
 msgid ""
-"\n"
-"                                To change the help texts of questions asked "
-"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                            "
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
 msgstr ""
 "\n"
 "                                        n từ %(start_date) s  n\n"
@@ -21426,6 +21378,20 @@ msgstr "Không có ngày"
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 msgid "More quotas"
 msgstr "Thêm hạn ngạch"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Cửa hàng vô hiệu hóa"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "Bán"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
@@ -22322,12 +22288,6 @@ msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "Bạn cần gán câu hỏi cho sản phẩm để thu thập câu trả lời."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgid "Edit question"
-msgid "Edit questionnaires"
-msgstr "Chỉnh sửa câu hỏi"
-
-#: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
 msgstr "Số lượng"
 
@@ -22425,12 +22385,9 @@ msgstr "Tạo một ngày mới"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"\n"
-"                In this step, you create the data field in which answers are "
-"stored. After clicking \"Continue\", there is a\n"
-"                second step where you enter the question and help text that "
-"are displayed to your customers.\n"
-"                "
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
@@ -27533,7 +27490,6 @@ msgid ""
 msgstr "Bạn đã sử dụng một liên kết không hợp lệ."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -27541,12 +27497,11 @@ msgid ""
 msgstr ""
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "You are now part of the team \"{}\"."
 msgstr "Bây giờ bạn là một phần của nhóm  \"{} \"."
 
 #: pretix/control/views/auth.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "Chào mừng bạn đến với Pretix!"
@@ -27822,12 +27777,10 @@ msgid ""
 msgstr "Bạn không có đủ quyền để thực hiện xuất khẩu này."
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr "plugin {} hiện đang hoạt động, bạn có thể định cấu hình nó ở đây:"
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active."
 msgstr "Plugin {} hiện đang hoạt động."
 
@@ -28502,7 +28455,7 @@ msgstr ""
 "Các khoản hoàn trả bạn đã chọn không khớp với tổng số tiền hoàn lại đã chọn."
 
 #: pretix/control/views/orders.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid ""
 #| "One of the refunds failed to be processed. You should retry to refund in "
 #| "a different way. The error message was: {}"
@@ -28512,12 +28465,10 @@ msgid ""
 msgstr "Một trong những khoản hoàn trả không được xử lý."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "A refund of {} has been processed."
 msgstr "Một khoản hoàn trả của {} đã được xử lý."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -28696,7 +28647,6 @@ msgid "Subject: {subject}"
 msgstr "Chủ đề: {chủ đề}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "Your message has been queued and will be sent to {}."
 msgstr "Tin nhắn của bạn đã được xếp hàng và sẽ được gửi đến {}."
 
@@ -28841,7 +28791,7 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "Một khoản thanh toán hiện đang chờ xử lý cho đơn đặt hàng này."
 
 #: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "This plugin cannot be enabled for the following reasons:"
 msgid "This plugin cannot be activated for event {}."
 msgstr "Plugin này không thể được bật vì những lý do sau:"
@@ -28923,7 +28873,6 @@ msgid "The new member has been added to the team."
 msgstr "Thành viên mới đã được thêm vào nhóm."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -29146,7 +29095,6 @@ msgid "All dates would be skipped because they conflict with existing dates."
 msgstr ""
 
 #: pretix/control/views/subevents.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "{} Ngày mới đã được tạo."
@@ -29156,12 +29104,10 @@ msgid "Series:"
 msgstr "Sê -ri:"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Order {}"
 msgstr "Đặt hàng {}"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Voucher {}"
 msgstr ""
 
@@ -29429,52 +29375,6 @@ msgstr "Mục nhập được chọn đã bị xóa."
 #| msgid "The waitinglist entry has been transferred."
 msgid "The waitinglist entry has been changed."
 msgstr "Mục nhập danh sách chờ đã được chuyển."
-
-#: pretix/helpers/countries.py
-msgid "Belarus"
-msgstr ""
-
-#: pretix/helpers/countries.py
-#, fuzzy
-#| msgid "French"
-msgid "French Guiana"
-msgstr "Tiếng Pháp"
-
-#: pretix/helpers/countries.py
-msgid "North Macedonia"
-msgstr ""
-
-#: pretix/helpers/countries.py
-msgid "Macao"
-msgstr ""
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-msgctxt "timerange"
-msgid "until"
-msgstr "Cho đến khi"
-
-#: pretix/helpers/images.py
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr ""
-"Tệp bạn đã tải lên có số lượng pixel rất lớn, vui lòng tải lên một hình ảnh "
-"có kích thước nhỏ hơn."
-
-#: pretix/helpers/payment.py
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr ""
-"Mở bezahlcode trong ứng dụng ngân hàng của bạn để bắt đầu quá trình thanh "
-"toán."
-
-#: pretix/helpers/security.py
-#, fuzzy
-msgid "New sign-in to your account"
-msgstr "Đăng nhập vào tài khoản của bạn ở %(org) s"
 
 #: pretix/multidomain/models.py
 msgid "Organizer domain"
@@ -29876,7 +29776,6 @@ msgid "The selected badge layout been deleted."
 msgstr ""
 
 #: pretix/plugins/badges/views.py
-#, python-brace-format
 msgid "Badge layout: {}"
 msgstr ""
 
@@ -30933,7 +30832,6 @@ msgstr ""
 "không chứa thông tin cần thiết để cấp tiền hoàn lại tự động."
 
 #: pretix/plugins/paypal2/payment.py
-#, python-brace-format
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "Hoàn trả số tiền qua PayPal không thành công: {}"
 
@@ -30998,7 +30896,6 @@ msgid "Capture pending."
 msgstr "Chụp đang chờ xử lý."
 
 #: pretix/plugins/paypal2/signals.py
-#, python-brace-format
 msgid "PayPal reported an event: {}"
 msgstr "PayPal đã báo cáo một sự kiện: {}"
 
@@ -32730,31 +32627,30 @@ msgid "Payment authorization failed."
 msgstr "ủy quyền thanh toán không thành công."
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Charge failed. Reason: {}"
 msgid "Charge failed. Reason: {}"
 msgstr "Charge không thành công."
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Dispute created. Reason: {}"
 msgid "Dispute created. Reason: {}"
 msgstr "Tranh chấp được tạo ra."
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Dispute updated. Reason: {}"
 msgid "Dispute updated. Reason: {}"
 msgstr "Tranh chấp cập nhật."
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Dispute closed. Status: {}"
 msgid "Dispute closed. Status: {}"
 msgstr "tranh chấp đóng cửa."
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Stripe reported an event: {}"
 msgstr "Stripe báo cáo một sự kiện: {}"
 
@@ -33004,7 +32900,6 @@ msgid "An error occurred during connecting with Stripe, please try again."
 msgstr "Đã xảy ra lỗi trong quá trình kết nối với Stripe, vui lòng thử lại."
 
 #: pretix/plugins/stripe/views.py
-#, python-brace-format
 msgid "Stripe returned an error: {}"
 msgstr "sọc trả về một lỗi: {}"
 
@@ -33162,7 +33057,6 @@ msgid "The selected ticket layout been deleted."
 msgstr "Bố cục vé được chọn đã bị xóa."
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, python-brace-format
 msgid "Ticket PDF layout: {}"
 msgstr "Bố cục PDF vé: {}"
 
@@ -33261,7 +33155,6 @@ msgid "Payment"
 msgstr "Thanh toán"
 
 #: pretix/presale/checkoutflow.py
-#, python-brace-format
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -34635,6 +34528,14 @@ msgstr "Hiển thị tuần"
 #, fuzzy, python-format
 msgid "Show next week, %(week)s"
 msgstr "Hiển thị tuần tới, %(tuần) S"
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+msgctxt "timerange"
+msgid "until"
+msgstr "Cho đến khi"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -36260,6 +36161,32 @@ msgstr "Viết quyền truy cập"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#, fuzzy
+#~| msgid "Edit question"
+#~ msgid "Edit questionnaires"
+#~ msgstr "Chỉnh sửa câu hỏi"
+
+#, fuzzy
+#~| msgid "French"
+#~ msgid "French Guiana"
+#~ msgstr "Tiếng Pháp"
+
+#~ msgid ""
+#~ "The file you uploaded has a very large number of pixels, please upload a "
+#~ "picture with smaller dimensions."
+#~ msgstr ""
+#~ "Tệp bạn đã tải lên có số lượng pixel rất lớn, vui lòng tải lên một hình "
+#~ "ảnh có kích thước nhỏ hơn."
+
+#~ msgid "Open BezahlCode in your banking app to start the payment process."
+#~ msgstr ""
+#~ "Mở bezahlcode trong ứng dụng ngân hàng của bạn để bắt đầu quá trình thanh "
+#~ "toán."
+
+#, fuzzy
+#~ msgid "New sign-in to your account"
+#~ msgstr "Đăng nhập vào tài khoản của bạn ở %(org) s"
 
 #~ msgid "Only admission products can currently be personalized."
 #~ msgstr "Hiện tại chỉ có thể cá nhân hóa các sản phẩm nhập học."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:06+0000\n"
+"POT-Creation-Date: 2026-12-15 13:54+0000\n"
 "PO-Revision-Date: 2026-09-30 17:00+0000\n"
 "Last-Translator: szurofkamarciidfbe08444ef04788 <szurofkamarcii@gmail.com>\n"
 "Language-Team: Hungarian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -18,38 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.9.1\n"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Shop letiltva"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Elővétel véget ért"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Elővétel még nem kezdődött el"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "Értékesítés alatt"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -277,7 +245,6 @@ msgid "Comment"
 msgstr "Megjegyzés"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "\"{}\" termékhez nincs kvóta rendelve."
 
@@ -441,12 +408,10 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not available on this date."
 msgstr "\"{}\" termékhnem elérhető ezen a dátumon."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr "Nem áll elegendő \"{}\" kvóta rendelkezésre a művelet végrehajtásához."
@@ -1154,7 +1119,6 @@ msgid "Ticket link"
 msgstr "Jegy linkje"
 
 #: pretix/base/datasync/sourcefields.py
-#, python-brace-format
 msgid "Check-in datetime on list {}"
 msgstr "Beléptetés időpontja a(z) {} listán"
 
@@ -3133,7 +3097,7 @@ msgstr ""
 "A feltöltött fájl túl sok képpontot tartalmaz, kérjük, töltsön fel "
 "legfeljebb 10000 x 10000 képpont méretű képet."
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
@@ -6077,7 +6041,6 @@ msgid "Answer"
 msgstr "Válasz"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr "A(z) „{}” azonosító már használatban van egy másik opciónál."
 
@@ -6822,7 +6785,6 @@ msgid "Your layout file is not a valid JSON file."
 msgstr "Az elrendezésfájlja nem érvényes JSON-fájl."
 
 #: pretix/base/models/seating.py
-#, python-brace-format
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr "Az elrendezésfájlja nem érvényes ülésrend. Hibaüzenet: {}"
 
@@ -6992,7 +6954,6 @@ msgstr ""
 "miatti ÁFA-lemondása miatt"
 
 #: pretix/base/models/tax.py
-#, python-brace-format
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr "A megadott szabálykészlet nem érvényes. Hibaüzenet: {}"
 
@@ -8271,7 +8232,6 @@ msgid "Invoice address name: {part}"
 msgstr "Számlázási cím neve: {part}"
 
 #: pretix/base/pdf.py
-#, python-brace-format
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr "Az elrendezésfájl nem érvényes elrendezés. Hibaüzenet: {}"
 
@@ -8533,22 +8493,18 @@ msgid "Not set"
 msgstr "Nincs beállítva"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
@@ -9195,7 +9151,6 @@ msgid "Attendee: {name}"
 msgstr "Résztvevő: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "Dátum: {}"
@@ -9213,7 +9168,6 @@ msgid "012345"
 msgstr "012345"
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "Minta termék {}"
 
@@ -13052,7 +13006,6 @@ msgid "Length of gift card codes"
 msgstr "Ajándékkártya-kódok hossza"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -13265,7 +13218,6 @@ msgstr ""
 "tennie."
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr "Az adószám nem támogatott ehhez: „{}”."
 
@@ -14426,7 +14378,6 @@ msgid "Ask and require input"
 msgstr "Kérdezze és követelje meg a kitöltést"
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -15269,6 +15220,22 @@ msgstr "A shop élesben van, és folyamatban van az elővétel"
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Inaktív"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Elővétel még nem kezdődött el"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Elővétel véget ért"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -16558,7 +16525,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "Ne történjen semmi, a rendelés maradjon változatlan."
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr ""
 "A visszatérítés összegének pozitívnak és {} értéknél kisebbnek kell lennie."
@@ -17626,7 +17592,6 @@ msgstr ""
 "lett olvasva a(z) \"{list}\" listán."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr "A felhasználó megerősítette a következő üzenetet: \"{}\""
 
@@ -18108,12 +18073,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "A(z) {email} e-mail cím megerősítésre került."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "Ön megszemélyesítette a következő felhasználót: {}."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "Ön befejezte a következő felhasználó megszemélyesítését: {}."
 
@@ -21077,10 +21040,7 @@ msgstr "Alapbeállítások"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
-"\n"
-"                These settings apply to the names in invoice addresses as "
-"well as on tickets.\n"
-"            "
+"These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
@@ -21209,13 +21169,19 @@ msgid "We moved some settings to a new place."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
-#, python-format
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
 msgid ""
-"\n"
-"                            To customize the information requested from your "
-"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                        "
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
+"\n"
+"                                        ettől: %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21813,23 +21779,7 @@ msgid "Contact details and custom questions"
 msgstr "Termékek, kvóták és kérdések"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                                        from %(start_date)s\n"
-#| "                                    "
-msgid ""
-"\n"
-"                                    To customise the information requested "
-"from your customers during checkout, use the %(link)squestionnaire "
-"editor%(endlink)s.\n"
-"                                "
-msgstr ""
-"\n"
-"                                        ettől: %(start_date)s\n"
-"                                    "
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
 #| msgid "Manage questions"
 msgid "Manage questionnaires"
@@ -21888,10 +21838,8 @@ msgstr "Megerősítő szöveg hozzáadása"
 #| "                                        from %(start_date)s\n"
 #| "                                    "
 msgid ""
-"\n"
-"                                To change the help texts of questions asked "
-"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                            "
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
 msgstr ""
 "\n"
 "                                        ettől: %(start_date)s\n"
@@ -22458,6 +22406,20 @@ msgstr "Nincsenek dátumok"
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 msgid "More quotas"
 msgstr "További kvóták"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Shop letiltva"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "Értékesítés alatt"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
@@ -23393,12 +23355,6 @@ msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "A válaszok gyűjtéséhez hozzá kell rendelnie a kérdést egy termékhez."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgid "Edit question"
-msgid "Edit questionnaires"
-msgstr "Kérdés szerkesztése"
-
-#: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
 msgstr "Darabszám"
 
@@ -23503,12 +23459,9 @@ msgstr "Új dátum létrehozása"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"\n"
-"                In this step, you create the data field in which answers are "
-"stored. After clicking \"Continue\", there is a\n"
-"                second step where you enter the question and help text that "
-"are displayed to your customers.\n"
-"                "
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
@@ -28779,7 +28732,6 @@ msgstr ""
 "nem használták."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -28787,12 +28739,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "You are now part of the team \"{}\"."
 msgstr "Mostantól tagja a(z) „{}” csapatnak."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "Üdvözöljük a pretixben! Mostantól tagja a(z) „{}” csapatnak."
 
@@ -29063,12 +29013,10 @@ msgstr ""
 "a teljes szervezői fiók számára kell engedélyezni."
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr "A(z) {} bővítmény mostantól aktív, itt konfigurálhatja:"
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active."
 msgstr "A(z) {} bővítmény mostantól aktív."
 
@@ -29787,7 +29735,6 @@ msgstr ""
 "visszatérítési összeggel."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "One of the refunds failed to be processed. You should retry to refund in a "
 "different way. The error message was: {}"
@@ -29796,12 +29743,10 @@ msgstr ""
 "végrehajtani a visszatérítést. A hibaüzenet a következő volt: {}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "A refund of {} has been processed."
 msgstr "{} összegű visszatérítés feldolgozásra került."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -29996,7 +29941,6 @@ msgid "Subject: {subject}"
 msgstr "Tárgy: {subject}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "Your message has been queued and will be sent to {}."
 msgstr ""
 "Az üzenete a küldési sorba került, és el lesz küldve a következő címre: {}."
@@ -30149,7 +30093,6 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "A rendeléshez tartozó fizetés jelenleg függőben van."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid "This plugin cannot be activated for event {}."
 msgstr "Ez a bővítmény nem aktiválható a(z) {} rendezvényhez."
 
@@ -30232,7 +30175,6 @@ msgid "The new member has been added to the team."
 msgstr "Az új tag hozzáadásra került a csapathoz."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -30461,7 +30403,6 @@ msgstr ""
 "Az összes al-esemény kimaradna, mert ütköznek a már meglévő al-eseményekkel."
 
 #: pretix/control/views/subevents.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "{} új al-esemény jött létre."
@@ -30471,12 +30412,10 @@ msgid "Series:"
 msgstr "Sorozat:"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Order {}"
 msgstr "Rendelés {}"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Voucher {}"
 msgstr "Kupon {}"
 
@@ -30748,49 +30687,6 @@ msgstr "A kiválasztott bejegyzés törlésre került."
 #: pretix/control/views/waitinglist.py
 msgid "The waitinglist entry has been changed."
 msgstr "A várólista-bejegyzés módosításra került."
-
-#: pretix/helpers/countries.py
-msgid "Belarus"
-msgstr "Fehéroroszország"
-
-#: pretix/helpers/countries.py
-msgid "French Guiana"
-msgstr "Francia Guyana"
-
-#: pretix/helpers/countries.py
-msgid "North Macedonia"
-msgstr "Észak-Macedónia"
-
-#: pretix/helpers/countries.py
-msgid "Macao"
-msgstr "Makaó"
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-msgctxt "timerange"
-msgid "until"
-msgstr "-ig"
-
-#: pretix/helpers/images.py
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr ""
-"A feltöltött fájl képpontjainak száma nagyon nagy, kérjük, töltsön fel egy "
-"kisebb méretű képet."
-
-#: pretix/helpers/payment.py
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr ""
-"Nyissa meg a BezahlCode-ot a banki alkalmazásában a fizetési folyamat "
-"elindításához."
-
-#: pretix/helpers/security.py
-msgid "New sign-in to your account"
-msgstr "Új bejelentkezés a fiókjába"
 
 #: pretix/multidomain/models.py
 msgid "Organizer domain"
@@ -31196,7 +31092,6 @@ msgid "The selected badge layout been deleted."
 msgstr "A kiválasztott kitűzősablon törlésre került."
 
 #: pretix/plugins/badges/views.py
-#, python-brace-format
 msgid "Badge layout: {}"
 msgstr "Kitűzősablon: {}"
 
@@ -32317,7 +32212,6 @@ msgstr ""
 "fizetés nem tartalmazza az automatikus visszatérítéshez szükséges adatokat."
 
 #: pretix/plugins/paypal2/payment.py
-#, python-brace-format
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "Az összeg PayPalon keresztüli visszatérítése sikertelen volt: {}"
 
@@ -32382,7 +32276,6 @@ msgid "Capture pending."
 msgstr "A terhelés függőben."
 
 #: pretix/plugins/paypal2/signals.py
-#, python-brace-format
 msgid "PayPal reported an event: {}"
 msgstr "A PayPal a következő eseményt jelentette: {}"
 
@@ -34200,27 +34093,22 @@ msgid "Payment authorization failed."
 msgstr "A fizetés jóváhagyása sikertelen."
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Charge failed. Reason: {}"
 msgstr "A terhelés sikertelen. Ok: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute created. Reason: {}"
 msgstr "Vitatás létrehozva. Ok: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute updated. Reason: {}"
 msgstr "Vitatás frissítve. Ok: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute closed. Status: {}"
 msgstr "Vitatás lezárva. Állapot: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Stripe reported an event: {}"
 msgstr "A Stripe eseményt jelentett: {}"
 
@@ -34471,7 +34359,6 @@ msgstr ""
 "Hiba történt a Stripe-hoz való csatlakozás során, kérjük, próbálja újra."
 
 #: pretix/plugins/stripe/views.py
-#, python-brace-format
 msgid "Stripe returned an error: {}"
 msgstr "A Stripe hibát adott vissza: {}"
 
@@ -34638,7 +34525,6 @@ msgid "The selected ticket layout been deleted."
 msgstr "A kiválasztott jegyelrendezés törölve lett."
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, python-brace-format
 msgid "Ticket PDF layout: {}"
 msgstr "Jegy PDF elrendezés: {}"
 
@@ -34738,7 +34624,6 @@ msgid "Payment"
 msgstr "Fizetés"
 
 #: pretix/presale/checkoutflow.py
-#, python-brace-format
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -36131,6 +36016,14 @@ msgstr "Kifizetett megrendelések"
 #, python-format
 msgid "Show next week, %(week)s"
 msgstr "Következő hét mutatása, %(week)s"
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+msgctxt "timerange"
+msgid "until"
+msgstr "-ig"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -37813,6 +37706,38 @@ msgstr "Írási jog"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Koszovó"
+
+#, fuzzy
+#~| msgid "Edit question"
+#~ msgid "Edit questionnaires"
+#~ msgstr "Kérdés szerkesztése"
+
+#~ msgid "Belarus"
+#~ msgstr "Fehéroroszország"
+
+#~ msgid "French Guiana"
+#~ msgstr "Francia Guyana"
+
+#~ msgid "North Macedonia"
+#~ msgstr "Észak-Macedónia"
+
+#~ msgid "Macao"
+#~ msgstr "Makaó"
+
+#~ msgid ""
+#~ "The file you uploaded has a very large number of pixels, please upload a "
+#~ "picture with smaller dimensions."
+#~ msgstr ""
+#~ "A feltöltött fájl képpontjainak száma nagyon nagy, kérjük, töltsön fel "
+#~ "egy kisebb méretű képet."
+
+#~ msgid "Open BezahlCode in your banking app to start the payment process."
+#~ msgstr ""
+#~ "Nyissa meg a BezahlCode-ot a banki alkalmazásában a fizetési folyamat "
+#~ "elindításához."
+
+#~ msgid "New sign-in to your account"
+#~ msgstr "Új bejelentkezés a fiókjába"
 
 #~ msgid "Only admission products can currently be personalized."
 #~ msgstr "Jelenleg csak a belépési termékeket lehet személyre szabni."

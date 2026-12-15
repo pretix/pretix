@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:06+0000\n"
+"POT-Creation-Date: 2026-12-15 13:54+0000\n"
 "PO-Revision-Date: 2026-10-02 05:00+0000\n"
 "Last-Translator: Nate Horst <nate@agcthailand.org>\n"
 "Language-Team: Thai <https://translate.pretix.eu/projects/pretix/pretix/th/"
@@ -18,38 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.10\n"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "ปิดใช้งานร้านค้าแล้ว"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "สิ้นสุดการขายล่วงหน้าแล้ว"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "ยังไม่เริ่มการขายล่วงหน้า"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "กำลังเปิดจำหน่าย"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -276,7 +244,6 @@ msgid "Comment"
 msgstr "ความคิดเห็น"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "สินค้า \"{}\" ยังไม่ได้ถูกกำหนดโควตา"
 
@@ -439,12 +406,10 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "ที่นั่ง \"{seat}\" ที่เลือกไว้ไม่ว่าง"
 
 #: pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not available on this date."
 msgstr "สินค้า \"{}\" ไม่พร้อมจำหน่ายในวันที่นี้"
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr "โควตา \"{}\" มีไม่เพียงพอสำหรับการดำเนินการนี้"
@@ -1135,7 +1100,6 @@ msgid "Ticket link"
 msgstr "ลิงก์ตั๋ว"
 
 #: pretix/base/datasync/sourcefields.py
-#, python-brace-format
 msgid "Check-in datetime on list {}"
 msgstr "วันและเวลาเช็คอินในรายการ {}"
 
@@ -3075,7 +3039,7 @@ msgstr ""
 "ไฟล์ที่คุณอัปโหลดมีความละเอียดพิกเซลสูงเกินไป โปรดอัปโหลดรูปภาพขนาดไม่เกิน 10000 x 10000 "
 "พิกเซล"
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
@@ -5852,7 +5816,6 @@ msgid "Answer"
 msgstr "คำตอบ"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr "ตัวระบุ \"{}\" ถูกใช้งานโดยตัวเลือกอื่นแล้ว"
 
@@ -6565,7 +6528,6 @@ msgid "Your layout file is not a valid JSON file."
 msgstr "ไฟล์เลย์เอาต์ของคุณไม่ใช่ไฟล์ JSON ที่ถูกต้อง"
 
 #: pretix/base/models/seating.py
-#, python-brace-format
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr "ไฟล์เลย์เอาต์ของคุณไม่ใช่ผังที่นั่งที่ถูกต้อง ข้อความแสดงข้อผิดพลาด: {}"
 
@@ -6728,7 +6690,6 @@ msgid ""
 msgstr "ใบลดหนี้ภายในประเทศฝรั่งเศสแบบไม่มี VAT เนื่องจากผู้ขายสละสิทธิ์ VAT สำหรับส่วนลด"
 
 #: pretix/base/models/tax.py
-#, python-brace-format
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr "ชุดกฎของคุณไม่ถูกต้อง ข้อความแสดงข้อผิดพลาด: {}"
 
@@ -7956,7 +7917,6 @@ msgid "Invoice address name: {part}"
 msgstr "ชื่อในที่อยู่ใบแจ้งหนี้: {part}"
 
 #: pretix/base/pdf.py
-#, python-brace-format
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr "ไฟล์เลย์เอาต์ของคุณไม่ถูกต้อง ข้อความแสดงข้อผิดพลาด: {}"
 
@@ -8204,22 +8164,18 @@ msgid "Not set"
 msgstr "ไม่ได้ตั้งค่า"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr "ไม่สามารถระบุวันที่แบบสัมพัทธ์เป็น \"ก่อน\" สำหรับ \"{}\" ได้"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr "ไม่สามารถระบุวันที่แบบสัมพัทธ์เป็น \"หลังจาก\" สำหรับ \"{}\" ได้"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr "ไม่สามารถระบุเวลาแบบสัมพัทธ์เป็น \"ก่อน\" สำหรับ \"{}\" ได้"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr "ไม่สามารถระบุเวลาแบบสัมพัทธ์เป็น \"หลังจาก\" สำหรับ \"{}\" ได้"
 
@@ -8807,7 +8763,6 @@ msgid "Attendee: {name}"
 msgstr "ผู้เข้าร่วม: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "วันที่: {}"
@@ -8825,7 +8780,6 @@ msgid "012345"
 msgstr "012345"
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "ตัวอย่างสินค้า {}"
 
@@ -12403,7 +12357,6 @@ msgid "Length of gift card codes"
 msgstr "ความยาวของรหัสบัตรของขวัญ"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -12606,7 +12559,6 @@ msgstr ""
 "จึงจะสามารถกำหนดให้กรอกชื่อบริษัทเป็นช่องบังคับได้"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr "ไม่รองรับหมายเลขผู้เสียภาษี (VAT-ID) สำหรับ \"{}\""
 
@@ -13707,7 +13659,6 @@ msgid "Ask and require input"
 msgstr "ถาม และบังคับกรอกข้อมูล"
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -14520,6 +14471,22 @@ msgstr "ร้านค้าเปิดใช้งานและกำลั
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "ปิดใช้งาน"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "ยังไม่เริ่มการขายล่วงหน้า"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "สิ้นสุดการขายล่วงหน้าแล้ว"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -15753,7 +15720,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "ไม่ดำเนินการใดๆ และคงสถานะคำสั่งซื้อไว้ตามเดิม"
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr "จำนวนเงินคืนต้องเป็นจำนวนบวกและน้อยกว่า {}"
 
@@ -16761,7 +16727,6 @@ msgstr ""
 "\""
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr "ผู้ใช้ยืนยันข้อความต่อไปนี้: \"{}\""
 
@@ -17201,12 +17166,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "ยืนยันที่อยู่อีเมล {email} ของคุณเรียบร้อยแล้ว"
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "คุณเข้าสวมรอยเป็นผู้ใช้ {} เรียบร้อยแล้ว"
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "คุณยกเลิกการสวมรอยเป็นผู้ใช้ {} เรียบร้อยแล้ว"
 
@@ -20065,10 +20028,7 @@ msgstr "การตั้งค่าพื้นฐาน"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
-"\n"
-"                These settings apply to the names in invoice addresses as "
-"well as on tickets.\n"
-"            "
+"These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
@@ -20196,13 +20156,19 @@ msgid "We moved some settings to a new place."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
-#, python-format
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
 msgid ""
-"\n"
-"                            To customize the information requested from your "
-"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                        "
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
+"\n"
+"                                        ตั้งแต่ %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -20784,23 +20750,7 @@ msgid "Contact details and custom questions"
 msgstr "สินค้า โควตา และคำถาม"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                                        from %(start_date)s\n"
-#| "                                    "
-msgid ""
-"\n"
-"                                    To customise the information requested "
-"from your customers during checkout, use the %(link)squestionnaire "
-"editor%(endlink)s.\n"
-"                                "
-msgstr ""
-"\n"
-"                                        ตั้งแต่ %(start_date)s\n"
-"                                    "
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
 #| msgid "Manage questions"
 msgid "Manage questionnaires"
@@ -20858,10 +20808,8 @@ msgstr "เพิ่มข้อความยืนยัน"
 #| "                                        from %(start_date)s\n"
 #| "                                    "
 msgid ""
-"\n"
-"                                To change the help texts of questions asked "
-"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                            "
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
 msgstr ""
 "\n"
 "                                        ตั้งแต่ %(start_date)s\n"
@@ -21396,6 +21344,20 @@ msgstr "ยังไม่มีการกำหนดวันที่"
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 msgid "More quotas"
 msgstr "โควตาเพิ่มเติม"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "ปิดใช้งานร้านค้าแล้ว"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "กำลังเปิดจำหน่าย"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
@@ -22303,12 +22265,6 @@ msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "คุณจำเป็นต้องผูกคำถามนี้เข้ากับสินค้าเพื่อเริ่มเก็บคำตอบ"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgid "Edit question"
-msgid "Edit questionnaires"
-msgstr "แก้ไขคำถาม"
-
-#: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
 msgstr "จำนวน"
 
@@ -22411,12 +22367,9 @@ msgstr "สร้างวันจัดงานใหม่"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"\n"
-"                In this step, you create the data field in which answers are "
-"stored. After clicking \"Continue\", there is a\n"
-"                second step where you enter the question and help text that "
-"are displayed to your customers.\n"
-"                "
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
@@ -27485,7 +27438,6 @@ msgstr ""
 "แล้วตรวจสอบให้แน่ใจว่าลิงก์ถูกต้องและยังไม่เคยถูกใช้งานมาก่อน"
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -27495,12 +27447,10 @@ msgstr ""
 "หากคุณต้องการเพิ่มผู้ใช้อื่นหรือสร้างบัญชีใหม่ โปรดออกจากระบบแล้วคลิกลิงก์คำเชิญใหม่อีกครั้ง"
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "You are now part of the team \"{}\"."
 msgstr "ขณะนี้คุณเป็นส่วนหนึ่งของทีม \"{}\" เรียบร้อยแล้ว"
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "ยินดีต้อนรับสู่ pretix! ขณะนี้คุณเป็นส่วนหนึ่งของทีม \"{}\" เรียบร้อยแล้ว"
 
@@ -27759,12 +27709,10 @@ msgid ""
 msgstr "คุณไม่มีสิทธิ์เพียงพอในการเปิดใช้งานปลั๊กอินที่จำเป็นต้องเปิดใช้งานทั้งบัญชีผู้จัดงาน"
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr "ปลั๊กอิน {} เปิดใช้งานแล้ว คุณสามารถตั้งค่าได้ที่นี่:"
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active."
 msgstr "ปลั๊กอิน {} เปิดใช้งานแล้ว"
 
@@ -28414,7 +28362,6 @@ msgid "The refunds you selected do not match the selected total refund amount."
 msgstr "รายการคืนเงินที่คุณเลือกไม่ตรงกับยอดคืนเงินรวมที่ระบุ"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "One of the refunds failed to be processed. You should retry to refund in a "
 "different way. The error message was: {}"
@@ -28423,12 +28370,10 @@ msgstr ""
 "ข้อความแจ้งข้อผิดพลาดคือ: {}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "A refund of {} has been processed."
 msgstr "ประมวลผลการคืนเงินจำนวน {} เรียบร้อยแล้ว"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -28616,7 +28561,6 @@ msgid "Subject: {subject}"
 msgstr "หัวข้อ: {subject}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "Your message has been queued and will be sent to {}."
 msgstr "ข้อความของคุณเข้าสู่คิวแล้ว และจะถูกส่งไปยัง {}"
 
@@ -28754,7 +28698,6 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "ปลั๊กอินนี้ไม่อนุญาตให้ใช้งานสำหรับบัญชีผู้จัดงานนี้ในขณะนี้"
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid "This plugin cannot be activated for event {}."
 msgstr "ไม่สามารถเปิดใช้งานปลั๊กอินนี้สำหรับอีเวนต์ {} ได้"
 
@@ -28831,7 +28774,6 @@ msgid "The new member has been added to the team."
 msgstr "เพิ่มสมาชิกใหม่เข้าสู่ทีมเรียบร้อยแล้ว"
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -29050,7 +28992,6 @@ msgid "All dates would be skipped because they conflict with existing dates."
 msgstr "วันที่ทั้งหมดจะถูกข้ามเนื่องจากซ้ำซ้อนกับวันที่ที่มีอยู่แล้ว"
 
 #: pretix/control/views/subevents.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "สร้างวันที่ใหม่จำนวน {} วันเรียบร้อยแล้ว"
@@ -29060,12 +29001,10 @@ msgid "Series:"
 msgstr "รอบการจัดงาน:"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Order {}"
 msgstr "คำสั่งซื้อ {}"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Voucher {}"
 msgstr "เวาเชอร์ {}"
 
@@ -29322,45 +29261,6 @@ msgstr "ลบรายการที่เลือกเรียบร้อ
 #: pretix/control/views/waitinglist.py
 msgid "The waitinglist entry has been changed."
 msgstr "แก้ไขรายการในรายชื่อสำรองเรียบร้อยแล้ว"
-
-#: pretix/helpers/countries.py
-msgid "Belarus"
-msgstr "เบลารุส"
-
-#: pretix/helpers/countries.py
-msgid "French Guiana"
-msgstr "ฝรั่งเศส"
-
-#: pretix/helpers/countries.py
-msgid "North Macedonia"
-msgstr "นอร์ธมาซิโดเนีย"
-
-#: pretix/helpers/countries.py
-msgid "Macao"
-msgstr "มาเก๊า"
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-msgctxt "timerange"
-msgid "until"
-msgstr "จนถึง"
-
-#: pretix/helpers/images.py
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr "ไฟล์ที่คุณอัปโหลดมีขนาดพิกเซลใหญ่เกินไป โปรดอัปโหลดรูปภาพที่มีขนาดภาพเล็กกว่านี้"
-
-#: pretix/helpers/payment.py
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr "เปิด BezahlCode ในแอปพลิเคชันธนาคารของคุณเพื่อเริ่มขั้นตอนการชำระเงิน"
-
-#: pretix/helpers/security.py
-msgid "New sign-in to your account"
-msgstr "มีการเข้าสู่ระบบใหม่ในบัญชีของคุณ"
 
 #: pretix/multidomain/models.py
 msgid "Organizer domain"
@@ -29752,7 +29652,6 @@ msgid "The selected badge layout been deleted."
 msgstr "ลบเค้าโครงป้ายชื่อที่เลือกเรียบร้อยแล้ว"
 
 #: pretix/plugins/badges/views.py
-#, python-brace-format
 msgid "Badge layout: {}"
 msgstr "เค้าโครงป้ายชื่อ: {}"
 
@@ -30813,7 +30712,6 @@ msgstr ""
 "รายการชำระเงินเดิมไม่มีข้อมูลที่จำเป็นในการออกเงินคืนแบบอัตโนมัติ"
 
 #: pretix/plugins/paypal2/payment.py
-#, python-brace-format
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "การคืนเงินผ่าน PayPal ล้มเหลว: {}"
 
@@ -30878,7 +30776,6 @@ msgid "Capture pending."
 msgstr "การเรียกเก็บเงิน (Capture) อยู่ระหว่างดำเนินการ"
 
 #: pretix/plugins/paypal2/signals.py
-#, python-brace-format
 msgid "PayPal reported an event: {}"
 msgstr "PayPal รายงานเหตุการณ์: {}"
 
@@ -32605,27 +32502,22 @@ msgid "Payment authorization failed."
 msgstr "การอนุมัติวงเงินชำระเงินล้มเหลว"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Charge failed. Reason: {}"
 msgstr "การเรียกเก็บเงินล้มเหลว สาเหตุ: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute created. Reason: {}"
 msgstr "สร้างการโต้แย้งรายการชำระเงินแล้ว สาเหตุ: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute updated. Reason: {}"
 msgstr "อัปเดตการโต้แย้งรายการชำระเงินแล้ว สาเหตุ: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute closed. Status: {}"
 msgstr "ปิดการโต้แย้งรายการชำระเงินแล้ว สถานะ: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Stripe reported an event: {}"
 msgstr "Stripe รายงานเหตุการณ์: {}"
 
@@ -32866,7 +32758,6 @@ msgid "An error occurred during connecting with Stripe, please try again."
 msgstr "เกิดข้อผิดพลาดขณะเชื่อมต่อกับ Stripe โปรดลองใหม่อีกครั้ง"
 
 #: pretix/plugins/stripe/views.py
-#, python-brace-format
 msgid "Stripe returned an error: {}"
 msgstr "Stripe แจ้งข้อผิดพลาด: {}"
 
@@ -33028,7 +32919,6 @@ msgid "The selected ticket layout been deleted."
 msgstr "รูปแบบตั๋วที่เลือกถูกลบออกแล้ว"
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, python-brace-format
 msgid "Ticket PDF layout: {}"
 msgstr "รูปแบบไฟล์ PDF ของตั๋ว: {}"
 
@@ -33124,7 +33014,6 @@ msgid "Payment"
 msgstr "การชำระเงิน"
 
 #: pretix/presale/checkoutflow.py
-#, python-brace-format
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -34453,6 +34342,14 @@ msgstr "แสดงมุมมองสัปดาห์"
 #, python-format
 msgid "Show next week, %(week)s"
 msgstr "แสดงสัปดาห์ถัดไป, %(week)s"
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+msgctxt "timerange"
+msgid "until"
+msgstr "จนถึง"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -36045,6 +35942,34 @@ msgstr "สิทธิ์ในการเขียนข้อมูล"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "โคโซโว"
+
+#, fuzzy
+#~| msgid "Edit question"
+#~ msgid "Edit questionnaires"
+#~ msgstr "แก้ไขคำถาม"
+
+#~ msgid "Belarus"
+#~ msgstr "เบลารุส"
+
+#~ msgid "French Guiana"
+#~ msgstr "ฝรั่งเศส"
+
+#~ msgid "North Macedonia"
+#~ msgstr "นอร์ธมาซิโดเนีย"
+
+#~ msgid "Macao"
+#~ msgstr "มาเก๊า"
+
+#~ msgid ""
+#~ "The file you uploaded has a very large number of pixels, please upload a "
+#~ "picture with smaller dimensions."
+#~ msgstr "ไฟล์ที่คุณอัปโหลดมีขนาดพิกเซลใหญ่เกินไป โปรดอัปโหลดรูปภาพที่มีขนาดภาพเล็กกว่านี้"
+
+#~ msgid "Open BezahlCode in your banking app to start the payment process."
+#~ msgstr "เปิด BezahlCode ในแอปพลิเคชันธนาคารของคุณเพื่อเริ่มขั้นตอนการชำระเงิน"
+
+#~ msgid "New sign-in to your account"
+#~ msgstr "มีการเข้าสู่ระบบใหม่ในบัญชีของคุณ"
 
 #~ msgid "Only admission products can currently be personalized."
 #~ msgstr ""

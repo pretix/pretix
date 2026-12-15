@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:06+0000\n"
+"POT-Creation-Date: 2026-12-15 13:54+0000\n"
 "PO-Revision-Date: 2026-11-25 15:37+0000\n"
 "Last-Translator: william donzelli <willskymaker@gmail.com>\n"
 "Language-Team: Italian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -18,38 +18,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.2\n"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Vendite disabilitate"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Prevendita conclusa"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Prevendita non ancora attiva"
-
-#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "In vendita"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -279,7 +247,6 @@ msgid "Comment"
 msgstr "Commento"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "Il prodotto \"{}\" non è assegnato ad alcuna quota."
 
@@ -452,12 +419,10 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "Il posto selezionato {seat} non è disponibile."
 
 #: pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not available on this date."
 msgstr "Il prodotto \"{}\" non è disponibile in questa data."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr ""
@@ -1167,7 +1132,6 @@ msgid "Ticket link"
 msgstr "Link per i biglietti"
 
 #: pretix/base/datasync/sourcefields.py
-#, python-brace-format
 msgid "Check-in datetime on list {}"
 msgstr "Data e ora del check-in nell'elenco {}"
 
@@ -3145,7 +3109,7 @@ msgstr ""
 "Il file che hai caricato ha un numero molto elevato di pixel, per favore "
 "carica un'immagine che abbia massimo 10000 x 10000 pixel."
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
@@ -6103,7 +6067,6 @@ msgid "Answer"
 msgstr "Risposta"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr "L'identificatore \"{}\" è già utilizzato per un'opzione differente."
 
@@ -6851,7 +6814,6 @@ msgid "Your layout file is not a valid JSON file."
 msgstr "Il tuo file di layout non è un file JSON valido."
 
 #: pretix/base/models/seating.py
-#, python-brace-format
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr ""
 "Il tuo file di layout non è una planimetria valida. Messaggio di errore: {}"
@@ -7022,7 +6984,6 @@ msgstr ""
 "dell'IVA da parte del fornitore per lo sconto"
 
 #: pretix/base/models/tax.py
-#, python-brace-format
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr "Il tuo set di regole non è valido. Messaggio di errore: {}"
 
@@ -8318,7 +8279,6 @@ msgid "Invoice address name: {part}"
 msgstr "Nome indirizzo fatturazione: {part}"
 
 #: pretix/base/pdf.py
-#, python-brace-format
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr "Il tuo file di layout non è un layout valido. Messaggio di errore: {}"
 
@@ -8574,22 +8534,18 @@ msgid "Not set"
 msgstr "Non impostato"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr "Una data relativa non può essere espressa come \"prima\" per \"{}\""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr "Una data relativa non può essere espressa come \"dopo\" per \"{}\""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr "Un orario relativo non può essere espresso come \"prima\" per \"{}\""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr "Un orario relativo non può essere espresso come \"dopo\" per \"{}\""
 
@@ -9240,7 +9196,6 @@ msgid "Attendee: {name}"
 msgstr "Partecipante: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "Data: {}"
@@ -9260,7 +9215,6 @@ msgid "012345"
 msgstr "012345"
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "Prodotto esempio {}"
 
@@ -13137,7 +13091,6 @@ msgid "Length of gift card codes"
 msgstr "Lunghezza dei codici della carta regalo"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -13347,7 +13300,6 @@ msgstr ""
 "aziende."
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr "L'ID IVA non è supportato per \"{}\"."
 
@@ -14500,7 +14452,6 @@ msgid "Ask and require input"
 msgstr "Chiedi e richiedi input"
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -15336,6 +15287,22 @@ msgstr "Negozio attivo e prevendita in corso"
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Inattivo"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Prevendita non ancora attiva"
+
+#: pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Prevendita conclusa"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -16630,7 +16597,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "Non fare nulla e lascia l'ordine inalterato."
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr "L'importo del rimborso deve essere positivo e minore di {}."
 
@@ -17687,7 +17653,6 @@ msgstr ""
 "scansionata prima nella lista \"{list}\"."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr "L'utente ha confermato il seguente messaggio: \"{}\""
 
@@ -18175,12 +18140,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "Il tuo indirizzo email {email} è stato confermato."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "Hai impersonato {}."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "Hai smesso di impersonare {}."
 
@@ -21154,10 +21117,7 @@ msgstr "Impostazioni di base"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
-"\n"
-"                These settings apply to the names in invoice addresses as "
-"well as on tickets.\n"
-"            "
+"These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
@@ -21305,13 +21265,15 @@ msgid "We moved some settings to a new place."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
-#, python-format
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
 msgid ""
-"\n"
-"                            To customize the information requested from your "
-"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                        "
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
+"\n"
+"                                        da %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #, fuzzy
@@ -21979,19 +21941,7 @@ msgid "Contact details and custom questions"
 msgstr "Prodotti, quote e domande"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-msgid ""
-"\n"
-"                                    To customise the information requested "
-"from your customers during checkout, use the %(link)squestionnaire "
-"editor%(endlink)s.\n"
-"                                "
-msgstr ""
-"\n"
-"                                        da %(start_date)s\n"
-"                                    "
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
 msgid "Manage questionnaires"
 msgstr "Domande"
@@ -22050,10 +22000,8 @@ msgstr "Conferme"
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #, fuzzy, python-format
 msgid ""
-"\n"
-"                                To change the help texts of questions asked "
-"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-"                            "
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
 msgstr ""
 "\n"
 "                                        da %(start_date)s\n"
@@ -22682,6 +22630,20 @@ msgstr "Nessuna data"
 #, fuzzy
 msgid "More quotas"
 msgstr "Altre quote"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Vendite disabilitate"
+
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "In vendita"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
@@ -23746,11 +23708,6 @@ msgstr ""
 "È necessario assegnare la domanda a un prodotto per raccogliere risposte."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-msgid "Edit questionnaires"
-msgstr "Modifica domanda"
-
-#: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
 msgstr "Conteggio"
 
@@ -23842,12 +23799,9 @@ msgstr "Crea una nuova data"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"\n"
-"                In this step, you create the data field in which answers are "
-"stored. After clicking \"Continue\", there is a\n"
-"                second step where you enter the question and help text that "
-"are displayed to your customers.\n"
-"                "
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
@@ -29869,7 +29823,7 @@ msgstr ""
 "utilizzato."
 
 #: pretix/control/views/auth.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -29880,12 +29834,12 @@ msgstr ""
 "nuovamente clic sul link dell'invito."
 
 #: pretix/control/views/auth.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "You are now part of the team \"{}\"."
 msgstr "Ora fai parte del team \"{}\"."
 
 #: pretix/control/views/auth.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "Benvenuti al pretix! Ora fate parte del team \"{}\"."
 
@@ -30197,12 +30151,11 @@ msgstr ""
 "esportazione."
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr "Il plugin {} è ora attivo, puoi configurarlo qui:"
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active."
 msgstr "Ora il plugin {} è attivo."
 
@@ -30969,7 +30922,7 @@ msgstr ""
 "indicato."
 
 #: pretix/control/views/orders.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid ""
 "One of the refunds failed to be processed. You should retry to refund in a "
 "different way. The error message was: {}"
@@ -30978,12 +30931,12 @@ msgstr ""
 "rimborso in un altro modo. Il messaggio di errore è: {}"
 
 #: pretix/control/views/orders.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "A refund of {} has been processed."
 msgstr "È stato elaborato un rimborso di {}."
 
 #: pretix/control/views/orders.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -31209,7 +31162,7 @@ msgid "Subject: {subject}"
 msgstr "Oggetto: {subject}"
 
 #: pretix/control/views/orders.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Your message has been queued and will be sent to {}."
 msgstr "Il tuo messaggio è stato inserito in coda e verrà inviato a {}."
 
@@ -31379,7 +31332,6 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "Al momento è in sospeso un pagamento per questo ordine."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid "This plugin cannot be activated for event {}."
 msgstr "Questo plugin non può essere attivato per l'evento {}."
 
@@ -31476,7 +31428,7 @@ msgid "The new member has been added to the team."
 msgstr "Un nuovo membro è stato aggiunto al team."
 
 #: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -31742,7 +31694,7 @@ msgstr ""
 "Tutte le date sono state saltate perché in conflitto con quelle già presenti."
 
 #: pretix/control/views/subevents.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "{} nuove date sono state aggiunte."
@@ -31752,12 +31704,11 @@ msgid "Series:"
 msgstr "Serie:"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Order {}"
 msgstr "Ordine {}"
 
 #: pretix/control/views/typeahead.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Voucher {}"
 msgstr "Voucher {}"
 
@@ -32089,56 +32040,6 @@ msgstr "La posizione dell'ordine selezionata è stata eliminata."
 #| msgid "The waitinglist entry has been transferred."
 msgid "The waitinglist entry has been changed."
 msgstr "La voce della lista d'attesa è stata trasferita."
-
-#: pretix/helpers/countries.py
-#, fuzzy
-msgid "Belarus"
-msgstr "Bielorussia"
-
-#: pretix/helpers/countries.py
-#, fuzzy
-#| msgid "French"
-msgid "French Guiana"
-msgstr "Francese"
-
-#: pretix/helpers/countries.py
-#, fuzzy
-msgid "North Macedonia"
-msgstr "Macedonia settentrionale"
-
-#: pretix/helpers/countries.py
-#, fuzzy
-msgid "Macao"
-msgstr "Macao"
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-#, fuzzy
-msgctxt "timerange"
-msgid "until"
-msgstr "Data fino a"
-
-#: pretix/helpers/images.py
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr ""
-"Il file che hai caricato ha un numero molto elevato di pixel, per favore "
-"carica un'immagine di dimensione più piccola."
-
-#: pretix/helpers/payment.py
-#, fuzzy
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr "Apri BezahlCode nell'app bancaria per iniziare il pagamento."
-
-#: pretix/helpers/security.py
-#, fuzzy
-#| msgid "View customer account"
-msgid "New sign-in to your account"
-msgstr "Vedi account cliente"
 
 #: pretix/multidomain/models.py
 #, fuzzy
@@ -32635,7 +32536,7 @@ msgid "The selected badge layout been deleted."
 msgstr "Il layout del badge selezionato è stato eliminato."
 
 #: pretix/plugins/badges/views.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Badge layout: {}"
 msgstr "Layout del distintivo: {}"
 
@@ -33909,7 +33810,7 @@ msgstr ""
 "automatizzato."
 
 #: pretix/plugins/paypal2/payment.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "Il rimborso dell'importo tramite PayPal non è riuscito: {}"
 
@@ -33982,7 +33883,7 @@ msgid "Capture pending."
 msgstr "Pagamento in attesa."
 
 #: pretix/plugins/paypal2/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "PayPal reported an event: {}"
 msgstr "PayPal ha segnalato un evento: {}"
 
@@ -36058,27 +35959,27 @@ msgid "Payment authorization failed."
 msgstr "Autorizzazione pagamento fallita."
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Charge failed. Reason: {}"
 msgstr "Addebito fallito. Motivo: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Dispute created. Reason: {}"
 msgstr "Disputa aperta. Motivo: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Dispute updated. Reason: {}"
 msgstr "Disputa aggiornata. Motivo: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Dispute closed. Status: {}"
 msgstr "Dispute chiuso. Stato: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Stripe reported an event: {}"
 msgstr "Stripe ha segnalato un evento: {}"
 
@@ -36368,7 +36269,7 @@ msgstr ""
 "Si è verificato un errore durante la connessione con Stripe, riprovare."
 
 #: pretix/plugins/stripe/views.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Stripe returned an error: {}"
 msgstr "Stripe ha restituito un errore: {}"
 
@@ -36557,7 +36458,7 @@ msgid "The selected ticket layout been deleted."
 msgstr "Il layout del biglietto selezionato è stato eliminato."
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid "Ticket PDF layout: {}"
 msgstr "Formato PDF del biglietto: {}"
 
@@ -36672,7 +36573,7 @@ msgid "Payment"
 msgstr "Pagamento"
 
 #: pretix/presale/checkoutflow.py
-#, fuzzy, python-brace-format
+#, fuzzy
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -38211,6 +38112,15 @@ msgstr "per settimana"
 #, python-format
 msgid "Show next week, %(week)s"
 msgstr "Mostra la prossima settimana, %(week)s"
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+#, fuzzy
+msgctxt "timerange"
+msgid "until"
+msgstr "Data fino a"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -40071,6 +39981,43 @@ msgstr "Accesso in scrittura"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#, fuzzy
+#~ msgid "Edit questionnaires"
+#~ msgstr "Modifica domanda"
+
+#, fuzzy
+#~ msgid "Belarus"
+#~ msgstr "Bielorussia"
+
+#, fuzzy
+#~| msgid "French"
+#~ msgid "French Guiana"
+#~ msgstr "Francese"
+
+#, fuzzy
+#~ msgid "North Macedonia"
+#~ msgstr "Macedonia settentrionale"
+
+#, fuzzy
+#~ msgid "Macao"
+#~ msgstr "Macao"
+
+#~ msgid ""
+#~ "The file you uploaded has a very large number of pixels, please upload a "
+#~ "picture with smaller dimensions."
+#~ msgstr ""
+#~ "Il file che hai caricato ha un numero molto elevato di pixel, per favore "
+#~ "carica un'immagine di dimensione più piccola."
+
+#, fuzzy
+#~ msgid "Open BezahlCode in your banking app to start the payment process."
+#~ msgstr "Apri BezahlCode nell'app bancaria per iniziare il pagamento."
+
+#, fuzzy
+#~| msgid "View customer account"
+#~ msgid "New sign-in to your account"
+#~ msgstr "Vedi account cliente"
 
 #~ msgid "Only admission products can currently be personalized."
 #~ msgstr ""
