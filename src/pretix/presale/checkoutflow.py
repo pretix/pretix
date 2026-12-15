@@ -37,6 +37,7 @@ import uuid
 from collections import defaultdict
 from datetime import time
 from decimal import Decimal
+from urllib.parse import urlencode
 
 from django import forms
 from django.conf import settings
@@ -84,7 +85,7 @@ from pretix.base.templatetags.rich_text import rich_text_snippet
 from pretix.base.timemachine import time_machine_now
 from pretix.base.views.tasks import AsyncAction
 from pretix.celery_app import app
-from pretix.helpers.http import redirect_to_url
+from pretix.helpers.http import filter_pass_through_params, redirect_to_url
 from pretix.multidomain.urlreverse import eventreverse
 from pretix.presale.forms.checkout import (
     ContactForm, InvoiceAddressForm, InvoiceNameForm, MembershipForm,
@@ -686,7 +687,13 @@ class AddOnsStep(CartMixin, AsyncAction, TemplateFlowStep):
         if 'async_id' in request.GET and settings.HAS_CELERY:
             return self.get_result(request)
         if len(self.forms) == 0 and len(self.cross_selling_data) == 0 and self.is_completed(request):
-            return redirect(self.get_prev_url(request) if request.GET.get('dir') == 'prev' else self.get_next_url(request))
+            if request.GET.get('dir') == 'prev':
+                url = redirect(self.get_prev_url(request))
+            else:
+                url = self.get_next_url(request)
+                if params := filter_pass_through_params(self.request.GET):
+                    url += ('&' if '?' in url else '?') + urlencode(params)
+            return redirect(url)
         return TemplateFlowStep.get(self, request)
 
     def _clean_category(self, form, category):

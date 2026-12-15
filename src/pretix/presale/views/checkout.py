@@ -32,7 +32,7 @@ from django.views.generic import View
 from pretix.base.services.cart import CartError
 from pretix.base.signals import validate_cart
 from pretix.base.views.tasks import AsyncAction
-from pretix.helpers.http import redirect_to_url
+from pretix.helpers.http import filter_pass_through_params, redirect_to_url
 from pretix.multidomain.urlreverse import eventreverse
 from pretix.presale.checkoutflow import get_checkout_flow
 from pretix.presale.views import (
@@ -104,6 +104,6 @@ class CheckoutView(View):
         raise Http404()
 
     def redirect(self, url):
-        params = {k: v for k, v in self.request.GET.items() if k in ("cart_id", "gclid", "_gl") or k.startswith("utm_")}
-        url += ('&' if '?' in url else '?') + urlencode(params)
+        if params := filter_pass_through_params(self.request.GET):
+            url += ('&' if '?' in url else '?') + urlencode(params)
         return redirect_to_url(url)
