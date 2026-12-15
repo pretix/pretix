@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:07+0000\n"
+"POT-Creation-Date: 2026-12-15 15:35+0000\n"
 "PO-Revision-Date: 2026-10-30 03:00+0000\n"
 "Last-Translator: vihumelo <victordimelo@gmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.pretix.eu/projects/"
@@ -817,6 +817,12 @@ msgstr ""
 msgid "Phone number"
 msgstr "Novembro"
 
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#, fuzzy
+#| msgid "Contacting your bank …"
+msgid "Contact info settings"
+msgstr "Contatando o seu banco …"
+
 #: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
 #, fuzzy
 #| msgid ""
@@ -830,6 +836,14 @@ msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "(No customer name or invoice address asked)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Individual customer"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Business or institutional customer"
 msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
@@ -885,6 +899,15 @@ msgstr ""
 msgid ""
 "More fields regarding invoice transmission might show up depending on "
 "invoicing settings and country."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Configure invoice address form"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Configure name format"
 msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
@@ -979,6 +1002,35 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Default questionnaire for creating personalized items via legacy API"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Ask during check-in"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden question"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Click and drag this button to reorder."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Edit questionnaire"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add question from existing data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add text block"
+msgstr ""
+
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Are you sure?"
 msgstr ""
@@ -1023,10 +1075,6 @@ msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "View answers"
-msgstr ""
-
-#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
-msgid "Configure name format"
 msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:07+0000\n"
+"POT-Creation-Date: 2026-12-15 15:35+0000\n"
 "PO-Revision-Date: 2026-12-15 14:57+0000\n"
 "Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: German (informal) <https://translate.pretix.eu/projects/"
@@ -814,6 +814,12 @@ msgstr ""
 msgid "Phone number"
 msgstr "Telefonnummer"
 
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Kontaktinformationen"
+
 #: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
 msgid "Your changes could not be saved due to the following errors:"
 msgstr ""
@@ -827,6 +833,14 @@ msgstr "Kund*innen-Name und Rechnungsadresse"
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "(No customer name or invoice address asked)"
 msgstr "(Kund*innen-Name und Rechnungsadresse wird nicht abgefragt)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Individual customer"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Business or institutional customer"
+msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Company name"
@@ -886,6 +900,17 @@ msgid ""
 msgstr ""
 "Weitere Felder bezüglich der Rechnungsübertragung können angezeigt werden, "
 "abhängig von Rechnungseinstellungen und Land."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#, fuzzy
+#| msgid "Configure name format"
+msgid "Configure invoice address form"
+msgstr "Namensformat einstellen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Configure name format"
+msgstr "Namensformat einstellen"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
 msgid "Internal name"
@@ -968,6 +993,41 @@ msgstr "Benutzerdefinierte Datenfelder"
 msgid "Title"
 msgstr "Titel"
 
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Default questionnaire for creating personalized items via legacy API"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Ask during check-in"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "Required question"
+msgid "Hidden question"
+msgstr "Antwort erforderlich"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Click and drag this button to reorder."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "New questionnaire"
+msgid "Edit questionnaire"
+msgstr "Neuer Fragebogen"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "Question from existing data field"
+msgid "Add question from existing data field"
+msgstr "Frage aus bestehendem Datenfeld"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add text block"
+msgstr ""
+
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Are you sure?"
 msgstr "Bist du sicher?"
@@ -1013,10 +1073,6 @@ msgstr "Datenfeld bearbeiten"
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "View answers"
 msgstr "Antworten anzeigen"
-
-#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
-msgid "Configure name format"
-msgstr "Namensformat einstellen"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Required question"
