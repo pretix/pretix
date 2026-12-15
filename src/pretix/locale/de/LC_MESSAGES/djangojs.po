@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 12:07+0000\n"
 "PO-Revision-Date: 2026-12-15 13:24+0000\n"
-"Last-Translator: Mira <weller@rami.io>\n"
+"Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix-js/"
 "de/>\n"
 "Language: de\n"
@@ -349,7 +349,7 @@ msgstr "schließen"
 
 #: pretix/static/pretixbase/components/i18n-input.vue
 msgid "This field is required"
-msgstr ""
+msgstr "Dieses Feld ist verpflichtend"
 
 #: pretix/static/pretixbase/js/addressform.js
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
@@ -741,13 +741,11 @@ msgstr "Anzahl"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/App.vue
 msgid "Uncategorized"
-msgstr ""
+msgstr "Unkategorisiert"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgid "Contacting your bank …"
 msgid "Contact information"
-msgstr "Kontaktiere Ihre Bank …"
+msgstr "Kontaktinformationen"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "(once per order)"
