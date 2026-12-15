@@ -1,0 +1,1484 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 12:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n"
+
+#: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
+msgid "Marked as paid"
+msgstr ""
+
+#: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
+msgid "Comment:"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "PayPal"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Venmo"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+#: pretix/static/pretixpresale/js/walletdetection.js
+msgid "Apple Pay"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Itaú"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "PayPal Credit"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Credit Card"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "PayPal Pay Later"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "iDEAL | Wero"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "SEPA Direct Debit"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Bancontact"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "giropay"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "SOFORT"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "eps"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "MyBank"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Przelewy24"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Verkkopankki"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "PayU"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "BLIK"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Trustly"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Zimpler"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Maxima"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "OXXO"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Boleto"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "WeChat Pay"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Mercado Pago"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "Continue"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+#: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
+msgid "Confirming your payment …"
+msgstr ""
+
+#: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
+msgid "Payment method unavailable"
+msgstr ""
+
+#: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
+msgid "Placed orders"
+msgstr ""
+
+#: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
+msgid "Paid orders"
+msgstr ""
+
+#: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
+msgid "Attendees (ordered)"
+msgstr ""
+
+#: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
+msgid "Attendees (paid)"
+msgstr ""
+
+#: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
+msgid "Total revenue"
+msgstr ""
+
+#: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
+msgid "Contacting Stripe …"
+msgstr ""
+
+#: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
+msgid "Total"
+msgstr ""
+
+#: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
+msgid "Contacting your bank …"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Select a check-in list"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "No active check-in lists found."
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Switch check-in list"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Search results"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "No tickets found"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Result"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "This ticket requires special attention"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Switch direction"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Entry"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Exit"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Scan a ticket or search and press return…"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Load more"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Valid"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Unpaid"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Canceled"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Confirmed"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Approval pending"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Redeemed"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Cancel"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket not paid"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "This ticket is not yet paid. Do you want to continue anyways?"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Additional information required"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Valid ticket"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Exit recorded"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket already used"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Information required"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Unknown ticket"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket type not allowed here"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Entry not allowed"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket code revoked/changed"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket blocked"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket not valid at this time"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Order canceled"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Ticket code is ambiguous on list"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Order not approved"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Checked-in Tickets"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Valid Tickets"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+msgid "Currently inside"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+#: pretix/static/pretixpresale/js/ui/questions.js
+msgid "Yes"
+msgstr ""
+
+#: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+#: pretix/static/pretixpresale/js/ui/questions.js
+msgid "No"
+msgstr ""
+
+#: pretix/static/lightbox/js/lightbox.js
+msgid "close"
+msgstr ""
+
+#: pretix/static/pretixbase/components/i18n-input.vue
+msgid "This field is required"
+msgstr ""
+
+#: pretix/static/pretixbase/js/addressform.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+#: pretix/static/pretixpresale/js/ui/main.js
+msgid "required"
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid ""
+"Your request is currently being processed. Depending on the size of your "
+"event, this might take up to a few minutes."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid "Your request has been queued on the server and will soon be processed."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid ""
+"Your request arrived on the server but we still wait for it to be processed. "
+"If this takes longer than two minutes, please contact us or go back in your "
+"browser and try again."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+#: pretix/static/pretixcontrol/js/ui/mail.js
+msgid "An error of type {code} occurred."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid ""
+"We currently cannot reach the server, but we keep trying. Last error code: "
+"{code}"
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+#: pretix/static/pretixcontrol/js/ui/mail.js
+msgid "The request took too long. Please try again."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+#: pretix/static/pretixcontrol/js/ui/mail.js
+msgid ""
+"We currently cannot reach the server. Please try again. Error code: {code}"
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid "We are processing your request …"
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid ""
+"We are currently sending your request to the server. If this takes longer "
+"than one minute, please check your internet connection and then reload this "
+"page and try again."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid "If this takes longer than a few minutes, please contact us."
+msgstr ""
+
+#: pretix/static/pretixbase/js/asynctask.js
+msgid "Close message"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/clipboard.js
+msgid "Copied!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/clipboard.js
+msgid "Press Ctrl-C to copy!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
+msgid "Edit"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
+msgid "Visualize"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
+msgid ""
+"Your rule always filters by product or variation, but the following products "
+"or variations are not contained in any of your rule parts so people with "
+"these tickets will not get in:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
+msgid "Please double-check if this was intentional."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "All of the conditions below (AND)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "At least one of the conditions below (OR)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Event start"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Event end"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Event admission"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "custom date and time"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "custom time"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Tolerance (minutes)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Add condition"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "minutes"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Duplicate"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgctxt "entry_status"
+msgid "present"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgctxt "entry_status"
+msgid "absent"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "is one of"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "is before"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "is after"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "="
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Product"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Product variation"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Gate"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Current date and time"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Current day of the week (1 = Monday, 7 = Sunday)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Current entry status"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of previous entries"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of previous entries since midnight"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of previous entries since"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of previous entries before"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of days with a previous entry"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of days with a previous entry since"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Number of days with a previous entry before"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Minutes since last entry (-1 on first entry)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
+msgid "Minutes since first entry (-1 on first entry)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts
+msgid "Error: Product not found!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts
+msgid "Error: Variation not found!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Check-in QR"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "The PDF background file could not be loaded for the following reason:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Group of objects"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Text object (deprecated)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Text box"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Barcode area"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Image area"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Powered by pretix"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Object"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Ticket design"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Saving failed."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Error while uploading your PDF file, please try again."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/editor.js
+msgid "Do you really want to leave the editor without saving your changes?"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/mail.js
+msgid "An error has occurred."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/mail.js
+msgid "Generating messages …"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Unknown error."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Your color has great contrast and will provide excellent accessibility."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid ""
+"Your color has decent contrast and is sufficient for minimum accessibility "
+"requirements."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid ""
+"Your color has insufficient contrast to white. Accessibility of your site "
+"will be impacted."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Search query"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "All"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "None"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Selected only"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Enter page number between 1 and %(max)s."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Invalid page number."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Use a different name internally"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "Click to close"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/main.js
+msgid "You have unsaved changes!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/orderchange.js
+msgid "Calculating default price…"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/plugins.js
+msgid "No results"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/question.js
+msgid "Others"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/question.js
+msgid "Count"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/App.vue
+msgid "Uncategorized"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Contact information"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per order)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "New questionnaire"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Invoice information"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "optional"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Back"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview of questionnaires for product:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Attendee data"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per ticket)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Manage questionnaires for product:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Create"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email and phone number"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email address (repeated)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid ""
+"Please enter the same email address again to make sure you typed it "
+"correctly."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Phone number"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
+msgid "Your changes could not be saved due to the following errors:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Customer name and invoice address"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "(No customer name or invoice address asked)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Company name"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Name"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Address"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "ZIP code"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "City"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Country"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "VAT ID"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"Optional, but depending on the country you reside in we might need to charge "
+"you additional taxes if you do not enter it."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Internal reference"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "This reference will be printed on your invoice for your convenience."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Beneficiary"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"More fields regarding invoice transmission might show up depending on "
+"invoicing settings and country."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Internal name"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "When to ask"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Sales channels"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "All sales channels"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Visible on products"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Unsaved"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Check-in"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Attendee link"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from existing data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from new data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Text"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Save and close"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Delete"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "System fields"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "No fields available."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Attendee address"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Individual address fields ..."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "User-defined data fields"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Title"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Are you sure?"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Shown conditionally"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Headline"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Help text"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "System-defined field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question type"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Manage data field details"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "View answers"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Configure name format"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Required question"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"Always optional if a country is selected where street addresses are not "
+"guaranteed to have this field."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Only visible if..."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "(always visible)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"No yes/no questions or choice questions are on this questionnaire before "
+"this question, therefore it cannot be dependent on other questions."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"the user selects a country where street addresses usually contain a state."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Remove from questionnaire"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/subevent.js
+msgid "(one more date)"
+msgid_plural "({num} more dates)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid ""
+"The items in your cart are no longer reserved for you. You can still "
+"complete your order as long as they’re available."
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "Cart expired"
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "Your cart is about to expire."
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "The items in your cart are reserved for you for one minute."
+msgid_plural "The items in your cart are reserved for you for {num} minutes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "Your cart has expired."
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid ""
+"The items in your cart are no longer reserved for you. You can still "
+"complete your order as long as they're available."
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "Do you want to renew the reservation period?"
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/cart.js
+msgid "Renew reservation"
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/main.js
+msgid "The organizer keeps %(currency)s %(amount)s"
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/main.js
+msgid "You get %(currency)s %(amount)s back"
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/main.js
+msgid "Please enter the amount the organizer can keep."
+msgstr ""
+
+#: pretix/static/pretixpresale/js/ui/main.js
+msgid "Your local time:"
+msgstr ""
+
+#: pretix/static/pretixpresale/js/walletdetection.js
+msgid "Google Pay"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Quantity"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Decrease quantity"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Increase quantity"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Filter events by"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Filter"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Price"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "Original price: %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "New price: %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Select"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "Select %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "Select variant %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Sold out"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Buy"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Register"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Reserved"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "FREE"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "from %(currency)s %(price)s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "Image of %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "incl. %(rate)s% %(taxname)s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "plus %(rate)s% %(taxname)s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "incl. taxes"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "plus taxes"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "currently available: %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Only available with a voucher"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Not yet available"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Not available anymore"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Currently not available"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+#, javascript-format
+msgctxt "widget"
+msgid "minimum amount to order: %s"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Close ticket shop"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "The ticket shop could not be loaded."
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid ""
+"There are currently a lot of users in this ticket shop. Please open the shop "
+"in a new tab to continue."
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Open ticket shop"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Checkout"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "The cart could not be created. Please try again later"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid ""
+"We could not create your cart, since there are currently too many users in "
+"this ticket shop. Please click \"Continue\" to retry in a new tab."
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Waiting list"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid ""
+"You currently have an active cart for this event. If you select more "
+"products, they will be added to your existing cart."
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Resume checkout"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Redeem a voucher"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Redeem"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Voucher code"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Close"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Close checkout"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "You cannot cancel this operation. Please wait for loading to finish."
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Continue"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Show variants"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Hide variants"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Choose a different event"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Choose a different date"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Back"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Next month"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Previous month"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Next week"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Previous week"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Open seat selection"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid ""
+"Some or all ticket categories are currently sold out. If you want, you can "
+"add yourself to the waiting list. We will then notify if seats are available "
+"again."
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgctxt "widget"
+msgid "Load more"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Mo"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Tu"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "We"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Th"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Fr"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Sa"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Su"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Monday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Tuesday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Wednesday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Thursday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Friday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Saturday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "Sunday"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "January"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "February"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "March"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "April"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "May"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "June"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "July"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "August"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "September"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "October"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "November"
+msgstr ""
+
+#: pretix/static/pretixpresale/widget/src/i18n.ts
+msgid "December"
+msgstr ""

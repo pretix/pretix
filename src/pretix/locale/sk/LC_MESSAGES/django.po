@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"POT-Creation-Date: 2026-12-15 12:06+0000\n"
 "PO-Revision-Date: 2025-03-15 20:49+0000\n"
 "Last-Translator: Kristian Feldsam <feldsam@gmail.com>\n"
 "Language-Team: Slovak <https://translate.pretix.eu/projects/pretix/pretix/sk/"
@@ -18,6 +18,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 5.10.3\n"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/views/dashboards.py
+msgid "Shop disabled"
+msgstr "Predaj je zakázaný"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale over"
+msgstr "Predpredaj skončil"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html pretix/control/forms/filter.py
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+msgid "Presale not started"
+msgstr "Predpredaj sa nezačal"
+
+#: htmlcov/d_daa1541d0cbf5e2b_dashboards_py.html
+#: pretix/control/templates/pretixcontrol/events/index.html
+#: pretix/control/templates/pretixcontrol/organizers/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/detail.html
+#: pretix/control/templates/pretixcontrol/subevents/index.html
+#: pretix/control/views/dashboards.py
+msgid "On sale"
+msgstr "V predaji"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -105,6 +137,10 @@ msgstr "Taliansky"
 
 #: pretix/_base_settings.py
 msgid "Japanese"
+msgstr ""
+
+#: pretix/_base_settings.py
+msgid "Korean"
 msgstr ""
 
 #: pretix/_base_settings.py
@@ -252,7 +288,7 @@ msgid "One or more items do not belong to this event."
 msgstr "Jedna alebo viac položiek nepatrí do tohoto podujatia."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
-#: pretix/base/models/waitinglist.py
+#: pretix/base/models/vouchers.py pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
 msgstr "Podujatie nepatrí k tomuto hlavnému podujatiu."
 
@@ -324,6 +360,14 @@ msgstr ""
 "Ak vaše podujatie nie je sériou podujatí, nemôžete vybrať pod-podujatie."
 
 #: pretix/api/serializers/item.py
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#: pretix/base/models/event.py
+#, fuzzy
+#| msgid "Attendee email"
+msgid "Attendee data"
+msgstr "E-mail účastníka"
+
+#: pretix/api/serializers/item.py
 #, fuzzy
 #| msgid ""
 #| "Updating add-ons, bundles, or variations via PATCH/PUT is not supported. "
@@ -334,10 +378,6 @@ msgid ""
 msgstr ""
 "Aktualizácia doplnkov, balíkov alebo variácií prostredníctvom funkcie PATCH/"
 "PUT nie je podporovaná. Použite vyhradený vnorený koncový bod."
-
-#: pretix/api/serializers/item.py
-msgid "Only admission products can currently be personalized."
-msgstr "V súčasnosti je možné personalizovať iba vstupné produkty."
 
 #: pretix/api/serializers/item.py
 msgid ""
@@ -353,6 +393,15 @@ msgstr ""
 "Produkty s darčekovými kartami by nemali byť zároveň vstupnými produktmi."
 
 #: pretix/api/serializers/item.py
+msgid "is_addon and cross_selling_mode are mutually exclusive"
+msgstr ""
+
+#: pretix/api/serializers/item.py pretix/api/serializers/order.py
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" nie je platná voľba."
+
+#: pretix/api/serializers/item.py
 msgid ""
 "Updating options via PATCH/PUT is not supported. Please use the dedicated "
 "nested endpoint."
@@ -361,20 +410,38 @@ msgstr ""
 "vyhradený vnorený koncový bod."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Question cannot depend on a question asked during check-in."
-msgstr "Otázka nemôže závisieť od otázky položenej počas odbavenia."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Circular dependency between questions detected."
-msgstr "Zistená kruhová závislosť medzi otázkami."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be asked during check-in."
-msgstr "Tento typ otázky nie je možné položiť počas odbavenia."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "This type of question cannot be shown during check-in."
 msgstr "Tento typ otázky nie je možné zobraziť počas odbavenia."
+
+#: pretix/api/serializers/item.py
+msgid "Question dependencies can only be set to boolean or choice questions."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
+"only be used in combination with the \"country\" field."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
+"only be required if the \"country\" field is also required."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid ""
+"A question can only depend on a previous question from the same "
+"questionnaire."
+msgstr "Otázka nemôže závisieť od otázky položenej počas odbavenia."
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid "A question can only depend on a boolean or choice question."
+msgstr "Otázka nemôže závisieť od otázky položenej počas odbavenia."
 
 #: pretix/api/serializers/media.py
 msgid ""
@@ -383,11 +450,6 @@ msgid ""
 msgstr ""
 "Médium s rovnakým identifikátorom a typom už existuje vo vašom konte "
 "organizátora."
-
-#: pretix/api/serializers/order.py
-#, python-brace-format
-msgid "\"{input}\" is not a valid choice."
-msgstr "\"{input}\" nie je platná voľba."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
 #: pretix/base/services/orders.py
@@ -742,7 +804,7 @@ msgstr "{system} Používateľ"
 #: pretix/base/models/notifications.py pretix/base/models/orders.py
 #: pretix/base/pdf.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customers.html
@@ -879,11 +941,11 @@ msgstr "Pozície objednávky"
 msgid "Attendee details"
 msgstr "E-mail účastníka"
 
-#: pretix/base/datasync/sourcefields.py pretix/base/exporters/answers.py
-#: pretix/base/models/items.py pretix/control/navigation.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Questions"
-msgstr "Otázky"
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order positions"
+msgid "Order position data fields"
+msgstr "Pozície objednávky"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy
@@ -896,6 +958,12 @@ msgstr "Údaje o výrobku"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
+msgstr "Podrobnosti o objednávke"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order details"
+msgid "Order data fields"
 msgstr "Podrobnosti o objednávke"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
@@ -917,15 +985,13 @@ msgid "Event or date information"
 msgstr "Odoslanie informácií o obnove"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/pdf.py pretix/control/forms/filter.py
-#: pretix/control/forms/organizer.py
-#: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/event.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/pdf.py
+#: pretix/control/forms/filter.py pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/plugins/badges/exporters.py pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_change_form.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
@@ -939,10 +1005,8 @@ msgid "Attendee"
 msgstr "Meno účastníka"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/models/customers.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
 msgstr "E-mail účastníka"
 
@@ -953,10 +1017,8 @@ msgid "Attendee or order email"
 msgstr "E-mail účastníka"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/pdf.py pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/plugins/badges/exporters.py
+#: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
 msgstr "Spoločnosť účastníka"
 
@@ -1177,9 +1239,16 @@ msgstr "Zoznam odbavených"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy, python-brace-format
-#| msgid "Question: %(name)s"
-msgid "Question: {name}"
-msgstr "Otázka: %(name)s"
+#| msgctxt "invoice"
+#| msgid "Attendee: {name}"
+msgid "Data field: {name}"
+msgstr "Účastník: {name}"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy, python-brace-format
+#| msgid "Order denied: {code}"
+msgid "Order data field: {name}"
+msgstr "Zamietnuté uznesenie: {code}"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -1246,6 +1315,10 @@ msgid ""
 msgstr ""
 "Stiahnite si súbor ZIP obsahujúci všetky súbory, ktoré zákazníci nahrali pri "
 "vytváraní objednávky."
+
+#: pretix/base/exporters/answers.py
+msgid "Questions"
+msgstr "Otázky"
 
 #: pretix/base/exporters/answers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/checkin.py pretix/base/models/items.py
@@ -1743,16 +1816,16 @@ msgid "Address"
 msgstr "Adresa"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "ZIP code"
 msgstr "PSČ"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "City"
@@ -1760,9 +1833,9 @@ msgstr "Mesto"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/settings.py pretix/base/views/js_helpers.py
-#: pretix/control/forms/event.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/settings.py
+#: pretix/base/views/js_helpers.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -1772,8 +1845,8 @@ msgid "State"
 msgstr "Štát"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -1802,7 +1875,7 @@ msgid "Invoice recipient:"
 msgstr "Príjemca faktúry:"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/items.py
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
@@ -1953,6 +2026,7 @@ msgstr "Kategória produktov"
 #: pretix/base/models/items.py pretix/base/models/tax.py
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/items/discounts.html
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Internal name"
 msgstr "Interný názov"
 
@@ -2006,8 +2080,6 @@ msgid "Is an admission ticket"
 msgstr "Je vstupenka"
 
 #: pretix/base/exporters/items.py
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
 msgid "Personalized ticket"
 msgstr "Personalizovaná vstupenka"
 
@@ -2212,7 +2284,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/items/base.html
 #: pretix/control/templates/pretixcontrol/items/discounts.html
 #: pretix/control/templates/pretixcontrol/items/index.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/autocheckin/forms.py pretix/plugins/autocheckin/models.py
@@ -2638,8 +2709,9 @@ msgstr "Platobné štáty"
 msgid "Refund states"
 msgstr "Štáty vrátenia peňazí"
 
-#: pretix/base/exporters/orderlist.py pretix/base/models/items.py
-#: pretix/base/models/orders.py
+#: pretix/base/exporters/orderlist.py
+#: pretix/base/management/commands/check_translations_loadable.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
@@ -3163,10 +3235,6 @@ msgstr ""
 "je poškodený."
 
 #: pretix/base/forms/questions.py
-msgid "Street"
-msgstr "Ulica"
-
-#: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
 #| msgid "Please enter a shorter name."
 msgid "Please enter a date between {min} and {max}."
@@ -3200,6 +3268,16 @@ msgstr "Zadajte platný predajný kanál."
 #| msgid "Please enter the correct result."
 msgid "Please enter a date and time no later than {max}."
 msgstr "Zadajte správny výsledok."
+
+#: pretix/base/forms/questions.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "This question will be asked during check-in."
+msgstr "Táto otázka bude položená počas odbavenia."
+
+#: pretix/base/forms/questions.py pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "Hidden question"
+msgstr "Skrytá otázka"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3797,9 +3875,11 @@ msgid "Category {val}"
 msgstr "Kategória {val}"
 
 #: pretix/base/logentrytypes.py
-#, python-brace-format
-msgid "Question {val}"
-msgstr "Otázka {val}"
+#, fuzzy, python-brace-format
+#| msgctxt "subevent"
+#| msgid "Date {val}"
+msgid "Data field {val}"
+msgstr "Dátum {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3819,6 +3899,36 @@ msgstr "NFC na základe UID"
 #: pretix/base/migrations/0077_auto_20171124_1629_squashed_0088_auto_20180328_1217.py
 msgid "Default list"
 msgstr "Predvolený zoznam"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "All personalized products"
+msgid "personalized products"
+msgstr "Všetky personalizované produkty"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Check-in history"
+msgid "Check-in questions for"
+msgstr "História odbavenia"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden questions for"
+msgstr "Skrytá otázka"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Per-order questions"
+msgstr "Zahrňte otázky"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Hidden per-order questions"
+msgstr "Zahrňte otázky"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3882,7 +3992,13 @@ msgstr "Musíte si vybrať dátum."
 
 #: pretix/base/modelimport_orders.py
 msgid ""
-"The product can be specified by its internal ID, full name or internal name."
+"The product can be specified by its internal ID, full name or internal name. "
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
+
+#: pretix/base/modelimport_orders.py
+msgid " (as normal product, not addon)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
@@ -3943,7 +4059,6 @@ msgstr "E-mailová adresa účastníka"
 
 #: pretix/base/modelimport_orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
 msgstr "Adresa účastníka"
 
@@ -4004,9 +4119,6 @@ msgid "You need to select a specific seat."
 msgstr "Musíte si vybrať konkrétne miesto."
 
 #: pretix/base/modelimport_orders.py pretix/base/models/items.py
-#: pretix/control/forms/item.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Question"
 msgstr "Otázka"
 
@@ -5910,19 +6022,10 @@ msgstr ""
 "podčiarkovníky."
 
 #: pretix/base/models/items.py
-msgid "Help text"
-msgstr "Text nápovedy"
-
-#: pretix/base/models/items.py
-msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "Ak je potrebné otázku vysvetliť alebo objasniť, urobte to tu!"
-
-#: pretix/base/models/items.py
 msgid "Question type"
 msgstr "Typ otázky"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Required question"
 msgstr "Požadovaná otázka"
 
@@ -5939,21 +6042,24 @@ msgid "Not supported by all check-in apps for all question types."
 msgstr "Nie všetky aplikácie na odbavenie podporujú všetky typy otázok."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Show answer during check-in"
 msgstr "Ukážte odpoveď počas odbavenia"
-
-#: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Hidden question"
-msgstr "Skrytá otázka"
 
 #: pretix/base/models/items.py
 msgid "This question will only show up in the backend."
 msgstr "Táto otázka sa zobrazí len v zadnej časti."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Print answer on invoices"
 msgstr "Tlač odpovede na faktúry"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Text on invoice"
+msgid "Label on invoice"
+msgstr "Text na faktúre"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -5990,12 +6096,22 @@ msgstr ""
 "bežne používa pre fotografie vytlačené na odznakoch."
 
 #: pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
-msgstr "Tento identifikátor sa už používa pre inú otázku."
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Data field"
+msgstr "E-mailové pole"
+
+#: pretix/base/models/items.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Custom fields"
+msgid "Data fields"
+msgstr "Vlastné polia"
 
 #: pretix/base/models/items.py
-msgid "An answer to this question is required to proceed."
-msgstr "Odpoveď na túto otázku je potrebná na pokračovanie."
+msgid "This identifier is already used for a different question."
+msgstr "Tento identifikátor sa už používa pre inú otázku."
 
 #: pretix/base/models/items.py
 msgid "Invalid input type."
@@ -6083,6 +6199,100 @@ msgstr "Možnosť otázky"
 #: pretix/base/models/items.py
 msgid "Question options"
 msgstr "Možnosti otázok"
+
+#: pretix/base/models/items.py
+msgid "Order-wide, before purchase"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "Order-wide, hidden"
+msgstr "Zamietnutie objednávky"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "The product has been changed."
+msgid "Per product, before purchase"
+msgstr "Produkt bol zmenený."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Perform update checks"
+msgid "Per product, at check-in"
+msgstr "Vykonávanie kontrol aktualizácií"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Set product price to"
+msgid "Per product, hidden"
+msgstr "Nastavenie ceny produktu na"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Question type"
+msgid "Questionnaire type"
+msgstr "Typ otázky"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "This question will be asked to buyers of the selected products"
+msgid "This questionnaire will be asked to buyers of the selected products"
+msgstr "Táto otázka bude položená kupujúcim vybraných výrobkov"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Custom fields"
+msgid "System data field"
+msgstr "Vlastné polia"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "User ID field"
+msgid "User-defined data field"
+msgstr "Pole ID používateľa"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to order-level questions via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "End"
+msgid "and"
+msgstr "Koniec"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to the same product \"{item}\" via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Street"
+msgstr "Ulica"
+
+#: pretix/base/models/items.py
+msgid "Help text"
+msgstr "Text nápovedy"
+
+#: pretix/base/models/items.py
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr "Ak je potrebné otázku vysvetliť alebo objasniť, urobte to tu!"
+
+#: pretix/base/models/items.py
+msgid "An answer to this question is required to proceed."
+msgstr "Odpoveď na túto otázku je potrebná na pokračovanie."
 
 #: pretix/base/models/items.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -8133,14 +8343,21 @@ msgstr "Darčeková karta: Dátum platnosti"
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#, python-brace-format
-msgid "Question: {question}"
+#, fuzzy, python-brace-format
+#| msgid "Question: {question}"
+msgid "Data field: {question}"
 msgstr "Otázka: {question}"
 
 #: pretix/base/pdf.py
 #, python-brace-format
 msgid "<Answer: {question}>"
 msgstr ""
+
+#: pretix/base/pdf.py
+#, fuzzy, python-brace-format
+#| msgid "Create a new question"
+msgid "Order data field: {question}"
+msgstr "Vytvorenie novej otázky"
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -9687,6 +9904,12 @@ msgstr ""
 "poskytne organizátor podujatia."
 
 #: pretix/base/services/placeholders.py
+#, fuzzy
+#| msgid "Anonymize user"
+msgid "anonymous user"
+msgstr "Anonymizácia používateľa"
+
+#: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "View registration details"
 msgstr "Zobraziť podrobnosti registrácie"
@@ -10038,77 +10261,6 @@ msgstr ""
 "Ak si osoba kúpi viacero vstupeniek a vy pošlete e-maily všetkým účastníkom, "
 "pri tejto možnosti sa cena vstupenky nezobrazí na stránke vstupeniek "
 "jednotlivých účastníkov. Kupujúci vstupenky cenu samozrejme uvidí."
-
-#: pretix/base/settings.py
-msgid "Ask for attendee names"
-msgstr "Požiadajte o mená účastníkov"
-
-#: pretix/base/settings.py
-msgid "Ask for a name for all personalized tickets."
-msgstr "Pri všetkých personalizovaných vstupenkách si vyžiadajte meno."
-
-#: pretix/base/settings.py
-msgid "Require attendee names"
-msgstr "Vyžadovať mená účastníkov"
-
-#: pretix/base/settings.py
-msgid "Require customers to fill in the names of all attendees."
-msgstr "Vyžadujte od zákazníkov, aby vyplnili mená všetkých účastníkov."
-
-#: pretix/base/settings.py
-msgid "Ask for email addresses per ticket"
-msgstr "Požiadajte o e-mailové adresy pre každú jednu vstupenku"
-
-#: pretix/base/settings.py
-msgid ""
-"Normally, pretix asks for one email address per order and the order "
-"confirmation will be sent only to that email address. If you enable this "
-"option, the system will additionally ask for individual email addresses for "
-"every personalized ticket. This might be useful if you want to obtain "
-"individual addresses for every attendee even in case of group orders. "
-"However, pretix will send the order confirmation by default only to the one "
-"primary email address, not to the per-attendee addresses. You can however "
-"enable this in the email settings."
-msgstr ""
-"Spoločnosť pretix zvyčajne požaduje jednu e-mailovú adresu pre každú "
-"objednávku a potvrdenie objednávky bude zaslané len na túto e-mailovú "
-"adresu. Ak túto možnosť povolíte, systém si bude dodatočne pýtať jednotlivé "
-"e-mailové adresy pre každý personalizovaný tiket. To môže byť užitočné, ak "
-"chcete získať individuálne adresy pre každého účastníka aj v prípade "
-"skupinových objednávok. Aplikácia pretix však štandardne odošle potvrdenie "
-"objednávky len na jednu primárnu e-mailovú adresu, nie na adresy "
-"jednotlivých účastníkov. Môžete to však povoliť v nastaveniach e-mailu."
-
-#: pretix/base/settings.py
-msgid "Require email addresses per ticket"
-msgstr "Vyžadovať e-mailové adresy na tiket"
-
-#: pretix/base/settings.py
-msgid ""
-"Require customers to fill in individual email addresses for all personalized "
-"tickets. See the above option for more details. One email address for the "
-"order confirmation will always be required regardless of this setting."
-msgstr ""
-"Vyžadujte od zákazníkov, aby vyplnili individuálne e-mailové adresy pre "
-"všetky personalizované vstupenky. Viac informácií nájdete vo vyššie uvedenej "
-"možnosti. Bez ohľadu na toto nastavenie sa bude vždy vyžadovať jedna e-"
-"mailová adresa pre potvrdenie objednávky."
-
-#: pretix/base/settings.py
-msgid "Ask for company per ticket"
-msgstr "Požiadajte o spoločnosť pre každú jednu vstupenku"
-
-#: pretix/base/settings.py
-msgid "Require company per ticket"
-msgstr "Vyžadovať spoločnosť pre káždú jednu vstupenku"
-
-#: pretix/base/settings.py
-msgid "Ask for postal addresses per ticket"
-msgstr "Požiadajte o poštovú adresu pre každú jednu vstupenku"
-
-#: pretix/base/settings.py
-msgid "Require postal addresses per ticket"
-msgstr "Vyžadovať poštovú adresu pre každú jednu vstupenku"
 
 #: pretix/base/settings.py
 msgid "Ask for the order email address twice"
@@ -10642,6 +10794,27 @@ msgid ""
 "If postponed payment is allowed on a sales channel, customers can complete "
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"Only allow payment methods available for an order's original sales channel"
+msgstr ""
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgctxt "refund_state"
+#| msgid "created"
+msgid "Deprecated"
+msgstr "vytvorené"
+
+#: pretix/base/settings.py
+msgid ""
+"If this option is set, an order will always only have payment methods "
+"available based on the sales channel it was created on. Otherwise, the "
+"payment methods will be based on the sales channel used to access the order. "
+"We plan to remove this option, please contact us for alternatives if you "
+"rely on this."
 msgstr ""
 
 #: pretix/base/settings.py
@@ -12909,19 +13082,6 @@ msgstr ""
 "vysvetlenie, ako získať kód poukazu."
 
 #: pretix/base/settings.py
-msgid "Attendee data explanation"
-msgstr "Vysvetlenie údajov o účastníkoch"
-
-#: pretix/base/settings.py
-msgid ""
-"This text will be shown above the questions asked for every personalized "
-"product. You can use it e.g. to explain why you need information from them."
-msgstr ""
-"Tento text sa zobrazí nad otázkami položenými pri každom personalizovanom "
-"výrobku. Môžete ho použiť napr. na vysvetlenie, prečo od nich potrebujete "
-"informácie."
-
-#: pretix/base/settings.py
 msgid "Additional success message"
 msgstr "Dodatočná správa o úspechu"
 
@@ -13199,16 +13359,6 @@ msgid ""
 msgstr ""
 "Pre vašu udalosť musí byť povolené aj vaše predvolené lokálne prostredie "
 "(pozri rámček vyššie)."
-
-#: pretix/base/settings.py
-msgid ""
-"You cannot require specifying attendee names if you do not ask for them."
-msgstr "Nemôžete vyžadovať uvedenie mien účastníkov, ak o ne nepožiadate."
-
-#: pretix/base/settings.py
-msgid "You have to ask for attendee emails if you want to make them required."
-msgstr ""
-"Ak chcete, aby boli e-maily účastníkov povinné, musíte si ich vyžiadať."
 
 #: pretix/base/settings.py
 msgid ""
@@ -14368,41 +14518,6 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Name format"
-msgstr "Formát názvu"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"This defines how pretix will ask for human names. Changing this after you "
-"already received orders might lead to unexpected behavior when sorting or "
-"changing names."
-msgstr ""
-"Toto definuje, ako sa bude pretix pýtať na ľudské mená. Zmena tohto "
-"parametra po tom, čo ste už prijali objednávky, môže viesť k neočakávanému "
-"správaniu pri triedení alebo zmene mien."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Allowed titles"
-msgstr "Povolené názvy"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"If the naming scheme you defined above allows users to input a title, you "
-"can use this to restrict the set of selectable titles."
-msgstr ""
-"Ak schéma názvov, ktorú ste definovali vyššie, umožňuje používateľom zadávať "
-"názov, môžete ju použiť na obmedzenie množiny vyberateľných názvov."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-#, python-brace-format
-msgid "Ask for {fields}, display like {example}"
-msgstr "Požiadajte o {fields}, zobrazte ako {example}"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Free text input"
-msgstr "Zadávanie voľného textu"
-
 #: pretix/control/forms/event.py
 msgid "Do not ask"
 msgstr "Nepýtajte sa"
@@ -14412,7 +14527,7 @@ msgid "Ask, but do not require input"
 msgstr "Pýtajte sa, ale nevyžadujte vstupy"
 
 #: pretix/control/forms/event.py
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Ask and require input"
 msgstr "Pýtajte sa a vyžadujte vstupy"
 
@@ -14524,8 +14639,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/forms/event.py
-msgid "Generate invoices for Sales channels"
-msgstr "Generovanie faktúr pre predajné kanály"
+#, fuzzy
+#| msgid "Do not generate invoices"
+msgid "Sales channels to generate invoices for"
+msgstr "Nevytvárať faktúry"
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -14565,6 +14682,41 @@ msgstr ""
 #: pretix/control/forms/event.py
 msgid "Recommended"
 msgstr "Odporúčané stránky"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Name format"
+msgstr "Formát názvu"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"This defines how pretix will ask for human names. Changing this after you "
+"already received orders might lead to unexpected behavior when sorting or "
+"changing names."
+msgstr ""
+"Toto definuje, ako sa bude pretix pýtať na ľudské mená. Zmena tohto "
+"parametra po tom, čo ste už prijali objednávky, môže viesť k neočakávanému "
+"správaniu pri triedení alebo zmene mien."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Allowed titles"
+msgstr "Povolené názvy"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"If the naming scheme you defined above allows users to input a title, you "
+"can use this to restrict the set of selectable titles."
+msgstr ""
+"Ak schéma názvov, ktorú ste definovali vyššie, umožňuje používateľom zadávať "
+"názov, môžete ju použiť na obmedzenie množiny vyberateľných názvov."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+#, python-brace-format
+msgid "Ask for {fields}, display like {example}"
+msgstr "Požiadajte o {fields}, zobrazte ako {example}"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Free text input"
+msgstr "Zadávanie voľného textu"
 
 #: pretix/control/forms/event.py
 msgid "The online shop must be selected to receive these emails."
@@ -14904,9 +15056,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Požiadajte všetkých účastníkov, aby vyplnili svoje mená"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "By default, we will ask for names but not require them. You can turn this "
+#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
-"off completely in the settings."
+"off completely by changing the attendee data questionnaire."
 msgstr ""
 "V predvolenom nastavení sa budeme pýtať na mená, ale nebudeme ich vyžadovať. "
 "V nastaveniach to môžete úplne vypnúť."
@@ -15170,22 +15326,6 @@ msgstr "Obchod naživo a predpredaj beží"
 #: pretix/control/forms/filter.py
 msgid "Inactive"
 msgstr "Neaktívne"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale not started"
-msgstr "Predpredaj sa nezačal"
-
-#: pretix/control/forms/filter.py
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-msgid "Presale over"
-msgstr "Predpredaj skončil"
 
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
@@ -15792,6 +15932,14 @@ msgstr ""
 "Túto možnosť vyberte napr. v prípade tričiek, ktoré sa dodávajú vo viacerých "
 "veľkostiach. V ďalšom kroku môžete vybrať varianty."
 
+#: pretix/control/forms/item.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/index.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Questions"
+msgid "Questionnaires"
+msgstr "Otázky"
+
 #: pretix/control/forms/item.py
 msgid "No category"
 msgstr "Žiadna kategória"
@@ -15909,11 +16057,17 @@ msgstr ""
 "členstva."
 
 #: pretix/control/forms/item.py
+#, fuzzy
+#| msgid ""
+#| "Your product grants a non-transferable membership and should therefore be "
+#| "a personalized admission ticket. Otherwise customers might not be able to "
+#| "use the membership later. If you want the membership to be non-"
+#| "personalized, set the membership type to be transferable."
 msgid ""
-"Your product grants a non-transferable membership and should therefore be a "
-"personalized admission ticket. Otherwise customers might not be able to use "
-"the membership later. If you want the membership to be non-personalized, set "
-"the membership type to be transferable."
+"Your product grants a non-transferable membership and should therefore ask "
+"for attendee name. Otherwise customers might not be able to use the "
+"membership later. If you want the membership to be non-personalized, set the "
+"membership type to be transferable."
 msgstr ""
 "Váš produkt poskytuje neprenosné členstvo, a preto by mal byť "
 "personalizovanou vstupenkou. V opačnom prípade by zákazníci nemuseli mať "
@@ -15952,6 +16106,12 @@ msgstr "Doplnky"
 #: pretix/control/forms/item.py
 msgid "You added the same add-on category twice"
 msgstr "Dvakrát ste pridali tú istú kategóriu doplnkov"
+
+#: pretix/control/forms/item.py
+#: pretix/control/templates/pretixcontrol/items/categories.html
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Create a new category"
+msgstr "Vytvorenie novej kategórie"
 
 #: pretix/control/forms/item.py
 msgid ""
@@ -16881,7 +17041,6 @@ msgid "Events with active plugin"
 msgstr ""
 
 #: pretix/control/forms/renderers.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgctxt "form"
 msgid "Optional"
 msgstr "Voliteľné"
@@ -18563,16 +18722,38 @@ msgid "The event details have been changed."
 msgstr "Podrobnosti o podujatí boli zmenené."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been added to the question."
+#, fuzzy
+#| msgid "An answer option has been added to the question."
+msgid "An answer option has been added to the data field."
 msgstr "Do otázky bola pridaná možnosť odpovede."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been removed from the question."
+#, fuzzy
+#| msgid "An answer option has been removed from the question."
+msgid "An answer option has been removed from the data field."
 msgstr "Z otázky bola odstránená možnosť odpovede."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Možnosť odpovede bola zmenená."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The new question has been created."
+msgid "A questionnaire has been created."
+msgstr "Bola vytvorená nová otázka."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been deleted."
+msgstr "Otázka bola vymazaná."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been changed."
+msgid "A questionnaire has been changed."
+msgstr "Otázka bola zmenená."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -18765,20 +18946,28 @@ msgid "The quota has been re-opened."
 msgstr "Kvóta bola znovu otvorená."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been added."
-msgstr "Bola pridaná otázka."
+#, fuzzy
+#| msgid "The tax rule has been added."
+msgid "The data field has been added."
+msgstr "Bolo pridané daňové pravidlo."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been deleted."
-msgstr "Otázka bola vymazaná."
+#, fuzzy
+#| msgid "The gate has been deleted."
+msgid "The data field has been deleted."
+msgstr "Brána bola odstránená."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been changed."
-msgstr "Otázka bola zmenená."
+#, fuzzy
+#| msgid "The gate has been changed."
+msgid "The data field has been changed."
+msgstr "Brána bola zmenená."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been reordered."
-msgstr "Otázka bola preusporiadaná."
+#, fuzzy
+#| msgid "The category has been reordered."
+msgid "The data field has been reordered."
+msgstr "Kategória bola preradená."
 
 #: pretix/control/logdisplay.py
 msgid "The discount has been added."
@@ -18843,7 +19032,6 @@ msgstr "Nástenka"
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 #: pretix/control/templates/pretixcontrol/item/index.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -19121,6 +19309,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/auth/login_2fa.html
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/events/create_base.html
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 #: pretix/control/templates/pretixcontrol/shredder/index.html
@@ -19271,6 +19460,9 @@ msgstr "Nastavenie nového hesla"
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
 #: pretix/control/templates/pretixcontrol/event/cancel.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
@@ -19905,7 +20097,6 @@ msgstr "Odstránenie zoznamu a všetkých odbavení"
 #: pretix/control/templates/pretixcontrol/checkin/list_edit.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Advanced"
 msgstr "Pokročilé"
 
@@ -20940,6 +21131,45 @@ msgstr ""
 "Keďže je však váš obchod offline, je viditeľný len pre organizačný tím podľa "
 "oprávnení, ktoré ste nakonfigurovali."
 
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#, fuzzy
+#| msgid "Ask for invoice address"
+msgid "Customer name and invoice address"
+msgstr "Požiadajte o fakturačnú adresu"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Customer data (once per order)"
+msgid "(once per order)"
+msgstr "Údaje o zákazníkovi (raz za objednávku)"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#, fuzzy
+#| msgid "Base settings"
+msgid "Name settings"
+msgstr "Základné nastavenia"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+msgid ""
+"\n"
+"                These settings apply to the names in invoice addresses as "
+"well as on tickets.\n"
+"            "
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Kontaktné informácie"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info"
+msgstr "Kontaktné informácie"
+
 #: pretix/control/templates/pretixcontrol/event/fragment_geodata.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Geo coordinates"
@@ -21044,6 +21274,20 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Address form"
 msgstr "Adresný formulár"
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+msgid "We moved some settings to a new place."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#, python-format
+msgid ""
+"\n"
+"                            To customize the information requested from your "
+"customers during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                        "
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21419,7 +21663,6 @@ msgid "Top recommendation"
 msgstr "Najlepšie odporúčanie"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Experimental feature"
 msgstr "Experimentálna funkcia"
@@ -21615,28 +21858,46 @@ msgid "Customer and attendee data"
 msgstr "Údaje o zákazníkoch a účastníkoch"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Customer data (once per order)"
-msgstr "Údaje o zákazníkovi (raz za objednávku)"
+#, fuzzy
+#| msgid "Product name and variation"
+msgid "Contact details and custom questions"
+msgstr "Názov a variácia výrobku"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Name and address"
-msgstr "Názov a adresa"
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"\n"
+"                                    To customise the information requested "
+"from your customers during checkout, use the %(link)squestionnaire "
+"editor%(endlink)s.\n"
+"                                "
+msgstr ""
+"\n"
+"                                        z %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "See invoice settings"
-msgstr "Pozrite si nastavenia faktúry"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Attendee data (once per personalized ticket)"
-msgstr "Údaje o účastníkoch (raz za personalizovanú vstupenku)"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Custom fields"
-msgstr "Vlastné polia"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Manage questions"
+#, fuzzy
+#| msgid "Manage questions"
+msgid "Manage questionnaires"
 msgstr "Správa otázok"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Change details"
+msgid "Manage data fields"
+msgstr "Zmena údajov"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy
+#| msgid "Invoice address name"
+msgid "Manage invoice address form"
+msgstr "Názov fakturačnej adresy"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Form settings"
@@ -21669,6 +21930,22 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Add confirmation text"
 msgstr "Pridanie potvrdzujúceho textu"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"\n"
+"                                To change the help texts of questions asked "
+"during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
+"                            "
+msgstr ""
+"\n"
+"                                        z %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -22218,20 +22495,6 @@ msgstr "Viac kvót"
 
 #: pretix/control/templates/pretixcontrol/events/index.html
 #: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/views/dashboards.py
-msgid "Shop disabled"
-msgstr "Predaj je zakázaný"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/detail.html
-#: pretix/control/templates/pretixcontrol/subevents/index.html
-#: pretix/control/views/dashboards.py
-msgid "On sale"
-msgstr "V predaji"
-
-#: pretix/control/templates/pretixcontrol/events/index.html
-#: pretix/control/templates/pretixcontrol/organizers/detail.html
 msgid "Open event dashboard"
 msgstr "Otvorenie panela podujatia"
 
@@ -22573,48 +22836,6 @@ msgid "Examples: Merchandise, donations, gift cards, add-ons to a main ticket."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Personalization"
-msgstr "Personalizácia"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"When this ticket is purchased, the system will ask for a name or other "
-"details according to your event settings."
-msgstr ""
-"Pri zakúpení tejto vstupenky sa systém opýta na meno alebo iné údaje podľa "
-"nastavení podujatia."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"This will currently have no effect since all data fields are turned off in "
-"event settings."
-msgstr ""
-"V súčasnosti to nemá žiadny efekt, pretože všetky dátové polia sú v "
-"nastaveniach podujatia vypnuté."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Change settings"
-msgstr "Zmena nastavení"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Non-personalized ticket"
-msgstr "Nepersonalizovaná vstupenka"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"The system will not ask for a name or other attendee details. This only "
-"affects system-provided fields, you can still add your own questions."
-msgstr ""
-"Systém nebude požadovať meno ani iné údaje o účastníkovi. Týka sa to len "
-"polí poskytovaných systémom, stále môžete pridať vlastné otázky."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
 msgid "Product without variations"
 msgstr "Výrobok bez odchýlok"
 
@@ -22847,10 +23068,6 @@ msgstr "Pomocou kategórií môžete organizovane zoskupiť viacero produktov."
 #: pretix/control/templates/pretixcontrol/items/categories.html
 msgid "You haven't created any categories yet."
 msgstr "Zatiaľ ste nevytvorili žiadne kategórie."
-
-#: pretix/control/templates/pretixcontrol/items/categories.html
-msgid "Create a new category"
-msgstr "Vytvorenie novej kategórie"
 
 #: pretix/control/templates/pretixcontrol/items/categories.html
 #, fuzzy
@@ -23088,12 +23305,24 @@ msgid "Create a new product"
 msgstr "Vytvorenie nového produktu"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Personalized admission ticket"
-msgstr "Personalizovaná vstupenka na podujatie"
+#, fuzzy
+#| msgid "Admission time"
+msgid "Admission ticket"
+msgstr "Čas vstupu"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Admission ticket without personalization"
-msgstr "Vstupenka bez personalizácie"
+msgid "Personal data of attendees required"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+#, fuzzy
+#| msgid "System question"
+msgid "Custom questions asked"
+msgstr "Systémová otázka"
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Personal data of attendees asked"
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -23138,13 +23367,17 @@ msgstr "vrátane %(rate)s%% %(taxname)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, python-format
-msgid "Question: %(name)s"
-msgstr "Otázka: %(name)s"
+#, fuzzy, python-format
+#| msgid "Quota: %(name)s"
+msgid "Data field: %(name)s"
+msgstr "Kvóty: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Edit question"
-msgstr "Upraviť otázku"
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Edit data field"
+msgstr "E-mailové pole"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
@@ -23157,8 +23390,16 @@ msgid "No matching answers found."
 msgstr "Nenašli sa žiadne zodpovedajúce odpovede."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "You need to assign the question to a product to collect answers."
+#, fuzzy
+#| msgid "You need to assign the question to a product to collect answers."
+msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "Na zozbieranie odpovedí je potrebné priradiť otázku k produktu."
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy
+#| msgid "Edit question"
+msgid "Edit questionnaires"
+msgstr "Upraviť otázku"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
@@ -23169,6 +23410,12 @@ msgstr "Počítajte"
 #| msgid "Copy answers"
 msgid "%% of answers"
 msgstr "Kopírovanie odpovedí"
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy, python-format
+#| msgid "Modify orders"
+msgid "%% of orders"
+msgstr "Úprava objednávok"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy, python-format
@@ -23183,42 +23430,86 @@ msgid "Sum"
 msgstr "Suma"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Question history"
-msgstr "História otázok"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Date history"
+msgid "Data field history"
+msgstr "História dátumov"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question"
-msgstr "Vymazať otázku"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Delete date"
+msgid "Delete data field"
+msgstr "Vymazať dátum"
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete the check-in list <strong>%(name)s</"
+#| "strong>?"
+msgid ""
+"Are you sure you want to delete the data field <strong>%(question)s</strong>?"
+msgstr ""
+"Ste si istí, že chcete odstrániť zoznam odbavení <strong>%(name)s</strong>?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 #, python-format
 msgid ""
-"Are you sure you want to delete the question <strong>%(question)s</strong>?"
+"All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 msgid ""
-"All answers to the question given by the buyers of the following products "
-"will be <strong>lost</strong>."
+"If you want to keep the answers, remove the data field from its "
+"questionnaires or set them to hidden."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#: pretix/control/views/item.py
 msgid ""
-"If you want to keep the answers, <a href=\"%(url)s\">edit the question</a> "
-"and set it to hidden."
+"This data field is referenced by a dependent question and can therefore not "
+"be deleted."
 msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question and all answers"
+msgid ""
+"To delete it, remove it manually from the following questionnaires first:"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"This data field is currently referenced by the following questionnaires. If "
+"you delete it, it will be removed from these questionnaires."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy
+#| msgid "Delete question and all answers"
+msgid "Delete data field and all answers"
 msgstr "Vymazať otázku a všetky odpovede"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Create a new date"
+msgid "Create new data field"
+msgstr "Vytvorenie nového dátumu"
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"If you mark a Yes/No question as required, it means that the user has to "
-"select Yes and No is not accepted. If you want to allow both options, do not "
-"make this field required."
+"\n"
+"                In this step, you create the data field in which answers are "
+"stored. After clicking \"Continue\", there is a\n"
+"                second step where you enter the question and help text that "
+"are displayed to your customers.\n"
+"                "
 msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
+msgid "Validation"
+msgstr "Overovanie"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Answer options"
@@ -23253,9 +23544,33 @@ msgstr "Nová možnosť odpovede"
 msgid "Add a new option"
 msgstr "Pridanie novej možnosti"
 
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-msgid "Question dependency"
-msgstr "Závislosť na otázkach"
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "NEW"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"With questionnaires, you can collect additional information about complete "
+"orders or individual order positions."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"For each questionnaire, you can assign related products for which the "
+"questions are asked and decide when the questionnaire will be shown – at "
+"checkout, in the ticket details for each attendee individually, or during "
+"check-in at the venue."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"You can create new questionnaires or manage custom and system data fields "
+"using the buttons below."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "Changes you make are saved instantly."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -23266,67 +23581,43 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new per-ticket question"
-msgstr "Vytvorenie novej otázky"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new order-level question"
-msgstr "Vytvorenie novej otázky"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Delete question"
-msgid "Per-ticket questions"
-msgstr "Vymazať otázku"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"These questions are asked for every ticket, so possibly multiple times in "
-"the same order."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Create a new question"
-msgstr "Vytvorenie novej otázky"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "System question"
-msgstr "Systémová otázka"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Ask during check-in"
-msgstr "Spýtajte sa počas odbavenia"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "All personalized products"
-msgstr "Všetky personalizované produkty"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Include questions"
-msgid "Per-order questions"
-msgstr "Zahrňte otázky"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"This functionality is in active development and expected to change "
-"significantly over the coming months."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"Per-order questions are currently not supported and will not be displayed in "
-"pretixPOS."
-msgstr ""
+#| msgid "View order details"
+msgid "Per-order data fields"
+msgstr "Zobraziť podrobnosti objednávky"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "The question has been reordered."
-msgid "These questions are asked once per order."
+msgid "These data fields can be used on orders."
 msgstr "Otázka bola preusporiadaná."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new order-level data field"
+msgstr "Vytvorenie novej otázky"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Show answer during check-in"
+msgid "Show during check-in"
+msgstr "Ukážte odpoveď počas odbavenia"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Delete question"
+msgid "Per-ticket data fields"
+msgstr "Vymazať otázku"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+msgid "These data field can be used on individual tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new per-ticket data field"
+msgstr "Vytvorenie novej otázky"
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -23514,6 +23805,12 @@ msgid ""
 "including most plugins. Even a low value might be enough if you only use "
 "specific features. Untranslated texts will show up in English."
 msgstr ""
+
+#: pretix/control/templates/pretixcontrol/notify_parent.html
+#, fuzzy
+#| msgid "Please try again."
+msgid "Please wait..."
+msgstr "Skúste to prosím znova."
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
 msgid "Disable application"
@@ -23887,6 +24184,13 @@ msgid "Change order information"
 msgstr "Informácie o zmenovom príkaze"
 
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
+#: pretix/presale/templates/pretixpresale/event/order_modify.html
+msgid "Contact information"
+msgstr "Kontaktné informácie"
+
+#: pretix/control/templates/pretixcontrol/order/change_questions.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
@@ -23899,15 +24203,6 @@ msgstr "Informácie o faktúre"
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
 msgid "(optional)"
 msgstr "(voliteľné)"
-
-#: pretix/control/templates/pretixcontrol/order/change_questions.html
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
-#| msgid "Additional information"
-msgid "Additional order information"
-msgstr "Ďalšie informácie"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 msgid "Delete order"
@@ -24065,6 +24360,12 @@ msgid "Delete request"
 msgstr "Odstrániť žiadosť"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/presale/templates/pretixpresale/event/base.html
+#: pretix/presale/templates/pretixpresale/event/timemachine.html
+msgid "Change"
+msgstr "Zmena"
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Cancellation date"
 msgstr "Dátum zrušenia"
 
@@ -24189,6 +24490,11 @@ msgid "Cancel and reissue"
 msgstr "Zrušenie a opätovné vydanie"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+msgid ""
+"This data field is not asked for this product, but an answer exists anyway."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
 msgstr "Zmeniť odpovede"
 
@@ -24244,10 +24550,6 @@ msgstr "Platné %(datetime_range)s"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
 msgstr "Stránka vstupenky"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-msgid "This question will be asked during check-in."
-msgstr "Táto otázka bude položená počas odbavenia."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/orders/overview.html
@@ -24318,12 +24620,6 @@ msgstr "Ignorovať"
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 msgid "Process refund"
 msgstr "Spracovanie refundácie"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/base.html
-#: pretix/presale/templates/pretixpresale/event/timemachine.html
-msgid "Change"
-msgstr "Zmena"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -25029,6 +25325,12 @@ msgstr "Náhľad údajov"
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
 msgstr "Nastavenia importu"
+
+#: pretix/control/templates/pretixcontrol/orders/import_process.html
+msgid ""
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -26254,10 +26556,6 @@ msgstr "Ste si istí, že chcete túto vlastnosť odstrániť?"
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Property:"
 msgstr "Vlastnosť:"
-
-#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
-msgid "Validation"
-msgstr "Overovanie"
 
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Allowed values"
@@ -28765,6 +29063,12 @@ msgid "Your event is not empty, you need to set it up manually."
 msgstr "Vaša udalosť nie je prázdna, musíte ju nastaviť ručne."
 
 #: pretix/control/views/event.py
+#, fuzzy
+#| msgid "You do not have permission to clone this event."
+msgid "You do not have sufficient permission to use this feature."
+msgstr "Nemáte povolenie klonovať túto udalosť."
+
+#: pretix/control/views/event.py
 msgid ""
 "Your changes have been saved. You can now go on with looking at the details "
 "or take your event live to start selling!"
@@ -28894,20 +29198,29 @@ msgid "Not all objects have been selected."
 msgstr "Nie všetky objekty boli vybrané."
 
 #: pretix/control/views/item.py
-msgid "The requested question does not exist."
-msgstr "Požadovaná otázka neexistuje."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The requested date does not exist."
+msgid "The requested data field does not exist."
+msgstr "Požadovaný dátum neexistuje."
 
 #: pretix/control/views/item.py
-msgid "The selected question has been deleted."
-msgstr "Vybraná otázka bola vymazaná."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The selected date has been deleted."
+msgid "The selected data field has been deleted."
+msgstr "Vybraný dátum bol vymazaný."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr "Nahraný súbor"
 
 #: pretix/control/views/item.py
-msgid "The new question has been created."
-msgstr "Bola vytvorená nová otázka."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The new date has been created."
+msgid "The new data field has been created."
+msgstr "Bol vytvorený nový dátum."
 
 #: pretix/control/views/item.py
 #, fuzzy
@@ -34584,14 +34897,14 @@ msgid "Modify invoice information"
 msgstr "Úprava informácií na faktúre"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-msgid "Contact information"
-msgstr "Kontaktné informácie"
-
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Modify contact information"
 msgstr "Úprava kontaktných informácií"
+
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#, fuzzy
+#| msgid "Additional information"
+msgid "Additional order information"
+msgstr "Ďalšie informácie"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Confirmations"
@@ -35070,10 +35383,6 @@ msgid "This ticket has been used once."
 msgid_plural "This ticket has been used %(count)s times."
 msgstr[0] ""
 msgstr[1] ""
-
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-msgid "No attendee name provided"
-msgstr "Neuvádza sa meno účastníka"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -37283,6 +37592,185 @@ msgstr "Prístup na zápis"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#~ msgid "Only admission products can currently be personalized."
+#~ msgstr "V súčasnosti je možné personalizovať iba vstupné produkty."
+
+#~ msgid "Circular dependency between questions detected."
+#~ msgstr "Zistená kruhová závislosť medzi otázkami."
+
+#~ msgid "This type of question cannot be asked during check-in."
+#~ msgstr "Tento typ otázky nie je možné položiť počas odbavenia."
+
+#, fuzzy, python-brace-format
+#~| msgid "Question: %(name)s"
+#~ msgid "Question: {name}"
+#~ msgstr "Otázka: %(name)s"
+
+#, python-brace-format
+#~ msgid "Question {val}"
+#~ msgstr "Otázka {val}"
+
+#~ msgid "Ask for attendee names"
+#~ msgstr "Požiadajte o mená účastníkov"
+
+#~ msgid "Ask for a name for all personalized tickets."
+#~ msgstr "Pri všetkých personalizovaných vstupenkách si vyžiadajte meno."
+
+#~ msgid "Require attendee names"
+#~ msgstr "Vyžadovať mená účastníkov"
+
+#~ msgid "Require customers to fill in the names of all attendees."
+#~ msgstr "Vyžadujte od zákazníkov, aby vyplnili mená všetkých účastníkov."
+
+#~ msgid "Ask for email addresses per ticket"
+#~ msgstr "Požiadajte o e-mailové adresy pre každú jednu vstupenku"
+
+#~ msgid ""
+#~ "Normally, pretix asks for one email address per order and the order "
+#~ "confirmation will be sent only to that email address. If you enable this "
+#~ "option, the system will additionally ask for individual email addresses "
+#~ "for every personalized ticket. This might be useful if you want to obtain "
+#~ "individual addresses for every attendee even in case of group orders. "
+#~ "However, pretix will send the order confirmation by default only to the "
+#~ "one primary email address, not to the per-attendee addresses. You can "
+#~ "however enable this in the email settings."
+#~ msgstr ""
+#~ "Spoločnosť pretix zvyčajne požaduje jednu e-mailovú adresu pre každú "
+#~ "objednávku a potvrdenie objednávky bude zaslané len na túto e-mailovú "
+#~ "adresu. Ak túto možnosť povolíte, systém si bude dodatočne pýtať "
+#~ "jednotlivé e-mailové adresy pre každý personalizovaný tiket. To môže byť "
+#~ "užitočné, ak chcete získať individuálne adresy pre každého účastníka aj v "
+#~ "prípade skupinových objednávok. Aplikácia pretix však štandardne odošle "
+#~ "potvrdenie objednávky len na jednu primárnu e-mailovú adresu, nie na "
+#~ "adresy jednotlivých účastníkov. Môžete to však povoliť v nastaveniach e-"
+#~ "mailu."
+
+#~ msgid "Require email addresses per ticket"
+#~ msgstr "Vyžadovať e-mailové adresy na tiket"
+
+#~ msgid ""
+#~ "Require customers to fill in individual email addresses for all "
+#~ "personalized tickets. See the above option for more details. One email "
+#~ "address for the order confirmation will always be required regardless of "
+#~ "this setting."
+#~ msgstr ""
+#~ "Vyžadujte od zákazníkov, aby vyplnili individuálne e-mailové adresy pre "
+#~ "všetky personalizované vstupenky. Viac informácií nájdete vo vyššie "
+#~ "uvedenej možnosti. Bez ohľadu na toto nastavenie sa bude vždy vyžadovať "
+#~ "jedna e-mailová adresa pre potvrdenie objednávky."
+
+#~ msgid "Ask for company per ticket"
+#~ msgstr "Požiadajte o spoločnosť pre každú jednu vstupenku"
+
+#~ msgid "Require company per ticket"
+#~ msgstr "Vyžadovať spoločnosť pre káždú jednu vstupenku"
+
+#~ msgid "Ask for postal addresses per ticket"
+#~ msgstr "Požiadajte o poštovú adresu pre každú jednu vstupenku"
+
+#~ msgid "Require postal addresses per ticket"
+#~ msgstr "Vyžadovať poštovú adresu pre každú jednu vstupenku"
+
+#~ msgid "Attendee data explanation"
+#~ msgstr "Vysvetlenie údajov o účastníkoch"
+
+#~ msgid ""
+#~ "This text will be shown above the questions asked for every personalized "
+#~ "product. You can use it e.g. to explain why you need information from "
+#~ "them."
+#~ msgstr ""
+#~ "Tento text sa zobrazí nad otázkami položenými pri každom personalizovanom "
+#~ "výrobku. Môžete ho použiť napr. na vysvetlenie, prečo od nich potrebujete "
+#~ "informácie."
+
+#~ msgid ""
+#~ "You cannot require specifying attendee names if you do not ask for them."
+#~ msgstr "Nemôžete vyžadovať uvedenie mien účastníkov, ak o ne nepožiadate."
+
+#~ msgid ""
+#~ "You have to ask for attendee emails if you want to make them required."
+#~ msgstr ""
+#~ "Ak chcete, aby boli e-maily účastníkov povinné, musíte si ich vyžiadať."
+
+#~ msgid "Generate invoices for Sales channels"
+#~ msgstr "Generovanie faktúr pre predajné kanály"
+
+#~ msgid "The question has been added."
+#~ msgstr "Bola pridaná otázka."
+
+#~ msgid "The question has been reordered."
+#~ msgstr "Otázka bola preusporiadaná."
+
+#~ msgid "Name and address"
+#~ msgstr "Názov a adresa"
+
+#~ msgid "See invoice settings"
+#~ msgstr "Pozrite si nastavenia faktúry"
+
+#~ msgid "Attendee data (once per personalized ticket)"
+#~ msgstr "Údaje o účastníkoch (raz za personalizovanú vstupenku)"
+
+#~ msgid "Personalization"
+#~ msgstr "Personalizácia"
+
+#~ msgid ""
+#~ "When this ticket is purchased, the system will ask for a name or other "
+#~ "details according to your event settings."
+#~ msgstr ""
+#~ "Pri zakúpení tejto vstupenky sa systém opýta na meno alebo iné údaje "
+#~ "podľa nastavení podujatia."
+
+#~ msgid ""
+#~ "This will currently have no effect since all data fields are turned off "
+#~ "in event settings."
+#~ msgstr ""
+#~ "V súčasnosti to nemá žiadny efekt, pretože všetky dátové polia sú v "
+#~ "nastaveniach podujatia vypnuté."
+
+#~ msgid "Change settings"
+#~ msgstr "Zmena nastavení"
+
+#~ msgid "Non-personalized ticket"
+#~ msgstr "Nepersonalizovaná vstupenka"
+
+#~ msgid ""
+#~ "The system will not ask for a name or other attendee details. This only "
+#~ "affects system-provided fields, you can still add your own questions."
+#~ msgstr ""
+#~ "Systém nebude požadovať meno ani iné údaje o účastníkovi. Týka sa to len "
+#~ "polí poskytovaných systémom, stále môžete pridať vlastné otázky."
+
+#~ msgid "Personalized admission ticket"
+#~ msgstr "Personalizovaná vstupenka na podujatie"
+
+#~ msgid "Admission ticket without personalization"
+#~ msgstr "Vstupenka bez personalizácie"
+
+#, python-format
+#~ msgid "Question: %(name)s"
+#~ msgstr "Otázka: %(name)s"
+
+#~ msgid "Question history"
+#~ msgstr "História otázok"
+
+#~ msgid "Delete question"
+#~ msgstr "Vymazať otázku"
+
+#~ msgid "Question dependency"
+#~ msgstr "Závislosť na otázkach"
+
+#~ msgid "Ask during check-in"
+#~ msgstr "Spýtajte sa počas odbavenia"
+
+#~ msgid "The requested question does not exist."
+#~ msgstr "Požadovaná otázka neexistuje."
+
+#~ msgid "The selected question has been deleted."
+#~ msgstr "Vybraná otázka bola vymazaná."
+
+#~ msgid "No attendee name provided"
+#~ msgstr "Neuvádza sa meno účastníka"
 
 #~ msgid "State"
 #~ msgstr "Štát"
