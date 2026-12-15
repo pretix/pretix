@@ -375,13 +375,12 @@ class OrdersTest(BaseOrdersTest):
             assert self.ticket_pos.answers.get(question=self.question).answer == 'ABC'
 
     def test_orders_questions_number_unchanged_not_logged(self):
-        self.event.settings.set('attendee_names_asked', False)
         with scopes_disabled():
-            number = Question.objects.create(question='Number', type=Question.TYPE_NUMBER, event=self.event,
-                                             required=False)
-            self.ticket.questions.add(number)
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
+            number = Question.objects.create(internal_name='Number', type=Question.TYPE_NUMBER, event=self.event)
+            qaire.rows.create(label='Number', required=False, user_datafield=number)
             self.ticket_pos.answers.create(question=number, answer='12345')
-
         response = self.client.post(
             '/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret), {
                 '%s-question_%s' % (self.ticket_pos.id, self.question.id): 'ABC',
@@ -402,13 +401,12 @@ class OrdersTest(BaseOrdersTest):
     def test_orders_questions_number_invalid_stored_answer(self):
         # All regular input paths validate number answers, but a stored answer that is not a valid number
         # (e.g. written directly to the database) must not break the form.
-        self.event.settings.set('attendee_names_asked', False)
         with scopes_disabled():
-            number = Question.objects.create(question='Number', type=Question.TYPE_NUMBER, event=self.event,
-                                             required=False)
-            self.ticket.questions.add(number)
+            qaire = self.event.get_or_create_default_questionnaire()
+            qaire.rows.filter(system_datafield="@attendee_name_parts").delete()
+            number = Question.objects.create(internal_name='Number', type=Question.TYPE_NUMBER, event=self.event)
+            qaire.rows.create(label='Number', required=False, user_datafield=number)
             self.ticket_pos.answers.create(question=number, answer='abc')
-
         response = self.client.get('/%s/%s/order/%s/%s/modify' % (self.orga.slug, self.event.slug, self.order.code,
                                                                   self.order.secret))
         assert response.status_code == 200
