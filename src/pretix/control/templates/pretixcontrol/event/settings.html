@@ -79,8 +79,8 @@
                             <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
                             {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
                             <p>
-                                {% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
-                                    To customise the information requested from your customers during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
+                                {% blocktrans trimmed with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                                    To customize the information requested from your customers during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
                                 {% endblocktrans %}
                             </p>
                         </div>
@@ -196,7 +196,7 @@
                             {% icon "hand-o-right" %}
                             <p class="text-muted"><i>{% trans "We moved some settings to a new place." %}</i></p>
                             {% url "control:event.items.questionnaires" event=request.event.slug organizer=request.organizer.slug as questionnaires_url %}
-                            <p>{% blocktrans with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
+                            <p>{% blocktrans trimmed with link=questionnaires_url|begin_link_new_tab endlink="</a>"|safe %}
                                 To change the help texts of questions asked during checkout, use the {{ link }}questionnaire editor{{ endlink }}.
                             {% endblocktrans %}</p>
                         </div>
