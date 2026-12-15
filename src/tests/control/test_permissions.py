@@ -350,6 +350,7 @@ event_permission_urls = [
     (None, "questions/2/", 404, HTTP_GET),
     ("event.items:write", "questions/2/delete", 404, HTTP_GET),
     ("event.items:write", "questions/add", 200, HTTP_GET),
+    (None, "questionnaires/", 200, HTTP_GET),
     (None, "quotas/", 200, HTTP_GET),
     ("event.items:write", "quotas/2/change", 404, HTTP_GET),
     ("event.items:write", "quotas/2/delete", 404, HTTP_GET),
