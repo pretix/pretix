@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 12:07+0000\n"
-"PO-Revision-Date: 2026-08-15 15:00+0000\n"
-"Last-Translator: Translate pretix user 586 "
-"<stefanom@users.noreply.translate.pretix.eu>\n"
+"PO-Revision-Date: 2026-12-15 15:21+0000\n"
+"Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: Italian <https://translate.pretix.eu/projects/pretix/pretix-"
 "js/it/>\n"
 "Language: it\n"
@@ -18,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
 msgid "Marked as paid"
@@ -773,10 +772,8 @@ msgid "Preview of questionnaires for product:"
 msgstr ""
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee data"
-msgstr "Partecipanti (ordini pagati)"
+msgstr "Datei del partecipante"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "(once per ticket)"
