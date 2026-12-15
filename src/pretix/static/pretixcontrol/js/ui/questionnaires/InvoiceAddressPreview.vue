@@ -55,8 +55,14 @@ const isBusiness = ref('business')
             <div class="form-group">
               <div class="col-md-3 control-label label-empty"></div>
               <div class="col-md-9">
-                <div v-if="!event_settings.invoice_address_company_required" class="radio"><label for="id_is_business_0"><span class="fa fa-cog fa-spin" style="display: none;"></span><input id="id_is_business_0" v-model="isBusiness" type="radio" name="is_business" value="individual" data-trigger-address-info="on" class="" title="" checked>Individual customer</label></div>
-                <div class="radio"><label for="id_is_business_1"><input id="id_is_business_1" v-model="isBusiness" type="radio" name="is_business" value="business" data-trigger-address-info="on" class="" title="">Business or institutional customer</label></div>
+                <div v-if="!event_settings.invoice_address_company_required" class="radio"><label for="id_is_business_0"><span class="fa fa-cog fa-spin" style="display: none;"></span>
+                  <input id="id_is_business_0" v-model="isBusiness" type="radio" name="is_business" value="individual" data-trigger-address-info="on" class="" title="" checked>
+                  {{ gettext('Individual customer') }}
+                </label></div>
+                <div class="radio"><label for="id_is_business_1">
+                  <input id="id_is_business_1" v-model="isBusiness" type="radio" name="is_business" value="business" data-trigger-address-info="on" class="" title="">
+                  {{ gettext('Business or institutional customer') }}
+                </label></div>
               </div>
             </div>
             <div v-if="isBusiness === 'business'" class="form-group">

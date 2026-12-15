@@ -267,7 +267,7 @@ const readOnly = api.getReadOnlyMode()
   </div>
 
   <NativeDialog
-    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('Create questionnaire')"
+    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('New questionnaire')"
     @submit="createQuestionnaireFromDialog(); dlgCreateQuestionnaire.close();"
   >
     <ErrorMessageElement :err_mes="new_questionnaire?._err_mes" />
@@ -279,7 +279,7 @@ const readOnly = api.getReadOnlyMode()
         <span v-if="new_questionnaire?._loading" class="fa fa-cog fa-spin"></span>
         {{ gettext('Create') }}
       </button>
-      <button class="btn btn-default btn-lg" @click="dlgCreateQuestionnaire.close()" type="button"><span class="fa fa-trash"></span> {{ gettext('Cancel') }}</button>
+      <button class="btn btn-default btn-lg" @click="dlgCreateQuestionnaire.close()" type="button">{{ gettext('Cancel') }}</button>
     </p>
   </NativeDialog>
 

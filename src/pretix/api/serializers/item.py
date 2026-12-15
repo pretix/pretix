@@ -557,7 +557,7 @@ class ItemCategorySerializer(I18nAwareModelSerializer):
         full_data.update(data)
 
         if full_data.get('is_addon') and full_data.get('cross_selling_mode'):
-            raise ValidationError(_('is_addon and cross_selling_mode are mutually exclusive'))
+            raise ValidationError('is_addon and cross_selling_mode are mutually exclusive')
 
         return data
 
