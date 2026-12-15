@@ -688,11 +688,10 @@ class AddOnsStep(CartMixin, AsyncAction, TemplateFlowStep):
             return self.get_result(request)
         if len(self.forms) == 0 and len(self.cross_selling_data) == 0 and self.is_completed(request):
             if request.GET.get('dir') == 'prev':
-                url = redirect(self.get_prev_url(request))
-            else:
-                url = self.get_next_url(request)
-                if params := filter_pass_through_params(self.request.GET):
-                    url += ('&' if '?' in url else '?') + urlencode(params)
+                return redirect(self.get_prev_url(request))
+            url = self.get_next_url(request)
+            if params := filter_pass_through_params(self.request.GET):
+                url += ('&' if '?' in url else '?') + urlencode(params)
             return redirect(url)
         return TemplateFlowStep.get(self, request)
 
