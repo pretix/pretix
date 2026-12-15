@@ -39,9 +39,10 @@ import hmac
 import json
 import logging
 import operator
+import os
 import string
 import warnings
-from collections import Counter
+from collections import Counter, namedtuple
 from datetime import datetime, time, timedelta
 from decimal import Decimal
 from functools import reduce
@@ -53,6 +54,7 @@ import dateutil
 import pycountry
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.files import File
 from django.db import models, transaction
 from django.db.models import (
     Case, Exists, F, Max, OuterRef, Q, Subquery, Sum, Value, When,
@@ -75,13 +77,18 @@ from phonenumber_field.modelfields import PhoneNumberField
 from phonenumber_field.phonenumber import PhoneNumber
 from phonenumbers import NumberParseException
 
+from pretix.base.addressvalidation import (
+    COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED,
+)
 from pretix.base.banlist import banned
 from pretix.base.decimal import round_decimal
 from pretix.base.email import get_email_context
 from pretix.base.i18n import language
-from pretix.base.models import Customer, User
+from pretix.base.models import Customer, Questionnaire, User
 from pretix.base.reldate import RelativeDateWrapper
-from pretix.base.settings import PERSON_NAME_SCHEMES, ROUNDING_MODES
+from pretix.base.settings import (
+    COUNTRIES_WITH_STATE_IN_ADDRESS, PERSON_NAME_SCHEMES, ROUNDING_MODES,
+)
 from pretix.base.signals import allow_ticket_download, order_gracefully_delete
 from pretix.base.timemachine import time_machine_now
 
@@ -95,7 +102,9 @@ from ._transactions import (
 )
 from .base import LoggedModel
 from .event import Event, SubEvent
-from .items import Item, ItemVariation, Question, QuestionOption, Quota
+from .items import (
+    Item, ItemVariation, Question, QuestionnaireRow, QuestionOption, Quota,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -106,6 +115,220 @@ def generate_secret():
 
 def generate_position_secret():
     raise TypeError("Function no longer exists, use secret generators")
+
+
+FakeQuestionnaireRow = namedtuple('FakeQuestionnaireRow', ('user_datafield', 'label', 'answer'))
+
+
+class SystemDatafieldAnswer:
+    def __init__(self, datafield, system_answers):
+        self.datafield = datafield
+        self.system_answers = system_answers
+        self.answer = self.system_answers.get(datafield)
+
+    def to_dependency_values(self):
+        return [self.answer]
+
+    def __bool__(self):
+        return bool(self.answer)
+
+    def to_string_i18n(self):
+        return self.to_string()
+
+    def to_string(self):
+        if self.datafield == "@country":
+            return Country(self.answer).name
+
+        elif self.datafield == "@state" and '@country' in self.system_answers and self.answer:
+            sd = pycountry.subdivisions.get(code='{}-{}'.format(self.system_answers['@country'], self.answer))
+            if sd:
+                return str(_(sd.name))
+
+        return self.answer
+
+    def __str__(self):
+        return self.to_string()
+
+
+class QuestionnaireRenderer:
+    def __init__(self, qrows, system_answers, answerlist):
+        self.qrows = qrows
+        self.row_cache = {
+            q.pk: q for q in self.qrows
+        }
+        self.system_answers = system_answers
+        self.answerlist = answerlist
+
+    def _row_is_visible(self, qrow):
+        parentid = qrow.dependency_question_id
+        qvals = qrow.dependency_values
+        if (qrow.system_datafield == QuestionnaireRow.SystemDatafield.STATE and
+                self.get_system_answer(QuestionnaireRow.SystemDatafield.COUNTRY) not in COUNTRIES_WITH_STATE_IN_ADDRESS):
+            return False
+        if parentid is None:
+            return True
+        if parentid not in self.row_cache:
+            return False
+        parentrow = self.row_cache[parentid]
+        if not self._row_is_visible(parentrow):
+            return False
+        answer_values = self.get_dependency_answer_values(parentrow)
+        return answer_values and any(qval in answer_values for qval in qvals)
+
+    def row_is_required(self, qrow):
+        if not qrow.required:
+            return False
+
+        if (qrow.system_datafield in (QuestionnaireRow.SystemDatafield.STREET,
+                                      QuestionnaireRow.SystemDatafield.ZIPCODE,
+                                      QuestionnaireRow.SystemDatafield.CITY) and
+                self.get_system_answer(QuestionnaireRow.SystemDatafield.COUNTRY) not in COUNTRIES_WITH_STREET_ZIPCODE_AND_CITY_REQUIRED):
+            return False
+
+        return self._row_is_visible(qrow)
+
+    @cached_property
+    def answer_cache(self):
+        return {
+            **self.system_answers,
+            **{aw.question_id: aw for aw in self.answerlist},
+        }
+
+    def get_system_answer(self, field_name):
+        try:
+            return self.system_answers[field_name]
+        except KeyError:
+            raise KeyError('Unknown system datafield name: ' + field_name)
+
+    def get_dependency_answer_values(self, qc):
+        if answer := self.get_answer_object(qc):
+            return answer.to_dependency_values()
+
+    def get_answer_object(self, qc):
+        if qc.user_datafield_id:
+            return self.answer_cache.get(qc.user_datafield_id)
+        elif qc.system_datafield:
+            return SystemDatafieldAnswer(datafield=qc.system_datafield, system_answers=self.system_answers)
+        else:
+            raise ValueError('Questionnaire child without datafield has no answer')
+
+    @cached_property
+    def question_data(self) -> List[QuestionnaireRow]:
+        """
+        Returns a list of QuestionnaireRows extended with `answer` attributes, which contains either a QuestionAnswer
+        object or a string (in case of system data fields).
+        """
+        question_data = []
+        for qrow in self.qrows:
+            if not (qrow.user_datafield_id or qrow.system_datafield):
+                continue
+            qrow.answer = self.get_answer_object(qrow)
+            if self._row_is_visible(qrow):
+                question_data.append(qrow)
+        return question_data
+
+    def __iter__(self):
+        return iter(self.question_data)
+
+    def __bool__(self):
+        return len(self.question_data) > 0
+
+    @cached_property
+    def asked_questions(self):
+        return {qrow.user_datafield_id or qrow.system_datafield for qrow in self.question_data}
+
+    @property
+    def leftovers(self) -> List[FakeQuestionnaireRow]:
+        """
+        Returns a list of questionnaire-row-like objects for all answers that exist, but are not asked in the
+        questionnaire. These might either exist due to questionnaire changes after orders were already created,
+        or due to programmatically adding answers via the API.
+        """
+        return [
+            FakeQuestionnaireRow(answer.question, answer.question.internal_name, answer)
+            for answer in self.answerlist
+            if answer.question.id not in self.asked_questions
+        ]
+
+    @property
+    def full_address_asked(self):
+        Field = QuestionnaireRow.SystemDatafield
+        return {Field.STREET, Field.ZIPCODE, Field.CITY, Field.STATE, Field.COUNTRY}.issubset(self.asked_questions)
+
+
+class AnswerableMixin:
+    def set_answers(self, answers_data: List[Dict], ignore_duplicates=False, close_files=False, delete_missing=True, answercache=None):
+        questions_seen = set()
+        if answercache is None:
+            answercache = {
+                a_obj.question_id: a_obj for a_obj in self.answers.all()
+            }
+        for data in answers_data:
+            data = dict(data)
+            question_id = data['question'].pk
+            if not data.get('answer'):
+                if (not delete_missing) and question_id in answercache:
+                    answercache[question_id].delete()
+                    questions_seen.add(question_id)
+                continue
+            if question_id in questions_seen:
+                if ignore_duplicates:
+                    continue
+                else:
+                    raise ValidationError(f'Question {data["question"]} was sent twice.')
+            new_value = data['answer']
+            options = data.pop('options', [])
+            if question_id in answercache:
+                a_obj = answercache[question_id]
+                if isinstance(new_value, File):
+                    a_obj.set_file(new_value)
+                    if close_files:
+                        new_value.close()
+                elif a_obj.answer.startswith('file://') and new_value == "file:keep":
+                    pass  # keep current file
+                else:
+                    for attr, value in data.items():
+                        setattr(a_obj, attr, value)
+                a_obj.save()
+            else:
+                if isinstance(new_value, File):
+                    data.pop('answer')
+                    a_obj = self.answers.create(**data, answer='')
+                    a_obj.set_file(new_value)
+                    a_obj.save()
+                    if close_files:
+                        new_value.close()
+                else:
+                    a_obj = self.answers.create(**data)
+            a_obj.options.set(options)
+            questions_seen.add(a_obj.question_id)
+        if delete_missing:
+            for qid, a_obj in answercache.items():
+                if qid not in questions_seen:
+                    a_obj.delete()
+
+
+class OrderLevelAnswerableMixin(AnswerableMixin):
+
+    def _get_questionnaire_renderer(self, only_user_visible):
+        qrows = QuestionnaireRow.objects.filter(
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.sales_channel),
+            questionnaire__event=self.event,
+        )
+        if only_user_visible:
+            qrows = qrows.filter(questionnaire__type=Questionnaire.QuestionnaireType.ORDER_PURCHASE)
+        else:
+            qrows = qrows.filter(questionnaire__type__startswith='order_')
+        return QuestionnaireRenderer(qrows=qrows, system_answers={}, answerlist=self.answers.all())
+
+    @cached_property
+    def rendered_questions(self):
+        return self._get_questionnaire_renderer(only_user_visible=True)
+
+    @cached_property
+    def rendered_questions_admin(self):
+        return self._get_questionnaire_renderer(only_user_visible=False)
 
 
 class OrderQuerySet(models.QuerySet):
@@ -136,7 +359,7 @@ class OrderQuerySet(models.QuerySet):
         return order
 
 
-class Order(LoggedModel):
+class Order(OrderLevelAnswerableMixin, LoggedModel):
     """
     An order is created when a user clicks 'buy' on his cart. It holds
     several OrderPositions and is connected to a user. It has an
@@ -918,7 +1141,7 @@ class Order(LoggedModel):
         positions = list(
             self.positions.all().annotate(
                 has_checkin=Exists(Checkin.objects.filter(position_id=OuterRef('pk'), list__consider_tickets_used=True))
-            ).select_related('item').prefetch_related('item__questions')
+            )
         )
         if not self.event.settings.allow_modifications_after_checkin:
             for cp in positions:
@@ -927,10 +1150,16 @@ class Order(LoggedModel):
 
         if self.event.settings.get('invoice_address_asked', as_type=bool) or self.event.settings.get('invoice_name_required', as_type=bool):
             return True
-        ask_names = self.event.settings.get('attendee_names_asked', as_type=bool)
-        for cp in positions:
-            if (cp.item.ask_attendee_data and ask_names) or cp.item.questions.all():
-                return True
+
+        if QuestionnaireRow.objects.filter(
+            Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.sales_channel),
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            Q(
+                Q(questionnaire__items__in=[cp.item_id for cp in positions], questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE)
+                | Q(questionnaire__event=self.event, questionnaire__type=Questionnaire.QuestionnaireType.ORDER_PURCHASE)
+            )
+        ).exists():
+            return True
 
         return False  # nothing there to modify
 
@@ -1375,6 +1604,13 @@ class QuestionAnswer(models.Model):
         elif self.checkoutsession:
             return self.checkoutsession.event
 
+    @property
+    def container_type(self):
+        if self.orderposition_id or self.cartposition_id:
+            return Question.ContainerType.ORDERPOSITION
+        elif self.order_id or self.checkoutsession_id:
+            return Question.ContainerType.ORDER
+
     def __str__(self):
         return self.to_string(use_cached=True)
 
@@ -1430,6 +1666,12 @@ class QuestionAnswer(models.Model):
         else:
             return self.answer
 
+    def to_dependency_values(self):
+        if self.question.type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE):
+            return [o.identifier for o in self.options.all()]
+        elif self.question.type in (Question.TYPE_BOOLEAN, Question.TYPE_COUNTRYCODE):
+            return [self.answer]
+
     def save(self, *args, **kwargs):
         if self.orderposition and self.cartposition:
             raise ValueError('QuestionAnswer cannot be linked to an order and a cart position at the same time.')
@@ -1441,6 +1683,10 @@ class QuestionAnswer(models.Model):
         if self.orderposition:
             self.orderposition.order.touch()
         super().delete(**kwargs)
+
+    def set_file(self, new_file):
+        self.file.save(os.path.basename(new_file.name), new_file, save=False)
+        self.answer = 'file://' + self.file.name
 
 
 class RoundingCorrectionMixin:
@@ -1458,7 +1704,7 @@ class RoundingCorrectionMixin:
         return self.gross_price_before_rounding - self.tax_value_before_rounding
 
 
-class AbstractPosition(RoundingCorrectionMixin, models.Model):
+class AbstractPosition(AnswerableMixin, RoundingCorrectionMixin, models.Model):
     """
     A position can either be one line of an order or an item placed in a cart.
 
@@ -1572,55 +1818,33 @@ class AbstractPosition(RoundingCorrectionMixin, models.Model):
     def meta_info_data(self, d):
         self.meta_info = json.dumps(d)
 
-    def cache_answers(self, all=True):
+    def get_questionnaire_renderer(self, questionnaire_type, sales_channel):
         """
-        Creates two properties on the object.
-        (1) answ: a dictionary of question.id → answer string
-        (2) questions: a list of Question objects, extended by an 'answer' property
+        Creates a new property on the object:
+        question_data: a list of QuestionnaireRow objects, extended by an 'answer' property
         """
-        self.answ = {}
-        for a in getattr(self, 'answerlist', self.answers.all()):  # use prefetch_related cache from get_cart
-            self.answ[a.question_id] = a
-
         # We need to clone our question objects, otherwise we will override the cached
         # answers of other items in the same cart if the question objects have been
         # selected via prefetch_related
-        if not all:
-            if hasattr(self.item, 'questions_to_ask'):
-                questions = list(copy.copy(q) for q in self.item.questions_to_ask)
-            else:
-                questions = list(copy.copy(q) for q in self.item.questions.filter(ask_during_checkin=False,
-                                                                                  hidden=False))
+        cache_key = 'relevant_questionnaires' + (f'_{questionnaire_type}' if questionnaire_type else '')
+        if (questionnaires := getattr(self.item, cache_key, None)) is not None:
+            qrows = list(copy.copy(qc) for qq in questionnaires for qc in qq.rows.all())
         else:
-            questions = list(copy.copy(q) for q in self.item.questions.all())
+            qrows = list(self.item.get_asked_questions(questionnaire_type=questionnaire_type, sales_channel=sales_channel))
+        return QuestionnaireRenderer(qrows, self.system_answers, self.answers.all())
 
-        question_cache = {
-            q.pk: q for q in questions
+    @cached_property
+    def system_answers(self):
+        return {
+            "@attendee_name_parts": self.attendee_name,
+            "@attendee_email": self.attendee_email,
+            "@company": self.company,
+            "@street": self.street,
+            "@zipcode": self.zipcode,
+            "@city": self.city,
+            "@state": self.state,
+            "@country": str(self.country) if self.country else None,
         }
-
-        def question_is_visible(parentid, qvals):
-            if parentid not in question_cache:
-                return False
-            parentq = question_cache[parentid]
-            if parentq.dependency_question_id and not question_is_visible(parentq.dependency_question_id, parentq.dependency_values):
-                return False
-            if parentid not in self.answ:
-                return False
-            return (
-                ('True' in qvals and self.answ[parentid].answer == 'True')
-                or ('False' in qvals and self.answ[parentid].answer == 'False')
-                or (any(qval in [o.identifier for o in self.answ[parentid].options.all()] for qval in qvals))
-            )
-
-        self.questions = []
-        for q in questions:
-            if q.id in self.answ:
-                q.answer = self.answ[q.id]
-                q.answer.question = q  # cache object
-            else:
-                q.answer = ""
-            if not q.dependency_question_id or question_is_visible(q.dependency_question_id, q.dependency_values):
-                self.questions.append(q)
 
     @property
     def net_price(self):
@@ -1633,20 +1857,21 @@ class AbstractPosition(RoundingCorrectionMixin, models.Model):
                 else self.variation.quotas.filter(subevent=self.subevent))
 
     def save(self, *args, **kwargs):
-        update_fields = kwargs.get('update_fields', set())
-        if 'attendee_name_parts' in update_fields:
-            kwargs['update_fields'] = {'attendee_name_cached'}.union(kwargs['update_fields'])
+        def ensure_updated(fieldname):
+            if 'update_fields' in kwargs:
+                kwargs['update_fields'] = {fieldname}.union(kwargs['update_fields'])
+
+        if 'attendee_name_parts' in kwargs.get('update_fields', set()):
+            ensure_updated('attendee_name_cached')
 
         name = self.attendee_name
         if name != self.attendee_name_cached:
             self.attendee_name_cached = name
-            if 'update_fields' in kwargs:
-                kwargs['update_fields'] = {'attendee_name_cached'}.union(kwargs['update_fields'])
+            ensure_updated('attendee_name_cached')
 
         if self.attendee_name_parts is None:
             self.attendee_name_parts = {}
-            if 'update_fields' in kwargs:
-                kwargs['update_fields'] = {'attendee_name_parts'}.union(kwargs['update_fields'])
+            ensure_updated('attendee_name_parts')
         super().save(*args, **kwargs)
 
     @property
@@ -2717,24 +2942,26 @@ class OrderPosition(AbstractPosition):
             return False
 
         modify_deadline = self.order.modify_deadline
-        if modify_deadline is not None and now() > modify_deadline:
+        if modify_deadline is not None and time_machine_now() > modify_deadline:
             return False
 
         positions = list(
             self.order.positions.all().annotate(
                 has_checkin=Exists(Checkin.objects.filter(position_id=OuterRef('pk'), list__consider_tickets_used=True))
-            ).select_related('item').prefetch_related('item__questions')
+            ).select_related('item')
         )
         if not self.event.settings.allow_modifications_after_checkin:
             for cp in positions:
                 if cp.has_checkin:
                     return False
 
-        ask_names = self.event.settings.get('attendee_names_asked', as_type=bool)
-        for cp in positions:
-            if cp.pk == self.pk or cp.addon_to_id == self.pk:
-                if (cp.item.ask_attendee_data and ask_names) or cp.item.questions.all():
-                    return True
+        if QuestionnaireRow.objects.filter(
+            Q(questionnaire__all_sales_channels=True) | Q(questionnaire__limit_sales_channels=self.order.sales_channel),
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
+            questionnaire__items__in=[cp.item.id for cp in positions if cp.item.id == self.item_id or cp.addon_to_id == self.id],
+            questionnaire__type=Questionnaire.QuestionnaireType.POSITION_PURCHASE,
+        ).exists():
+            return True
 
         return False  # nothing there to modify
 
@@ -3162,7 +3389,7 @@ class Transaction(models.Model):
         return self.tax_value_includes_rounding_correction * self.count
 
 
-class CheckoutSession(models.Model):
+class CheckoutSession(OrderLevelAnswerableMixin, models.Model):
     """
     A checkout session optionally bundles cart positions with additional information. This is historically
     not required in pretix and currently only used in the Storefront API.
@@ -3500,6 +3727,17 @@ class InvoiceAddress(models.Model):
         return (
             not self.name_cached and not self.company and not self.street and not self.zipcode and not self.city
             and not self.internal_reference and not self.beneficiary
+        )
+
+    @property
+    def has_address(self):
+        return (
+            self.company
+            or self.street
+            or self.zipcode
+            or self.city
+            or self.internal_reference
+            or self.beneficiary
         )
 
     @property

@@ -29,6 +29,9 @@ export default defineConfig({
 			'@': path.resolve(import.meta.dirname, 'src'),
 		}
 	},
+	oxc: {
+		target: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] // vites ESBUILD_BASELINE_WIDELY_AVAILABLE_TARGET
+	},
 	server: {
 		fs: {
 			// Allow serving source files from sibling plugin directories
@@ -46,6 +49,7 @@ export default defineConfig({
 			input: {
 				'webcheckin/main': path.resolve(import.meta.dirname, 'src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/main.ts'),
 				'checkinrules/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/js/ui/checkinrules/index.ts'),
+				'questionnaires/main': path.resolve(import.meta.dirname, 'src/pretix/static/pretixcontrol/js/ui/questionnaires/index.ts'),
 				...Object.fromEntries(SHARED_DEPS.map(dep => [`_vendor/${dep}`, `virtual:vendor/${dep}`])),
 				...pretixPluginEntries,
 			},
@@ -53,7 +57,7 @@ export default defineConfig({
 	},
 	optimizeDeps: {
 		exclude: ['moment', 'jquery']
-	}
+	},
 })
 
 // Virtual module plugin: generates re-export entries for each shared dep

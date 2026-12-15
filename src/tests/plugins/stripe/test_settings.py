@@ -71,7 +71,6 @@ def env(client):
         plugins='pretix.plugins.stripe',
         live=True
     )
-    event.settings.set('attendee_names_asked', False)
     event.settings.set('payment_stripe__enabled', True)
     user = User.objects.create_user('dummy@dummy.dummy', 'dummy')
     t = Team.objects.create(organizer=event.organizer, all_event_permissions=True)

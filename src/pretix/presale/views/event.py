@@ -83,7 +83,7 @@ from pretix.presale.views.organizer import (
 )
 
 from . import (
-    CartMixin, EventViewMixin, allow_frame_if_namespaced, get_cart,
+    CartMixin, EventViewMixin, allow_frame_if_namespaced, get_cart_positions,
     iframe_entry_view_wrapper,
 )
 
@@ -246,7 +246,7 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
 
         context['cart'] = self.get_cart()
         context['itemvarsums'] = get_item_var_sums(context['cart'].get('raw', []), self.subevent)
-        context['has_addon_choices'] = any(cp.has_addon_choices for cp in get_cart(self.request))
+        context['has_addon_choices'] = any(cp.has_addon_choices for cp in get_cart_positions(self.request))
 
         templating_context = PlaceholderContext(event_or_subevent=self.subevent or self.request.event, event=self.request.event)
 

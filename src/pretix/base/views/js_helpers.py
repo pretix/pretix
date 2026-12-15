@@ -99,7 +99,7 @@ def _address_form(request):
         # Do not consider live=True, as this does not expose sensitive information and we also want it accessible
         # from e.g. the backend when the event is not yet life.
         organizer = get_object_or_404(Organizer, slug=request.GET.get("organizer"))
-        with (scope(organizer=organizer)):
+        with scope(organizer=organizer):
             event = get_object_or_404(organizer.events, slug=request.GET.get("event"))
             country = Country(cc)
             is_business = request.GET.get("is_business") == "business"

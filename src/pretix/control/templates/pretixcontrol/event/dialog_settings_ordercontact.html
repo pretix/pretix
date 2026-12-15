@@ -1,0 +1,36 @@
+{% extends "pretixcontrol/event/base.html" %}
+{% load i18n %}
+{% load bootstrap3 %}
+{% load static %}
+{% load hierarkey_form %}
+{% load formset_tags %}
+{% load icon %}
+{% block title %}{% trans "Contact info settings" %}{% endblock %}
+{% block content %}
+    <h1>{% trans "Contact info" %} <small>{% trans "(once per order)" %}</small></h1>
+
+    <form action="" method="post" class="form-horizontal" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% bootstrap_form_errors form %}
+        <div class="form-group">
+            <label class="control-label col-md-3">
+                {% trans "Email" %}
+            </label>
+            <div class="col-md-9">
+                <div class="checkbox">
+                    <label><input type="checkbox" checked="checked"
+                                  disabled="disabled"> {% trans "Ask and require input" %}</label>
+                </div>
+            </div>
+        </div>
+        {% bootstrap_field form.order_email_asked_twice layout="control" %}
+        {% bootstrap_field form.order_phone_asked_required layout="control" %}
+        {% bootstrap_field form.checkout_email_helptext layout="control" %}
+        {% bootstrap_field form.checkout_phone_helptext layout="control" %}
+        <div class="form-group submit-group">
+            <button type="submit" class="btn btn-primary btn-save">
+                {% trans "Save" %}
+            </button>
+        </div>
+    </form>
+{% endblock %}
