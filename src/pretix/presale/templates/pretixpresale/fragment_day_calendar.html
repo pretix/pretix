@@ -118,7 +118,7 @@
                             {% elif event.event.settings.presale_start_show_date and event.event.effective_presale_start %}
                                 <span class="fa fa-ticket" aria-hidden="true"></span>
                                 {% html_time event.event.effective_presale_start "SHORT_DATE_FORMAT" as start_date %}
-                                {% blocktrans with start_date=start_date %}
+                                {% blocktrans trimmed with start_date=start_date %}
                                     from {{ start_date }}
                                 {% endblocktrans %}
                             {% else %}

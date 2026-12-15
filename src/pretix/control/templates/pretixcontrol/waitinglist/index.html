@@ -240,7 +240,7 @@
                                     </span>
                                 {% else %}
                                     <span class="label label-warning">
-                                        {% blocktrans with num=e.availability.1 %}
+                                        {% blocktrans trimmed with num=e.availability.1 %}
                                             Waiting, product {{ num }}x available
                                         {% endblocktrans %}
                                     </span>

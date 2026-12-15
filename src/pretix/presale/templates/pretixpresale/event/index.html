@@ -14,11 +14,11 @@
 {% block title %}
     {% if "year" in request.GET %}
         {% if list_type == "calendar" %}
-            {% blocktrans with datetime=date|date:"F Y" %}
+            {% blocktrans trimmed with datetime=date|date:"F Y" %}
                 Calendar for {{ datetime }}
             {% endblocktrans %} ::
         {% elif list_type == "week" %}
-            {% blocktrans with datetime=date|date:week_format %}
+            {% blocktrans trimmed with datetime=date|date:week_format %}
                 Calendar for {{ datetime }}
             {% endblocktrans %} ::
         {% endif %}
