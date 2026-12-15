@@ -279,7 +279,7 @@ const readOnly = api.getReadOnlyMode()
         <span v-if="new_questionnaire?._loading" class="fa fa-cog fa-spin"></span>
         {{ gettext('Create') }}
       </button>
-      <button class="btn btn-default btn-lg" @click="dlgCreateQuestionnaire.close()" type="button"><span class="fa fa-trash"></span> {{ gettext('Cancel') }}</button>
+      <button class="btn btn-default btn-lg" @click="dlgCreateQuestionnaire.close()" type="button">{{ gettext('Cancel') }}</button>
     </p>
   </NativeDialog>
 
