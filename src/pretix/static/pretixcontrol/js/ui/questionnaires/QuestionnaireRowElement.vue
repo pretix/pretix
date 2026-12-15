@@ -108,6 +108,7 @@ const readOnly = api.getReadOnlyMode()
             <div v-if="df.type === QUESTION_TYPE.BOOLEAN" class="checkbox">
               <label :for="id">
                 <input :id="id" type="checkbox"> {{ localize_string(question.label) }}
+                <i v-if="question.required" class="label-required">({{ gettext('required') }})</i>
               </label>
             </div>
             <input v-if="df.type === QUESTION_TYPE.NUMBER" :id="id" type="number" class="form-control">
