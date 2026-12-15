@@ -765,6 +765,71 @@ def test_question_optional(token_client, organizer, clist, event, order, questio
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize('answer_value', ['', 'True', 'False'])
+def test_question_optional_bool(token_client, organizer, clist, event, order, question, answer_value):
+    with scopes_disabled():
+        p = order.positions.first()
+    question.qrow.required = False
+    question.qrow.save()
+    question.datafield.type = 'B'
+    question.datafield.save()
+    question.datafield.options.all().delete()
+
+    resp = _redeem(token_client, organizer, clist, p.secret, {'answers': {}})
+    assert resp.status_code == 400
+    assert resp.data['status'] == 'incomplete'
+    with scopes_disabled():
+        assert_questions_response(resp.data['questions'], question.datafield, question.qrow)
+        assert not order.positions.first().answers.filter(question=question.datafield).exists()
+
+    resp = _redeem(token_client, organizer, clist, p.secret, {'answers': {question.datafield.pk: answer_value}})
+    assert resp.status_code == 201
+    assert resp.data['status'] == 'ok'
+    with scopes_disabled():
+        if answer_value == 'True':
+            assert order.positions.first().answers.get(question=question.datafield).answer == 'True'
+        else:
+            assert order.positions.first().answers.get(question=question.datafield).answer == 'False'
+
+
+@pytest.mark.django_db
+def test_question_required_bool(token_client, organizer, clist, event, order, question):
+    with scopes_disabled():
+        p = order.positions.first()
+    question.qrow.required = True
+    question.qrow.save()
+    question.datafield.type = 'B'
+    question.datafield.save()
+    question.datafield.options.all().delete()
+
+    resp = _redeem(token_client, organizer, clist, p.secret, {'answers': {}})
+    assert resp.status_code == 400
+    assert resp.data['status'] == 'incomplete'
+    with scopes_disabled():
+        assert_questions_response(resp.data['questions'], question.datafield, question.qrow)
+
+    resp = _redeem(token_client, organizer, clist, p.secret, {'answers': {question.datafield.pk: ""}})
+    assert resp.status_code == 400
+    assert resp.data['status'] == 'incomplete'
+    with scopes_disabled():
+        assert_questions_response(resp.data['questions'], question.datafield, question.qrow)
+        assert not order.positions.first().answers.filter(question=question.datafield).exists()
+
+    resp = _redeem(token_client, organizer, clist, p.secret, {'answers': {question.datafield.pk: "False"}})
+    assert resp.status_code == 400
+    assert resp.data['status'] == 'incomplete'
+    with scopes_disabled():
+        assert_questions_response(resp.data['questions'], question.datafield, question.qrow)
+        assert not order.positions.first().answers.filter(question=question.datafield).exists()
+
+    resp = _redeem(token_client, organizer, clist, p.secret, {'answers': {question.datafield.pk: "True"}})
+    assert resp.status_code == 201
+    assert resp.data['status'] == 'ok'
+    with scopes_disabled():
+        assert order.positions.first().answers.get(question=question.datafield).answer == 'True'
+
+
+@pytest.mark.django_db
 def test_question_multiple_choice(token_client, organizer, clist, event, order, question):
     with scopes_disabled():
         p = order.positions.first()
