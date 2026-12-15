@@ -25,6 +25,7 @@ from collections import namedtuple
 from datetime import datetime, timezone
 
 import pytest
+from django.core.exceptions import ValidationError
 from django_scopes import scopes_disabled
 
 from pretix.base.models import Event, Organizer, Question, QuestionnaireRow
@@ -122,3 +123,14 @@ def test_migration_regrouping():
     questions, item_infos = questionnaires[0]
     assert [fq.id for fq in questions] == [1, 2]
     assert item_infos == [migration_module.DUMMY_UNASSIGNED]
+
+
+@pytest.mark.django_db
+@scopes_disabled()
+def test_questionnairerow_save_validation(event):
+    question = event.questions.create(internal_name='meow', type='S')
+    questionnaire = event.questionnaires.create(internal_name='test', type='position_purchase')
+    with pytest.raises(ValidationError, match='both system_datafield and user_datafield'):
+        questionnaire.rows.create(user_datafield=question, system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS, label='foo')
+    questionnaire.rows.create(user_datafield=question, label='foo')
+    questionnaire.rows.create(system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS, label='bar')

@@ -2271,6 +2271,11 @@ class QuestionnaireRow(LoggedModel):
 
         return self.user_datafield.clean_answer(answer)
 
+    def save(self, *args, **kwargs):
+        if self.system_datafield and self.user_datafield_id:
+            raise ValidationError('Should not set both system_datafield and user_datafield on QuestionnaireRow')
+        return super().save(*args, **kwargs)
+
 
 class Quota(LoggedModel):
     """
