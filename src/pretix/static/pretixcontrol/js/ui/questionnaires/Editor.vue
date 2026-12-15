@@ -267,7 +267,7 @@ const readOnly = api.getReadOnlyMode()
   </div>
 
   <NativeDialog
-    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('Create questionnaire')"
+    ref="dlgCreateQuestionnaire" class="modal-card questionnaire-edit-modal" :title="gettext('New questionnaire')"
     @submit="createQuestionnaireFromDialog(); dlgCreateQuestionnaire.close();"
   >
     <ErrorMessageElement :err_mes="new_questionnaire?._err_mes" />
