@@ -5,10 +5,10 @@ msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 13:54+0000\n"
-"PO-Revision-Date: 2026-12-15 13:51+0000\n"
-"Last-Translator: Raphael Michel <michel@rami.io>\n"
-"Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/de/"
-">\n"
+"PO-Revision-Date: 2026-12-15 14:12+0000\n"
+"Last-Translator: Mira <weller@rami.io>\n"
+"Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/"
+"de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -9974,7 +9974,7 @@ msgid ""
 "compute taxes based on gross total."
 msgstr ""
 "Berechne die Steuern auf Basis der Nettosumme für Geschäftskunden. Berechne "
-"auf Basis der Bruttosumme für Privatkunden"
+"auf Basis der Bruttosumme für Privatkunden."
 
 #: pretix/base/settings.py
 msgid "Compute taxes based on net total with stable gross prices"
@@ -21001,19 +21001,11 @@ msgid "Name settings"
 msgstr "Einstellungen für Namensfelder"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
-#, fuzzy
-#| msgid ""
-#| "\n"
-#| "                These settings apply to the names in invoice addresses as "
-#| "well as on tickets.\n"
-#| "            "
 msgid ""
 "These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
-"\n"
-"                Diese Einstellungen betreffen die Namen sowohl in "
-"Rechnungsadressen als auch auf Tickets.\n"
-"            "
+"Diese Einstellungen betreffen die Namen sowohl in Rechnungsadressen als auch "
+"auf Tickets."
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Contact info settings"
@@ -21140,22 +21132,14 @@ msgstr "Wir haben einige Einstellungen an einen neuen Ort verschoben."
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                            To customize the information requested from "
-#| "your customers during checkout, use the %(link)squestionnaire "
-#| "editor%(endlink)s.\n"
-#| "                        "
+#, python-format
 msgid ""
 "To customize the information requested from your customers during checkout, "
 "use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
-"\n"
-"                            Um anzupassen, welche Informationen im "
-"Kaufprozess von Ihren Kund*innen abgefragt werden, verwenden Sie bitte den "
-"%(link)sFragebogen-Editor%(endlink)s.\n"
-"                        "
+"Um anzupassen, welche Informationen im Kaufprozess von Ihren Kund*innen "
+"abgefragt werden, verwenden Sie bitte den %(link)sFragebogen-Editor%(endlink)"
+"s."
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21800,21 +21784,13 @@ msgid "Add confirmation text"
 msgstr "Bestätigungs-Text hinzufügen"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                                To change the help texts of questions "
-#| "asked during checkout, use the %(link)squestionnaire editor%(endlink)s.\n"
-#| "                            "
+#, python-format
 msgid ""
 "To change the help texts of questions asked during checkout, use the "
 "%(link)squestionnaire editor%(endlink)s."
 msgstr ""
-"\n"
-"                                Um die Beschreibungstexte der Fragen im "
-"Kaufprozess zu bearbeiten, verwenden Sie bitte den %(link)sFragebogen-"
-"Editor%(endlink)s.\n"
-"                            "
+"Um die Beschreibungstexte der Fragen im Kaufprozess zu bearbeiten, verwenden "
+"Sie bitte den %(link)sFragebogen-Editor%(endlink)s."
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -23405,25 +23381,15 @@ msgid "Create new data field"
 msgstr "Neues Datenfeld erstellen"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, fuzzy
-#| msgid ""
-#| "\n"
-#| "                In this step, you create the data field in which answers "
-#| "are stored. After clicking \"Continue\", there is a\n"
-#| "                second step where you enter the question and help text "
-#| "that are displayed to your customers.\n"
-#| "                "
 msgid ""
 "In this step, you create the data field in which answers are stored. After "
 "clicking \"Continue\", there is a second step where you enter the question "
 "and help text that are displayed to your customers."
 msgstr ""
-"\n"
-"                In diesem Schritt erstellen Sie das Datenfeld, in dem die "
-"Antworten gespeichert werden. Nach dem Klick auf \"Weiter\" können Sie im "
-"nächsten Schritt die Frage und den Beschreibungstext angeben, die Ihren "
-"Kund*innen angezeigt werden.\n"
-"                "
+"In diesem Schritt erstellen Sie das Datenfeld, in dem die Antworten "
+"gespeichert werden. Nach dem Klick auf \"Weiter\" können Sie im nächsten "
+"Schritt die Frage und den Beschreibungstext angeben, die Ihren Kund*innen "
+"angezeigt werden."
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
@@ -25627,7 +25593,7 @@ msgstr "Mitgliedschaft hinzufügen"
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_orders.html
 msgid "Matched to the account based on the email address."
-msgstr "Zum Kundenkonto auf Basis der E-Mail-Adresse zugeordnet"
+msgstr "Zum Kundenkonto auf Basis der E-Mail-Adresse zugeordnet."
 
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/giftcards.html
@@ -35649,7 +35615,7 @@ msgstr "Reservierung verlängert"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Overview of your ordered products."
-msgstr "Übersicht über die bestellten Produkte"
+msgstr "Übersicht über die bestellten Produkte."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 msgid "Continue with order process"
