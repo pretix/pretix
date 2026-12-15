@@ -19,7 +19,9 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
+import os.path
 import re
+from functools import cached_property
 
 from django.core.management.commands import makemessages
 
@@ -31,5 +33,28 @@ def is_valid_locale(locale):
 makemessages.is_valid_locale = is_valid_locale
 
 
+class VueAwareBuildFile(makemessages.BuildFile):
+    @cached_property
+    def is_templatized(self):
+        file_ext = os.path.splitext(self.translatable.file)[1]
+        if self.domain == "djangojs" and file_ext == ".vue":
+            return True
+        return super().is_templatized
+
+    def preprocess(self):
+        file_ext = os.path.splitext(self.translatable.file)[1]
+        if self.domain == "djangojs" and file_ext == ".vue":
+            with open(self.path, encoding="utf-8") as fp:
+                src_file = fp.read()
+
+            template_parts = re.findall(r'"([pn]?gettext\(.*?\))"', src_file)
+
+            with open(self.work_path, "w", encoding="utf-8") as fp:
+                fp.write('\n'.join([src_file, *template_parts]))
+
+        else:
+            super().preprocess()
+
+
 class Command(makemessages.Command):
-    pass
+    build_file_class = VueAwareBuildFile
