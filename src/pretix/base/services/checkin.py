@@ -53,7 +53,7 @@ from django_scopes import scope, scopes_disabled
 
 from pretix.base.models import (
     Checkin, CheckinList, Device, Event, Gate, Item, ItemVariation, Order,
-    OrderPosition, Questionnaire, QuestionnaireRow,
+    OrderPosition, Question, Questionnaire, QuestionnaireRow,
 )
 from pretix.base.models.orders import QuestionAnswer, QuestionnaireRenderer
 from pretix.base.signals import checkin_created, periodic_task
@@ -994,13 +994,23 @@ def perform_checkin(op: OrderPosition, clist: CheckinList, given_answers: list, 
             answered_now.add(answ['question'].id)
         for q in op.item._checkin_questions:
             k = q.system_datafield or q.user_datafield_id
+            valid = True
+
             # require answers if: answer (stored or new) is empty, and the question is either required or wasn't answered right now
             # this means: a required question needs a non-empty answer; a non-required questions needs either an non-empty answer,
             # or needs to be answered (even empty) right now
             if answered.get(k) in (None, [], False, '') and (q.required or k not in answered_now):
+                valid = False
+
+            # Special case for required BOOLEAN questions: don't accept False as an answer
+            elif q.required and q.datafield_type == Question.TYPE_BOOLEAN and answered.get(k) != 'True':
+                valid = False
+
+            if not valid:
                 require_answers.append(q)
+                answered.pop(k, None)
         if not simulate:
-            op.set_answers(given_answers, delete_missing=False)
+            op.set_answers([a for a in given_answers if a['question'].id in answered], delete_missing=False)
 
     with conditional_atomic(not simulate):
         # Lock order positions, if it is an entry. We don't need it for exits, as a race condition wouldn't be problematic

@@ -778,6 +778,9 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
                 {"@attendee_name_parts:salutation", "@attendee_name_parts:title"}
                 | {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE)}
             )
+            boolean_fields = (
+                {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_BOOLEAN)}
+            )
             new_answers_data = []
             for k, v in answers_data.items():
                 v = str(v)
@@ -792,6 +795,8 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
                         new_answers_data.append({**ident, 'answer': v, 'options': [int(id) for id in v.split(',')]})
                     except ValueError:
                         pass
+                elif (dfid or sysdf) in boolean_fields:
+                    new_answers_data.append({**ident, 'answer': 'False' if v == '' else v})
                 else:
                     new_answers_data.append({**ident, 'answer': v})
             answers_data = new_answers_data
