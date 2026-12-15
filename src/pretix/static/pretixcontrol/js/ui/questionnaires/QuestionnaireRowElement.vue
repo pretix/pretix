@@ -89,7 +89,7 @@ const readOnly = api.getReadOnlyMode()
           </div>
           <label v-else class="col-md-3 control-label" :for="id">
             {{ localize_string(question.label) }}
-            <i v-if="question.required" class="label-required">{{ gettext('required') }}</i>
+            <i v-if="question.required" class="label-required">{{ gettext('Required question') }}</i>
             <div
               v-if="question.dependency_datafield" class="dependency-info" :title="question.dependency_values"
               @mouseenter="$emit('highlightDatafield', question.dependency_datafield)"

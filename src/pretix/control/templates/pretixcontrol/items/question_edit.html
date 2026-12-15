@@ -17,7 +17,7 @@
         <h1>{% trans "Create new data field" %}</h1>
         {% if 'notify_parent' in request.GET %}
             <p class="text-muted">
-                {% blocktrans %}
+                {% blocktrans trimmed %}
                 In this step, you create the data field in which answers are stored. After clicking "Continue", there is a
                 second step where you enter the question and help text that are displayed to your customers.
                 {% endblocktrans %}
