@@ -140,7 +140,7 @@ class ItemColumn(ImportColumn):
         return [
             (
                 str(p.pk),
-                str(p) + (_(" (as normal product, not addon)") if p.category and p.category.is_addon else "")
+                str(p) + (_(" (as normal product, not add-on)") if p.category and p.category.is_addon else "")
             ) for p in self.items
         ]
 
