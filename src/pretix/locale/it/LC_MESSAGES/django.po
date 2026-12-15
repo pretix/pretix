@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 13:54+0000\n"
-"PO-Revision-Date: 2026-12-15 15:21+0000\n"
+"PO-Revision-Date: 2026-12-15 15:24+0000\n"
 "Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: Italian <https://translate.pretix.eu/projects/pretix/pretix/"
 "it/>\n"
@@ -3777,31 +3777,24 @@ msgid "Default list"
 msgstr "Lista predefinita"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
 msgid "personalized products"
-msgstr "Limita ai prodotti"
+msgstr "Prodotti personalizzati"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
-#| msgid "Check-in history"
 msgid "Check-in questions for"
-msgstr "Cronologia dei check-in"
+msgstr "Domande per il check-in"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
-#| msgid "Hidden question"
 msgid "Hidden questions for"
-msgstr "Domanda nascosta"
+msgstr "Domande nascoste per"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
 msgid "Per-order questions"
-msgstr "Includi domande"
+msgstr "Domande relative agli ordini"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
 msgid "Hidden per-order questions"
-msgstr "Includi domande"
+msgstr "Domande nascoste relative agli ordini"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
