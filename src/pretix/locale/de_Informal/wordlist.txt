@@ -1,4 +1,5 @@
 ABGEKÜNDIGT
+Abgekündigt
 ABN
 Absageformular
 Absenderadresse
@@ -63,6 +64,9 @@ Bestätigungs-E-Mail
 Bestellbestätigungs-E-Mail
 Bestellbestätigungs-E-Mails
 Bestellungsänderungen
+Bestellungs-Datenfeld
+Bestellungs-Datenfelder
+Bestellungs-Fragebögen
 Bestellungs-Synchronisation
 Bestellungs-Synchronisierung
 bez
@@ -464,6 +468,7 @@ Stripe-Support
 Stripe-Test-API
 Strong
 Swish
+systemseitig
 systemweiten
 Tab
 Tabs
