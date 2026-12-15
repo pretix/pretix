@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: 1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 12:06+0000\n"
-"PO-Revision-Date: 2026-12-15 13:24+0000\n"
+"PO-Revision-Date: 2026-12-15 13:51+0000\n"
 "Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix/"
 "de/>\n"
@@ -139,7 +139,7 @@ msgstr "Japanisch"
 
 #: pretix/_base_settings.py
 msgid "Korean"
-msgstr ""
+msgstr "Koreanisch"
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -21503,7 +21503,6 @@ msgstr "Tage"
 #: pretix/presale/templates/pretixpresale/event/order_giftcard.html
 #: pretix/presale/templates/pretixpresale/event/position_change_confirm.html
 #: pretix/presale/templates/pretixpresale/event/position_giftcard.html
-#, fuzzy
 msgid "Back"
 msgstr "Zurück"
 
