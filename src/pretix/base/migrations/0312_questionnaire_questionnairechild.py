@@ -189,8 +189,8 @@ def migrate_questions_forward(apps, schema_editor):
                     compat_personalization = True
                 else:
                     internal_name = label_prefix + gettext('personalized products')
-            if len(questions) < 3 and not compat_personalization:
-                internal_name = ', '.join(str(q.question) for q in questions) + ' — ' + internal_name
+            # if len(questions) < 3 and not compat_personalization:
+            #     internal_name = ', '.join(str(q.question) for q in questions) + ' — ' + internal_name
             if len(internal_name) > 255:
                 internal_name = internal_name[:240] + f' ... ({len(item_infos)})'
 
