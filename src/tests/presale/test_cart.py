@@ -4824,13 +4824,13 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                 'item': self.ticket.pk,
                 'variation': None,
                 'count': 1,
-                'linked_reusable_medium': self.reusable_medium.pk,
+                'use_reusable_medium': self.reusable_medium.pk,
             }
         ])
         self.cm.commit()
         assert CartPosition.objects.count() == 1
         cp = CartPosition.objects.last()
-        assert cp.linked_reusable_medium == self.reusable_medium
+        assert cp.use_reusable_medium == self.reusable_medium
 
     @classscope(attr='orga')
     def test_add_structured(self):
@@ -4839,7 +4839,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                 'item': self.ticket.pk,
                 'variation': None,
                 'count': 1,
-                'linked_reusable_medium': {
+                'use_reusable_medium': {
                     self.ticket.pk: self.reusable_medium.pk
                 },
             }
@@ -4847,7 +4847,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         self.cm.commit()
         assert CartPosition.objects.count() == 1
         cp = CartPosition.objects.last()
-        assert cp.linked_reusable_medium == self.reusable_medium
+        assert cp.use_reusable_medium == self.reusable_medium
 
     @classscope(attr='orga')
     def test_add_bundled(self):
@@ -4895,7 +4895,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                 'item': self.ticket.pk,
                 'variation': None,
                 'count': 1,
-                'linked_reusable_medium': {
+                'use_reusable_medium': {
                     self.ticket.pk: self.reusable_medium.pk,
                     trans.pk: [rm_bundle1, rm_bundle2]
                 },
@@ -4904,10 +4904,10 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
         self.cm.commit()
         assert CartPosition.objects.count() == 4
         cps = list(CartPosition.objects.all())
-        assert cps[0].linked_reusable_medium == self.reusable_medium
-        assert cps[1].linked_reusable_medium == rm_bundle1
-        assert cps[2].linked_reusable_medium == rm_bundle2
-        assert cps[3].linked_reusable_medium is None
+        assert cps[0].use_reusable_medium == self.reusable_medium
+        assert cps[1].use_reusable_medium == rm_bundle1
+        assert cps[2].use_reusable_medium == rm_bundle2
+        assert cps[3].use_reusable_medium is None
 
     @classscope(attr='orga')
     def test_add_inactive(self):
@@ -4919,7 +4919,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                     'item': self.ticket.pk,
                     'variation': None,
                     'count': 1,
-                    'linked_reusable_medium': self.reusable_medium.pk,
+                    'use_reusable_medium': self.reusable_medium.pk,
                 }
             ])
 
@@ -4933,7 +4933,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                     'item': self.ticket.pk,
                     'variation': None,
                     'count': 1,
-                    'linked_reusable_medium': self.reusable_medium.pk,
+                    'use_reusable_medium': self.reusable_medium.pk,
                 }
             ])
 
@@ -4947,7 +4947,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                     'item': self.ticket.pk,
                     'variation': None,
                     'count': 1,
-                    'linked_reusable_medium': self.reusable_medium.pk,
+                    'use_reusable_medium': self.reusable_medium.pk,
                 }
             ])
 
@@ -4970,7 +4970,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                     'item': self.ticket.pk,
                     'variation': None,
                     'count': 1,
-                    'linked_reusable_medium': self.reusable_medium2.pk,
+                    'use_reusable_medium': self.reusable_medium2.pk,
                 }
             ])
 
@@ -4984,7 +4984,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                     'item': self.ticket.pk,
                     'variation': None,
                     'count': 1,
-                    'linked_reusable_medium': self.reusable_medium.pk,
+                    'use_reusable_medium': self.reusable_medium.pk,
                 }
             ])
 
@@ -5006,7 +5006,7 @@ class CartReusableMediaTest(CartTestMixin, TestCase):
                 'item': self.ticket.pk,
                 'variation': None,
                 'count': 1,
-                'linked_reusable_medium': self.reusable_medium.pk,
+                'use_reusable_medium': self.reusable_medium.pk,
             }
         ])
         # MEDIA_POLICY_APPEND

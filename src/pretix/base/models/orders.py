@@ -3022,11 +3022,11 @@ class OrderPosition(AbstractPosition):
                 })
 
             try:
-                Item.clean_media_settings_for_medium(cartpos.item.media_policy, cartpos.item.media_type, cartpos.linked_reusable_medium)
+                Item.clean_media_settings_for_medium(cartpos.item.media_policy, cartpos.item.media_type, cartpos.use_reusable_medium)
             except ValidationError as e:
                 raise ValueError(str(e))
 
-            if medium := cartpos.linked_reusable_medium:
+            if medium := cartpos.use_reusable_medium:
                 if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW):
                     log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
                     medium.linked_orderpositions.add(op)
@@ -3506,9 +3506,9 @@ class CartPosition(AbstractPosition):
     requested_valid_from = models.DateTimeField(
         null=True,
     )
-    linked_reusable_medium = models.ForeignKey(
+    use_reusable_medium = models.ForeignKey(
         "ReusableMedium",
-        verbose_name=_('Linked reusable medium'),
+        verbose_name=_('Use reusable medium'),
         null=True,
         on_delete=models.CASCADE,
     )

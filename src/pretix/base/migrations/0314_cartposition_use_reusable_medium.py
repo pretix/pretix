@@ -7,13 +7,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("pretixbase", "0311_fix_unshredded_invoices"),
+        ("pretixbase", "0313_alter_item_personalized_and_more"),
     ]
 
     operations = [
         migrations.AddField(
             model_name="cartposition",
-            name="linked_reusable_medium",
+            name="use_reusable_medium",
             field=models.ForeignKey(
                 null=True,
                 on_delete=django.db.models.deletion.CASCADE,
