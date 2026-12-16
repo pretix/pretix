@@ -829,7 +829,7 @@ class ItemUpdateForm(I18nModelForm):
 
         if d.get('grant_membership_type'):
             if (not d['grant_membership_type'].transferable and
-                    not d['questionnaires'].filter(rows__system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS)).exists():
+                    not d['questionnaires'].filter(rows__system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS).exists()):
                 self.add_error(
                     'questionnaires',
                     _("Your product grants a non-transferable membership and should therefore ask for attendee name. "
