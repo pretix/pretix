@@ -147,12 +147,9 @@ class JSONExporter(BaseExporter):
                     {
                         'id': question.id,
                         'identifier': question.identifier,
-                        'required': question.required,
                         'question': str(question.internal_name),
-                        'position': question.position,
                         'show_during_checkin': question.show_during_checkin,
                         'print_on_invoice': question.print_on_invoice,
-                        'help_text': str(question.help_text),
                         'type': question.type
                     } for question in self.event.positiondatafields
                 ],
@@ -160,12 +157,9 @@ class JSONExporter(BaseExporter):
                     {
                         'id': question.id,
                         'identifier': question.identifier,
-                        'required': question.required,
                         'question': str(question.internal_name),
-                        'position': question.position,
                         'show_during_checkin': question.show_during_checkin,
                         'print_on_invoice': question.print_on_invoice,
-                        'help_text': str(question.help_text),
                         'type': question.type
                     } for question in self.event.orderdatafields
                 ],
