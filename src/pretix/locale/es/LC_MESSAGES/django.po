@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-01 17:00+0000\n"
-"Last-Translator: CVZ-es <damien.bremont@casadevelazquez.org>\n"
+"PO-Revision-Date: 2026-12-16 08:32+0000\n"
+"Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix/"
 "es/>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -479,7 +479,7 @@ msgstr ""
 #: pretix/api/views/order.py pretix/control/views/orders.py
 #: pretix/presale/views/order.py
 msgid "You cannot generate an invoice for this order."
-msgstr "No puedes generar una factura para este pedido."
+msgstr "No se puede generar una factura para este pedido."
 
 #: pretix/api/views/order.py pretix/control/views/orders.py
 #: pretix/presale/views/order.py
@@ -909,7 +909,7 @@ msgstr "Detalles del pedido"
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
 #: pretix/control/forms/filter.py
 msgid "Invoice address"
-msgstr "Dirección para facturación"
+msgstr "Dirección de facturación"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Event information"
@@ -1047,7 +1047,7 @@ msgstr "Nombre del producto y variante"
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/items.py
 #: pretix/base/exporters/orderlist.py pretix/base/exporters/waitinglist.py
 msgid "Product ID"
-msgstr "ID Producto"
+msgstr "ID del producto"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Product is admission product"
@@ -1464,7 +1464,7 @@ msgstr "Hora de inicio"
 #: pretix/control/templates/pretixcontrol/user/staff_session_list.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "End date"
-msgstr "Fecha final"
+msgstr "Fecha de finalización"
 
 #: pretix/base/exporters/customers.py
 msgid "End time"
@@ -1606,7 +1606,7 @@ msgstr "Comentario interno"
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 #: pretix/control/templates/pretixcontrol/search/payments.html
 msgid "Payment provider"
-msgstr "Proveedor de pago"
+msgstr "Proveedor de pagos"
 
 #: pretix/base/exporters/invoices.py pretix/control/forms/filter.py
 msgid "All payment providers"
@@ -1869,7 +1869,7 @@ msgstr "Precio neto"
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/orders.py
 msgid "Tax value"
-msgstr "Impuestos"
+msgstr "Importe del impuesto"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/orders.py pretix/base/models/tax.py
@@ -1877,7 +1877,7 @@ msgstr "Impuestos"
 #: pretix/plugins/reports/accountingreport.py
 #: pretix/plugins/reports/exporters.py
 msgid "Tax rate"
-msgstr "Tasas"
+msgstr "Tipo impositivo"
 
 #: pretix/base/exporters/invoices.py
 msgid "Tax name"
@@ -1901,7 +1901,7 @@ msgstr ""
 #: pretix/base/exporters/items.py pretix/base/exporters/orderlist.py
 #: pretix/base/exporters/waitinglist.py
 msgid "Variation ID"
-msgstr "ID Variación"
+msgstr "ID de la variante"
 
 #: pretix/base/exporters/items.py pretix/base/models/items.py
 #: pretix/base/pdf.py
@@ -1925,7 +1925,7 @@ msgstr "Nombre del artículo"
 #: pretix/base/exporters/waitinglist.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/plugins/checkinlists/exporters.py
 msgid "Variation"
-msgstr "Variacion"
+msgstr "Variante"
 
 #: pretix/base/exporters/items.py pretix/base/exporters/reusablemedia.py
 #: pretix/base/models/customers.py pretix/base/models/discount.py
@@ -2194,7 +2194,7 @@ msgstr ""
 #: pretix/base/exporters/orderlist.py pretix/base/exporters/waitinglist.py
 #: pretix/control/forms/event.py pretix/control/forms/organizer.py
 msgid "Event slug"
-msgstr "Slug del evento"
+msgstr "Identificador del evento"
 
 #: pretix/base/exporters/orderlist.py pretix/base/exporters/waitinglist.py
 #: pretix/base/models/orders.py pretix/control/forms/filter.py
@@ -2532,7 +2532,7 @@ msgstr "Tipo de tasa interna"
 #: pretix/base/exporters/orderlist.py
 msgctxt "subevent"
 msgid "Date ID"
-msgstr "ID de fecha"
+msgstr "ID de la fecha"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Tax rule ID"
@@ -2541,12 +2541,12 @@ msgstr "ID de regla fiscal"
 #: pretix/base/exporters/orderlist.py
 #: pretix/plugins/reports/accountingreport.py
 msgid "Gross total"
-msgstr "Valor bruto"
+msgstr "Total bruto"
 
 #: pretix/base/exporters/orderlist.py
 #: pretix/plugins/reports/accountingreport.py
 msgid "Tax total"
-msgstr "Total impuesto"
+msgstr "Total de impuestos"
 
 #: pretix/base/exporters/orderlist.py
 msgid ""
@@ -3520,7 +3520,7 @@ msgstr "Factura"
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgctxt "invoice"
 msgid "Cancellation"
-msgstr "Cancelación"
+msgstr "Anulación de factura"
 
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
@@ -4425,12 +4425,12 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/organizers/giftcard_acceptance_list.html
 #: pretix/control/templates/pretixcontrol/organizers/reusable_medium.html
 msgid "disabled"
-msgstr "deshabilitado"
+msgstr "desactivado"
 
 #: pretix/base/models/customers.py pretix/base/models/orders.py
 #: pretix/base/settings.py
 msgid "Company name"
-msgstr "Razón Social / Organización"
+msgstr "Razón social"
 
 #: pretix/base/models/customers.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/plugins/stripe/payment.py
@@ -4515,7 +4515,7 @@ msgstr "Este identificador ya se utiliza para otra puerta."
 #: pretix/control/templates/pretixcontrol/organizers/gates.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Gate"
-msgstr "Puerta"
+msgstr "Estación"
 
 #: pretix/base/models/devices.py
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
@@ -4981,7 +4981,7 @@ msgstr "URL del enlace"
 
 #: pretix/base/models/exports.py pretix/control/navigation.py
 msgid "Export"
-msgstr "Exportación"
+msgstr "Exportar"
 
 #: pretix/base/models/exports.py
 msgid "Additional recipients"
@@ -5085,13 +5085,13 @@ msgstr "no se transmite debido al modo de prueba"
 #, python-format
 msgctxt "invoice"
 msgid "Tax ID: %s"
-msgstr "CIF: %s"
+msgstr "Número de identificación fiscal: %s"
 
 #: pretix/base/models/invoices.py pretix/base/services/invoices.py
 #, python-format
 msgctxt "invoice"
 msgid "VAT-ID: %s"
-msgstr "CIF: %s"
+msgstr "NIF-IVA: %s"
 
 #: pretix/base/models/items.py
 msgid "Category name"
@@ -6164,7 +6164,7 @@ msgstr ""
 
 #: pretix/base/models/items.py
 msgid "Street"
-msgstr "Dirección"
+msgstr "Calle"
 
 #: pretix/base/models/items.py
 msgid "Help text"
@@ -7001,7 +7001,7 @@ msgstr "Debe ser breve, por ejemplo, \"IVA\""
 #: pretix/base/models/tax.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/transactions.html
 msgid "Tax code"
-msgstr "Código fiscal"
+msgstr "Código de impuesto"
 
 #: pretix/base/models/tax.py
 msgid ""
@@ -7726,7 +7726,7 @@ msgstr "Gratis"
 
 #: pretix/base/payment.py
 msgid "Box office"
-msgstr "Taquilla"
+msgstr "Punto de venta"
 
 #: pretix/base/payment.py pretix/plugins/manualpayment/apps.py
 msgid "Manual payment"
@@ -8280,7 +8280,7 @@ msgstr "Su archivo de diseño no es un diseño válido. Mensaje de error: {}"
 #: pretix/base/permissions.py
 msgctxt "permission_level"
 msgid "View"
-msgstr "Ver"
+msgstr "Consultar"
 
 #: pretix/base/permissions.py
 msgctxt "permission_level"
@@ -8411,7 +8411,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/waitinglist/index.html
 #: pretix/plugins/returnurl/apps.py pretix/plugins/ticketoutputpdf/apps.py
 msgid "Settings"
-msgstr "Ajustes"
+msgstr "Configuración"
 
 #: pretix/base/permissions.py
 msgid ""
@@ -13224,7 +13224,7 @@ msgstr "Doctor"
 
 #: pretix/base/settings.py
 msgid "First name"
-msgstr "Primer Nombre"
+msgstr "Nombre"
 
 #: pretix/base/settings.py
 msgid "Middle name"
@@ -13600,7 +13600,7 @@ msgstr "La exportación programada ha fallado."
 #: pretix/base/templates/pretixbase/email/export_failed.txt
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 msgid "Reason"
-msgstr "Razón"
+msgstr "Motivo"
 
 #: pretix/base/templates/pretixbase/email/export_failed.txt
 msgid "If an export fails five times in a row, we'll stop sending it."
@@ -15281,11 +15281,11 @@ msgstr "Preventa terminada"
 #: pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
 msgid "Date from"
-msgstr "Fecha de inicio"
+msgstr "Desde"
 
 #: pretix/control/forms/filter.py
 msgid "Date until"
-msgstr "Fecha final"
+msgstr "Hasta"
 
 #: pretix/control/forms/filter.py
 msgid "Start time from"
@@ -19650,12 +19650,12 @@ msgstr "Modo de confirmación"
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgctxt "terminal_zvt"
 msgid "Trace number"
-msgstr "Número de seguimiento"
+msgstr "Número de seguimiento (trace)"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgctxt "terminal_zvt"
 msgid "Payment type"
-msgstr "Tipo de pago"
+msgstr "Forma de pago"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgctxt "terminal_zvt"
@@ -19665,7 +19665,7 @@ msgstr "Texto adicional"
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgctxt "terminal_zvt"
 msgid "Turnover number"
-msgstr "Volumen de ventas"
+msgstr "Número de operación (turnover)"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgctxt "terminal_zvt"
@@ -19692,11 +19692,11 @@ msgstr "Código de transacción"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgid "Merchant Code"
-msgstr "Código Mercantil"
+msgstr "Código del comercio"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgid "Card Entry Mode"
-msgstr "Modo de inserción de tarjeta"
+msgstr "Modo de lectura de la tarjeta"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 #: pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_confirm.html
@@ -19715,7 +19715,7 @@ msgstr "Código de transacción del servidor"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgid "Payment reference"
-msgstr "Referencia de pago"
+msgstr "Referencia del pago"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgid "Payment Application"
@@ -19727,7 +19727,7 @@ msgstr "Código de autorización"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 msgid "Transaction ID"
-msgstr "ID de la transacción"
+msgstr "ID de transacción"
 
 #: pretix/control/templates/pretixcontrol/boxoffice/payment.html
 #: pretix/plugins/banktransfer/payment.py
@@ -19850,7 +19850,7 @@ msgstr "Eliminar"
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
 #: pretix/presale/templates/pretixpresale/fragment_event_list_filter.html
 msgid "Filter"
-msgstr "Filtro"
+msgstr "Filtrar"
 
 #: pretix/control/templates/pretixcontrol/checkin/checkins.html
 msgid "Your search did not match any check-ins."
@@ -23436,7 +23436,7 @@ msgstr "%% de entradas"
 #: pretix/control/templates/pretixcontrol/order/transactions.html
 #: pretix/plugins/reports/accountingreport.py
 msgid "Sum"
-msgstr "Suma"
+msgstr "Total"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
@@ -24579,9 +24579,9 @@ msgid ""
 "this product was part of the discount calculation for a different product in "
 "this order."
 msgstr ""
-"El precio de este producto se redujo debido a un descuento automático o este "
-"producto era parte del cálculo de descuento para un producto diferente en "
-"este pedido."
+"El precio de este producto se ha reducido por un descuento automático o "
+"porque el producto ha intervenido en el cálculo del descuento de otro "
+"producto de este pedido."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
@@ -25984,7 +25984,7 @@ msgstr "Conectar"
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
 #: pretix/control/templates/pretixcontrol/organizers/webhooks.html
 msgid "Logs"
-msgstr "Bitácoras"
+msgstr "Registros"
 
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
 msgid "Organizer settings"
@@ -26214,7 +26214,7 @@ msgstr "Emitido mediante venta"
 
 #: pretix/control/templates/pretixcontrol/organizers/giftcard.html
 msgid "Transactions"
-msgstr "Transacción"
+msgstr "Transacciones"
 
 #: pretix/control/templates/pretixcontrol/organizers/giftcard.html
 #: pretix/presale/templates/pretixpresale/event/fragment_giftcard_history.html
@@ -26809,7 +26809,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/organizers/team_delete.html
 msgid "Are you sure you want to delete the team?"
-msgstr "¿Estás seguro de que quieres borrar el equipo?"
+msgstr "¿Confirma que desea eliminar el equipo?"
 
 #: pretix/control/templates/pretixcontrol/organizers/team_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/team_members.html
@@ -26823,7 +26823,7 @@ msgstr "Crear un nuevo equipo"
 
 #: pretix/control/templates/pretixcontrol/organizers/team_edit.html
 msgid "You will be able to add team members in the next step."
-msgstr "En el siguiente paso podrá añadir miembros al equipo."
+msgstr "Podrá añadir miembros al equipo en el siguiente paso."
 
 #: pretix/control/templates/pretixcontrol/organizers/team_edit.html
 msgid ""
@@ -26900,9 +26900,7 @@ msgstr "Historia del equipo"
 
 #: pretix/control/templates/pretixcontrol/organizers/teams.html
 msgid "The list below shows all teams that exist within this organizer."
-msgstr ""
-"La siguiente lista muestra todos los equipos que existen dentro de este "
-"organizador."
+msgstr "La siguiente lista muestra todos los equipos de este organizador."
 
 #: pretix/control/templates/pretixcontrol/organizers/teams.html
 msgid "Members"
@@ -27772,7 +27770,7 @@ msgstr "Crear muchas fechas nuevas"
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 #: pretix/plugins/reports/accountingreport.py
 msgid "Begin"
-msgstr "Comenzar"
+msgstr "Inicio"
 
 #: pretix/control/templates/pretixcontrol/subevents/index.html
 msgid "Show orders"
@@ -29962,8 +29960,8 @@ msgid ""
 "The invoice file has not yet been generated, we will generate it for you "
 "now. Please try again in a few seconds."
 msgstr ""
-"El archivo de la factura aún no ha sido generado, nosotros lo generaremos "
-"para usted ahora. Por favor, inténtelo de nuevo en unos segundos."
+"El archivo de la factura todavía no se ha generado. Lo generaremos ahora. "
+"Vuelva a intentarlo dentro de unos segundos."
 
 #: pretix/control/views/orders.py
 msgid "The payment term has been changed."
@@ -30176,15 +30174,15 @@ msgstr "Este complemento no se puede activar para el evento {}."
 
 #: pretix/control/views/organizer.py
 msgid "The team has been created. You can now add members to the team."
-msgstr "El equipo ha sido creado. Ahora puede agregar miembros al equipo."
+msgstr "Se ha creado el equipo. Ya puede añadir miembros."
 
 #: pretix/control/views/organizer.py
 msgid "Your changes could not be saved."
-msgstr "Tus cambios no pudieron ser guardados."
+msgstr "No se han podido guardar los cambios."
 
 #: pretix/control/views/organizer.py
 msgid "The selected team cannot be deleted."
-msgstr "El equipo seleccionado no se puede eliminar."
+msgstr "No se puede eliminar el equipo seleccionado."
 
 #: pretix/control/views/organizer.py
 msgid ""
@@ -30204,7 +30202,7 @@ msgstr ""
 
 #: pretix/control/views/organizer.py
 msgid "The selected team has been deleted."
-msgstr "El equipo seleccionado ha sido eliminado."
+msgstr "Se ha eliminado el equipo seleccionado."
 
 #: pretix/control/views/organizer.py
 msgid ""
@@ -32012,7 +32010,7 @@ msgstr "Mensaje de error"
 
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Upload date"
-msgstr "Fecha de subida"
+msgstr "Fecha de envío"
 
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Upload time"
@@ -37658,8 +37656,7 @@ msgstr "Se ha generado una factura."
 #: pretix/presale/views/order.py
 msgid "Invoice generation has failed, please reach out to the organizer."
 msgstr ""
-"La generación de la factura ha fallado; por favor, póngase en contacto con "
-"el organizador."
+"No se ha podido generar la factura. Póngase en contacto con el organizador."
 
 #: pretix/presale/views/order.py
 msgid "You cannot modify this order"
