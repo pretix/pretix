@@ -688,13 +688,22 @@ class SSOLoginView(RedirectBackMixin, View):
         next_url = request.GET.get('next') or ''
         popup_origin = request.GET.get('popup_origin', '')
         if popup_origin:
-            popup_origin_parsed = urlparse(popup_origin)
-            untrusted = (
-                popup_origin_parsed.hostname != urlparse(settings.SITE_URL).hostname and
-                not KnownDomain.objects.filter(domainname=popup_origin_parsed.hostname, organizer=self.request.organizer.pk).exists()
-            )
-            if untrusted:
-                # Do not accept faked origins
+            popup_origin_parsed = urlsplit(popup_origin)
+            site_url_parsed = urlsplit(settings.SITE_URL)
+
+            # Python's urlparse does not apply the same parsing as browsers. Therefore, for security reasons,
+            # we must not re-use any components of the user-supplied origin for building our trusted origin.
+            # We only use it to check against our whitelist, then build the origin from scratch from the whitelist.
+            if popup_origin_parsed.hostname == site_url_parsed.hostname:
+                popup_origin = site_url_parsed.scheme + '://' + site_url_parsed.hostname
+                if site_url_parsed.port:
+                    popup_origin += ':' + site_url_parsed.port
+            elif kd := KnownDomain.objects.filter(domainname=popup_origin_parsed.hostname, organizer=self.request.organizer).first():
+                popup_origin = site_url_parsed.scheme + '://' + kd.domainname
+                if site_url_parsed.port:
+                    popup_origin += ':' + site_url_parsed.port
+            else:
+                # Untrusted, Do not accept faked origins!
                 popup_origin = None
 
         nonce = get_random_string(32)
