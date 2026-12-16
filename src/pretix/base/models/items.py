@@ -1046,9 +1046,17 @@ class Item(LoggedModel):
                     raise ValidationError(_("The physical medium is expired."))
             else:
                 # mo medium provided
-                if self.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
+                if self.media_policy in (
+                    Item.MEDIA_POLICY_REUSE,
+                    Item.MEDIA_POLICY_APPEND
+                ):
                     raise ValidationError(_("The product requires a physical medium."))
-                if self.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
+                if self.media_policy in (
+                    Item.MEDIA_POLICY_NEW,
+                    Item.MEDIA_POLICY_REUSE_OR_NEW,
+                    Item.MEDIA_POLICY_APPEND_OR_NEW,
+                    Item.MEDIA_POLICY_REUSE_OR_NEW
+                ):
                     mt = MEDIA_TYPES[self.media_type]
                     if not mt.medium_created_by_server:
                         raise ValidationError(_("The product requires a new physical medium, which currently is not supported online."))
