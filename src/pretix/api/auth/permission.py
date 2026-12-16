@@ -42,7 +42,8 @@ from pretix.base.models.auth import (
 from pretix.base.models.organizer import TeamAPIToken
 from pretix.helpers.security import (
     Session2FASetupRequired, SessionInvalid, SessionPasswordChangeRequired,
-    SessionReauthRequired, assert_session_valid, assert_user_security_requirements,
+    SessionReauthRequired, assert_session_valid,
+    assert_user_security_requirements,
 )
 
 
