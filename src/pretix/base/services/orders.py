@@ -203,6 +203,7 @@ error_messages = {
     ),
     'addon_no_multi': gettext_lazy('You can select every add-on from the category %(cat)s for the product %(base)s at most once.'),
     'addon_already_checked_in': gettext_lazy('You cannot remove the position %(addon)s since it has already been checked in.'),
+    'assert_total_condition': gettext_lazy('This change causes an unexpected change in total price which is not allowed.'),
     'currency_XXX': gettext_lazy('Paid products not supported without a valid currency.'),
 }
 
@@ -3143,7 +3144,7 @@ class OrderChangeManager:
         """
         return self._totaldiff_guesstimate
 
-    def commit(self, check_quotas=True):
+    def commit(self, check_quotas=True, assert_new_total=None):
         if self._committed:
             # an order change can only be committed once
             raise OrderError(error_messages['internal'])
@@ -3178,6 +3179,10 @@ class OrderChangeManager:
             except TaxRule.SaleNotAllowed:
                 raise OrderError(self.error_messages['tax_rule_country_blocked'])
             new_total = self._recalculate_rounding_total_and_payment_fee()
+
+            if assert_new_total is not None and assert_new_total != new_total:
+                raise OrderError(error_messages['assert_total_condition'])
+
             totaldiff = new_total - original_total
             self._check_paid_price_change(totaldiff)
             self._check_paid_to_free(totaldiff)
