@@ -27,7 +27,7 @@ const locales = getEventLocales()
 
 const id = useId()
 const props = defineProps(['questionnaire', 'question', 'datafields', 'editable', 'possible_dependencies', 'highlighted'])
-const emit = defineEmits(['removeSelf', 'invalidate:datafields', 'invalidate:questionnaires', 'highlightDatafield'])
+const emit = defineEmits(['removeSelf', 'invalidate:datafields', 'invalidate:questionnaires', 'highlightDatafield', 'previewInput'])
 
 const dlgEditDatafield = ref()
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
@@ -103,37 +103,38 @@ const readOnly = api.getReadOnlyMode()
           </label>
           <div class="col-md-9">
             <NamePartsFormField v-if="question.datafield === '@attendee_name_parts'" :id="id" />
-            <input v-else-if="df.type === QUESTION_TYPE.STRING" :id="id" type="text" class="form-control">
-            <textarea v-if="df.type === QUESTION_TYPE.TEXT" :id="id" class="form-control"></textarea>
+            <input v-else-if="df.type === QUESTION_TYPE.STRING" :id="id" type="text" class="form-control" @input="emit('previewInput')">
+            <textarea v-if="df.type === QUESTION_TYPE.TEXT" :id="id" class="form-control" @input="emit('previewInput')"></textarea>
             <div v-if="df.type === QUESTION_TYPE.BOOLEAN" class="checkbox">
               <label :for="id">
-                <input :id="id" type="checkbox"> {{ localize_string(question.label) }}
+                <input :id="id" type="checkbox" @input="emit('previewInput')"> {{ localize_string(question.label) }}
                 <i v-if="question.required" class="label-required">({{ gettext('required') }})</i>
               </label>
             </div>
-            <input v-if="df.type === QUESTION_TYPE.NUMBER" :id="id" type="number" class="form-control">
-            <input v-if="df.type === QUESTION_TYPE.FILE" :id="id" type="file" class="form-control">
+            <input v-if="df.type === QUESTION_TYPE.NUMBER" :id="id" type="number" class="form-control" @input="emit('previewInput')">
+            <input v-if="df.type === QUESTION_TYPE.FILE" :id="id" type="file" class="form-control" @input="emit('previewInput')">
             <select
               v-if="df.type === QUESTION_TYPE.CHOICE || df.type === QUESTION_TYPE.COUNTRYCODE" :id="id"
               class="form-control"
+              @input="emit('previewInput')"
             >
               <option></option>
               <option v-for="opt in df.options">{{ localize_string(opt.answer) }}</option>
             </select>
-            <input v-if="df.type === QUESTION_TYPE.DATE" :id="id" type="text" class="form-control datepickerfield" autocomplete="off" placeholder="31.12.2000">
-            <input v-if="df.type === QUESTION_TYPE.TIME" :id="id" type="text" class="form-control timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00">
+            <input v-if="df.type === QUESTION_TYPE.DATE" :id="id" type="text" class="form-control datepickerfield" autocomplete="off" placeholder="31.12.2000" @input="emit('previewInput')">
+            <input v-if="df.type === QUESTION_TYPE.TIME" :id="id" type="text" class="form-control timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00" @input="emit('previewInput')">
             <div v-if="df.type === QUESTION_TYPE.DATETIME" :id="id" class="splitdatetimerow">
-              <input type="text" class="form-control splitdatetimepart datepickerfield" autocomplete="off" data-format="DD.MM.YYYY" placeholder="31.12.2000" aria-label="Datum">
-              <input type="text" class="form-control splitdatetimepart timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00" aria-label="Zeit">
+              <input type="text" class="form-control splitdatetimepart datepickerfield" autocomplete="off" data-format="DD.MM.YYYY" placeholder="31.12.2000" aria-label="Datum" @input="emit('previewInput')">
+              <input type="text" class="form-control splitdatetimepart timepickerfield" autocomplete="off" data-format="HH:mm" placeholder="00:00" aria-label="Zeit" @input="emit('previewInput')">
             </div>
             <!-- eslint-disable-next-line vue/no-use-v-if-with-v-for -->
             <div v-for="(opt, index) in df.options" v-if="df.type === QUESTION_TYPE.CHOICE_MULTIPLE" class="checkbox">
               <label :for="`${id}-${index}`">
-                <input :id="`${id}-${index}`" type="checkbox">
+                <input :id="`${id}-${index}`" type="checkbox" @input="emit('previewInput')">
                 <div v-html="richTextSnippet(localize_string(opt.answer))"></div>
               </label>
             </div>
-            <PhoneNumberFormField v-if="df.type === QUESTION_TYPE.PHONENUMBER" :id="id" />
+            <PhoneNumberFormField v-if="df.type === QUESTION_TYPE.PHONENUMBER" :id="id" @input="emit('previewInput')" />
             <div v-if="question.rendered_help_text" class="help-block" v-html="question.rendered_help_text"></div>
           </div>
         </template>

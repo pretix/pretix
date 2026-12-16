@@ -7,6 +7,7 @@ import { localize_string } from '@/pretix/static/pretixbase/js/i18n'
 import '@/pretix/static/pretixbase/js/gettextstub'
 
 const { gettext } = globalThis
+const emit = defineEmits(['previewInput'])
 
 const event_settings = inject('pretix:env:event:settings') as Record<string, any>
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
@@ -56,11 +57,11 @@ const isBusiness = ref('business')
               <div class="col-md-3 control-label label-empty"></div>
               <div class="col-md-9">
                 <div v-if="!event_settings.invoice_address_company_required" class="radio"><label for="id_is_business_0"><span class="fa fa-cog fa-spin" style="display: none;"></span>
-                  <input id="id_is_business_0" v-model="isBusiness" type="radio" name="is_business" value="individual" data-trigger-address-info="on" class="" title="" checked>
+                  <input id="id_is_business_0" v-model="isBusiness" type="radio" name="is_business" value="individual" data-trigger-address-info="on" class="" title="" checked @input="emit('previewInput')">
                   {{ gettext('Individual customer') }}
                 </label></div>
                 <div class="radio"><label for="id_is_business_1">
-                  <input id="id_is_business_1" v-model="isBusiness" type="radio" name="is_business" value="business" data-trigger-address-info="on" class="" title="">
+                  <input id="id_is_business_1" v-model="isBusiness" type="radio" name="is_business" value="business" data-trigger-address-info="on" class="" title="" @input="emit('previewInput')">
                   {{ gettext('Business or institutional customer') }}
                 </label></div>
               </div>
@@ -71,7 +72,7 @@ const isBusiness = ref('business')
                 <i v-if="event_settings.invoice_address_required" class="label-required">{{ gettext('required') }}</i>
               </label>
               <div class="col-md-9">
-                <input type="text" class="form-control" />
+                <input type="text" class="form-control" @input="emit('previewInput')" />
               </div>
             </div>
           </div>
@@ -87,7 +88,7 @@ const isBusiness = ref('business')
                 <i v-if="event_settings.invoice_name_required" class="label-required">{{ gettext('required') }}</i>
               </label>
               <div class="col-md-9">
-                <NamePartsFormField />
+                <NamePartsFormField @input="emit('previewInput')" />
               </div>
             </div>
           </div>
@@ -109,7 +110,7 @@ const isBusiness = ref('business')
                   <i v-if="event_settings.invoice_address_required" class="label-required">{{ gettext('required') }}</i>
                 </label>
                 <div class="col-md-9">
-                  <textarea class="form-control" />
+                  <textarea class="form-control" @input="emit('previewInput')" />
                 </div>
               </div>
               <div class="form-group">
@@ -118,7 +119,7 @@ const isBusiness = ref('business')
                   <i v-if="event_settings.invoice_address_required" class="label-required">{{ gettext('required') }}</i>
                 </label>
                 <div class="col-md-9">
-                  <input type="text" class="form-control" />
+                  <input type="text" class="form-control" @input="emit('previewInput')" />
                 </div>
               </div>
               <div class="form-group">
@@ -127,7 +128,7 @@ const isBusiness = ref('business')
                   <i v-if="event_settings.invoice_address_required" class="label-required">{{ gettext('required') }}</i>
                 </label>
                 <div class="col-md-9">
-                  <input type="text" class="form-control" />
+                  <input type="text" class="form-control" @input="emit('previewInput')" />
                 </div>
               </div>
               <div class="form-group">
@@ -136,7 +137,7 @@ const isBusiness = ref('business')
                   <i v-if="event_settings.invoice_address_required" class="label-required">{{ gettext('required') }}</i>
                 </label>
                 <div class="col-md-9">
-                  <select class="form-control"></select>
+                  <select class="form-control" @input="emit('previewInput')"></select>
                 </div>
               </div>
             </div>
@@ -152,7 +153,7 @@ const isBusiness = ref('business')
                   <!-- TODO i class="label-required" v-if="event_settings.invoice_address_vatid_required_countries">{{ gettext('required') }}</i -->
                 </label>
                 <div class="col-md-9">
-                  <input type="text" class="form-control" />
+                  <input type="text" class="form-control" @input="emit('previewInput')" />
                   <p class="help-block">{{ gettext('Optional, but depending on the country you reside in we might need to charge you additional taxes if you do not enter it.') }}</p>
                 </div>
               </div>
@@ -168,7 +169,7 @@ const isBusiness = ref('business')
                   {{ gettext('Internal reference') }}
                 </label>
                 <div class="col-md-9">
-                  <input type="text" class="form-control" />
+                  <input type="text" class="form-control" @input="emit('previewInput')" />
                   <p class="help-block">{{ gettext('This reference will be printed on your invoice for your convenience.') }}</p>
                 </div>
               </div>
@@ -184,7 +185,7 @@ const isBusiness = ref('business')
                   {{ gettext('Beneficiary') }}
                 </label>
                 <div class="col-md-9">
-                  <textarea class="form-control" rows="3" />
+                  <textarea class="form-control" rows="3" @input="emit('previewInput')" />
                 </div>
               </div>
             </div>
@@ -199,7 +200,7 @@ const isBusiness = ref('business')
                   {{ localize_string(event_settings.invoice_address_custom_field) }}
                 </label>
                 <div v-if="event_settings.invoice_address_custom_field_helptext && localize_string(event_settings.invoice_address_custom_field_helptext)" class="col-md-9">
-                  <input type="text" class="form-control" />
+                  <input type="text" class="form-control" @input="emit('previewInput')" />
                   <p class="help-block">{{ localize_string(event_settings.invoice_address_custom_field_helptext) }}</p>
                 </div>
               </div>

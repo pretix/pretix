@@ -148,9 +148,13 @@ const selected_product = ref('')
 const selected_product_details = computed(() => selected_product.value ? all_items.value[selected_product.value] : null)
 const preview_mode = ref(false)
 const readOnly = api.getReadOnlyMode()
+const showPreviewWarning = ref(false)
 </script>
 
 <template>
+  <div v-if="showPreviewWarning" class="preview-warning" @click="showPreviewWarning = false">
+    {{ gettext('This is a preview of your questionnaires — any entries in the fields will not be saved.')}}
+  </div>
   <div v-if="!preview_mode" class="questionnaires-editor panel panel-default">
     <div class="panel-heading">
       <h2 class="panel-title">
@@ -158,8 +162,10 @@ const readOnly = api.getReadOnlyMode()
       </h2>
     </div>
     <div class="questionnaires-list panel-body">
-      <EmailAndPhoneNumberPreview />
-      <InvoiceAddressPreview v-if="!event_settings.invoice_address_asked" />
+      <EmailAndPhoneNumberPreview
+        @preview-input="showPreviewWarning = true" />
+      <InvoiceAddressPreview v-if="!event_settings.invoice_address_asked"
+        @preview-input="showPreviewWarning = true" />
     </div>
     <div class="questionnaires-list panel-body">
       <SlickList id="orderQuestionnaireListParent" v-model:list="order_questionnaires" axis="y" useDragHandle helperClass="drag-helper" appendTo="#orderQuestionnaireListParent" @update:list="saveData()">
@@ -173,6 +179,7 @@ const readOnly = api.getReadOnlyMode()
             @update="saveQuestionnaire(questionnaire)"
             @invalidate:datafields="refreshDatafieldList()"
             @invalidate:questionnaires="refreshQuestionnaireList()"
+            @preview-input="showPreviewWarning = true"
           />
         </SlickItem>
       </SlickList>
@@ -195,7 +202,8 @@ const readOnly = api.getReadOnlyMode()
       </h2>
     </div>
     <div class="questionnaires-list panel-body">
-      <InvoiceAddressPreview />
+      <InvoiceAddressPreview
+        @preview-input="showPreviewWarning = true" />
     </div>
   </div>
 
@@ -238,6 +246,7 @@ const readOnly = api.getReadOnlyMode()
         @update="saveQuestionnaire(questionnaire)"
         @invalidate:datafields="refreshDatafieldList()"
         @invalidate:questionnaires="refreshQuestionnaireList()"
+        @preview-input="showPreviewWarning = true"
       />
     </div>
 
@@ -253,6 +262,7 @@ const readOnly = api.getReadOnlyMode()
             @update="saveQuestionnaire(questionnaire)"
             @invalidate:datafields="refreshDatafieldList()"
             @invalidate:questionnaires="refreshQuestionnaireList()"
+            @preview-input="showPreviewWarning = true"
           />
         </SlickItem>
       </SlickList>
