@@ -76,7 +76,7 @@
                         {% for q in result.questions %}
                             <li>
                                 <a href="{% url "control:event.items.questions.show" organizer=request.event.organizer.slug event=request.event.slug question=q.id %}">
-                                    {{ q.internal_name }}
+                                    {{ q.question }}
                                 </a>
                             </li>
                         {% endfor %}
