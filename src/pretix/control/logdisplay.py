@@ -1057,7 +1057,7 @@ class CoreWaitingListEntryLogEntryType(WaitingListEntryLogEntryType):
 )
 class WalletLogEntryType(EventLogEntryType):
     object_link_wrapper = _("Wallet Layout {val}")
-    object_link_viewname = "plugins:wallet:edit"
+    object_link_viewname = "control:event.wallet.edit"
     content_type = WalletLayout
 
     def object_link_args(self, content_object):
