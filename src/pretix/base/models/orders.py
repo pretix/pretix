@@ -3027,19 +3027,7 @@ class OrderPosition(AbstractPosition):
                 raise ValueError(str(e))
 
             if medium := cartpos.use_reusable_medium:
-                if cartpos.item.media_policy in (Item.MEDIA_POLICY_APPEND, Item.MEDIA_POLICY_APPEND_OR_NEW):
-                    log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
-                    medium.linked_orderpositions.add(op)
-                else:
-                    log_action_label = 'pretix.reusable_medium.linked_orderposition.changed'
-                    medium.linked_orderpositions.set([op])
-                medium.log_action(
-                    log_action_label,
-                    data={
-                        'by_order': order.code,
-                        'linked_orderposition': op.id,
-                    }
-                )
+                medium.add_or_set_orderposition(op, log_data={'by_order': order.code})
 
         # Delete afterwards. Deleting in between might cause deletion of things related to add-ons
         # due to the deletion cascade.

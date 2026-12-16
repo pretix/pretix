@@ -27,7 +27,7 @@ from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from django_scopes import ScopedManager
 
 from pretix.base.media import MEDIA_TYPES
-from pretix.base.models import LoggedModel
+from pretix.base.models import Item, LoggedModel
 from pretix.base.models.customers import Customer
 from pretix.base.models.giftcards import GiftCard
 from pretix.base.models.orders import OrderPosition
@@ -133,6 +133,33 @@ class ReusableMedium(LoggedModel):
 
     def touch(self):
         self.save(update_fields=['updated'])
+
+    def add_or_set_orderposition(self, op, log_data=None):
+        assert op.item.media_policy
+        append = op.item.media_policy in (
+            Item.MEDIA_POLICY_APPEND,
+            Item.MEDIA_POLICY_APPEND_OR_NEW
+        )
+        if append:
+            self.linked_orderpositions.add(op)
+            log_action_label = 'pretix.reusable_medium.linked_orderposition.added'
+        else:
+            self.linked_orderpositions.set([op])
+            log_action_label = 'pretix.reusable_medium.linked_orderposition.changed'
+
+        if log_data is None:
+            log_data = {}
+        if not isinstance(log_data, dict):
+            log_data = {
+                'data': log_data
+            }
+        if 'linked_orderposition' not in log_data:
+            log_data['linked_orderposition'] = op.id
+
+        self.log_action(
+            log_action_label,
+            data=log_data
+        )
 
     class Meta:
         unique_together = (("identifier", "type", "organizer"),)
