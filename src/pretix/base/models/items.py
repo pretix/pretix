@@ -352,7 +352,6 @@ def filter_available(qs, channel='web', voucher=None, allow_addons=False, allow_
         )
     )
 
-
     if voucher:
         if voucher.item_id:
             q &= Q(pk=voucher.item_id)
