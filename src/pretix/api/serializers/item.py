@@ -1081,6 +1081,8 @@ class QuestionnaireSerializer(I18nAwareModelSerializer):
                     raise ValidationError('Dependencies are not supported during check-in.')
                 if any(c.get('user_datafield') and c.get('user_datafield').type in Question.ASK_DURING_CHECKIN_UNSUPPORTED for c in full_data['rows']):
                     raise ValidationError('This type of question cannot be asked during check-in.')
+                if any(not c.get('user_datafield') and not c.get('system_datafield') for c in full_data['rows']):
+                    raise ValidationError('Text blocks cannot be used in check-in questionnaires.')
 
             if (not full_data.get('type').startswith('position_')
                     and any(c['system_datafield'] for c in full_data['rows'])):
