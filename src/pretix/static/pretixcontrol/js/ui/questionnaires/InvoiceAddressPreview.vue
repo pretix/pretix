@@ -12,7 +12,7 @@ const emit = defineEmits(['previewInput'])
 const event_settings = inject('pretix:env:event:settings') as Record<string, any>
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
 
-const isBusiness = ref('business')
+const isBusiness = ref(fromJsonScript('is_business_heuristic') ? 'business' : 'individual')
 
 </script>
 <template>

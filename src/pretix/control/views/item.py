@@ -773,8 +773,13 @@ class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
         ctx['person_name_schemes'] = {ident: {"fields": v["fields"], "sample": v["sample"]} for ident, v in PERSON_NAME_SCHEMES.items()}
         ctx['person_name_title_groups'] = PERSON_NAME_TITLE_GROUPS
         ctx['person_name_salutations'] = PERSON_NAME_SALUTATIONS
+
         active_locales = self.request.event.settings.get("locales")
         ctx["locales"] = {k: v for k, v in settings.LANGUAGES if k in active_locales}
+
+        from pretix.presale.checkoutflow import QuestionsStep
+        ctx["is_business_heuristic"] = QuestionsStep.get_is_business_heuristic(self.request.event)
+
         return ctx
 
 

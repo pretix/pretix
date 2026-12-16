@@ -934,7 +934,7 @@ class QuestionsStep(CartQuestionsViewMixin, CartMixin, TemplateFlowStep):
             }
         else:
             wd_initial = {
-                'is_business': self._get_is_business_heuristic(),
+                'is_business': QuestionsStep.get_is_business_heuristic(self.event),
             }
         initial = dict(wd_initial)
 
@@ -1243,11 +1243,12 @@ class QuestionsStep(CartQuestionsViewMixin, CartMixin, TemplateFlowStep):
             ctx['profiles_data'] = profiles_list
         return ctx
 
-    def _get_is_business_heuristic(self):
-        key = 'checkout_heuristic_is_business:' + str(self.event.pk)
+    @staticmethod
+    def get_is_business_heuristic(event):
+        key = 'checkout_heuristic_is_business:' + str(event.pk)
         cached_result = caches['default'].get(key, default=False)
         if caches['default'].add(key + ':valid', True, timeout=10):  # set valid while query is running
-            QuestionsStep._update_is_business_heuristic.apply_async(args=(self.event.pk,))
+            QuestionsStep._update_is_business_heuristic.apply_async(args=(event.pk,))
         return cached_result
 
     @staticmethod
