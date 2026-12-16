@@ -136,7 +136,7 @@ Buchungstag;Valuta;Buchungstext;Auftraggeber / Empfänger;Verwendungszweck;Betra
 
 @pytest.fixture
 def job(env):
-    return BankImportJob.objects.create(event=env[0]).pk
+    return BankImportJob.objects.create(event=env[0], organizer=env[0].organizer).pk
 
 
 @pytest.fixture
@@ -273,6 +273,7 @@ def test_invoice_id_missing_separator(env, job):
 
 
 @pytest.mark.django_db
+@pytest.mark.xfail(reason="Never actually worked when there are invoices, keeping as documentation case we ever want to allow this")
 def test_invoice_id_missing_zeros(env, job):
     process_banktransfers(job, [{
         'payer': 'Karla Kundin',

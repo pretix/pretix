@@ -70,7 +70,7 @@ def env():
 
 @pytest.mark.django_db
 def test_discard(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=0, date='unknown')
@@ -86,7 +86,7 @@ def test_discard(env, client):
 
 @pytest.mark.django_db
 def test_assign_order(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_NOMATCH,
                                            amount=23, date='unknown')
@@ -103,7 +103,7 @@ def test_assign_order(env, client):
 
 @pytest.mark.django_db
 def test_assign_order_invalid_currency(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_NOMATCH,
                                            amount=23, date='unknown', currency='HUF')
@@ -118,7 +118,7 @@ def test_assign_order_invalid_currency(env, client):
 
 @pytest.mark.django_db
 def test_assign_order_unknown(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_NOMATCH,
                                            amount=23, date='unknown')
@@ -133,7 +133,7 @@ def test_assign_order_unknown(env, client):
 
 @pytest.mark.django_db
 def test_assign_order_amount_incorrect(env, client, mailoutbox):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_NOMATCH,
                                            amount=12, date='unknown')
@@ -149,7 +149,7 @@ def test_assign_order_amount_incorrect(env, client, mailoutbox):
 
 @pytest.mark.django_db
 def test_comment(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_NOMATCH,
                                            amount=12, date='unknown')
@@ -165,7 +165,7 @@ def test_comment(env, client):
 
 @pytest.mark.django_db
 def test_retry_success(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_DUPLICATE,
                                            amount=23, date='unknown', order=env[3])
@@ -184,7 +184,7 @@ def test_retry_success(env, client):
 
 @pytest.mark.django_db
 def test_retry_canceled(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=23, date='unknown', order=env[3])
@@ -201,7 +201,7 @@ def test_retry_canceled(env, client):
 
 @pytest.mark.django_db
 def test_retry_refunded(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=23, date='unknown', order=env[3])
@@ -220,7 +220,7 @@ def test_retry_refunded(env, client):
 
 @pytest.mark.django_db
 def test_retry_paid(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=23, date='unknown', order=env[3])
@@ -310,7 +310,7 @@ def test_assign_order_organizer_no_permission_for_event(env, client):
 
 @pytest.mark.django_db
 def test_retry_refund(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=-23, date='unknown', order=env[3])
@@ -327,7 +327,7 @@ def test_retry_refund(env, client):
 
 @pytest.mark.django_db
 def test_retry_refund_external(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=-23, date='unknown', order=env[3])
@@ -355,7 +355,7 @@ def test_retry_refund_external(env, client):
 
 @pytest.mark.django_db
 def test_retry_refund_complete(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_ERROR,
                                            amount=-23, date='unknown', order=env[3])
@@ -394,7 +394,7 @@ def _receiver_with_fake_plugin_name(signal, obj, plugin_name):
 @pytest.mark.django_db
 @scopes_disabled()
 def test_assign_order_atomic(env, client):
-    job = BankImportJob.objects.create(event=env[0])
+    job = BankImportJob.objects.create(event=env[0], organizer=env[0].organizer)
     trans = BankTransaction.objects.create(event=env[0], import_job=job, payer='Foo',
                                            state=BankTransaction.STATE_NOMATCH,
                                            amount=23, date='unknown')

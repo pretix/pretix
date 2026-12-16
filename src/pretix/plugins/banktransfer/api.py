@@ -99,45 +99,44 @@ class BankImportJobViewSet(CreateModelMixin, viewsets.ReadOnlyModelViewSet):
     filterset_class = JobFilter
 
     def get_queryset(self):
-        return BankImportJob.objects.filter(organizer=self.request.organizer)
+        perm_holder = (self.request.auth if isinstance(self.request.auth, (Device, TeamAPIToken)) else self.request.user)
+        events_with_access = perm_holder.get_events_with_permission(
+            "event.orders:read", request=self.request
+        ).filter(organizer=self.request.organizer)
+        if not events_with_access.exists():
+            raise PermissionDenied('Invalid set of permissions')
+        return BankImportJob.objects.filter(
+            Q(organizer=self.request.organizer) & (
+                Q(event__isnull=True) | Q(event_id__in=events_with_access.values('pk'))
+            )
+        )
 
     def perform_create(self, serializer):
         return serializer.save()
 
-    def retrieve(self, request, *args, **kwargs):
-        perm_holder = (request.auth if isinstance(request.auth, (Device, TeamAPIToken)) else request.user)
-        has_any_event_perm = perm_holder.get_events_with_permission(
-            "event.orders:read", request=request
-        ).filter(organizer=request.organizer).exists()
-        if not has_any_event_perm:
-            raise PermissionDenied('Invalid set of permissions')
-        return super().retrieve(request, *args, **kwargs)
-
-    def list(self, request, *args, **kwargs):
-        perm_holder = (request.auth if isinstance(request.auth, (Device, TeamAPIToken)) else request.user)
-        has_any_event_perm = perm_holder.get_events_with_permission(
-            "event.orders:read", request=request
-        ).filter(organizer=request.organizer).exists()
-        if not has_any_event_perm:
-            raise PermissionDenied('Invalid set of permissions')
-        return super().list(request, *args, **kwargs)
-
     def create(self, request, *args, **kwargs):
-        perm_holder = (request.auth if isinstance(request.auth, (Device, TeamAPIToken)) else request.user)
-        has_any_event_perm = perm_holder.get_events_with_permission(
-            "event.orders:write", request=request
-        ).filter(organizer=request.organizer).exists()
-        if not has_any_event_perm:
-            raise PermissionDenied('Invalid set of permissions')
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
 
-        if BankImportJob.objects.filter(Q(organizer=request.organizer)).filter(
+        perm_holder = (request.auth if isinstance(request.auth, (Device, TeamAPIToken)) else request.user)
+        if serializer.validated_data.get('event'):
+            if not perm_holder.has_event_permission(request.organizer, serializer.validated_data['event'], "event.orders:write", request=request):
+                raise PermissionDenied('No permissions for this event')
+        else:
+            has_any_event_perm = perm_holder.get_events_with_permission(
+                "event.orders:write", request=request
+            ).filter(organizer=request.organizer).exists()
+            if not has_any_event_perm:
+                raise PermissionDenied('Invalid permissions on any event')
+
+        if BankImportJob.objects.filter(
+            organizer=request.organizer,
+            event=serializer.validated_data.get('event'),
+        ).filter(
             state=BankImportJob.STATE_RUNNING,
             created__gte=now() - timedelta(minutes=30)  # safety timeout
         ).exists():
             return Response({'error': ['A job is currently running.']}, status=status.HTTP_409_CONFLICT)
-
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
         job = self.perform_create(serializer)
         process_banktransfers.apply_async(kwargs={
             'job': job.pk,
