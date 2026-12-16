@@ -28,7 +28,7 @@ import pytest
 import responses
 from django.core import mail as djmail, signing
 from django.core.signing import dumps
-from django.test import Client
+from django.test import Client, override_settings
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
 
@@ -49,7 +49,8 @@ def env():
         date_from=now() + timedelta(days=10),
         live=True, is_public=False
     )
-    return o, event
+    with override_settings(SITE_URL='https://example.com'):
+        yield o, event
 
 
 @pytest.mark.django_db
@@ -946,3 +947,36 @@ def test_cross_domain_login_with_sso(env, client, client2, provider):
     r = client2.get('/', HTTP_HOST='org.test')
     assert r.status_code == 200
     assert b'john@example.org' in r.content
+
+
+@responses.activate
+@pytest.mark.django_db
+def test_evil_popup_origin(env, client, provider):
+    KnownDomain.objects.create(organizer=env[0], event=env[1], domainname="origin.pretix.eu")
+    responses.reset()
+    responses.add(
+        responses.POST,
+        "https://example.com/token",
+        json={
+            'access_token': 'test_access_token',
+        },
+    )
+    responses.add(
+        responses.GET,
+        "https://example.com/userinfo",
+        json={
+            'sub': 'abcdf',
+            'email': 'john@example.org'
+        },
+    )
+
+    url = f'/bigevents/account/login/{provider.pk}/?next=/redirect&popup_origin=https%3A%2F%2Fevil.example%5C%40origin.pretix.eu'
+    r = client.get(url, follow=False)
+    assert r.status_code == 302
+    assert "/authorize" in r['Location']
+    u = urlparse(r['Location'])
+    state = parse_qs(u.query)['state'][0]
+    r = client.get(f'/bigevents/account/login/{provider.pk}/return?code=test_code&state={quote(state)}')
+    assert r.status_code == 200
+    assert 'evil.example' not in r.content.decode()
+    assert 'https://origin.pretix.eu' in r.content.decode()
