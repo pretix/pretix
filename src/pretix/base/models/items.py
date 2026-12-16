@@ -340,7 +340,18 @@ def filter_available(qs, channel='web', voucher=None, allow_addons=False, allow_
     if not allow_cross_sell:
         q &= Q(Q(category__isnull=True) | ~Q(category__cross_selling_mode='only'))
 
-    q &= ~Q(media_policy__in=(Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND))
+    # hide products and bundles that contain products, that require a reusable medium
+    media_policies_requiring_medium = (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND)
+    q &= ~Q(media_policy__in=media_policies_requiring_medium)
+    q &= ~Q(
+        Exists(
+            ItemBundle.objects.filter(
+                base_item=OuterRef('pk'),
+                bundled_item__media_policy__in=media_policies_requiring_medium,
+            )
+        )
+    )
+
 
     if voucher:
         if voucher.item_id:
