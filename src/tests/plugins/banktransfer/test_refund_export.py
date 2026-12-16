@@ -41,9 +41,8 @@ def env():
         date_from=now(), plugins='pretix.plugins.banktransfer,pretix.plugins.paypal2'
     )
     user = User.objects.create_user('dummy@dummy.dummy', 'dummy')
-    t = Team.objects.create(organizer=event.organizer, all_event_permissions=True)
+    t = Team.objects.create(organizer=event.organizer, all_event_permissions=True, all_events=True)
     t.members.add(user)
-    t.limit_events.add(event)
     order = Order.objects.create(
         code='1Z3AS', event=event, email='admin@localhost',
         status=Order.STATUS_PAID,
@@ -144,6 +143,24 @@ def test_export_refunds_multi_currency(client, env, refund_huf):
     assert RefundExport.objects.count() == 2
     assert RefundExport.objects.get(currency="EUR").sum == Decimal("23.00")
     assert RefundExport.objects.get(currency="HUF").sum == Decimal("42.00")
+
+
+@pytest.mark.django_db
+def test_require_permission_on_all_events(client, env, refund_huf):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    t = env[0].organizer.teams.get()
+    t.all_events = False
+    t.save()
+    t.limit_events.add(env[0])
+    r = client.get('/control/organizer/dummy/banktransfer/refunds/')
+    assert r.status_code == 403
+    r = client.post('/control/organizer/dummy/banktransfer/refunds/', {"unite_transactions": True})
+    assert r.status_code == 403
+    r = client.get('/control/organizer/dummy/banktransfer/export/123/')
+    assert r.status_code == 403
+    t.limit_events.add(refund_huf.order.event)
+    r = client.get('/control/organizer/dummy/banktransfer/refunds/')
+    assert r.status_code == 200
 
 
 @pytest.mark.django_db

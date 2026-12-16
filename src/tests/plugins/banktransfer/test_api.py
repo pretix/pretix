@@ -63,7 +63,7 @@ def env():
     item1 = Item.objects.create(event=event, name="Ticket", default_price=23)
     quota.items.add(item1)
     OrderPosition.objects.create(order=o1, item=item1, variation=None, price=23)
-    return event, user, o1, o2
+    return event, user, o1, o2, t
 
 
 RES_JOB = {
@@ -260,3 +260,124 @@ def test_api_create_org_unclear_currency(env, client):
     assert rdata['transactions'][0]['currency'] == 'EUR'
     env[2].refresh_from_db()
     assert env[2].status == Order.STATUS_PAID
+
+
+@pytest.mark.django_db
+def test_read_permissions(env, client):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    BankImportJob.objects.create(event=env[0], organizer=env[0].organizer, currency='EUR')
+    BankImportJob.objects.create(organizer=env[0].organizer, currency='EUR')
+    with scopes_disabled():
+        event2 = Event.objects.create(
+            organizer=env[0].organizer, name='Dummy', slug='dummy2',
+            date_from=now(), plugins='pretix.plugins.banktransfer'
+        )
+
+    env[4].all_event_permissions = False
+    env[4].limit_event_permissions = {"event.orders:read": True}
+    env[4].save()
+
+    r = json.loads(
+        client.get('/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug)).content.decode('utf-8')
+    )
+    assert len(r['results']) == 2
+
+    with scopes_disabled():
+        env[4].limit_events.set([event2])
+    r = json.loads(
+        client.get('/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug)).content.decode('utf-8')
+    )
+    assert len(r['results']) == 1
+
+    env[4].limit_event_permissions = {}
+    env[4].save()
+    r = json.loads(
+        client.get('/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug)).content.decode('utf-8')
+    )
+    assert 'results' not in r
+
+
+@pytest.mark.django_db
+def test_write_permissions(env, client):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+    BankImportJob.objects.create(event=env[0], organizer=env[0].organizer, currency='EUR')
+    BankImportJob.objects.create(organizer=env[0].organizer, currency='EUR')
+    with scopes_disabled():
+        event2 = Event.objects.create(
+            organizer=env[0].organizer, name='Dummy', slug='dummy2',
+            date_from=now(), plugins='pretix.plugins.banktransfer'
+        )
+
+    env[4].all_event_permissions = False
+    env[4].limit_event_permissions = {"event.orders:write": True}
+    env[4].save()
+
+    r = client.post(
+        '/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug), json.dumps({
+            'event': 'dummy',
+            'transactions': [
+                {
+                    'payer': 'Foo',
+                    'reference': 'DUMMY-1Z3AS',
+                    'amount': '23.00',
+                    'iban': 'NL79RABO5373380466',
+                    'bic': 'GENODEM1GLS',
+                    'date': 'yesterday'  # test bogus date format
+                }
+            ]
+        }), content_type="application/json"
+    )
+    assert r.status_code == 201
+
+    with scopes_disabled():
+        env[4].limit_events.set([event2])
+    r = client.post(
+        '/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug), json.dumps({
+            'event': 'dummy',
+            'transactions': [
+                {
+                    'payer': 'Foo',
+                    'reference': 'DUMMY-1Z3AS',
+                    'amount': '23.00',
+                    'iban': 'NL79RABO5373380466',
+                    'bic': 'GENODEM1GLS',
+                    'date': 'yesterday'  # test bogus date format
+                }
+            ]
+        }), content_type="application/json"
+    )
+    assert r.status_code == 403
+
+    r = client.post(
+        '/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug), json.dumps({
+            'transactions': [
+                {
+                    'payer': 'Foo',
+                    'reference': 'DUMMY-1Z3AS',
+                    'amount': '23.00',
+                    'iban': 'NL79RABO5373380466',
+                    'bic': 'GENODEM1GLS',
+                    'date': 'yesterday'  # test bogus date format
+                }
+            ]
+        }), content_type="application/json"
+    )
+    assert r.status_code == 201
+
+    env[4].limit_event_permissions = {}
+    env[4].save()
+    r = client.post(
+        '/api/v1/organizers/{}/bankimportjobs/'.format(env[0].organizer.slug), json.dumps({
+            'transactions': [
+                {
+                    'payer': 'Foo',
+                    'reference': 'DUMMY-1Z3AS',
+                    'amount': '23.00',
+                    'iban': 'NL79RABO5373380466',
+                    'bic': 'GENODEM1GLS',
+                    'date': 'yesterday'  # test bogus date format
+                }
+            ]
+        }), content_type="application/json"
+    )
+    assert r.status_code == 403
