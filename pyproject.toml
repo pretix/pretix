@@ -76,7 +76,7 @@ dependencies = [
   "phonenumberslite==9.0.*",
   "Pillow==13.0.*",
   "pretix-plugin-build",
-  "protobuf==7.36.*",
+  "protobuf==7.37.*",
   "psycopg2-binary",
   "pycountry",
   "pycparser==3.12",
