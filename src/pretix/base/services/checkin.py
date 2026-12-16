@@ -880,6 +880,7 @@ def _get_checkin_questions(op):
     return list(
         QuestionnaireRow.objects.filter(
             ~Exists(QuestionAnswer.objects.filter(orderposition=op, question=OuterRef('user_datafield'))),
+            Q(system_datafield__isnull=False) | Q(user_datafield_id__isnull=False),
             questionnaire__type=Questionnaire.QuestionnaireType.POSITION_CHECKIN,
             questionnaire__items__in=[op.item_id],
         ).select_related('user_datafield', 'questionnaire')
