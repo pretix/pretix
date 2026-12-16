@@ -293,7 +293,7 @@ def _check_position_constraints(
 
     # Invalid media policy for online sale
     try:
-        Item.clean_media_settings_for_medium(item.media_policy, item.media_type, use_reusable_medium)
+        item.is_allowed_medium(use_reusable_medium)
     except ValidationError as e:
         raise CartPositionError(str(e))
 

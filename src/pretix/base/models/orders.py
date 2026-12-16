@@ -3022,7 +3022,7 @@ class OrderPosition(AbstractPosition):
                 })
 
             try:
-                Item.clean_media_settings_for_medium(cartpos.item.media_policy, cartpos.item.media_type, cartpos.use_reusable_medium)
+                cartpos.item.is_allowed_medium(cartpos.use_reusable_medium)
             except ValidationError as e:
                 raise ValueError(str(e))
 

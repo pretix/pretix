@@ -1029,17 +1029,16 @@ class Item(LoggedModel):
                                         'gift cards for some reusable media types can be created or re-charged directly '
                                         'at the POS.'))
 
-    @staticmethod
-    def clean_media_settings_for_medium(media_policy, media_type, medium):
-        if media_policy:
+    def is_allowed_medium(self, medium):
+        if self.media_policy:
             if medium:
-                if media_policy == Item.MEDIA_POLICY_NEW:
+                if self.media_policy == Item.MEDIA_POLICY_NEW:
                     raise ValidationError(_("The configuration for the product requires a new physical medium."))
 
-                if media_type != medium.type:
+                if self.media_type != medium.type:
                     raise ValidationError(
                         _("The configuration requires a physical medium of type '%(media_type)s'."),
-                        params={"media_type": str(media_type)}
+                        params={"media_type": str(self.media_type)}
                     )
                 if not medium.active:
                     raise ValidationError(_("The physical medium is disabled."))
@@ -1047,10 +1046,10 @@ class Item(LoggedModel):
                     raise ValidationError(_("The physical medium is expired."))
             else:
                 # mo medium provided
-                if media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
+                if self.media_policy in (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND):
                     raise ValidationError(_("The configuration requires a physical medium."))
-                if media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
-                    mt = MEDIA_TYPES[media_type]
+                if self.media_policy in (Item.MEDIA_POLICY_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW, Item.MEDIA_POLICY_APPEND_OR_NEW, Item.MEDIA_POLICY_REUSE_OR_NEW):
+                    mt = MEDIA_TYPES[self.media_type]
                     if not mt.medium_created_by_server:
                         raise ValidationError(_("The configuration requires a new physical medium, which currently is not supported online."))
         elif medium:
