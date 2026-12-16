@@ -210,7 +210,9 @@ const readOnly = api.getReadOnlyMode()
             <p class="btn-group" role="group">
               <button class="btn btn-default" @click="dlgAddExisting.show()"><i class="fa fa-plus"></i> {{ gettext('Question from existing data field') }}</button>
               <button class="btn btn-default" @click="newDatafield()"><i class="fa fa-plus"></i> {{ gettext('Question from new data field') }}</button>
-              <button class="btn btn-default" @click="showAddTextblockDialog()"><i class="fa fa-plus"></i> {{ gettext('Text') }}</button>
+              <template v-if="props.questionnaire.type != 'position_checkin'">
+                <button class="btn btn-default" @click="showAddTextblockDialog()"><i class="fa fa-plus"></i> {{ gettext('Text') }}</button>
+              </template>
             </p>
           </div>
         </div>
