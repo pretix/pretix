@@ -357,6 +357,8 @@ class ItemSerializer(SalesChannelMigrationMixin, I18nAwareModelSerializer):
             self.fields['require_membership_types'].queryset = self.context['event'].organizer.membership_types.all()
             self.fields['grant_membership_type'].queryset = self.context['event'].organizer.membership_types.all()
             self.fields['limit_sales_channels'].child_relation.queryset = self.context['event'].organizer.sales_channels.all()
+            self.fields['hidden_if_available'].queryset = self.context['event'].quotas.all()
+            self.fields['hidden_if_item_available'].queryset = self.context['event'].items.all()
             self.fields['variations'].child.fields['limit_sales_channels'].child_relation.queryset = self.context['event'].organizer.sales_channels.all()
 
     def get_personalized(self, item):
@@ -549,6 +551,10 @@ class ItemCategorySerializer(I18nAwareModelSerializer):
             'is_addon', 'cross_selling_mode',
             'cross_selling_condition', 'cross_selling_match_products'
         )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['cross_selling_match_products'].child_relation.queryset = self.context['event'].items.all()
 
     def validate(self, data):
         data = super().validate(data)
@@ -1023,6 +1029,8 @@ class InlineQuestionnaireRowSerializer(I18nAwareModelSerializer):
             if value['user_datafield']:
                 if value['user_datafield'].type not in Question.TYPES_ALLOWED_AS_DEPENDENCIES:
                     raise ValidationError(_('Question dependencies can only be set to boolean or choice questions.'))
+                if value['user_datafield'].event_id != self.context["event"].pk:
+                    raise ValidationError('Question dependencies must be from the same event.')
         return value
 
     def validate(self, data):
