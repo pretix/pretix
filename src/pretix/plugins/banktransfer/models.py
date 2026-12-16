@@ -41,7 +41,7 @@ class BankImportJob(models.Model):
     )
 
     event = models.ForeignKey('pretixbase.Event', null=True, on_delete=models.CASCADE)
-    organizer = models.ForeignKey('pretixbase.Organizer', null=True, on_delete=models.CASCADE)
+    organizer = models.ForeignKey('pretixbase.Organizer', null=True, on_delete=models.CASCADE)  # always set, even if event is set
     currency = models.CharField(max_length=10, null=True)
     created = models.DateTimeField(auto_now_add=True)
     state = models.CharField(max_length=32, choices=STATES, default=STATE_PENDING)
@@ -55,6 +55,11 @@ class BankImportJob(models.Model):
             return {'event': self.event}
         else:
             return {'organizer': self.organizer}
+
+    def save(self, *args, **kwargs):
+        if not self.pk:
+            assert self.organizer_id, "Organizer may not be empty for new jobs"
+        return super().save(*args, **kwargs)
 
 
 class BankTransaction(models.Model):
@@ -77,7 +82,7 @@ class BankTransaction(models.Model):
     )
 
     event = models.ForeignKey('pretixbase.Event', null=True, on_delete=models.CASCADE)
-    organizer = models.ForeignKey('pretixbase.Organizer', null=True, on_delete=models.CASCADE)
+    organizer = models.ForeignKey('pretixbase.Organizer', null=True, on_delete=models.CASCADE)  # not set if event is set
     import_job = models.ForeignKey('BankImportJob', related_name='transactions', on_delete=models.CASCADE)
     currency = models.CharField(max_length=10, null=True)
     state = models.CharField(max_length=32, choices=STATES, default=STATE_UNCHECKED)
@@ -110,6 +115,10 @@ class BankTransaction(models.Model):
     class Meta:
         unique_together = ('event', 'organizer', 'checksum')
         ordering = ('date', 'id')
+
+    def save(self, *args, **kwargs):
+        assert (self.organizer_id or self.event_id) and not (self.organizer_id and self.event_id), "Set either organizer or event on transaction"
+        return super().save(*args, **kwargs)
 
 
 class RefundExport(models.Model):

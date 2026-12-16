@@ -385,14 +385,14 @@ def process_banktransfers(self, job: int, data: list) -> None:
                             regex_match_to_slug[e.slug.upper().replace("-", "")] = e.slug
 
                 # Match invoice numbers
-                inr_len_agg = Invoice.objects.filter(event__organizer=job.organizer).annotate(
+                if job.event:
+                    invoice_qs = Invoice.objects.filter(event=job.event)
+                else:
+                    invoice_qs = Invoice.objects.filter(organizer=job.organizer)
+                inr_len_agg = invoice_qs.annotate(
                     clen=Length('invoice_no')
                 ).aggregate(min=Min('clen'), max=Max('clen'))
-                if job.event:
-                    invoice_prefixes = Invoice.objects.filter(event=job.event)
-                else:
-                    invoice_prefixes = Invoice.objects.filter(event__organizer=job.organizer)
-                for p in invoice_prefixes.order_by().distinct().values_list('prefix', flat=True):
+                for p in invoice_qs.order_by().distinct().values_list('prefix', flat=True):
                     prefix = p.rstrip(" -")
                     prefixes.add(prefix)
                     if "-" in prefix:

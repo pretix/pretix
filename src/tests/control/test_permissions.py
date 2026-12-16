@@ -593,8 +593,8 @@ organizer_permission_urls = [
     ("event.orders:write", "organizer/dummy/banktransfer/import/", 200),
     ("event.orders:write", "organizer/dummy/banktransfer/job/1/", 404),
     ("event.orders:write", "organizer/dummy/banktransfer/action/", 200),
-    ("event.orders:write", "organizer/dummy/banktransfer/refunds/", 200),
-    ("event.orders:write", "organizer/dummy/banktransfer/export/1/", 404),
+    # ("event.orders:write", "organizer/dummy/banktransfer/refunds/", 200), special case, tested in plugin tests
+    # ("event.orders:write", "organizer/dummy/banktransfer/export/1/", 404), special case, tested in plugin tests
     ("event.orders:write", "organizer/dummy/banktransfer/sepa-export/1/", 404),
 ]
 
