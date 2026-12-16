@@ -3835,7 +3835,7 @@ msgstr ""
 "يمكن تحديد المنتج من خلال معرّفه الداخلي أو اسمه الكامل أو اسمه الداخلي."
 
 #: pretix/base/modelimport_orders.py
-msgid " (as normal product, not addon)"
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py

@@ -3850,7 +3850,7 @@ msgid ""
 msgstr "製品は、内部ID、正式名称、内部名称で指定できます。"
 
 #: pretix/base/modelimport_orders.py
-msgid " (as normal product, not addon)"
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py

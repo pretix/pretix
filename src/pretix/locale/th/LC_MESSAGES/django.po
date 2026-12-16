@@ -3786,7 +3786,7 @@ msgid ""
 msgstr "สามารถระบุสินค้าได้ด้วย ID ภายใน ชื่อเต็ม หรือชื่อที่ใช้ภายในระบบ"
 
 #: pretix/base/modelimport_orders.py
-msgid " (as normal product, not addon)"
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py

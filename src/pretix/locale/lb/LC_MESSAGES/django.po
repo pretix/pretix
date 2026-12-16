@@ -3909,7 +3909,7 @@ msgstr ""
 "Numm referenzéiert ginn."
 
 #: pretix/base/modelimport_orders.py
-msgid " (as normal product, not addon)"
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py

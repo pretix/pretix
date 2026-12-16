@@ -3824,7 +3824,7 @@ msgid ""
 msgstr "상품은 내부 ID, 전체 이름 또는 내부 이름으로 지정할 수 있습니다."
 
 #: pretix/base/modelimport_orders.py
-msgid " (as normal product, not addon)"
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py

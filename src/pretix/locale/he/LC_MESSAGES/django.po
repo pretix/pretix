@@ -3825,7 +3825,7 @@ msgid ""
 msgstr "המוצר ניתן לציון ע\"י מזהה פנימי, שם מלא או שם פנימי."
 
 #: pretix/base/modelimport_orders.py
-msgid " (as normal product, not addon)"
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
