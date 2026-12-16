@@ -779,7 +779,7 @@ def _redeem_process(*, checkinlists, raw_barcode, answers_data, datetime, force,
                 | {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_CHOICE, Question.TYPE_CHOICE_MULTIPLE)}
             )
             boolean_fields = (
-                {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type in (Question.TYPE_BOOLEAN)}
+                {qc.user_datafield_id for qc in checkin_questions if qc.datafield_type == Question.TYPE_BOOLEAN}
             )
             new_answers_data = []
             for k, v in answers_data.items():
