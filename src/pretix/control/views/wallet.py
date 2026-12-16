@@ -49,6 +49,7 @@ def get_editor_placeholders(event):
                     "label": (localizable_to_dict(p.label, event.settings.locales)),
                     "sample": str(context.render_sample(p)),
                     "required_context": list(sorted(p.required_context)),
+                    "group": p.group
                 }
                 for pid, p in ps.items()
             }

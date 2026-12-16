@@ -40,13 +40,13 @@ async function openPreview (e: Event) {
 	})
 }
 
-const platformChoices = computed((): [string, string][] => {
+const platformChoices = computed(() => {
 	return [
-		[null, 'Do not generate pass'],
-		...Object.values(store.platform.styles).map((x): [string, string] => [
-			x.identifier,
-			x.name,
-		]),
+		{ value: null, label: 'Do not generate pass' },
+		...Object.values(store.platform.styles).map((x) => ({
+			value: x.identifier,
+			label: x.name,
+		})),
 	]
 })
 
@@ -85,7 +85,7 @@ const previewRenderer = computed(() => {
 		.tabbed-form.tab-content
 			.tab-pane.active.row
 				.col-md-6.col-lg-8
-					Select.form-group(label="Style" :modelValue="store.style?.identifier || null" :choices="platformChoices" @update:modelValue="store.setStyle")
+					Select.form-group(label="Style" :modelValue="store.style?.identifier || null" :choices="platformChoices" @update:model-value="store.setStyle")
 					StyleSettings(v-if="!!store.style")
 				.col-md-6.col-lg-4(style="position: sticky; top: 10px;")
 					.panel.panel-default

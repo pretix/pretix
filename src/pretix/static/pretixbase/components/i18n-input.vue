@@ -17,9 +17,12 @@ const props = defineProps<{
 	required?: boolean;
 }>()
 
-const modelValue = defineModel<Record<string, string> | string>({ default: () => ({}) })
+const modelValue = defineModel<LocalizableString>({ default: () => ({}) })
 
 watchEffect(() => {
+	if (modelValue.value === null) {
+		modelValue.value = { }
+	}
 	// Make sure modelValue is a LocalizableString in the "classic" form: a mapping from the locales in props.locales to strings
 	// If the key is just a string, set the first language to it
 	if (typeof modelValue.value === 'string') {

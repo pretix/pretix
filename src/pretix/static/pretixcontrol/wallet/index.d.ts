@@ -17,6 +17,7 @@ type Placeholder = {
 	label: LocalizableString;
 	sample: string;
 	required_context: string[];
+	group: LocalizableString;
 }
 
 type Styles = Record<string, Style>
@@ -131,4 +132,10 @@ type PreviewProps = {
 		{ label?: LocalizableString; content: LocalizableString }
 	>;
 	settings: Record<string, SettingValue>;
+}
+
+type SelectEntry = {
+	label: string;
+	value: string | null;
+	group?: string | null;
 }

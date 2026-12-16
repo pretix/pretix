@@ -43,6 +43,15 @@ class BaseWalletPlaceholder:
         """
         return self.label
 
+    @property
+    def group(self) -> MaybeTranslatedString | None:
+        """
+        The name of the group of placeholders this belongs to. All placeholders with the same group will be shown together in the control ui.
+
+        Return None is this does not belong to a group.
+        """
+        return None
+
     def render(self, **context):
         raise NotImplementedError()
 
@@ -109,12 +118,16 @@ class FunctionalWalletTextPlaceholder(BaseWalletTextPlaceholder):
         sample: (
             None | MaybeTranslatedString | Callable[..., MaybeTranslatedString]
         ) = None,
+        control_label: MaybeTranslatedString | None = None,
+        group: MaybeTranslatedString | None = None,
     ):
         self._identifier = identifier
         self._label = label
         self._args = args
         self.render = func
         self._sample = sample
+        self._control_label = control_label
+        self._group = group
 
     def __repr__(self):
         return f"FunctionalWalletTextPlaceholder(identifier={self.identifier!r}, label={self.label!r})"
@@ -126,6 +139,17 @@ class FunctionalWalletTextPlaceholder(BaseWalletTextPlaceholder):
     @property
     def label(self):
         return self._label
+
+    @property
+    def control_label(self):
+        if self._control_label:
+            return self._control_label
+
+        return self._label
+
+    @property
+    def group(self):
+        return self._group
 
     @property
     def required_context(self) -> set[str]:

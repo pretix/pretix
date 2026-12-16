@@ -105,16 +105,34 @@ def website(order_position, order):
 def base_text_placeholders(sender: Event, **kwargs):
     return [
         FunctionalWalletTextPlaceholder(
+            "organizer",
+            GettextLocalizableString.gettext("Organizer"),
+            {"organizer"},
+            lambda organizer: organizer.name,
+            control_label=GettextLocalizableString.gettext("Organizer Name"),
+            group=GettextLocalizableString.gettext("Organizer"),
+        ),
+        FunctionalWalletTextPlaceholder(
+            "organizer_contact",
+            GettextLocalizableString.gettext("Organizer Contact"),
+            {"event"},
+            lambda event: event.settings.contact_mail,
+            "contact@example.com",
+            group=GettextLocalizableString.gettext("Organizer"),
+        ),
+        FunctionalWalletTextPlaceholder(
             "event",
             GettextLocalizableString.gettext("Event"),
             {"event"},
             lambda event: event.name,
+            group=GettextLocalizableString.gettext("Event"),
         ),
         FunctionalWalletTextPlaceholder(
             "event_slug",
             GettextLocalizableString.gettext("Event Slug"),
             {"event"},
             lambda event: event.slug,
+            group=GettextLocalizableString.gettext("Event"),
         ),
         FunctionalWalletTextPlaceholder(
             "admission",
@@ -122,66 +140,76 @@ def base_text_placeholders(sender: Event, **kwargs):
             {"subevent_or_event"},
             admission,
             date_from,
+            group=GettextLocalizableString.gettext("Event"),
         ),
         FunctionalWalletTextPlaceholder(
             "date_from",
             GettextLocalizableString.gettext("Begin"),
             {"subevent_or_event"},
             date_from,
+            group=GettextLocalizableString.gettext("Event"),
         ),
         FunctionalWalletTextPlaceholder(
             "admission_or_date_from",
             GettextLocalizableString.gettext("Admission or Date From"),
             {"subevent_or_event"},
             admission_or_date_from,
+            group=GettextLocalizableString.gettext("Event"),
         ),
         FunctionalWalletTextPlaceholder(
             "order",
             GettextLocalizableString.gettext("Order Code"),
             {"order"},
             lambda order: order.code,
+            group=GettextLocalizableString.gettext("Order"),
         ),
         FunctionalWalletTextPlaceholder(
             "total",
             GettextLocalizableString.gettext("Order Total"),
             {"event", "order"},
             lambda event, order: money_filter(order.total, event.currency),
+            group=GettextLocalizableString.gettext("Order"),
         ),
         FunctionalWalletTextPlaceholder(
             "order_email",
             GettextLocalizableString.gettext("Order Email"),
             {"order"},
             lambda order: order.email,
+            group=GettextLocalizableString.gettext("Order"),
         ),
         FunctionalWalletTextPlaceholder(
             "price",
-            GettextLocalizableString.gettext("Item Price"),
+            GettextLocalizableString.gettext("Product Price"),
             {"event", "order_position"},
             lambda event, order_position: money_filter(
                 order_position.price, event.currency
             ),
+            group=GettextLocalizableString.gettext("Product"),
         ),
         FunctionalWalletTextPlaceholder(
             "secret",
             GettextLocalizableString.gettext("Order Secret (QR-Code-Content)"),
             {"order_position"},
             lambda order_position: order_position.secret,
+            group=GettextLocalizableString.gettext("Order"),
         ),
         FunctionalWalletTextPlaceholder(
             "item",
-            GettextLocalizableString.gettext("Product"),
+            GettextLocalizableString.gettext("Product Name"),
             {"item"},
             lambda item: item.name,
+            group=GettextLocalizableString.gettext("Product"),
         ),
         FunctionalWalletTextPlaceholder(
             "item_description",
             GettextLocalizableString.gettext("Product description"),
             {"item"},
             lambda item: item.description,
+            group=GettextLocalizableString.gettext("Product"),
         ),
         FunctionalWalletTextPlaceholder(
             "item_with_variation",
-            GettextLocalizableString.gettext("Product and variation"),
+            GettextLocalizableString.gettext("Product and variation name"),
             {"order_position"},
             lambda order_position: (
                 FormattingLocalizableString(
@@ -192,6 +220,7 @@ def base_text_placeholders(sender: Event, **kwargs):
                 if order_position.variation
                 else order_position.item.name
             ),
+            group=GettextLocalizableString.gettext("Product"),
         ),
         FunctionalWalletTextPlaceholder(
             "seat",
@@ -201,6 +230,7 @@ def base_text_placeholders(sender: Event, **kwargs):
                 FormattingLocalizableString("{seat}", seat=seat) if seat else None
             ),
             GettextLocalizableString.gettext("Ground floor, Row 3, Seat 4"),
+            group=GettextLocalizableString.gettext("Seating"),
         ),
         FunctionalWalletTextPlaceholder(
             "seat_zone",
@@ -208,6 +238,7 @@ def base_text_placeholders(sender: Event, **kwargs):
             {"seat"},
             lambda seat: seat.zone_name,
             GettextLocalizableString.gettext("Ground floor"),
+            group=GettextLocalizableString.gettext("Seating"),
         ),
         FunctionalWalletTextPlaceholder(
             "seat_row",
@@ -215,6 +246,7 @@ def base_text_placeholders(sender: Event, **kwargs):
             {"seat"},
             lambda seat: seat.row_label or seat.row_name,
             "C",
+            group=GettextLocalizableString.gettext("Seating"),
         ),
         FunctionalWalletTextPlaceholder(
             "seat_number",
@@ -222,12 +254,14 @@ def base_text_placeholders(sender: Event, **kwargs):
             {"seat"},
             lambda seat: seat.seat_label or seat.seat_number,
             "5",
+            group=GettextLocalizableString.gettext("Seating"),
         ),
         FunctionalWalletTextPlaceholder(
             "attendee_name",
             GettextLocalizableString.gettext("Attendee name"),
             {"order_position"},
             lambda order_position: order_position.attendee_name,
+            group=GettextLocalizableString.gettext("Attendee"),
         ),
         FunctionalWalletTextPlaceholder(
             "program_start",
@@ -243,6 +277,7 @@ def base_text_placeholders(sender: Event, **kwargs):
                 if item.program_times.all()
                 else None
             ),
+            group=GettextLocalizableString.gettext("Product"),
         ),
         FunctionalWalletTextPlaceholder(
             "program_end",
@@ -258,25 +293,7 @@ def base_text_placeholders(sender: Event, **kwargs):
                 if item.program_times.all()
                 else None
             ),
-        ),
-        FunctionalWalletTextPlaceholder(
-            "organizer",
-            GettextLocalizableString.gettext("Organizer"),
-            {"organizer"},
-            lambda organizer: organizer.name,
-        ),
-        FunctionalWalletTextPlaceholder(
-            "organizer_contact",
-            GettextLocalizableString.gettext("Organizer Contact"),
-            {"event"},
-            lambda event: event.settings.contact_mail,
-            "contact@example.com",
-        ),
-        FunctionalWalletTextPlaceholder(
-            "order_code",
-            GettextLocalizableString.gettext("Order Code"),
-            {"order"},
-            lambda order: order.code,
+            group=GettextLocalizableString.gettext("Product"),
         ),
         FunctionalWalletTextPlaceholder(
             "purchase_date",
@@ -286,11 +303,13 @@ def base_text_placeholders(sender: Event, **kwargs):
                 order.datetime.astimezone(subevent_or_event.timezone),
                 "SHORT_DATETIME_FORMAT",
             ),
+            group=GettextLocalizableString.gettext("Order"),
         ),
         FunctionalWalletTextPlaceholder(
             "website",
             GettextLocalizableString.gettext("Website"),
             {"order_position", "order"},
             website,
+            group=GettextLocalizableString.gettext("Event"),
         ),
     ]

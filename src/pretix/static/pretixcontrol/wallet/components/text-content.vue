@@ -7,7 +7,7 @@ import { StoreKey } from '../walletStore'
 const store = inject(StoreKey)!
 
 defineProps<{
-	placeholderChoices: [string | null, string][];
+	placeholderChoices: SelectEntry[];
 }>()
 
 const entry = defineModel<FieldEntry>({ required: true })
@@ -34,11 +34,11 @@ const selection = computed({
 })
 
 const textContent = computed({
-	get () {
+	get (): LocalizableString {
 		if (entry.value.type === 'placeholder') {
 			return ''
 		} else if (entry.value.type === 'custom') {
-			return entry.value.content
+			return entry.value.content || null
 		} else {
 			throw Error('Unknown entry type')
 		}

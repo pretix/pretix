@@ -20,11 +20,11 @@ const fieldConfig = defineModel<PlaceholderFieldGroupConfig>({
 	required: true,
 })
 
-const overflowOptions = computed((): Array<[string | null, string]> => {
+const overflowOptions = computed((): SelectEntry[] => {
 	if (props.fieldgroup.overflows.length > 0) {
 		return [
-			...props.fieldgroup.overflows.map((x): [string, string] => [x, store.fieldgroups[x]?.name]),
-			[null, 'Do not overflow'],
+			...props.fieldgroup.overflows.map((x) => ({ value: x, label: store.fieldgroups[x]?.name })),
+			{ value: null, label: gettext('Do not overflow') },
 		]
 	} else {
 		return []
@@ -51,12 +51,21 @@ watchEffect(() => {
 
 const placeholderChoices = computed(() => {
 	const availableContext = new Set(props.fieldgroup.context_args)
-	const choices = Object.entries(store.placeholders.text)
+	let placeholders
+	if (props.fieldgroup.content_type == 'image') {
+		placeholders = store.placeholders.image
+	} else {
+		placeholders = store.placeholders.text
+	}
+	const choices: SelectEntry[] = Object.entries(placeholders)
 		.filter(([_, { required_context }]) =>
 			new Set(required_context).isSubsetOf(availableContext),
 		)
-		.map(([k, v]): [string, string] => [k, localize_string(v.label)!])
-	choices.push(['other', gettext('Other…')])
+		.map(([k, v]) => ({ value: k, label: localize_string(v.label)!, group: localize_string(v.group) }))
+
+	if (props.fieldgroup.content_type == 'text') {
+		choices.push({ value: 'other', label: gettext('Other…') })
+	}
 	return choices
 })
 
@@ -122,7 +131,7 @@ const placeholders = computed(() => {
 								Select(
 									v-else-if="fieldgroup.content_type == 'image'"
 									v-model="fieldConfig.entries[n - 1].content"
-									:choices="Object.entries(store.placeholders.image).map(([k, v]) => [k, localize_string(v.label)])"
+									:choices="placeholderChoices"
 								)
 							td.text-right
 								button.btn.btn-danger.form-control-static(v-if="fieldConfig.entries.length > (fieldgroup.min_entries||0)" type="button" @click="fieldConfig.entries.splice(n - 1, 1)")
