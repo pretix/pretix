@@ -3024,7 +3024,7 @@ class OrderPosition(AbstractPosition):
             try:
                 cartpos.item.is_allowed_medium(cartpos.use_reusable_medium)
             except ValidationError as e:
-                raise ValueError(str(e))
+                raise ValueError(" ".join(e.messages))
 
             if medium := cartpos.use_reusable_medium:
                 medium.add_or_set_orderposition(op, log_data={'by_order': order.code})

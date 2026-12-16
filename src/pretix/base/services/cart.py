@@ -295,7 +295,7 @@ def _check_position_constraints(
     try:
         item.is_allowed_medium(use_reusable_medium)
     except ValidationError as e:
-        raise CartPositionError(str(e))
+        raise CartPositionError(" ".join(e.messages))
 
     # Item removed from sales channel
     if not item.all_sales_channels:
