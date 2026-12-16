@@ -20,7 +20,6 @@
     </form>
 {% endfor %}
 {% for b in wallet_buttons|getitem:line %}
-    {% comment %} TODO(wallet): move views to core {% endcomment %}
     <form
         action="{% spaceless %}{% if position_page %}
             {% eventurl event "presale:event.order.position.wallet.get" secret=position_page.web_secret order=order.code platform=b.identifier pid=line.pk position=position_page.positionid %}

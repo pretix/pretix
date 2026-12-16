@@ -1,6 +1,5 @@
 import datetime
 import logging
-from functools import cached_property
 
 from django.contrib.auth.models import AnonymousUser
 from django.http.response import Http404
@@ -16,7 +15,6 @@ from rest_framework.authentication import (
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from pretix.base.models.orders import OrderPosition
 from pretix.helpers.http import ChunkBasedFileResponse
 from pretix.presale.views import EventViewMixin
 from pretix.presale.views.order import OrderDetailMixin
@@ -184,18 +182,14 @@ class LogView(APIView):
         return Response({})
 
 
-class DownloadPassView(EventViewMixin, OrderDetailMixin, View):
-    @cached_property
-    def order_position(self):
-        try:
-            return self.order.positions.get(pk=self.kwargs.get('position'))
-        except OrderPosition.DoesNotExist:
-            return None
-
+class DownloadPassView(EventViewMixin, View):
     def get(self, request, *args, **kwargs):
-        if not self.order_position:
-            return Http404()
-        pass_obj = get_object_or_404(AppleWalletPass, order_position=self.order_position)
+        try:
+            pass_obj = AppleWalletPass.objects.get_by_auth_token(
+                self.kwargs.get("auth_token")
+            )
+        except AppleWalletPass.DoesNotExist:
+            raise Http404()
         resp = ChunkBasedFileResponse(pass_obj.content.file, content_type="application/vnd.apple.pkpass")
         resp['Content-Disposition'] = 'attachment; filename="{}"'.format(pass_obj.serial_number + ".pkpass").encode('ascii', 'ignore')
         return resp

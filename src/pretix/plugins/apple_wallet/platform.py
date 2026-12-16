@@ -40,16 +40,14 @@ class ApplePlatform(WalletPlatform):
                 )
             layout = op_layout.pass_layout
 
-        layout.generate(position)
+        pass_obj = layout.generate(position)
 
-        # TODO(wallet): !! Do not leak order secret here !!
         return eventreverse_absolute(
             self.event,
             "plugins:apple_wallet:download",
             kwargs={
                 "order": position.order.code,
-                "secret": position.order.secret,
-                "position": position.pk,
+                "auth_token": pass_obj.auth_token,
             },
         )
 

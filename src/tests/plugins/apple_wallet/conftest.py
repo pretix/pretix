@@ -45,7 +45,6 @@ def order(env):
         category=None,
         default_price=23,
         admission=True,
-        personalized=True,
     )
     o.positions.create(item=ticket, price=23)
     return o

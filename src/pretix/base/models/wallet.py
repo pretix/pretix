@@ -75,7 +75,7 @@ class WalletPlatformLayout(LoggedModel):
 
     @property
     def pass_layout(self):
-        from ...base.wallet.platforms import pass_style_registry
+        from pretix.base.wallet import pass_style_registry
 
         style, _meta = pass_style_registry.get(active_in=self.parent.event, identifier=(self.platform, self.style))
         if style:

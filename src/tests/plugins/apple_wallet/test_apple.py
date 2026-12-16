@@ -419,7 +419,6 @@ def test_generate_pass_background_image_hack(apple_env, order):
     op = order.positions.first()
 
     c = CachedFile.objects.create(type="image/png", filename="test.png")
-    # TODO(wallet): update static path
     c.file.save(
         "test.png",
         ContentFile(open(finders.find("pretixbase/img/pretix-icon.png"), "rb").read()),

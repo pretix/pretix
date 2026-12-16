@@ -48,7 +48,7 @@ event_patterns = [
         name="apple_log",
     ),
     re_path(
-        r"^order/(?P<order>[^/]+)/(?P<secret>[A-Za-z0-9]+)/wallet/apple/download/(?P<position>[0-9]+)/$",
+        r"^order/(?P<order>[^/]+)/wallet/apple/download/(?P<auth_token>[^/]+)/$",
         DownloadPassView.as_view(),
         name="download",
     ),
