@@ -45,7 +45,7 @@ class AppleWalletPassQuerySet(models.QuerySet):
         except AppleWalletPass.DoesNotExist:
             # Do a hash comparison as well to harden against timing attacks
             dummy_hash = salted_hmac(
-                key_salt="pretix.plugins.wallet.AppleWalletPass.auth_token",
+                key_salt="pretix.plugins.apple_wallet.AppleWalletPass.auth_token",
                 algorithm="sha256",
                 value=str(12345),
                 secret=dummy,
@@ -91,7 +91,7 @@ class AppleWalletPass(models.Model):
             str(self.order_position.pk)
             + ":"
             + salted_hmac(
-                key_salt="pretix.plugins.wallet.AppleWalletPass.auth_token",
+                key_salt="pretix.plugins.apple_wallet.AppleWalletPass.auth_token",
                 algorithm="sha256",
                 secret=self.order_position.web_secret,
                 value=str(self.order_position.pk),
