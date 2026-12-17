@@ -41,7 +41,7 @@
         <li class="text-right flip">
             <a {% if subevent_list.has_after %}href="?{% url_replace request "date" subevent_list.after|date:"Y-m" %}"{% else %}disabled{% endif %}
                 class="btn btn-default" data-save-scrollpos aria-label="{% blocktrans with month=subevent_list.after|date:"F Y" %}Show next month, {{ month }}{% endblocktrans %}">
-                <span class="hidden-xs">{{ subevent_list.after|date:"F Y" }}</span>
+                <span class="hidden-xs">{{ subevent_list.after|date:"F Y" }}&nbsp;</span>
                 {% icon "chevron-right" %}
             </a>
         </li>
