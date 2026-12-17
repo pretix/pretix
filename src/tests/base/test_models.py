@@ -2169,6 +2169,30 @@ class ItemTest(TestCase):
         assert not Item.objects.filter_available().exists()
         assert Item.objects.filter_available(voucher=v).exists()
 
+        i.hide_without_voucher = False
+        i.save()
+        assert Item.objects.filter_available().exists()
+        i.media_policy = Item.MEDIA_POLICY_REUSE
+        i.save()
+        assert not Item.objects.filter_available().exists()
+
+        bundled_item = Item.objects.create(
+            event=self.event, name="T-Shirt", default_price=25,
+            require_bundling=True,
+        )
+        ItemBundle.objects.create(
+            base_item=i,
+            bundled_item=bundled_item,
+            designated_price=0.0,
+            count=2,
+        )
+        i.media_policy = Item.MEDIA_POLICY_REUSE_OR_NEW
+        i.save()
+        assert Item.objects.filter_available().exists()
+        bundled_item.media_policy = Item.MEDIA_POLICY_APPEND
+        bundled_item.save()
+        assert not Item.objects.filter_available().exists()
+
     @classscope(attr='o')
     def test_meta_data_inheritance(self):
         prop = self.event.item_meta_properties.create(name="day", default="Monday")

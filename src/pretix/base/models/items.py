@@ -54,7 +54,7 @@ from django.core.validators import (
     MaxLengthValidator, MinLengthValidator, MinValueValidator, RegexValidator,
 )
 from django.db import models
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
 from django.utils import formats
 from django.utils.crypto import get_random_string
 from django.utils.functional import cached_property
@@ -339,6 +339,18 @@ def filter_available(qs, channel='web', voucher=None, allow_addons=False, allow_
         q &= Q(Q(category__isnull=True) | Q(category__is_addon=False))
     if not allow_cross_sell:
         q &= Q(Q(category__isnull=True) | ~Q(category__cross_selling_mode='only'))
+
+    # hide products and bundles that contain products, that require a reusable medium
+    media_policies_requiring_medium = (Item.MEDIA_POLICY_REUSE, Item.MEDIA_POLICY_APPEND)
+    q &= ~Q(media_policy__in=media_policies_requiring_medium)
+    q &= ~Q(
+        Exists(
+            ItemBundle.objects.filter(
+                base_item=OuterRef('pk'),
+                bundled_item__media_policy__in=media_policies_requiring_medium,
+            )
+        )
+    )
 
     if voucher:
         if voucher.item_id:
