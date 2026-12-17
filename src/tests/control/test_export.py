@@ -641,6 +641,10 @@ def test_organizer_edit_restrictions_event_expansion(client, env):
         client, user, s1,
         {"dummy_orders-all_events": "on", "dummy_orders-events": None},
     )
+    assert not _patch_org_export(
+        client, user, s1,
+        {"dummy_orders-all_events": None, "dummy_orders-events": None},
+    )
     # User 2 can expand
     assert _patch_org_export(
         client, user2, s1,

@@ -102,6 +102,15 @@ class EventsTest(SoupTest):
         resp = self.client.get('/control/event/%s/%s/quickstart/' % (self.orga1.slug, self.event1.slug))
         self.assertRedirects(resp, '/control/event/%s/%s/' % (self.orga1.slug, self.event1.slug))
 
+    def test_quick_setup_partial_permission(self):
+        self.team1.all_event_permissions = False
+        self.team1.limit_event_permissions = {
+            "event.settings.general:write": True
+        }
+        self.team1.save()
+        resp = self.client.get('/control/event/%s/%s/quickstart/' % (self.orga1.slug, self.event1.slug))
+        self.assertRedirects(resp, '/control/event/%s/%s/' % (self.orga1.slug, self.event1.slug))
+
     def test_quick_setup_total_quota(self):
         doc = self.get_doc('/control/event/%s/%s/quickstart/' % (self.orga1.slug, self.event1.slug))
         doc.select("[name=show_quota_left]")[0]['checked'] = "checked"

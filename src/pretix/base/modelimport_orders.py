@@ -128,7 +128,9 @@ class ItemColumn(ImportColumn):
     identifier = 'item'
     verbose_name = gettext_lazy('Product')
     default_value = None
-    help_text = gettext_lazy('The product can be specified by its internal ID, full name or internal name.')
+    help_text = gettext_lazy(
+        'The product can be specified by its internal ID, full name or internal name. '
+        'Importing add-on products is currently unsupported, they will be added as normal products instead.')
 
     @cached_property
     def items(self):
@@ -136,7 +138,10 @@ class ItemColumn(ImportColumn):
 
     def static_choices(self):
         return [
-            (str(p.pk), str(p)) for p in self.items
+            (
+                str(p.pk),
+                str(p) + (_(" (as normal product, not addon)") if p.category and p.category.is_addon else "")
+            ) for p in self.items
         ]
 
     def clean(self, value, previous_values):

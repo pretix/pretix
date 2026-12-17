@@ -79,6 +79,7 @@ from pretix.base.invoicing.transmission import (
     get_transmission_types, transmission_providers,
 )
 from pretix.base.models import Event, LogEntry, Order, TaxRule, Voucher
+from pretix.base.models.auth import EventPermissionSet
 from pretix.base.models.event import EventMetaValue
 from pretix.base.services import tickets
 from pretix.base.services.invoices import build_preview_invoice_pdf
@@ -1580,7 +1581,26 @@ class QuickSetupView(EventPermissionRequiredMixin, FormView):
                 'organizer': request.event.organizer.slug,
                 'event': request.event.slug
             }))
+        if not QuickSetupView.user_has_permission(request, request.event):
+            messages.info(request, _('You do not have sufficient permission to use this feature.'))
+            return redirect(reverse('control:event.index', kwargs={
+                'organizer': request.event.organizer.slug,
+                'event': request.event.slug
+            }))
         return super().dispatch(request, *args, **kwargs)
+
+    @classmethod
+    def user_has_permission(cls, request, event):
+        if request.user.has_active_staff_session(request.session.session_key):
+            return True
+        eventpermset = EventPermissionSet(
+            request.user.get_event_permission_set(event.organizer, event)
+        )
+        return (
+            'event.settings.general:write' in eventpermset and
+            'event.settings.payment:write' in eventpermset and
+            'event.items:write' in eventpermset
+        )
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()

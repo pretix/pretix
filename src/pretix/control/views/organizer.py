@@ -1054,9 +1054,12 @@ class TeamMemberView(OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin,
 
         if 'remove-member' in request.POST:
             try:
-                user = User.objects.get(pk=request.POST.get('remove-member'))
+                user = User.objects.get(
+                    teams__id=self.object.pk,
+                    pk=request.POST.get('remove-member')
+                )
             except (User.DoesNotExist, ValueError):
-                pass
+                return redirect(self.get_success_url())
             else:
                 other_admin_teams = self.request.organizer.teams.exclude(pk=self.object.pk).filter(
                     TeamQuerySet.organizer_permission_q("organizer.teams:write"),
@@ -2267,7 +2270,7 @@ class ExportView(OrganizerPermissionRequiredMixin, ExportMixin, ListView):
                     self.request.organizer, self.exporter.get_required_organizer_permission(), request=self.request
                 )
             else:
-                if export_form_data.get("all_events", False):
+                if export_form_data.get("all_events", False) or export_form_data.get("events") is None:
                     # Test scenario 1/2 in test_organizer_edit_restrictions
                     return self.request.user.teams.filter(
                         TeamQuerySet.event_permission_q(self.exporter.get_required_event_permission()),

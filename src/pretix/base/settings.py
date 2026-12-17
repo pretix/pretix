@@ -50,6 +50,7 @@ from django.core.validators import (
 )
 from django.db.models import Model
 from django.utils.functional import lazy
+from django.utils.html import format_html
 from django.utils.text import format_lazy
 from django.utils.translation import (
     gettext, gettext_lazy as _, gettext_noop, pgettext, pgettext_lazy,
@@ -152,6 +153,8 @@ class LazyI18nStringList(UserList):
     def unserialize(cls, s):
         return cls(json.loads(s))
 
+
+format_html_lazy = lazy(format_html, str)
 
 DEFAULTS = {
     'allowed_restricted_plugins': {
@@ -1173,6 +1176,24 @@ DEFAULTS = {
             widget=forms.CheckboxSelectMultiple,
             choices=[],
         )
+    },
+    'payment_choice_based_on_order_channel': {
+        'default': 'True',  # overridden in Event.set_defaults
+        'type': bool,
+        'form_class': forms.BooleanField,
+        'form_kwargs': dict(
+            label=format_html_lazy(
+                '{} <div class="label label-default">{}</div>',
+                _('Only allow payment methods available for an order\'s original sales channel'),
+                _('Deprecated'),
+            ),
+            help_text=_("If this option is set, an order will always only have payment methods available based on "
+                        "the sales channel it was created on. Otherwise, the payment methods will be based on the "
+                        "sales channel used to access the order. We plan to remove this option, please contact us "
+                        "for alternatives if you rely on this."),
+            widget=forms.CheckboxInput,
+        ),
+        'serializer_class': serializers.BooleanField,
     },
     'presale_start_show_date': {
         'default': 'True',

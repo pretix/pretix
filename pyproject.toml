@@ -65,7 +65,7 @@ dependencies = [
   "kombu==5.7.*",
   "libsass==0.23.*",
   "lxml",
-  "markdown==3.11.2",
+  "markdown==3.11.4",
   "mt-940==4.30.*",
   "oauthlib==3.3.*",
   "openpyxl==3.1.*",
