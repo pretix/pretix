@@ -590,7 +590,8 @@ class InlineQuestionOptionSerializer(I18nAwareModelSerializer):
 
 class DatafieldRelatedField(serializers.SlugRelatedField):
     default_error_messages = {
-        'invalid_choice': _('"{input}" is not a valid choice.')
+        'invalid_choice': _('"{input}" is not a valid choice.'),
+        'incorrect_type': _('Incorrect type. Expected string or null, received {data_type}.'),
     }
 
     def __init__(self, *args, **kwargs):
