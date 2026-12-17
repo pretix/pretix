@@ -108,6 +108,7 @@ ALL_LANGUAGES = [
     ('id', _('Indonesian')),
     ('it', _('Italian')),
     ('ja', _('Japanese')),
+    ('ko', _('Korean')),
     ('lv', _('Latvian')),
     ('nb-no', _('Norwegian Bokmål')),
     ('pl', _('Polish')),

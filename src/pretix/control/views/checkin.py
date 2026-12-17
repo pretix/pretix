@@ -195,6 +195,7 @@ class CheckInListShow(EventPermissionRequiredMixin, PaginationMixin, CheckInList
 
 class CheckInListBulkRevertConfirmView(CheckInListQueryMixin, EventPermissionRequiredMixin, TemplateView):
     template_name = "pretixcontrol/checkin/bulk_revert_confirm.html"
+    permission = AnyPermissionOf('event.orders:write', 'event.orders:checkin')
 
     def get(self, request, *args, **kwargs):
         return HttpResponseNotAllowed(permitted_methods=["POST"])

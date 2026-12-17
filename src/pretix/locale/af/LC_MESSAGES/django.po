@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 09:53+0000\n"
-"PO-Revision-Date: 2026-12-03 13:08+0000\n"
-"Last-Translator: Llewelyn Barkhuizen <llewelyn@akademia.ac.za>\n"
+"PO-Revision-Date: 2026-12-09 11:02+0000\n"
+"Last-Translator: Johan Engelbrecht <johan.engelbrecht@akademia.ac.za>\n"
 "Language-Team: Afrikaans <https://translate.pretix.eu/projects/pretix/pretix/"
 "af/>\n"
 "Language: af\n"
@@ -429,12 +429,12 @@ msgstr ""
 #: pretix/api/views/order.py pretix/control/views/orders.py
 #: pretix/presale/views/order.py
 msgid "You cannot generate an invoice for this order."
-msgstr "Jy kan nie ŉ faktuur vir hierdie bestelling genereer nie."
+msgstr "Jy kan nie ŉ faktuur vir hierdie bespreking genereer nie."
 
 #: pretix/api/views/order.py pretix/control/views/orders.py
 #: pretix/presale/views/order.py
 msgid "An invoice for this order already exists."
-msgstr "ŉ Faktuur vir hierdie bestelling bestaan reeds."
+msgstr "ŉ Faktuur vir hierdie bespreking bestaan reeds."
 
 #: pretix/api/views/order.py pretix/base/services/cart.py
 #: pretix/base/services/orders.py pretix/presale/views/order.py
@@ -458,7 +458,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/views/orders.py
 msgid "Order canceled"
-msgstr "Bestelling gekanselleer"
+msgstr "Bespreking gekanselleer"
 
 #: pretix/api/webhooks.py pretix/base/notifications.py
 msgid "Order reactivated"

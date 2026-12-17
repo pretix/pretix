@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-09-30 07:26+0000\n"
-"PO-Revision-Date: 2026-02-01 21:00+0000\n"
-"Last-Translator: z3rrry <z3rrry@gmail.com>\n"
+"PO-Revision-Date: 2026-12-07 05:00+0000\n"
+"Last-Translator: Sungjoon Moon <sumoon@seoulsaram.org>\n"
 "Language-Team: Korean <https://translate.pretix.eu/projects/pretix/pretix-js/"
 "ko/>\n"
 "Language: ko\n"
@@ -17,36 +17,36 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
 msgid "Marked as paid"
-msgstr "유로로 표시됨"
+msgstr "결제 완료로 표시됨"
 
 #: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
 msgid "Comment:"
-msgstr "의견"
+msgstr "비고:"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "PayPal"
-msgstr "페이팔 (온라인 결제 시스템)"
+msgstr "PayPal"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Venmo"
-msgstr "벤모 (모바일 간편 송금 서비스-P2P의 개인간 결제 플랫폼)"
+msgstr "Venmo"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 #: pretix/static/pretixpresale/js/walletdetection.js
 msgid "Apple Pay"
-msgstr "애플 페이 (모바일 간편 결제 시스템 -NFC 기반 전자 지갑 서비스)"
+msgstr "Apple Pay"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Itaú"
-msgstr "이따우 (브라질 대형 민간 은행)"
+msgstr "Itaú"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "PayPal Credit"
-msgstr "페이팔 신용 결제 서비스"
+msgstr "PayPal Credit"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Credit Card"
@@ -54,131 +54,118 @@ msgstr "신용카드"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "PayPal Pay Later"
-msgstr "페이팔 후불 결제 서비스"
+msgstr "PayPal Pay Later"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "iDEAL | Wero"
-msgstr ""
+msgstr "iDEAL | Wero"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "SEPA Direct Debit"
-msgstr "SEPA 자동이체 (유럽 단일 결제 지역 자동이체 서비스)"
+msgstr "SEPA 자동이체"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Bancontact"
-msgstr "반콘택트 (벨기에 직불 결제 시스템)"
+msgstr "Bancontact"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "giropay"
-msgstr "지로페이 (독일 온라인 은행 계좌 이체 서비스)"
+msgstr "giropay"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "SOFORT"
-msgstr "조포르트 (PIN과 TAN 인증을 이용한 유럽 온라인 뱅킹 기반 결제 수단)"
+msgstr "SOFORT"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "eps"
-msgstr "이피에스 (오스트리아 실시간 은행 계좌 이체 결제 서비스)"
+msgstr "eps"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "MyBank"
-msgstr "마이뱅크 (SEPA 기반 온라인 결제 서비스)"
+msgstr "MyBank"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Przelewy24"
-msgstr "프세레비24 (폴란드 인터넷 뱅킹 기반 결제 서비스)"
+msgstr "Przelewy24"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Verkkopankki"
-msgstr "핀란드 온라인 뱅킹 결제 시스템"
+msgstr "Verkkopankki"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "PayU"
-msgstr ""
-"페이유 (인도 및 중남미 글로벌 결제 게이트 웨이, 신용카드,은행 이체, 디지털 지"
-"갑의 결제를 지원)"
+msgstr "PayU"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "BLIK"
-msgstr ""
-"블릭 (폴란드 모바일 결제 시스템, 앱기반 OR코드/코드 입력 방식 결제 수단)"
+msgstr "BLIK"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Trustly"
-msgstr ""
-"트러스트리 (스웨덴에 본사를 둔 핀테크 기업, 유럽 및 미국의 핀테크 기반으로 무"
-"카드 온라인 결제 수단, 실시간 은행 이체 결제 서비스)"
+msgstr "Trustly"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Zimpler"
-msgstr ""
-"짐플러 (스웨덴 기반의 온라인 계좌 이체 결제 서비스, 핀테크 기반으로 한 유럽"
-"내 디지털 결제 솔루션)"
+msgstr "Zimpler"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Maxima"
-msgstr ""
-"막시마 (발트3국-리투아니아, 라트비아, 에스토니아를 중심으로 한 대형 수퍼마켓 "
-"체인의 멤버쉽 카드와 앱을 통한 포인트/선불카드 결제 방식)"
+msgstr "Maxima"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "OXXO"
-msgstr "멕시코 비은행 고객의 현금 결제를 위한 온라인 현금 결제 수단"
+msgstr "OXXO"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Boleto"
-msgstr "볼레토 (브라질의 신용카드 없이 온라인 현금 기반 결제 서비스)"
+msgstr "Boleto"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "WeChat Pay"
-msgstr ""
-"위챗페이 (중국 모바일 결제 및 디지털 지갑 서비스- OR코드, 인앱, 미니 프로그"
-"램 결제 지원)"
+msgstr "WeChat Pay"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Mercado Pago"
-msgstr ""
-"라틴 아메리카 최대 전자 상거래 플랫폼-온라인, 오프라인 결제, 송금, 투자, 신"
-"용 다양한 금융 서비스 제공"
+msgstr "Mercado Pago"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Continue"
-msgstr "계속하기"
+msgstr "계속"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 #: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
 msgid "Confirming your payment …"
-msgstr "결제 확인 중"
+msgstr "결제를 확인하는 중입니다…"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Payment method unavailable"
-msgstr "결제 방법을 사용할 수 없습니다"
+msgstr "사용 가능한 결제 수단이 없습니다"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Placed orders"
-msgstr "주문 완료"
+msgstr "주문 건수"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Paid orders"
-msgstr "유료 주문"
+msgstr "결제 완료 주문"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Attendees (ordered)"
-msgstr "참가자 (정렬된)"
+msgstr "참석자 (주문 기준)"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Attendees (paid)"
-msgstr "참가자 (결제된)"
+msgstr "참석자 (결제 기준)"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Total revenue"
-msgstr "총 수익"
+msgstr "총 매출"
 
 #: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
 msgid "Contacting Stripe …"
-msgstr "스트라이프(미국의 핀기업 온라인 결제 시스템)에 문의하기"
+msgstr "Stripe 연결 중…"
 
 #: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
 msgid "Total"
@@ -186,19 +173,19 @@ msgstr "합계"
 
 #: pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js
 msgid "Contacting your bank …"
-msgstr "은행에 문의하기"
+msgstr "은행 연결 중…"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Select a check-in list"
-msgstr "확인 목록 선택"
+msgstr "체크인 목록 선택"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "No active check-in lists found."
-msgstr "현재 활성된 확인 목록을 찾을 수 없습니다."
+msgstr "활성화된 체크인 목록이 없습니다."
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Switch check-in list"
-msgstr "확인 목록 전환"
+msgstr "체크인 목록 전환"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Search results"
@@ -222,47 +209,47 @@ msgstr "방향 전환"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Entry"
-msgstr "항목"
+msgstr "입장"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Exit"
-msgstr "출구"
+msgstr "퇴장"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Scan a ticket or search and press return…"
-msgstr "티켓 스캔 또는 검색 후 반품 버튼을 누릅니다…"
+msgstr "티켓을 스캔하거나 검색 후 엔터를 누르세요…"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Load more"
-msgstr "더 로드하기"
+msgstr "더 보기"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Valid"
-msgstr "유효하다"
+msgstr "유효"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Unpaid"
-msgstr "미지급"
+msgstr "미결제"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Canceled"
-msgstr "취소하다"
+msgstr "취소됨"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Confirmed"
-msgstr "확정하다"
+msgstr "확정됨"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Approval pending"
-msgstr "승인 대기중"
+msgstr "승인 대기 중"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Redeemed"
-msgstr "상환하다"
+msgstr "사용됨"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Cancel"
-msgstr "취소하기"
+msgstr "취소"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket not paid"
@@ -274,7 +261,7 @@ msgstr "이 티켓은 아직 결제되지 않았습니다. 계속하시겠습니
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Additional information required"
-msgstr "추가 정보가 필요합니다"
+msgstr "추가 정보 필요"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Valid ticket"
@@ -282,7 +269,7 @@ msgstr "유효한 티켓"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Exit recorded"
-msgstr "기록이 종료하다"
+msgstr "퇴장 기록됨"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket already used"
@@ -290,7 +277,7 @@ msgstr "이미 사용된 티켓입니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Information required"
-msgstr "필수 정보"
+msgstr "정보 필요"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Unknown ticket"
@@ -298,15 +285,15 @@ msgstr "알 수 없는 티켓"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket type not allowed here"
-msgstr "여기에서는 티켓 형이 허용되지 않습니다"
+msgstr "여기서는 허용되지 않는 티켓 종류입니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Entry not allowed"
-msgstr "항목이 허용되지 않습니다"
+msgstr "입장 불가"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket code revoked/changed"
-msgstr "티켓코드가 변경/취소되었습니다"
+msgstr "티켓 코드가 취소되었거나 변경되었습니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket blocked"
@@ -314,15 +301,15 @@ msgstr "차단된 티켓입니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket not valid at this time"
-msgstr "현재 티켓이 유효하지 않습니다"
+msgstr "현재는 유효하지 않은 티켓입니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Order canceled"
-msgstr "취소된 주문"
+msgstr "주문 취소됨"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket code is ambiguous on list"
-msgstr "티켓코드가 명부에서 확인되지 않습니다"
+msgstr "목록에서 티켓 코드가 모호합니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Order not approved"
@@ -330,15 +317,15 @@ msgstr "승인되지 않은 주문입니다"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Checked-in Tickets"
-msgstr "체크인 티켓입니다"
+msgstr "체크인 완료 티켓"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Valid Tickets"
-msgstr "유효한 티켓입니다"
+msgstr "유효한 티켓"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Currently inside"
-msgstr "내부적으로 유통되는"
+msgstr "현재 입장 중"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
@@ -350,28 +337,28 @@ msgstr "예"
 #: pretix/static/pretixcontrol/js/ui/question.js
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "No"
-msgstr "아니오"
+msgstr "아니요"
 
 #: pretix/static/lightbox/js/lightbox.js
 msgid "close"
-msgstr "마감"
+msgstr "닫기"
 
 #: pretix/static/pretixbase/js/addressform.js
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "required"
-msgstr "필수사항"
+msgstr "필수"
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid ""
 "Your request is currently being processed. Depending on the size of your "
 "event, this might take up to a few minutes."
 msgstr ""
-"요청이 현재 처리 중입니다. 이벤트 크기에 따라 최대 몇 분 정도 소요될 수 있습"
-"니다."
+"요청을 처리하고 있습니다. 행사 규모에 따라 최대 몇 분 정도 소요될 수 "
+"있습니다."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "Your request has been queued on the server and will soon be processed."
-msgstr "귀하의 요청이 서버에 대기 중이며 곧 처리될 예정입니다."
+msgstr "요청이 서버 대기열에 추가되었으며 곧 처리될 예정입니다."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid ""
@@ -379,9 +366,8 @@ msgid ""
 "If this takes longer than two minutes, please contact us or go back in your "
 "browser and try again."
 msgstr ""
-"귀하의 요청이 서버에 도착했지만 여전히 처리되기를 기다리고 있습니다. 이 작업"
-"이 2분 이상 소요되는 경우 저희에게 연락하시거나 브라우저로 돌아가서 다시 시도"
-"해 주시기 바랍니다."
+"요청이 서버에 도착했으나 아직 처리 중입니다. 2분 이상 소요되는 경우, "
+"저희에게 연락하시거나 브라우저에서 뒤로 가기를 누른 후 다시 시도해 주세요."
 
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
@@ -398,7 +384,7 @@ msgstr ""
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
 msgid "The request took too long. Please try again."
-msgstr "요청이 너무 오래 걸렸습니다. 다시 시도해 주세요."
+msgstr "요청 시간이 초과되었습니다. 다시 시도해 주세요."
 
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
@@ -408,7 +394,7 @@ msgstr "현재 서버에 연결할 수 없습니다. 다시 시도해 주세요.
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "We are processing your request …"
-msgstr "귀하의 요청을 처리하고 있습니다"
+msgstr "요청을 처리하는 중입니다…"
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid ""
@@ -416,32 +402,32 @@ msgid ""
 "than one minute, please check your internet connection and then reload this "
 "page and try again."
 msgstr ""
-"현재 귀하의 요청을 서버로 전송하고 있습니다. 이 작업이 1분 이상 소요되는 경"
-"우 인터넷 연결을 확인한 다음 이 페이지를 다시 로드한 후 다시 시도해 주세요."
+"현재 요청을 서버로 전송하고 있습니다. 1분 이상 소요되는 경우, 인터넷 연결을 "
+"확인한 후 페이지를 새로고침하여 다시 시도해 주세요."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "If this takes longer than a few minutes, please contact us."
-msgstr "몇 분 이상 걸리시면 저희에게 연락해 주시기 바랍니다."
+msgstr "몇 분 이상 소요될 경우 저희에게 연락해 주세요."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "Close message"
-msgstr "마지막 메시지입니다"
+msgstr "메시지 닫기"
 
 #: pretix/static/pretixcontrol/js/clipboard.js
 msgid "Copied!"
-msgstr "복사하였습니다"
+msgstr "복사되었습니다!"
 
 #: pretix/static/pretixcontrol/js/clipboard.js
 msgid "Press Ctrl-C to copy!"
-msgstr "복사하기 위해 콘트롤-C를 누르십시오"
+msgstr "Ctrl-C를 눌러 복사하세요!"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid "Edit"
-msgstr ""
+msgstr "수정"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid "Visualize"
-msgstr ""
+msgstr "시각화"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid ""
@@ -449,30 +435,32 @@ msgid ""
 "or variations are not contained in any of your rule parts so people with "
 "these tickets will not get in:"
 msgstr ""
+"설정하신 규칙은 항상 상품 또는 세부 옵션으로 필터링하지만, 다음 상품 또는 "
+"세부 옵션은 규칙에 포함되어 있지 않아 해당 티켓 소지자는 입장할 수 없습니다:"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid "Please double-check if this was intentional."
-msgstr ""
+msgstr "의도된 설정인지 다시 한번 확인해 주세요."
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "All of the conditions below (AND)"
-msgstr "아래의 모든 조건 (AND)"
+msgstr "아래 조건 모두 만족 (AND)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "At least one of the conditions below (OR)"
-msgstr "아래 조건 중 하나 이상(OR)"
+msgstr "아래 조건 중 하나 이상 만족 (OR)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Event start"
-msgstr "이벤트 시작"
+msgstr "행사 시작"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Event end"
-msgstr "이벤트 종료"
+msgstr "행사 종료"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Event admission"
-msgstr "이벤트 입장"
+msgstr "행사 입장"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "custom date and time"
@@ -480,7 +468,7 @@ msgstr "사용자 지정 날짜 및 시간"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "custom time"
-msgstr "맞춤 시간"
+msgstr "사용자 지정 시간"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Tolerance (minutes)"
@@ -492,7 +480,7 @@ msgstr "조건 추가"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "minutes"
-msgstr "회의록"
+msgstr "분"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Duplicate"
@@ -501,24 +489,24 @@ msgstr "중복"
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgctxt "entry_status"
 msgid "present"
-msgstr "현재"
+msgstr "입장"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgctxt "entry_status"
 msgid "absent"
-msgstr "부재"
+msgstr "미입장"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "is one of"
-msgstr "다음 중 하나입니다"
+msgstr "다음 중 하나임"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "is before"
-msgstr "이전의 것입니다"
+msgstr "이전임"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "is after"
-msgstr "이후의 것입니다"
+msgstr "이후임"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "="
@@ -526,71 +514,71 @@ msgstr "="
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Product"
-msgstr "제품"
+msgstr "상품"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Product variation"
-msgstr "상품 변동"
+msgstr "상품 세부 옵션"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Gate"
-msgstr "탑승구"
+msgstr "게이트"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Current date and time"
-msgstr "현재 날짜와 시간"
+msgstr "현재 날짜 및 시간"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Current day of the week (1 = Monday, 7 = Sunday)"
-msgstr "현재 요일(1=월요일, 7=일요일)"
+msgstr "현재 요일 (1 = 월요일, 7 = 일요일)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Current entry status"
-msgstr "현재 진입 상태"
+msgstr "현재 입장 상태"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries"
-msgstr "이전 항목 수"
+msgstr "이전 입장 횟수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries since midnight"
-msgstr "자정 이후의 이전 항목 수"
+msgstr "자정 이후 이전 입장 횟수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries since"
-msgstr "이후 이전 항목 수"
+msgstr "특정 시점 이후 이전 입장 횟수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries before"
-msgstr "이전 항목 수"
+msgstr "특정 시점 이전 이전 입장 횟수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of days with a previous entry"
-msgstr "이전 항목이 있는 일수"
+msgstr "이전 입장이 있었던 일수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of days with a previous entry since"
-msgstr "이전 항목이 포함된 일수"
+msgstr "특정 시점 이후 이전 입장이 있었던 일수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of days with a previous entry before"
-msgstr "이전 항목이 포함된 일수"
+msgstr "특정 시점 이전 이전 입장이 있었던 일수"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Minutes since last entry (-1 on first entry)"
-msgstr "마지막 항목(-1번째 항목) 이후 몇 분 동안"
+msgstr "마지막 입장 이후 경과 시간(분) (첫 입장 시 -1)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Minutes since first entry (-1 on first entry)"
-msgstr "첫 번째 항목 이후 시간(-1번째 항목)"
+msgstr "첫 입장 이후 경과 시간(분)- (첫 입장 시 -1)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts
 msgid "Error: Product not found!"
-msgstr ""
+msgstr "오류: 상품을 찾을 수 없습니다!"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts
 msgid "Error: Variation not found!"
-msgstr ""
+msgstr "오류: 세부 옵션을 찾을 수 없습니다!"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Check-in QR"
@@ -602,15 +590,15 @@ msgstr "다음과 같은 이유로 PDF 배경 파일을 로드할 수 없습니�
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Group of objects"
-msgstr "물품 그룹"
+msgstr "개체 그룹"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Text object (deprecated)"
-msgstr "텍스트 개체 (더 이상 사용되지 않음)"
+msgstr "텍스트 개체 (사용 중단됨)"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Text box"
-msgstr "원문 상자"
+msgstr "텍스트 상자"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Barcode area"
@@ -622,11 +610,11 @@ msgstr "이미지 영역"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Powered by pretix"
-msgstr "프리틱스(오픈 소스 이벤트 티켓팅 플랫폼)로 추진된다"
+msgstr "Powered by pretix"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Object"
-msgstr "물품"
+msgstr "개체"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Ticket design"
@@ -634,7 +622,7 @@ msgstr "티켓 디자인"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Saving failed."
-msgstr "저장에 실패했습니다"
+msgstr "저장에 실패했습니다."
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Error while uploading your PDF file, please try again."
@@ -642,75 +630,75 @@ msgstr "PDF 파일을 업로드하는 동안 오류가 발생했습니다. 다�
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Do you really want to leave the editor without saving your changes?"
-msgstr "변경 사항을 저장하지 않고 편집 기능을 나가고 싶으신가요?"
+msgstr "변경 사항을 저장하지 않고 편집기를 나가시겠습니까?"
 
 #: pretix/static/pretixcontrol/js/ui/mail.js
 msgid "An error has occurred."
-msgstr "에러가 발생했습니다"
+msgstr "오류가 발생했습니다."
 
 #: pretix/static/pretixcontrol/js/ui/mail.js
 msgid "Generating messages …"
-msgstr "메시지 생성 중"
+msgstr "메시지 생성 중…"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Unknown error."
-msgstr "알수 없는 에러입니다"
+msgstr "알 수 없는 오류입니다."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Your color has great contrast and will provide excellent accessibility."
-msgstr "당신의 색깔은 대비가 뛰어나고 매우 좋은 접근성을 제공합니다"
+msgstr "색상 대비가 뛰어나 접근성이 매우 좋습니다."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid ""
 "Your color has decent contrast and is sufficient for minimum accessibility "
 "requirements."
-msgstr "당신의 색깔은 적절한 대비가 가능하고 최소 접근성 요구사항을 충족합니다"
+msgstr "색상 대비가 적절하며 최소 접근성 요구사항을 충족합니다."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid ""
 "Your color has insufficient contrast to white. Accessibility of your site "
 "will be impacted."
-msgstr "색상 대비가 흰색이 부족합니다. 사이트 접근성에 영향을 미칩니다."
+msgstr "흰색과의 색상 대비가 부족하여 사이트 접근성에 영향을 미칠 수 있습니다."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Search query"
-msgstr "질문을 검색하다"
+msgstr "검색어"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "All"
-msgstr "전부"
+msgstr "모두"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "None"
-msgstr "아무것도 없다"
+msgstr "없음"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Selected only"
-msgstr "선택된 경우에만"
+msgstr "선택 항목만"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Enter page number between 1 and %(max)s."
-msgstr "페이지 번호를 1에서 %(최대)초 사이로 입력합니다."
+msgstr "1에서 %(max)s 사이의 페이지 번호를 입력하세요."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Invalid page number."
-msgstr "페이지 번호가 잘못되었습니다."
+msgstr "잘못된 페이지 번호입니다."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Use a different name internally"
-msgstr "내부적으로 다른 이름을 사용합니다"
+msgstr "내부적으로 다른 이름 사용"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Click to close"
-msgstr "종료를 클릭해 주세요"
+msgstr "클릭하여 닫기"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "You have unsaved changes!"
-msgstr "귀하는 변경을 저장하지 않았습니다"
+msgstr "저장되지 않은 변경 사항이 있습니다!"
 
 #: pretix/static/pretixcontrol/js/ui/orderchange.js
 msgid "Calculating default price…"
-msgstr "기본 값을 계산 하는 중"
+msgstr "기본 가격 계산 중…"
 
 #: pretix/static/pretixcontrol/js/ui/plugins.js
 msgid "No results"
@@ -718,90 +706,82 @@ msgstr "결과 없음"
 
 #: pretix/static/pretixcontrol/js/ui/question.js
 msgid "Others"
-msgstr "다른것"
+msgstr "기타"
 
 #: pretix/static/pretixcontrol/js/ui/question.js
 msgid "Count"
-msgstr "총계"
+msgstr "개수"
 
 #: pretix/static/pretixcontrol/js/ui/subevent.js
 msgid "(one more date)"
 msgid_plural "({num} more dates)"
-msgstr[0] ""
-"단수형\n"
-"(한 번 더 날짜)\n"
-"복수형\n"
-"({num}개의 추가 날짜)"
+msgstr[0] "({num}개의 세부 행사 일정 추가)"
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they’re available."
 msgstr ""
-"카트에 있는 상품은 더 이상 예약되지 않습니다. 주문이 가능한 한 주문을 완료할 "
-"수 있습니다."
+"장바구니에 담긴 상품의 예약 시간이 만료되었습니다. 상품 재고가 있는 경우에 "
+"한해 주문을 완료할 수 있습니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Cart expired"
-msgstr "카트가 만료되었습니다"
+msgstr "장바구니 만료"
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Your cart is about to expire."
-msgstr "카트가 곧 만료됩니다."
+msgstr "장바구니 예약 시간이 곧 만료됩니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "The items in your cart are reserved for you for one minute."
 msgid_plural "The items in your cart are reserved for you for {num} minutes."
-msgstr[0] ""
-"단수형\n"
-"카트에 있는 물품들은 1분 동안 예약되어 있습니다.\n"
-"복수형\n"
-"카트에 있는 물품들은 {num}분 동안 예약되어 있습니다."
+msgstr[0] "장바구니에 담긴 상품이 {num}분 동안 예약되었습니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Your cart has expired."
-msgstr "장바구니의 유효 시간이 만료되었습니다"
+msgstr "장바구니 예약 시간이 만료되었습니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they're available."
 msgstr ""
-"장바구니에 있는 상품은 더 이상 예약되지 않습니다. 주문이 가능한 한 주문을 완"
-"료할 수 있습니다."
+"장바구니에 담긴 상품의 예약 시간이 만료되었습니다. 상품 재고가 있는 경우에 "
+"한해 주문을 완료할 수 있습니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Do you want to renew the reservation period?"
-msgstr "예약 기간을 갱신하시겠습니까?"
+msgstr "예약 시간을 연장하시겠습니까?"
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Renew reservation"
-msgstr "예약 갱신"
+msgstr "예약 연장"
 
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "The organizer keeps %(currency)s %(amount)s"
-msgstr "주최자는 %(통화)의 %(금액)을 보관합니다"
+msgstr "주최자 수수료: %(currency)s %(amount)s"
 
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "You get %(currency)s %(amount)s back"
-msgstr "%(통화)의 %(금액)을 돌려받습니다"
+msgstr "환불 금액: %(currency)s %(amount)s"
 
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "Please enter the amount the organizer can keep."
-msgstr "주최자가 보관할 수 있는 금액을 입력해 주세요"
+msgstr "주최자가 보관할 금액을 입력해 주세요."
 
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "Your local time:"
-msgstr "귀하의 지역시간"
+msgstr "현지 시간:"
 
 #: pretix/static/pretixpresale/js/walletdetection.js
 msgid "Google Pay"
-msgstr "구글 페이(구글의 간편 결제 서비스)"
+msgstr "Google Pay"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Quantity"
-msgstr "총량"
+msgstr "수량"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -816,14 +796,12 @@ msgstr "수량 증가"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Filter events by"
-msgstr ""
-"이벤트를 걸러내다(이벤트 중에서 특정 조건에 맞는 것만 골라서 보여주거나, 나머"
-"지를 숨기는 것을 의미)"
+msgstr "행사 필터 기준:"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Filter"
-msgstr "걸러내다(데이터나 목록, 정보에서 조건에 맞는 것만 보여주기라는 의미)"
+msgstr "필터"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -857,7 +835,7 @@ msgstr "%s 선택"
 #, javascript-format
 msgctxt "widget"
 msgid "Select variant %s"
-msgstr "변형 선택 %s"
+msgstr "세부 옵션 %s 선택"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -867,7 +845,7 @@ msgstr "품절"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Buy"
-msgstr "구입"
+msgstr "구매"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -877,7 +855,7 @@ msgstr "등록"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Reserved"
-msgstr "예약"
+msgstr "예약됨"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -887,23 +865,23 @@ msgstr "무료"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "from %(currency)s %(price)s"
-msgstr "%(currency)의 %(가격)에서"
+msgstr "%(currency)s %(price)s부터"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 #, javascript-format
 msgctxt "widget"
 msgid "Image of %s"
-msgstr "%s의 이미지"
+msgstr "%s 이미지"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "incl. %(rate)s% %(taxname)s"
-msgstr "포함: %(세율)% %(세금명)"
+msgstr "%(rate)s% %(taxname)s 포함"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "plus %(rate)s% %(taxname)s"
-msgstr "잉여 %(세율)% %(세금명)"
+msgstr "외 %(taxname)s %(rate)s% 추가"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -913,49 +891,49 @@ msgstr "세금 포함"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "plus taxes"
-msgstr "잉여 세금"
+msgstr "세금 별도"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 #, javascript-format
 msgctxt "widget"
 msgid "currently available: %s"
-msgstr "현재 사용 가능: %s"
+msgstr "현재 예약 가능 수량: %s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Only available with a voucher"
-msgstr "바우처만 사용 가능"
+msgstr "바우처가 있어야 구매 가능합니다"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Not yet available"
-msgstr "아직 사용할 수 없음"
+msgstr "아직 판매 전입니다"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Not available anymore"
-msgstr "더 이상 사용할 수 없음"
+msgstr "더 이상 구매할 수 없습니다"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Currently not available"
-msgstr "현재 사용할 수 없음"
+msgstr "현재 구매할 수 없습니다"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 #, javascript-format
 msgctxt "widget"
 msgid "minimum amount to order: %s"
-msgstr "주문할 최소 금액: %s"
+msgstr "최소 주문 수량: %s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Close ticket shop"
-msgstr "매표소 닫음"
+msgstr "예매 페이지 닫기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "The ticket shop could not be loaded."
-msgstr "매표소를 로드할 수 없습니다."
+msgstr "예매 페이지를 불러올 수 없습니다."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -963,23 +941,23 @@ msgid ""
 "There are currently a lot of users in this ticket shop. Please open the shop "
 "in a new tab to continue."
 msgstr ""
-"현재 이 매표소에는 많은 사용자가 있습니다. 계속하려면 새 탭에서 상점을 열어 "
-"주세요."
+"현재 예매 페이지에 접속자가 많습니다. 계속하시려면 새 탭에서 예매 페이지를 "
+"열어 주세요."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Open ticket shop"
-msgstr "매표소 열림"
+msgstr "예매 페이지 열기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Checkout"
-msgstr "체크아웃"
+msgstr "결제"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "The cart could not be created. Please try again later"
-msgstr "카트를 만들 수 없습니다. 나중에 다시 시도해 주세요"
+msgstr "장바구니를 생성할 수 없습니다. 나중에 다시 시도해 주세요."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -987,13 +965,13 @@ msgid ""
 "We could not create your cart, since there are currently too many users in "
 "this ticket shop. Please click \"Continue\" to retry in a new tab."
 msgstr ""
-"현재 이 티켓샵에 사용자가 너무 많아서 장바구니를 만들 수 없습니다. 새 탭에서 "
-"다시 시도하려면 \"계속\"을 클릭하세요."
+"현재 예매 페이지에 사용자가 너무 많아 장바구니를 생성할 수 없었습니다. "
+"\"계속\"을 클릭하여 새 탭에서 다시 시도하세요."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Waiting list"
-msgstr "대기명단"
+msgstr "대기 명단"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1001,23 +979,23 @@ msgid ""
 "You currently have an active cart for this event. If you select more "
 "products, they will be added to your existing cart."
 msgstr ""
-"현재 이 이벤트에 대한 활성 카트가 있습니다. 더 많은 제품을 선택하면 기존 카트"
-"에 추가됩니다."
+"현재 이 행사에 대해 활성화된 장바구니가 있습니다. 상품을 추가로 선택하면 "
+"기존 장바구니에 추가됩니다."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Resume checkout"
-msgstr "체크아웃 재개"
+msgstr "결제 계속하기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Redeem a voucher"
-msgstr "바우처를 상환하다"
+msgstr "바우처 사용"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Redeem"
-msgstr "상환"
+msgstr "사용"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1027,17 +1005,17 @@ msgstr "바우처 코드"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Close"
-msgstr "종료"
+msgstr "닫기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Close checkout"
-msgstr "체크아웃 종료"
+msgstr "결제 창 닫기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "You cannot cancel this operation. Please wait for loading to finish."
-msgstr "이 작업은 취소할 수 없습니다. 로딩이 끝날 때까지 기다려 주세요"
+msgstr "이 작업은 취소할 수 없습니다. 로딩이 완료될 때까지 기다려 주세요."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1047,27 +1025,27 @@ msgstr "계속"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Show variants"
-msgstr "옵션을 보여주세요"
+msgstr "세부 옵션 보기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Hide variants"
-msgstr "옵션을 숨겨주세요"
+msgstr "세부 옵션 숨기기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Choose a different event"
-msgstr "다른 이벤트 선택하십시요"
+msgstr "다른 행사 선택"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Choose a different date"
-msgstr "다른 날짜를 선택하십시요"
+msgstr "다른 날짜 선택"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Back"
-msgstr "이전으로 돌아가기"
+msgstr "뒤로"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1092,7 +1070,7 @@ msgstr "이전 주"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Open seat selection"
-msgstr "개방형 좌석 선택"
+msgstr "좌석 선택 열기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1101,41 +1079,41 @@ msgid ""
 "add yourself to the waiting list. We will then notify if seats are available "
 "again."
 msgstr ""
-"현재 일부 또는 모든 티켓 카테고리가 매진되었습니다. 원하시면 대기자 명단에 추"
-"가하실 수 있습니다. 그런 다음 좌석이 다시 이용 가능한지 알려드리겠습니다."
+"현재 일부 또는 모든 티켓 상품이 매진되었습니다. 원하시면 대기 명단에 "
+"등록하실 수 있으며, 좌석에 여유가 생기면 안내해 드리겠습니다."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Load more"
-msgstr "더 로드하기"
+msgstr "더 보기"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Mo"
-msgstr "월요일"
+msgstr "월"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Tu"
-msgstr "화요일"
+msgstr "화"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "We"
-msgstr "수요일"
+msgstr "수"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Th"
-msgstr "목요일"
+msgstr "목"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Fr"
-msgstr "금요일"
+msgstr "금"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Sa"
-msgstr "토요일"
+msgstr "토"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Su"
-msgstr "일요일"
+msgstr "일"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "Monday"
@@ -1211,7 +1189,7 @@ msgstr "11월"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "December"
-msgstr "12일"
+msgstr "12월"
 
 #~ msgid "iDEAL"
 #~ msgstr "아이디얼 (네덜란드 온라인 뱅킹 결제 시스템)"

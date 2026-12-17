@@ -59,6 +59,7 @@ from pretix.control.forms.event import (
 from pretix.control.forms.filter import EventFilterForm
 from pretix.control.permissions import OrganizerPermissionRequiredMixin
 from pretix.control.views import PaginationMixin
+from pretix.control.views.event import QuickSetupView
 
 
 class EventList(PaginationMixin, ListView):
@@ -368,7 +369,7 @@ class EventWizard(SafeSessionWizardView):
             event.settings.set('locale', basics_data['locale'])
             event.settings.set('locales', foundation_data['locales'])
 
-        if copy_from_event or event.has_subevents:
+        if copy_from_event or event.has_subevents or not QuickSetupView.user_has_permission(self.request, event):
             return redirect(reverse('control:event.settings', kwargs={
                 'organizer': event.organizer.slug,
                 'event': event.slug,
