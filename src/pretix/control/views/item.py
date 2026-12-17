@@ -215,10 +215,9 @@ def item_move_down(request, organizer, event, item):
 def reorder_items(request, organizer, event, category):
     try:
         ids = json.loads(request.body.decode('utf-8'))['ids']
-    except (JSONDecodeError, KeyError, ValueError):
-        return HttpResponseBadRequest("expected JSON: {ids:[]}")
-
-    input_items = list(request.event.items.filter(id__in=[i for i in ids if i.isdigit()]))
+        input_items = list(request.event.items.filter(id__in=[i for i in ids if i.isdigit()]))
+    except (JSONDecodeError, KeyError, ValueError, AttributeError):
+        return HttpResponseBadRequest("expected JSON array of ints: {ids:[]}")
 
     if len(input_items) != len(ids):
         raise Http404(_("Some of the provided object ids are invalid."))
