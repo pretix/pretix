@@ -50,6 +50,11 @@ acceptor                              string                     Organizer slug 
 Endpoints
 ---------
 
+.. versionchanged:: 2027.1
+
+    The ``include_accepted`` parameter is now only usable for searching with ``secret`` or for creating transactions,
+    not for any other API calls.
+
 .. http:get:: /api/v1/organizers/(organizer)/giftcards/
 
    Returns a list of all gift cards issued by a given organizer.
@@ -95,6 +100,7 @@ Endpoints
    :query boolean expired: Filter for gift cards that are (not) expired.
    :query boolean testmode: Filter for gift cards that are (not) in test mode.
    :query boolean include_accepted: Also show gift cards issued by other organizers that are accepted by this organizer.
+                                    Can only be used in combination with `secret`!
    :query string expand: If you pass ``"owner_ticket"``, the respective field will be shown as a nested value instead of just an ID.
                          The nested objects are identical to the respective resources, except that the ``owner_ticket``
                          will have an attribute of the format ``"order": {"code": "ABCDE", "event": "eventslug"}`` to make
@@ -138,7 +144,6 @@ Endpoints
 
    :param organizer: The ``slug`` field of the organizer to fetch
    :param id: The ``id`` field of the gift card to fetch
-   :query boolean include_accepted: Also show gift cards issued by other organizers that are accepted by this organizer.
    :statuscode 200: no error
    :statuscode 401: Authentication failure
    :statuscode 403: The requested organizer does not exist **or** you have no permission to view this resource.

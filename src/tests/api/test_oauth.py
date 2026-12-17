@@ -1013,11 +1013,11 @@ def test_organizer_leak_through_giftcard(client, admin_user, organizer, applicat
         organizer.gift_card_issuer_acceptance.create(issuer=o2)
 
     resp = client.get(
-        '/api/v1/organizers/{}/giftcards/{}/?include_accepted=true&expand=owner_ticket'.format(organizer.slug, gc.pk),
+        '/api/v1/organizers/{}/giftcards/?include_accepted=true&secret=ABCDEF&expand=owner_ticket'.format(organizer.slug),
         HTTP_AUTHORIZATION='Bearer %s' % access_token
 
     )
     assert resp.status_code == 200
-    assert resp.data["owner_ticket"] == {
+    assert resp.data["results"][0]["owner_ticket"] == {
         "id": op.pk,
     }

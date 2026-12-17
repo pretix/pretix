@@ -83,8 +83,13 @@ def test_giftcard_list(token_client, organizer, event, giftcard, other_giftcard)
     assert [res] == resp.data['results']
 
     resp = token_client.get('/api/v1/organizers/{}/giftcards/?include_accepted=true'.format(organizer.slug))
+    assert resp.status_code == 403
+    resp = token_client.get('/api/v1/organizers/{}/giftcards/?include_accepted=true&secret='.format(organizer.slug))
+    assert resp.status_code == 403
+    resp = token_client.get('/api/v1/organizers/{}/giftcards/?include_accepted=true&secret=GHIJK'.format(organizer.slug))
     assert resp.status_code == 200
-    assert 2 == len(resp.data['results'])
+    assert 1 == len(resp.data['results'])
+    assert "GHIJK" == resp.data['results'][0]["secret"]
 
     resp = token_client.get('/api/v1/organizers/{}/giftcards/?expired=false'.format(organizer.slug))
     assert 1 == len(resp.data['results'])
@@ -107,6 +112,12 @@ def test_giftcard_detail(token_client, organizer, event, giftcard):
     resp = token_client.get('/api/v1/organizers/{}/giftcards/{}/'.format(organizer.slug, giftcard.pk))
     assert resp.status_code == 200
     assert res == resp.data
+
+
+@pytest.mark.django_db
+def test_giftcard_detail_other_not_allowed(token_client, organizer, event, other_giftcard):
+    resp = token_client.get('/api/v1/organizers/{}/giftcards/{}/'.format(organizer.slug, other_giftcard.pk))
+    assert resp.status_code == 404
 
 
 @pytest.mark.django_db
@@ -396,3 +407,11 @@ def test_giftcard_transactions(token_client, organizer, giftcard):
             }
         ]
     }
+
+
+@pytest.mark.django_db
+def test_giftcard_transactions_other_issuer_not_allowed(token_client, organizer, other_giftcard):
+    resp = token_client.get(
+        '/api/v1/organizers/{}/giftcards/{}/transactions/?include_accepted=true'.format(organizer.slug, other_giftcard.pk),
+    )
+    assert resp.status_code == 404

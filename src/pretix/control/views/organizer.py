@@ -1798,6 +1798,7 @@ class GiftCardDetailView(OrganizerDetailViewMixin, OrganizerPermissionRequiredMi
     def post(self, request, *args, **kwargs):
         if not request.user.has_organizer_permission(request.organizer, "organizer.giftcards:write", request=request):
             raise PermissionDenied()
+        # This is safe without the organizer check because it gets the PK from get_object() which already checked
         self.object = GiftCard.objects.select_for_update(of=OF_SELF).get(pk=self.get_object().pk)
         if 'revert' in request.POST:
             t = get_object_or_404(self.object.transactions.all(), pk=request.POST.get('revert'), order__isnull=False)

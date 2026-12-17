@@ -227,19 +227,34 @@ class GiftCardViewSet(viewsets.ModelViewSet):
     filter_backends = (DjangoFilterBackend,)
     filterset_class = GiftCardFilter
 
-    def get_queryset(self):
-        if self.request.GET.get('include_accepted') == 'true':
-            qs = self.request.organizer.accepted_gift_cards
-        else:
-            qs = self.request.organizer.issued_gift_cards.all()
+    def get_queryset(self, base_qs=None):
+        if base_qs is None:
+            base_qs = self.request.organizer.issued_gift_cards.all()
         s = GiftCardTransaction.objects.filter(
             card=OuterRef('pk')
         ).order_by().values('card').annotate(s=Sum('value')).values('s')
-        return qs.prefetch_related(
+        return base_qs.prefetch_related(
             'issuer'
         ).annotate(
             cached_value=Coalesce(Subquery(s), Decimal('0.00'))
         )
+
+    def list(self, request, *args, **kwargs):
+        if self.request.GET.get('include_accepted') == 'true':
+            if not self.request.GET.get('secret'):
+                raise PermissionDenied('include_accepted must be combined with secret')
+            base_qs = self.get_queryset(self.request.organizer.accepted_gift_cards)
+        else:
+            base_qs = self.get_queryset()
+        queryset = self.filter_queryset(base_qs)
+
+        page = self.paginate_queryset(queryset)
+        if page is not None:
+            serializer = self.get_serializer(page, many=True)
+            return self.get_paginated_response(serializer.data)
+
+        serializer = self.get_serializer(queryset, many=True)
+        return Response(serializer.data)
 
     def get_serializer_context(self):
         ctx = super().get_serializer_context()
@@ -272,8 +287,6 @@ class GiftCardViewSet(viewsets.ModelViewSet):
 
     @transaction.atomic()
     def perform_update(self, serializer):
-        if 'include_accepted' in self.request.GET:
-            raise PermissionDenied("Accepted gift cards cannot be updated, use transact instead.")
         GiftCard.objects.select_for_update(of=OF_SELF).get(pk=self.get_object().pk)
 
         value = serializer.validated_data.pop('value', None)
@@ -310,7 +323,21 @@ class GiftCardViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=["POST"])
     @transaction.atomic()
     def transact(self, request, **kwargs):
-        gc = GiftCard.objects.select_for_update(of=OF_SELF).get(pk=self.get_object().pk)
+        if self.request.GET.get('include_accepted') == 'true':
+            # This request requires only knowledge of the ID, not the secret, which menas an
+            # acceptor can still enumerate gift cards through testing sequential IDs. This is
+            # an accepted risk since it leaves significant traces -- they can only do so by
+            # creating transactions they cannot remove again.
+            base_qs = self.get_queryset(self.request.organizer.accepted_gift_cards)
+        else:
+            base_qs = self.get_queryset()
+        queryset = self.filter_queryset(base_qs)
+        gc = get_object_or_404(
+            queryset.select_for_update(of=OF_SELF),
+            **{self.lookup_field: self.kwargs[self.lookup_url_kwarg or self.lookup_field]}
+        )
+        self.check_object_permissions(self.request, gc)
+
         value = serializers.DecimalField(max_digits=13, decimal_places=2).to_internal_value(
             request.data.get('value')
         )
@@ -350,10 +377,7 @@ class GiftCardTransactionViewSet(viewsets.ReadOnlyModelViewSet):
 
     @cached_property
     def giftcard(self):
-        if self.request.GET.get('include_accepted') == 'true':
-            qs = self.request.organizer.accepted_gift_cards
-        else:
-            qs = self.request.organizer.issued_gift_cards.all()
+        qs = self.request.organizer.issued_gift_cards.all()
         return get_object_or_404(qs, pk=self.kwargs.get('giftcard'))
 
     def get_queryset(self):
