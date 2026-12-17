@@ -1041,6 +1041,41 @@ class Item(LoggedModel):
                                         'gift cards for some reusable media types can be created or re-charged directly '
                                         'at the POS.'))
 
+    def is_allowed_medium(self, medium):
+        if self.media_policy:
+            if medium:
+                if self.media_policy == Item.MEDIA_POLICY_NEW:
+                    raise ValidationError(_("The product requires a new physical medium to be issued."))
+
+                if self.media_type != medium.type:
+                    raise ValidationError(
+                        _("The product requires a physical medium of type '%(media_type)s'."),
+                        params={"media_type": str(self.media_type)}
+                    )
+                if not medium.active:
+                    raise ValidationError(_("The physical medium is disabled."))
+                if medium.expires and medium.expires < time_machine_now():
+                    raise ValidationError(_("The physical medium is expired."))
+            else:
+                # mo medium provided
+                if self.media_policy in (
+                    Item.MEDIA_POLICY_REUSE,
+                    Item.MEDIA_POLICY_APPEND
+                ):
+                    raise ValidationError(_("The product requires a physical medium."))
+                if self.media_policy in (
+                    Item.MEDIA_POLICY_NEW,
+                    Item.MEDIA_POLICY_REUSE_OR_NEW,
+                    Item.MEDIA_POLICY_APPEND_OR_NEW,
+                    Item.MEDIA_POLICY_REUSE_OR_NEW
+                ):
+                    mt = MEDIA_TYPES[self.media_type]
+                    if not mt.medium_created_by_server:
+                        raise ValidationError(_("The product requires a new physical medium, which currently is not supported online."))
+        elif medium:
+            # no media_policy, but a medium provided
+            raise ValidationError(_("The product does not allow a physical medium."))
+
     @staticmethod
     def clean_per_order(min_per_order, max_per_order):
         if min_per_order is not None and max_per_order is not None:

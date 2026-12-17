@@ -94,6 +94,21 @@
                                     </div>
                                 </div>
                             {% endif %}
+                            {% if pos.use_reusable_medium %}
+                                <div class="form-group">
+                                    <div class="col-md-3 control-label">
+                                        <strong role="heading" aria-level="4">{% trans "Reusable medium" %}</strong>
+                                    </div>
+                                    <div class="col-md-9 form-control-text">
+                                        {% icon "key" %}
+                                        {% if pos.use_reusable_medium.label %}
+                                            {{ pos.use_reusable_medium.label }}
+                                        {% else %}
+                                            {% trans "Physical medium" %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endif %}
                             {% if pos.seat %}
                                 <div class="form-group">
                                     <div class="col-md-3 control-label">
@@ -171,7 +186,21 @@
                                         </div>
                                     </div>
                                     {% endif %}
-
+                                    {% if form.pos.item != pos.item and form.pos.use_reusable_medium %}
+                                        <div class="form-group">
+                                            <div class="col-md-3 control-label">
+                                                <strong role="heading" aria-level="4">{% trans "Reusable medium" %}</strong>
+                                            </div>
+                                            <div class="col-md-9 form-control-text">
+                                                {% icon "key" %}
+                                                {% if form.pos.use_reusable_medium.label %}
+                                                    {{ form.pos.use_reusable_medium.label }}
+                                                {% else %}
+                                                    {% trans "Physical medium" %}
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    {% endif %}
                                     {% bootstrap_form form layout="checkout" %}
                                 </div>
                             </fieldset>
