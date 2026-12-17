@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"POT-Creation-Date: 2026-12-15 15:35+0000\n"
 "PO-Revision-Date: 2026-05-02 23:00+0000\n"
 "Last-Translator: Daniel Musketa <daniel@musketa.de>\n"
 "Language-Team: Norwegian Bokmål <https://translate.pretix.eu/projects/pretix/"
@@ -106,6 +106,10 @@ msgstr "Italiensk"
 #: pretix/_base_settings.py
 msgid "Japanese"
 msgstr "Japansk"
+
+#: pretix/_base_settings.py
+msgid "Korean"
+msgstr ""
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -243,7 +247,6 @@ msgid "Comment"
 msgstr "Kommentar"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "Dette produktet \"{}\" er ikke tildelt noe kvote."
 
@@ -253,7 +256,7 @@ msgid "One or more items do not belong to this event."
 msgstr "En eller flere produkter tilhører ikke dette arrangementet."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
-#: pretix/base/models/waitinglist.py
+#: pretix/base/models/vouchers.py pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
 msgstr "Undereventet tilhører ikke dette arrangementet."
 
@@ -327,6 +330,14 @@ msgstr ""
 "arrangementsserie."
 
 #: pretix/api/serializers/item.py
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#: pretix/base/models/event.py
+#, fuzzy
+#| msgid "Attendee email"
+msgid "Attendee data"
+msgstr "Deltakerens e-post"
+
+#: pretix/api/serializers/item.py
 #, fuzzy
 #| msgid ""
 #| "Updating add-ons, bundles, or variations via PATCH/PUT is not supported. "
@@ -337,10 +348,6 @@ msgid ""
 msgstr ""
 "Oppdater add-ons, pakker, eller variasjoner via PATCH/PUT er ikke støttet. "
 "Bruk det dedikerte nested endepunktet."
-
-#: pretix/api/serializers/item.py
-msgid "Only admission products can currently be personalized."
-msgstr "For øyeblikket kan kun opptaksprodukter tilpasses."
 
 #: pretix/api/serializers/item.py
 msgid ""
@@ -354,6 +361,11 @@ msgstr ""
 msgid "Gift card products should not be admission products at the same time."
 msgstr "Gavekortprodukter bør ikke være et adgangsprodukt på samme tid."
 
+#: pretix/api/serializers/item.py pretix/api/serializers/order.py
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" er ikke et gyldig valg."
+
 #: pretix/api/serializers/item.py
 msgid ""
 "Updating options via PATCH/PUT is not supported. Please use the dedicated "
@@ -363,21 +375,40 @@ msgstr ""
 "nestede endepunktet."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Question cannot depend on a question asked during check-in."
+msgid "This type of question cannot be shown during check-in."
+msgstr "Denne type spørsmål kan ikke vises under innsjekk."
+
+#: pretix/api/serializers/item.py
+msgid "Question dependencies can only be set to boolean or choice questions."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
+"only be used in combination with the \"country\" field."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
+"only be required if the \"country\" field is also required."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid ""
+"A question can only depend on a previous question from the same "
+"questionnaire."
 msgstr ""
 "Spørmsmålet kan ikke avhenge av et spørsmål som er spurt når man sjekker inn."
 
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Circular dependency between questions detected."
-msgstr "Sirkulær avhengighet mellom spørsmål oppdaget."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be asked during check-in."
-msgstr "Denne type spørsmål kan ikke bli spurt under innsjekk."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be shown during check-in."
-msgstr "Denne type spørsmål kan ikke vises under innsjekk."
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid "A question can only depend on a boolean or choice question."
+msgstr ""
+"Spørmsmålet kan ikke avhenge av et spørsmål som er spurt når man sjekker inn."
 
 #: pretix/api/serializers/media.py
 msgid ""
@@ -387,11 +418,6 @@ msgstr ""
 "Et gavekort med samme hemmelighet eksisterer allerede i en av dine "
 "assosierte organisasjonskontoer."
 
-#: pretix/api/serializers/order.py
-#, python-brace-format
-msgid "\"{input}\" is not a valid choice."
-msgstr "\"{input}\" er ikke et gyldig valg."
-
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
 #: pretix/base/services/orders.py
 #, python-brace-format
@@ -399,12 +425,10 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "Det valgte setet \"{seat}\" er ikke tilgjengelig."
 
 #: pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not available on this date."
 msgstr "Produktet \"{}\" er ikke tilgjengelig på denne datoen."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr ""
@@ -745,7 +769,7 @@ msgstr "{system} Bruker"
 #: pretix/base/models/notifications.py pretix/base/models/orders.py
 #: pretix/base/pdf.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customers.html
@@ -880,11 +904,11 @@ msgstr "Posisjon på ordre"
 msgid "Attendee details"
 msgstr "Deltakerens e-post"
 
-#: pretix/base/datasync/sourcefields.py pretix/base/exporters/answers.py
-#: pretix/base/models/items.py pretix/control/navigation.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Questions"
-msgstr "Spørsmål"
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order positions"
+msgid "Order position data fields"
+msgstr "Posisjon på ordre"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy
@@ -897,6 +921,12 @@ msgstr "Produktnavn"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
+msgstr "Ordredetaljer"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order details"
+msgid "Order data fields"
 msgstr "Ordredetaljer"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
@@ -918,15 +948,13 @@ msgid "Event or date information"
 msgstr "Send informasjon om gjenoppretting"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/pdf.py pretix/control/forms/filter.py
-#: pretix/control/forms/organizer.py
-#: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/event.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/pdf.py
+#: pretix/control/forms/filter.py pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/plugins/badges/exporters.py pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_change_form.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
@@ -940,10 +968,8 @@ msgid "Attendee"
 msgstr "Deltakernavn"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/models/customers.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
 msgstr "Deltakerens e-post"
 
@@ -954,10 +980,8 @@ msgid "Attendee or order email"
 msgstr "Deltakerens e-post"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/pdf.py pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/plugins/badges/exporters.py
+#: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
 msgstr "Deltakerens selskap"
 
@@ -1171,16 +1195,23 @@ msgid "Ticket link"
 msgstr "Billett"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "Check-in list"
 msgid "Check-in datetime on list {}"
 msgstr "Innsjekkingsliste"
 
 #: pretix/base/datasync/sourcefields.py
 #, fuzzy, python-brace-format
-#| msgid "Question: %(name)s"
-msgid "Question: {name}"
-msgstr "Spørsmål: %(name)s"
+#| msgctxt "invoice"
+#| msgid "Attendee: {name}"
+msgid "Data field: {name}"
+msgstr "Deltaker: {name}"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy, python-brace-format
+#| msgid "Order denied"
+msgid "Order data field: {name}"
+msgstr "Bestilling avvist"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -1247,6 +1278,10 @@ msgid ""
 msgstr ""
 "Last ned en ZIP-fil som inneholder alle filene som er lastet opp av kundene "
 "dine under opprettelsen av en bestilling."
+
+#: pretix/base/exporters/answers.py
+msgid "Questions"
+msgstr "Spørsmål"
 
 #: pretix/base/exporters/answers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/checkin.py pretix/base/models/items.py
@@ -1746,16 +1781,16 @@ msgid "Address"
 msgstr "Adresse"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "ZIP code"
 msgstr "Postkode"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "City"
@@ -1763,9 +1798,9 @@ msgstr "By"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/settings.py pretix/base/views/js_helpers.py
-#: pretix/control/forms/event.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/settings.py
+#: pretix/base/views/js_helpers.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -1775,8 +1810,8 @@ msgid "State"
 msgstr "Delstat"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -1805,7 +1840,7 @@ msgid "Invoice recipient:"
 msgstr "Fakturamottaker:"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/items.py
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
@@ -1954,6 +1989,7 @@ msgstr "Produktkategori"
 #: pretix/base/models/items.py pretix/base/models/tax.py
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/items/discounts.html
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Internal name"
 msgstr "Internt navn"
 
@@ -2007,8 +2043,6 @@ msgid "Is an admission ticket"
 msgstr "Er en adgangsbillett."
 
 #: pretix/base/exporters/items.py
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
 msgid "Personalized ticket"
 msgstr "Personlig billett"
 
@@ -2214,7 +2248,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/items/base.html
 #: pretix/control/templates/pretixcontrol/items/discounts.html
 #: pretix/control/templates/pretixcontrol/items/index.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/autocheckin/forms.py pretix/plugins/autocheckin/models.py
@@ -2642,8 +2675,9 @@ msgstr "Betalingsposisjoner"
 msgid "Refund states"
 msgstr "Refusjonsstatus"
 
-#: pretix/base/exporters/orderlist.py pretix/base/models/items.py
-#: pretix/base/models/orders.py
+#: pretix/base/exporters/orderlist.py
+#: pretix/base/management/commands/check_translations_loadable.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
@@ -3158,17 +3192,13 @@ msgstr ""
 "Filen du lastet opp har et veldig stort antall piksler. Last opp et bilde "
 "som ikke er større enn 10000 x 10000 piksler."
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
 msgstr ""
 "Last opp et gyldig bilde. Filen du lastet opp var enten ikke et bilde eller "
 "en korrupt fil."
-
-#: pretix/base/forms/questions.py
-msgid "Street"
-msgstr "Gate"
 
 #: pretix/base/forms/questions.py
 #, fuzzy, python-brace-format
@@ -3204,6 +3234,16 @@ msgstr "Vennligst oppgi en gyldig salgskanal."
 #| msgid "Please enter the correct result."
 msgid "Please enter a date and time no later than {max}."
 msgstr "Vennligst oppgi riktig resultat."
+
+#: pretix/base/forms/questions.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "This question will be asked during check-in."
+msgstr "Dette spørsmålet vil bli stilt under innsjekkingen."
+
+#: pretix/base/forms/questions.py pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "Hidden question"
+msgstr "Skjult spørsmål"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3804,9 +3844,11 @@ msgid "Category {val}"
 msgstr "Kategori {val}"
 
 #: pretix/base/logentrytypes.py
-#, python-brace-format
-msgid "Question {val}"
-msgstr "Spørsmål {val}"
+#, fuzzy, python-brace-format
+#| msgctxt "subevent"
+#| msgid "Date {val}"
+msgid "Data field {val}"
+msgstr "Dato {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3826,6 +3868,36 @@ msgstr "Basert på NFC UID"
 #: pretix/base/migrations/0077_auto_20171124_1629_squashed_0088_auto_20180328_1217.py
 msgid "Default list"
 msgstr "Standard liste"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "All personalized products"
+msgid "personalized products"
+msgstr "Alle personlige produkter"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Check-in history"
+msgid "Check-in questions for"
+msgstr "Innsjekkingshistorikk"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden questions for"
+msgstr "Skjult spørsmål"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Per-order questions"
+msgstr "Skjult spørsmål"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden per-order questions"
+msgstr "Skjult spørsmål"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3890,7 +3962,13 @@ msgstr "Du må velge en dato."
 
 #: pretix/base/modelimport_orders.py
 msgid ""
-"The product can be specified by its internal ID, full name or internal name."
+"The product can be specified by its internal ID, full name or internal name. "
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
+
+#: pretix/base/modelimport_orders.py
+msgid " (as normal product, not add-on)"
 msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
@@ -3951,7 +4029,6 @@ msgstr "E-postadresse for deltaker"
 
 #: pretix/base/modelimport_orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
 msgstr "Deltakeradresse"
 
@@ -4012,9 +4089,6 @@ msgid "You need to select a specific seat."
 msgstr "Du må velge en bestemt plass."
 
 #: pretix/base/modelimport_orders.py pretix/base/models/items.py
-#: pretix/control/forms/item.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Question"
 msgstr "Spørsmål"
 
@@ -5992,21 +6066,10 @@ msgstr ""
 "understrek."
 
 #: pretix/base/models/items.py
-msgid "Help text"
-msgstr "Hjelpetekst"
-
-#: pretix/base/models/items.py
-msgid "If the question needs to be explained or clarified, do it here!"
-msgstr ""
-"If there is a need for clarification or explanation regarding a question, "
-"please provide the necessary details here."
-
-#: pretix/base/models/items.py
 msgid "Question type"
 msgstr "Spørsmålstype"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Required question"
 msgstr ""
 
@@ -6023,23 +6086,26 @@ msgid "Not supported by all check-in apps for all question types."
 msgstr "Ikke støttet av alle innsjekkingsapper for alle spørsmålstyper."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "Ask during check-in"
 msgid "Show answer during check-in"
 msgstr "Spør under innsjekkingen."
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Hidden question"
-msgstr "Skjult spørsmål"
-
-#: pretix/base/models/items.py
 msgid "This question will only show up in the backend."
 msgstr "Dette spørsmålet vil kun vises i baksystemet."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Print answer on invoices"
 msgstr "Please include the response on the invoices."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Text on invoice"
+msgid "Label on invoice"
+msgstr "Tekst på faktura"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -6076,12 +6142,22 @@ msgstr ""
 "brukes vanligvis for bilder som skal trykkes på merkelapper."
 
 #: pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
-msgstr "Denne identifikatoren brukes allerede til et annet spørsmål."
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Data field"
+msgstr "E-post"
+
+#: pretix/base/models/items.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Custom fields"
+msgid "Data fields"
+msgstr "Tilpassede felt"
 
 #: pretix/base/models/items.py
-msgid "An answer to this question is required to proceed."
-msgstr "For å fortsette er det nødvendig med et svar på dette spørsmålet."
+msgid "This identifier is already used for a different question."
+msgstr "Denne identifikatoren brukes allerede til et annet spørsmål."
 
 #: pretix/base/models/items.py
 msgid "Invalid input type."
@@ -6162,7 +6238,6 @@ msgid "Answer"
 msgstr "Svar"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr "Identifikatoren \"{}\" blir allerede brukt for et annet alternativ."
 
@@ -6173,6 +6248,102 @@ msgstr "Spørsmålsalternativ"
 #: pretix/base/models/items.py
 msgid "Question options"
 msgstr "Spørsmålsalternativer"
+
+#: pretix/base/models/items.py
+msgid "Order-wide, before purchase"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "Order-wide, hidden"
+msgstr "Bestilling avvist"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "The product has been changed."
+msgid "Per product, before purchase"
+msgstr "Produktet har blitt endret."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Perform update checks"
+msgid "Per product, at check-in"
+msgstr "Utfør oppdateringssjekker."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Set product price to"
+msgid "Per product, hidden"
+msgstr "Sett produktprisen til"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Question type"
+msgid "Questionnaire type"
+msgstr "Spørsmålstype"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "This question will be asked to buyers of the selected products"
+msgid "This questionnaire will be asked to buyers of the selected products"
+msgstr "Dette spørsmålet vil bli stilt til kjøpere av de valgte produktene."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Custom fields"
+msgid "System data field"
+msgstr "Tilpassede felt"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "User ID field"
+msgid "User-defined data field"
+msgstr "Bruker-ID felt"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to order-level questions via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "End"
+msgid "and"
+msgstr "Slutt"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to the same product \"{item}\" via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Street"
+msgstr "Gate"
+
+#: pretix/base/models/items.py
+msgid "Help text"
+msgstr "Hjelpetekst"
+
+#: pretix/base/models/items.py
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr ""
+"If there is a need for clarification or explanation regarding a question, "
+"please provide the necessary details here."
+
+#: pretix/base/models/items.py
+msgid "An answer to this question is required to proceed."
+msgstr "For å fortsette er det nødvendig med et svar på dette spørsmålet."
 
 #: pretix/base/models/items.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -6838,7 +7009,6 @@ msgid "Your layout file is not a valid JSON file."
 msgstr "Din layout-fil er ikke en gyldig JSON-fil."
 
 #: pretix/base/models/seating.py
-#, python-brace-format
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr "Din layout-fil er ikke en gyldig sitteplan. Feilmelding: {}"
 
@@ -7009,7 +7179,6 @@ msgid ""
 msgstr ""
 
 #: pretix/base/models/tax.py
-#, python-brace-format
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr ""
 
@@ -8290,14 +8459,21 @@ msgstr "Event startdato"
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#, python-brace-format
-msgid "Question: {question}"
+#, fuzzy, python-brace-format
+#| msgid "Question: {question}"
+msgid "Data field: {question}"
 msgstr "Spørsmål: {question}"
 
 #: pretix/base/pdf.py
 #, fuzzy, python-brace-format
 msgid "<Answer: {question}>"
 msgstr "Svar: {spørsmål}"
+
+#: pretix/base/pdf.py
+#, fuzzy, python-brace-format
+#| msgid "Create a new question"
+msgid "Order data field: {question}"
+msgstr "Opprett et nytt spørsmål."
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -8329,7 +8505,6 @@ msgid "Invoice address name: {part}"
 msgstr "Fakturaadresse navn: {part}"
 
 #: pretix/base/pdf.py
-#, python-brace-format
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr "Din layout-fil er ikke gyldig. Feilmelding: {}"
 
@@ -8615,22 +8790,18 @@ msgid "Not set"
 msgstr "Ikke angitt"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
@@ -9288,7 +9459,6 @@ msgid "Attendee: {name}"
 msgstr "Deltaker: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "Dato: {}"
@@ -9306,7 +9476,6 @@ msgid "012345"
 msgstr "012345"
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "Prøveprodukt {}"
 
@@ -9922,6 +10091,12 @@ msgstr ""
 "Vennligst ta kontakt med arrangementets arrangør for ytterligere informasjon."
 
 #: pretix/base/services/placeholders.py
+#, fuzzy
+#| msgid "Anonymize user"
+msgid "anonymous user"
+msgstr "Anonymiser bruker"
+
+#: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "View registration details"
 msgstr "Vis registreringsdetaljer"
@@ -10273,78 +10448,6 @@ msgstr ""
 "deltakerne, vil ikke billettprisen vises på billettsiden til de enkelte "
 "deltakerne med denne innstillingen. Billettkjøperen vil selvfølgelig se "
 "prisen."
-
-#: pretix/base/settings.py
-msgid "Ask for attendee names"
-msgstr "Please provide the names of the attendees."
-
-#: pretix/base/settings.py
-msgid "Ask for a name for all personalized tickets."
-msgstr "Kan jeg få navnet ditt for alle personlige billetter?"
-
-#: pretix/base/settings.py
-msgid "Require attendee names"
-msgstr "Trenger deltakernavn."
-
-#: pretix/base/settings.py
-msgid "Require customers to fill in the names of all attendees."
-msgstr "Vennligst be kundene om å fylle inn navnene på alle deltakerne."
-
-#: pretix/base/settings.py
-msgid "Ask for email addresses per ticket"
-msgstr "Vennligst oppgi e-postadressen for hver billett."
-
-#: pretix/base/settings.py
-msgid ""
-"Normally, pretix asks for one email address per order and the order "
-"confirmation will be sent only to that email address. If you enable this "
-"option, the system will additionally ask for individual email addresses for "
-"every personalized ticket. This might be useful if you want to obtain "
-"individual addresses for every attendee even in case of group orders. "
-"However, pretix will send the order confirmation by default only to the one "
-"primary email address, not to the per-attendee addresses. You can however "
-"enable this in the email settings."
-msgstr ""
-"Vanligvis ber pretix om én e-postadresse per bestilling, og "
-"bestillingsbekreftelsen vil kun bli sendt til den e-postadressen. Hvis du "
-"aktiverer denne opsjonen, vil systemet i tillegg be om individuelle e-"
-"postadresser for hver personlige billett. Dette kan være nyttig hvis du "
-"ønsker å få individuelle adresser for hver deltaker, selv i tilfelle "
-"gruppebestillinger. Imidlertid vil pretix som standard kun sende "
-"bestillingsbekreftelsen til den primære e-postadressen, ikke til de "
-"individuelle deltakeradressene. Du kan imidlertid aktivere dette i e-"
-"postinnstillingene."
-
-#: pretix/base/settings.py
-msgid "Require email addresses per ticket"
-msgstr "Vennligst oppgi e-postadresser for hver billett."
-
-#: pretix/base/settings.py
-msgid ""
-"Require customers to fill in individual email addresses for all personalized "
-"tickets. See the above option for more details. One email address for the "
-"order confirmation will always be required regardless of this setting."
-msgstr ""
-"Krev at kundene fyller inn individuelle e-postadresser for alle personlige "
-"billetter. Se ovennevnte alternativ for flere detaljer. Én e-postadresse for "
-"bestillingsbekreftelsen vil alltid være påkrevd, uavhengig av denne "
-"innstillingen."
-
-#: pretix/base/settings.py
-msgid "Ask for company per ticket"
-msgstr "Kan jeg få selskapet per billett?"
-
-#: pretix/base/settings.py
-msgid "Require company per ticket"
-msgstr "Krev selskap per billett."
-
-#: pretix/base/settings.py
-msgid "Ask for postal addresses per ticket"
-msgstr "Vennligst oppgi postadressen din per billett."
-
-#: pretix/base/settings.py
-msgid "Require postal addresses per ticket"
-msgstr "Vi trenger postadresser for hver billett."
 
 #: pretix/base/settings.py
 msgid "Ask for the order email address twice"
@@ -10886,6 +10989,27 @@ msgid ""
 "If postponed payment is allowed on a sales channel, customers can complete "
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"Only allow payment methods available for an order's original sales channel"
+msgstr ""
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgctxt "payment_state"
+#| msgid "created"
+msgid "Deprecated"
+msgstr "opprettet"
+
+#: pretix/base/settings.py
+msgid ""
+"If this option is set, an order will always only have payment methods "
+"available based on the sales channel it was created on. Otherwise, the "
+"payment methods will be based on the sales channel used to access the order. "
+"We plan to remove this option, please contact us for alternatives if you "
+"rely on this."
 msgstr ""
 
 #: pretix/base/settings.py
@@ -13179,19 +13303,6 @@ msgstr ""
 "kupongkode."
 
 #: pretix/base/settings.py
-msgid "Attendee data explanation"
-msgstr "Forklaring av deltakerdata"
-
-#: pretix/base/settings.py
-msgid ""
-"This text will be shown above the questions asked for every personalized "
-"product. You can use it e.g. to explain why you need information from them."
-msgstr ""
-"Denne teksten vil bli vist over spørsmålene som blir stilt for hvert "
-"personlig tilpassede produkt. Du kan bruke den for eksempel til å forklare "
-"hvorfor du trenger informasjon fra dem."
-
-#: pretix/base/settings.py
 msgid "Additional success message"
 msgstr "Great job! You nailed it!"
 
@@ -13269,7 +13380,6 @@ msgid "Length of gift card codes"
 msgstr "Lengden på gavekortkoder"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -13472,18 +13582,6 @@ msgstr ""
 
 #: pretix/base/settings.py
 msgid ""
-"You cannot require specifying attendee names if you do not ask for them."
-msgstr ""
-"Du kan ikke kreve at deltakernes navn spesifiseres hvis du ikke ber om dem."
-
-#: pretix/base/settings.py
-msgid "You have to ask for attendee emails if you want to make them required."
-msgstr ""
-"Hvis du ønsker å gjøre deltakeres e-postadresser obligatoriske, må du be om "
-"dem."
-
-#: pretix/base/settings.py
-msgid ""
 "You have to ask for invoice addresses if you want to make them required."
 msgstr "Hvis du ønsker å gjøre fakturaadresser obligatoriske, må du be om dem."
 
@@ -13492,7 +13590,6 @@ msgid "You have to require invoice addresses to require for company names."
 msgstr "Du må kreve fakturaadresser for å kreve firmanavn."
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr ""
 
@@ -14681,41 +14778,6 @@ msgstr ""
 "Det har oppstått en valideringsfeil på en innstilling som ikke er en del av "
 "dette skjemaet: {error}"
 
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Name format"
-msgstr "Navneformat"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"This defines how pretix will ask for human names. Changing this after you "
-"already received orders might lead to unexpected behavior when sorting or "
-"changing names."
-msgstr ""
-"Dette definerer hvordan pretix vil be om menneskelige navn. Å endre dette "
-"etter at du allerede har mottatt bestillinger kan føre til uventet oppførsel "
-"når det gjelder sortering eller endring av navn."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Allowed titles"
-msgstr "Permissible titles"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"If the naming scheme you defined above allows users to input a title, you "
-"can use this to restrict the set of selectable titles."
-msgstr ""
-"Hvis navnekonvensjonen du definerte ovenfor tillater brukere å legge inn en "
-"tittel, kan du bruke dette til å begrense utvalget av valgbare titler."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-#, fuzzy, python-brace-format
-msgid "Ask for {fields}, display like {example}"
-msgstr "Be om {felt}, vis som {eksempel}"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Free text input"
-msgstr "Fri tekstinndata"
-
 #: pretix/control/forms/event.py
 msgid "Do not ask"
 msgstr ""
@@ -14725,12 +14787,11 @@ msgid "Ask, but do not require input"
 msgstr ""
 
 #: pretix/control/forms/event.py
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Ask and require input"
 msgstr "Spør og be om inndata"
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -14837,8 +14898,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/forms/event.py
-msgid "Generate invoices for Sales channels"
-msgstr "Generer fakturaer for salgskanaler."
+#, fuzzy
+#| msgid "Do not generate invoices"
+msgid "Sales channels to generate invoices for"
+msgstr "Ikke generer fakturaer."
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -14880,6 +14943,41 @@ msgstr ""
 #: pretix/control/forms/event.py
 msgid "Recommended"
 msgstr "Anbefalt"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Name format"
+msgstr "Navneformat"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"This defines how pretix will ask for human names. Changing this after you "
+"already received orders might lead to unexpected behavior when sorting or "
+"changing names."
+msgstr ""
+"Dette definerer hvordan pretix vil be om menneskelige navn. Å endre dette "
+"etter at du allerede har mottatt bestillinger kan føre til uventet oppførsel "
+"når det gjelder sortering eller endring av navn."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Allowed titles"
+msgstr "Permissible titles"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"If the naming scheme you defined above allows users to input a title, you "
+"can use this to restrict the set of selectable titles."
+msgstr ""
+"Hvis navnekonvensjonen du definerte ovenfor tillater brukere å legge inn en "
+"tittel, kan du bruke dette til å begrense utvalget av valgbare titler."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+#, fuzzy, python-brace-format
+msgid "Ask for {fields}, display like {example}"
+msgstr "Be om {felt}, vis som {eksempel}"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Free text input"
+msgstr "Fri tekstinndata"
 
 #: pretix/control/forms/event.py
 msgid "The online shop must be selected to receive these emails."
@@ -15217,9 +15315,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Vennligst be alle deltakerne om å fylle inn navnene sine."
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "By default, we will ask for names but not require them. You can turn this "
+#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
-"off completely in the settings."
+"off completely by changing the attendee data questionnaire."
 msgstr ""
 "Som standard vil vi be om navn, men det er ikke påkrevd. Du kan slå dette "
 "helt av i innstillingene."
@@ -16119,6 +16221,14 @@ msgstr ""
 "Velg denne muligheten for eksempel for t-skjorter som kommer i flere "
 "størrelser. Du kan velge variantene i neste trinn."
 
+#: pretix/control/forms/item.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/index.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Questions"
+msgid "Questionnaires"
+msgstr "Spørsmål"
+
 #: pretix/control/forms/item.py
 msgid "No category"
 msgstr "Ingen kategori"
@@ -16239,11 +16349,17 @@ msgstr ""
 "Hvis et gyldig medlemskap er påkrevd, må minst én gyldig medlemstype velges."
 
 #: pretix/control/forms/item.py
+#, fuzzy
+#| msgid ""
+#| "Your product grants a non-transferable membership and should therefore be "
+#| "a personalized admission ticket. Otherwise customers might not be able to "
+#| "use the membership later. If you want the membership to be non-"
+#| "personalized, set the membership type to be transferable."
 msgid ""
-"Your product grants a non-transferable membership and should therefore be a "
-"personalized admission ticket. Otherwise customers might not be able to use "
-"the membership later. If you want the membership to be non-personalized, set "
-"the membership type to be transferable."
+"Your product grants a non-transferable membership and should therefore ask "
+"for attendee name. Otherwise customers might not be able to use the "
+"membership later. If you want the membership to be non-personalized, set the "
+"membership type to be transferable."
 msgstr ""
 "Ditt produkt gir en ikke-overførbar medlemskap og bør derfor være en "
 "personlig adgangsbillett. Ellers kan kundene kanskje ikke bruke medlemskapet "
@@ -16283,6 +16399,12 @@ msgstr "Tillegg"
 #: pretix/control/forms/item.py
 msgid "You added the same add-on category twice"
 msgstr "Du la til samme tilleggskategori to ganger."
+
+#: pretix/control/forms/item.py
+#: pretix/control/templates/pretixcontrol/items/categories.html
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Create a new category"
+msgstr "Opprett en ny kategori"
 
 #: pretix/control/forms/item.py
 msgid ""
@@ -16807,7 +16929,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "Ikke gjør noe og behold rekkefølgen som den er."
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr "Beløpet som skal refunderes må være positivt og mindre enn {}."
 
@@ -17232,7 +17353,6 @@ msgid "Events with active plugin"
 msgstr ""
 
 #: pretix/control/forms/renderers.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgctxt "form"
 msgid "Optional"
 msgstr "Valgfritt"
@@ -17898,7 +18018,6 @@ msgstr ""
 "skannet tidligere på listen \"{list}\"."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr "Brukeren bekreftet følgende melding: \"{}\""
 
@@ -18380,12 +18499,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "Dine endringer er lagret."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "Du utga deg for å være {}."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "Du sluttet å utgi deg for {}."
 
@@ -18931,16 +19048,40 @@ msgid "The event details have been changed."
 msgstr "Detaljene for arrangementet har blitt endret."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been added to the question."
+#, fuzzy
+#| msgid "An answer option has been added to the question."
+msgid "An answer option has been added to the data field."
 msgstr "Et svaralternativ har blitt lagt til spørsmålet."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been removed from the question."
+#, fuzzy
+#| msgid "An answer option has been removed from the question."
+msgid "An answer option has been removed from the data field."
 msgstr "Et svaralternativ har blitt fjernet fra spørsmålet."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Et svaralternativ har blitt endret."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The new question has been created."
+msgid "A questionnaire has been created."
+msgstr "Det er opprettet et nytt spørsmål."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been deleted."
+msgstr "Spørsmålet er blitt slettet."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been changed."
+msgid "A questionnaire has been changed."
+msgstr ""
+"Apologies for any confusion. Please go ahead and provide the updated "
+"question for translation into NORWEGIAN."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -19133,21 +19274,27 @@ msgid "The quota has been re-opened."
 msgstr "Kvoten har blitt gjenåpnet."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been added."
-msgstr ""
+#, fuzzy
+#| msgid "The tax rule has been added."
+msgid "The data field has been added."
+msgstr "Skatteregelen har blitt lagt til."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been deleted."
-msgstr "Spørsmålet er blitt slettet."
+#, fuzzy
+#| msgid "The gate has been deleted."
+msgid "The data field has been deleted."
+msgstr "Porten har blitt slettet."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been changed."
-msgstr ""
-"Apologies for any confusion. Please go ahead and provide the updated "
-"question for translation into NORWEGIAN."
+#, fuzzy
+#| msgid "The gate has been changed."
+msgid "The data field has been changed."
+msgstr "Porten har blitt endret."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been reordered."
+#, fuzzy
+#| msgid "The category has been reordered."
+msgid "The data field has been reordered."
 msgstr "Dine endringer er lagret."
 
 #: pretix/control/logdisplay.py
@@ -19217,7 +19364,6 @@ msgstr "Instrumentbord"
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 #: pretix/control/templates/pretixcontrol/item/index.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -19504,6 +19650,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/auth/login_2fa.html
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/events/create_base.html
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 #: pretix/control/templates/pretixcontrol/shredder/index.html
@@ -19660,6 +19807,9 @@ msgstr "Sett nytt passord"
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
 #: pretix/control/templates/pretixcontrol/event/cancel.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
@@ -20318,7 +20468,6 @@ msgstr "Slett spørsmålet og alle svarene."
 #: pretix/control/templates/pretixcontrol/checkin/list_edit.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Advanced"
 msgstr "Avansert"
 
@@ -21373,6 +21522,42 @@ msgstr ""
 "However, as your shop is currently offline, it is only visible to the "
 "organizing team based on the permissions you have set up."
 
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#, fuzzy
+#| msgid "Ask for invoice address"
+msgid "Customer name and invoice address"
+msgstr "Please provide the invoice address."
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Customer data (once per order)"
+msgid "(once per order)"
+msgstr "Kundedata (én gang per bestilling)"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#, fuzzy
+#| msgid "Base settings"
+msgid "Name settings"
+msgstr "Grunninnstillinger"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+msgid ""
+"These settings apply to the names in invoice addresses as well as on tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Kontaktinformasjon"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info"
+msgstr "Kontaktinformasjon"
+
 #: pretix/control/templates/pretixcontrol/event/fragment_geodata.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Geo coordinates"
@@ -21478,6 +21663,26 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Address form"
 msgstr "Adresseformat"
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+msgid "We moved some settings to a new place."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
+msgstr ""
+"\n"
+"                                        fra %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21872,7 +22077,6 @@ msgid "Top recommendation"
 msgstr "Topp anbefaling"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Experimental feature"
 msgstr "Eksperimentell funksjon"
@@ -22082,28 +22286,30 @@ msgid "Customer and attendee data"
 msgstr "Kundedata og deltakerdata"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Customer data (once per order)"
-msgstr "Kundedata (én gang per bestilling)"
+#, fuzzy
+#| msgid "Product name and variation"
+msgid "Contact details and custom questions"
+msgstr "Produktnavn og variasjon"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Name and address"
-msgstr "Navn og adresse"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "See invoice settings"
-msgstr "Vis fakturainnstillinger"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Attendee data (once per personalized ticket)"
-msgstr "Deltakerdata (én gang per personlig billett)"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Custom fields"
-msgstr "Tilpassede felt"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Manage questions"
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy
+#| msgid "Manage questions"
+msgid "Manage questionnaires"
 msgstr "Handle spørsmål"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Change details"
+msgid "Manage data fields"
+msgstr "Endre detaljer"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy
+#| msgid "Invoice address name"
+msgid "Manage invoice address form"
+msgstr "Fakturaadressenavn"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #, fuzzy
@@ -22142,6 +22348,20 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Add confirmation text"
 msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
+msgstr ""
+"\n"
+"                                        fra %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -23107,49 +23327,6 @@ msgid "Examples: Merchandise, donations, gift cards, add-ons to a main ticket."
 msgstr "Eksempler: Varer, donasjoner, gavekort, tillegg til hovedbillett."
 
 #: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Personalization"
-msgstr "Pseudonymiserings-ID"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"When this ticket is purchased, the system will ask for a name or other "
-"details according to your event settings."
-msgstr ""
-"Når denne billetten blir kjøpt, vil systemet be om et navn eller andre "
-"detaljer i henhold til arrangementets innstillinger."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"This will currently have no effect since all data fields are turned off in "
-"event settings."
-msgstr ""
-"Dette vil for øyeblikket ikke ha noen effekt, ettersom alle datafelt er "
-"deaktivert i arrangementets innstillinger."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Change settings"
-msgstr "Produkt"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Non-personalized ticket"
-msgstr "Ikke-personlig billett"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"The system will not ask for a name or other attendee details. This only "
-"affects system-provided fields, you can still add your own questions."
-msgstr ""
-"Systemet vil ikke be om navn eller andre opplysninger om deltakerne. Dette "
-"påvirker bare systemets egne felt, du kan fortsatt legge til dine egne "
-"spørsmål."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
 msgid "Product without variations"
 msgstr "Produkt uten variasjoner"
 
@@ -23400,10 +23577,6 @@ msgid "You haven't created any categories yet."
 msgstr "Du har ikke opprettet noen kategorier ennå."
 
 #: pretix/control/templates/pretixcontrol/items/categories.html
-msgid "Create a new category"
-msgstr "Opprett en ny kategori"
-
-#: pretix/control/templates/pretixcontrol/items/categories.html
 #, fuzzy
 #| msgid "Category name"
 msgid "Category type"
@@ -23644,12 +23817,24 @@ msgid "Create a new product"
 msgstr "Opprett et nytt produkt."
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Personalized admission ticket"
-msgstr "Eksempel Adgang Billett"
+#, fuzzy
+#| msgid "Admission time"
+msgid "Admission ticket"
+msgstr "Inntakstid"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Admission ticket without personalization"
-msgstr "Adgangsbillett uten personlig tilpasning"
+msgid "Personal data of attendees required"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+#, fuzzy
+#| msgid "System question"
+msgid "Custom questions asked"
+msgstr "Spørsmål fra systemet"
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Personal data of attendees asked"
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -23694,13 +23879,17 @@ msgstr "inkl. %(rate)s%% %(taxname)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, python-format
-msgid "Question: %(name)s"
-msgstr "Spørsmål: %(name)s"
+#, fuzzy, python-format
+#| msgid "Quota: %(name)s"
+msgid "Data field: %(name)s"
+msgstr "Kvote: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Edit question"
-msgstr "Please provide the revised question for translation."
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Edit data field"
+msgstr "E-post"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy
@@ -23713,7 +23902,9 @@ msgid "No matching answers found."
 msgstr "Ingen treffende svar funnet."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "You need to assign the question to a product to collect answers."
+#, fuzzy
+#| msgid "You need to assign the question to a product to collect answers."
+msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "Du må tildele spørsmålet til et produkt for å samle svar."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
@@ -23728,6 +23919,12 @@ msgstr "Kopier svar"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, fuzzy, python-format
+#| msgid "Modify orders"
+msgid "%% of orders"
+msgstr "Betalte ordre"
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy, python-format
 #| msgid "Number of tickets"
 msgid "%% of tickets"
 msgstr "Antall billetter"
@@ -23739,50 +23936,96 @@ msgid "Sum"
 msgstr "Sum"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Question history"
-msgstr "Spørsmålshistorikk"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Date history"
+msgid "Data field history"
+msgstr "Datoens historie"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question"
-msgstr "Remove question"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Delete date"
+msgid "Delete data field"
+msgstr "Remove the date."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete the question <strong>%(question)s</"
+#| "strong>?"
 msgid ""
-"Are you sure you want to delete the question <strong>%(question)s</strong>?"
+"Are you sure you want to delete the data field <strong>%(question)s</strong>?"
 msgstr ""
 "Er du sikker på at du vil slette spørsmålet <strong>%(question)s</strong>?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy, python-format
+#| msgid ""
+#| "All answers to the question given by the buyers of the following products "
+#| "will be <strong>lost</strong>."
 msgid ""
-"All answers to the question given by the buyers of the following products "
-"will be <strong>lost</strong>."
+"All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
 "Alle svar på spørsmålet gitt av kjøperne av følgende produkter vil bli "
 "<strong>tapt</strong>."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#, fuzzy
+#| msgid ""
+#| "If you want to keep the answers, <a href=\"%(url)s\">edit the question</"
+#| "a> and set it to hidden."
 msgid ""
-"If you want to keep the answers, <a href=\"%(url)s\">edit the question</a> "
-"and set it to hidden."
+"If you want to keep the answers, remove the data field from its "
+"questionnaires or set them to hidden."
 msgstr ""
 "Hvis du ønsker å beholde svarene, <a href=\"%(url)s\">rediger spørsmålet</a> "
 "og sett det som skjult."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question and all answers"
+#: pretix/control/views/item.py
+msgid ""
+"This data field is referenced by a dependent question and can therefore not "
+"be deleted."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"To delete it, remove it manually from the following questionnaires first:"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"This data field is currently referenced by the following questionnaires. If "
+"you delete it, it will be removed from these questionnaires."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy
+#| msgid "Delete question and all answers"
+msgid "Delete data field and all answers"
 msgstr "Slett spørsmålet og alle svarene."
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Create a new date"
+msgid "Create new data field"
+msgstr "Opprett en ny dato"
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"If you mark a Yes/No question as required, it means that the user has to "
-"select Yes and No is not accepted. If you want to allow both options, do not "
-"make this field required."
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
-"Hvis du markerer et Ja/Nei-spørsmål som påkrevd, betyr det at brukeren må "
-"velge Ja og Nei ikke aksepteres. Hvis du ønsker å tillate begge "
-"alternativene, må du ikke gjøre dette feltet påkrevd."
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
+#, fuzzy
+#| msgid "Variation"
+msgid "Validation"
+msgstr "Variasjon"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Answer options"
@@ -23815,9 +24058,33 @@ msgstr "Ny svaralternativ"
 msgid "Add a new option"
 msgstr "Legg til et nytt alternativ."
 
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-msgid "Question dependency"
-msgstr "Spørsmålsavhengighet"
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "NEW"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"With questionnaires, you can collect additional information about complete "
+"orders or individual order positions."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"For each questionnaire, you can assign related products for which the "
+"questions are asked and decide when the questionnaire will be shown – at "
+"checkout, in the ticket details for each attendee individually, or during "
+"check-in at the venue."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"You can create new questionnaires or manage custom and system data fields "
+"using the buttons below."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "Changes you make are saved instantly."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -23831,67 +24098,43 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new per-ticket question"
-msgstr "Opprett et nytt spørsmål."
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new order-level question"
-msgstr "Opprett et nytt spørsmål."
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Delete question"
-msgid "Per-ticket questions"
-msgstr "Remove question"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"These questions are asked for every ticket, so possibly multiple times in "
-"the same order."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Create a new question"
-msgstr "Opprett et nytt spørsmål."
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "System question"
-msgstr "Spørsmål fra systemet"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Ask during check-in"
-msgstr "Spør under innsjekkingen."
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "All personalized products"
-msgstr "Alle personlige produkter"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Hidden question"
-msgid "Per-order questions"
-msgstr "Skjult spørsmål"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"This functionality is in active development and expected to change "
-"significantly over the coming months."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"Per-order questions are currently not supported and will not be displayed in "
-"pretixPOS."
-msgstr ""
+#| msgid "View order details"
+msgid "Per-order data fields"
+msgstr "Vis ordredetaljer"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "The question has been reordered."
-msgid "These questions are asked once per order."
+msgid "These data fields can be used on orders."
 msgstr "Dine endringer er lagret."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new order-level data field"
+msgstr "Opprett et nytt spørsmål."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Ask during check-in"
+msgid "Show during check-in"
+msgstr "Spør under innsjekkingen."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Delete question"
+msgid "Per-ticket data fields"
+msgstr "Remove question"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+msgid "These data field can be used on individual tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new per-ticket data field"
+msgstr "Opprett et nytt spørsmål."
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -24089,6 +24332,10 @@ msgstr ""
 "inkludert de fleste tilleggsprogrammene. Selv en lav verdi kan være "
 "tilstrekkelig hvis du bare bruker spesifikke funksjoner. Uoversatte tekster "
 "vil vises på engelsk."
+
+#: pretix/control/templates/pretixcontrol/notify_parent.html
+msgid "Please wait..."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
 msgid "Disable application"
@@ -24483,6 +24730,13 @@ msgid "Change order information"
 msgstr "Endre bestillingsinformasjonen"
 
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
+#: pretix/presale/templates/pretixpresale/event/order_modify.html
+msgid "Contact information"
+msgstr "Kontaktinformasjon"
+
+#: pretix/control/templates/pretixcontrol/order/change_questions.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
@@ -24495,15 +24749,6 @@ msgstr "Fakturainformasjon"
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
 msgid "(optional)"
 msgstr "Valgfritt."
-
-#: pretix/control/templates/pretixcontrol/order/change_questions.html
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
-#| msgid "Additional information required"
-msgid "Additional order information"
-msgstr "pretix account invitation"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 msgid "Delete order"
@@ -24665,6 +24910,12 @@ msgid "Delete request"
 msgstr "Sletteforespørsel"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/presale/templates/pretixpresale/event/base.html
+#: pretix/presale/templates/pretixpresale/event/timemachine.html
+msgid "Change"
+msgstr "Endring"
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Cancellation date"
 msgstr "Avbestillingsdato"
 
@@ -24789,6 +25040,11 @@ msgid "Cancel and reissue"
 msgstr "Avbryt og utsted på nytt."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+msgid ""
+"This data field is not asked for this product, but an answer exists anyway."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
 msgstr "Endre svar"
 
@@ -24846,10 +25102,6 @@ msgstr "Gyldig %(datetime_range)s"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
 msgstr "Billett side"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-msgid "This question will be asked during check-in."
-msgstr "Dette spørsmålet vil bli stilt under innsjekkingen."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/orders/overview.html
@@ -24920,12 +25172,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 msgid "Process refund"
 msgstr "Behandle refusjonen."
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/base.html
-#: pretix/presale/templates/pretixpresale/event/timemachine.html
-msgid "Change"
-msgstr "Endring"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -25681,6 +25927,12 @@ msgstr "Data forhåndsvisning"
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
 msgstr "Importer innstillinger"
+
+#: pretix/control/templates/pretixcontrol/orders/import_process.html
+msgid ""
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -26926,12 +27178,6 @@ msgstr "Er du sikker på at du vil slette eiendommen?"
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Property:"
 msgstr "Eiendom:"
-
-#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
-#, fuzzy
-#| msgid "Variation"
-msgid "Validation"
-msgstr "Variasjon"
 
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 #, fuzzy
@@ -29156,7 +29402,6 @@ msgstr ""
 "blitt brukt tidligere."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -29164,12 +29409,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "You are now part of the team \"{}\"."
 msgstr "Du er nå en del av teamet \"{}\"."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "Velkommen til pretix! Du er nå en del av teamet \"{}\"."
 
@@ -29463,12 +29706,11 @@ msgid ""
 msgstr "Du har ikke tilstrekkelige tillatelser til å utføre denne eksporten."
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr ""
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "This product is currently not available."
 msgid "The plugin {} is now active."
 msgstr "Dette produktet er for øyeblikket ikke tilgjengelig."
@@ -29580,6 +29822,12 @@ msgstr "Den valgte skatteregelen kan ikke slettes."
 #: pretix/control/views/event.py
 msgid "Your event is not empty, you need to set it up manually."
 msgstr "Din hendelse er ikke tom, du må sette den opp manuelt."
+
+#: pretix/control/views/event.py
+#, fuzzy
+#| msgid "You do not have permission to clone this event."
+msgid "You do not have sufficient permission to use this feature."
+msgstr "Du har ikke tillatelse til å klone denne hendelsen."
 
 #: pretix/control/views/event.py
 msgid ""
@@ -29729,20 +29977,29 @@ msgid "Not all objects have been selected."
 msgstr "Dine endringer er lagret."
 
 #: pretix/control/views/item.py
-msgid "The requested question does not exist."
-msgstr "Det etterspurte spørsmålet eksisterer ikke."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The requested date does not exist."
+msgid "The requested data field does not exist."
+msgstr "Den forespurte datoen eksisterer ikke."
 
 #: pretix/control/views/item.py
-msgid "The selected question has been deleted."
-msgstr "Det valgte spørsmålet har blitt slettet."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The selected date has been deleted."
+msgid "The selected data field has been deleted."
+msgstr "Den valgte datoen er slettet."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr "Fil lastet opp"
 
 #: pretix/control/views/item.py
-msgid "The new question has been created."
-msgstr "Det er opprettet et nytt spørsmål."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The new date has been created."
+msgid "The new data field has been created."
+msgstr "Den nye datoen er opprettet."
 
 #: pretix/control/views/item.py
 #, fuzzy
@@ -30176,7 +30433,6 @@ msgstr ""
 "tilbakebetalingsbeløpet."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "One of the refunds failed to be processed. You should retry to refund in a "
 "different way. The error message was: {}"
@@ -30185,12 +30441,10 @@ msgstr ""
 "en annen måte. Feilmeldingen var: {}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "A refund of {} has been processed."
 msgstr "En refusjon på {} er blitt behandlet."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -30387,7 +30641,6 @@ msgid "Subject: {subject}"
 msgstr "Emne: {subject}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "Your message has been queued and will be sent to {}."
 msgstr "Din melding er satt i kø og vil bli sendt til {}."
 
@@ -30544,7 +30797,7 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "En betaling er for øyeblikket ventende for denne bestillingen."
 
 #: pretix/control/views/organizer.py
-#, fuzzy, python-brace-format
+#, fuzzy
 #| msgid "This plugin cannot be enabled for the following reasons:"
 msgid "This plugin cannot be activated for event {}."
 msgstr "Denne utvidelsen kan ikke aktiveres av følgende årsaker:"
@@ -30624,7 +30877,6 @@ msgid "The new member has been added to the team."
 msgstr "Det nye medlemmet har blitt lagt til i teamet."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -30869,7 +31121,6 @@ msgid "All dates would be skipped because they conflict with existing dates."
 msgstr ""
 
 #: pretix/control/views/subevents.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "{} nye datoer har blitt opprettet."
@@ -30879,12 +31130,10 @@ msgid "Series:"
 msgstr "Serie:"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Order {}"
 msgstr "Bestilling {}"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Voucher {}"
 msgstr "Rabattkode {}"
 
@@ -31164,55 +31413,6 @@ msgstr "Den valgte oppføringen har blitt slettet."
 #| msgid "The waitinglist entry has been transferred."
 msgid "The waitinglist entry has been changed."
 msgstr "Dine endringer er lagret."
-
-#: pretix/helpers/countries.py
-msgid "Belarus"
-msgstr ""
-
-#: pretix/helpers/countries.py
-#, fuzzy
-#| msgid "French"
-msgid "French Guiana"
-msgstr "Français"
-
-#: pretix/helpers/countries.py
-msgid "North Macedonia"
-msgstr ""
-
-#: pretix/helpers/countries.py
-msgid "Macao"
-msgstr ""
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-msgctxt "timerange"
-msgid "until"
-msgstr "inntil"
-
-#: pretix/helpers/images.py
-#, fuzzy
-#| msgid ""
-#| "The file you uploaded has a very large number of pixels, please upload an "
-#| "image no larger than 10000 x 10000 pixels."
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr ""
-"Filen du lastet opp har et veldig stort antall piksler. Last opp et bilde "
-"som ikke er større enn 10000 x 10000 piksler."
-
-#: pretix/helpers/payment.py
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr "Åpne BezahlCode i din bank-app for å starte betalingsprosessen."
-
-#: pretix/helpers/security.py
-#, fuzzy
-#| msgid "Sign in to your account at %(org)s"
-msgid "New sign-in to your account"
-msgstr "Logg inn på kontoen din hos %(org)s."
 
 #: pretix/multidomain/models.py
 #, fuzzy
@@ -31719,7 +31919,6 @@ msgid "The selected badge layout been deleted."
 msgstr "Den valgte utformingen for merket har blitt slettet."
 
 #: pretix/plugins/badges/views.py
-#, python-brace-format
 msgid "Badge layout: {}"
 msgstr "Utforming av merkelapp: {}"
 
@@ -32875,7 +33074,6 @@ msgid ""
 msgstr ""
 
 #: pretix/plugins/paypal2/payment.py
-#, python-brace-format
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "Tilbakebetalingen av beløpet via PayPal mislyktes: {}"
 
@@ -32940,7 +33138,6 @@ msgid "Capture pending."
 msgstr "Venter på gjennomføring."
 
 #: pretix/plugins/paypal2/signals.py
-#, python-brace-format
 msgid "PayPal reported an event: {}"
 msgstr "PayPal har rapportert en hendelse: {}"
 
@@ -34776,27 +34973,22 @@ msgid "Payment authorization failed."
 msgstr "Betalingsautorisasjonen mislyktes."
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Charge failed. Reason: {}"
 msgstr "Betalingen mislyktes. Årsak: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute created. Reason: {}"
 msgstr "Tvist opprettet. Årsak: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute updated. Reason: {}"
 msgstr "Konflikten er oppdatert. Årsak: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute closed. Status: {}"
 msgstr "Tvist avsluttet. Status: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Stripe reported an event: {}"
 msgstr "Stripe rapporterte en hendelse: {}"
 
@@ -35065,7 +35257,6 @@ msgstr ""
 "Det oppstod en feil under tilkoblingen med Stripe, vennligst prøv igjen."
 
 #: pretix/plugins/stripe/views.py
-#, python-brace-format
 msgid "Stripe returned an error: {}"
 msgstr "Stripe returnerte en feil: {}"
 
@@ -35234,7 +35425,6 @@ msgid "The selected ticket layout been deleted."
 msgstr "Den valgte billettlayouten har blitt slettet."
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, python-brace-format
 msgid "Ticket PDF layout: {}"
 msgstr "Billett PDF-oppsett: {}"
 
@@ -35335,7 +35525,6 @@ msgid "Payment"
 msgstr "Betaling"
 
 #: pretix/presale/checkoutflow.py
-#, python-brace-format
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -35805,14 +35994,14 @@ msgid "Modify invoice information"
 msgstr "Endre fakturainformasjonen."
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-msgid "Contact information"
-msgstr "Kontaktinformasjon"
-
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Modify contact information"
 msgstr "Please update the contact details."
+
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#, fuzzy
+#| msgid "Additional information required"
+msgid "Additional order information"
+msgstr "pretix account invitation"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Confirmations"
@@ -36290,10 +36479,6 @@ msgid "This ticket has been used once."
 msgid_plural "This ticket has been used %(count)s times."
 msgstr[0] "Denne billetten er blitt brukt én gang."
 msgstr[1] ""
-
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-msgid "No attendee name provided"
-msgstr "Ingen deltakernavn oppgitt."
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -36807,6 +36992,14 @@ msgstr "per uke"
 #, python-format
 msgid "Show next week, %(week)s"
 msgstr "Vis neste uke, %(week)s."
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+msgctxt "timerange"
+msgid "until"
+msgstr "inntil"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -38559,6 +38752,224 @@ msgstr "Skriverettighet"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Kosovo"
+
+#, fuzzy
+#~| msgid "Edit question"
+#~ msgid "Edit questionnaires"
+#~ msgstr "Please provide the revised question for translation."
+
+#, fuzzy
+#~| msgid "French"
+#~ msgid "French Guiana"
+#~ msgstr "Français"
+
+#, fuzzy
+#~| msgid ""
+#~| "The file you uploaded has a very large number of pixels, please upload "
+#~| "an image no larger than 10000 x 10000 pixels."
+#~ msgid ""
+#~ "The file you uploaded has a very large number of pixels, please upload a "
+#~ "picture with smaller dimensions."
+#~ msgstr ""
+#~ "Filen du lastet opp har et veldig stort antall piksler. Last opp et bilde "
+#~ "som ikke er større enn 10000 x 10000 piksler."
+
+#~ msgid "Open BezahlCode in your banking app to start the payment process."
+#~ msgstr "Åpne BezahlCode i din bank-app for å starte betalingsprosessen."
+
+#, fuzzy
+#~| msgid "Sign in to your account at %(org)s"
+#~ msgid "New sign-in to your account"
+#~ msgstr "Logg inn på kontoen din hos %(org)s."
+
+#~ msgid "Only admission products can currently be personalized."
+#~ msgstr "For øyeblikket kan kun opptaksprodukter tilpasses."
+
+#~ msgid "Circular dependency between questions detected."
+#~ msgstr "Sirkulær avhengighet mellom spørsmål oppdaget."
+
+#~ msgid "This type of question cannot be asked during check-in."
+#~ msgstr "Denne type spørsmål kan ikke bli spurt under innsjekk."
+
+#, fuzzy, python-brace-format
+#~| msgid "Question: %(name)s"
+#~ msgid "Question: {name}"
+#~ msgstr "Spørsmål: %(name)s"
+
+#, python-brace-format
+#~ msgid "Question {val}"
+#~ msgstr "Spørsmål {val}"
+
+#~ msgid "Ask for attendee names"
+#~ msgstr "Please provide the names of the attendees."
+
+#~ msgid "Ask for a name for all personalized tickets."
+#~ msgstr "Kan jeg få navnet ditt for alle personlige billetter?"
+
+#~ msgid "Require attendee names"
+#~ msgstr "Trenger deltakernavn."
+
+#~ msgid "Require customers to fill in the names of all attendees."
+#~ msgstr "Vennligst be kundene om å fylle inn navnene på alle deltakerne."
+
+#~ msgid "Ask for email addresses per ticket"
+#~ msgstr "Vennligst oppgi e-postadressen for hver billett."
+
+#~ msgid ""
+#~ "Normally, pretix asks for one email address per order and the order "
+#~ "confirmation will be sent only to that email address. If you enable this "
+#~ "option, the system will additionally ask for individual email addresses "
+#~ "for every personalized ticket. This might be useful if you want to obtain "
+#~ "individual addresses for every attendee even in case of group orders. "
+#~ "However, pretix will send the order confirmation by default only to the "
+#~ "one primary email address, not to the per-attendee addresses. You can "
+#~ "however enable this in the email settings."
+#~ msgstr ""
+#~ "Vanligvis ber pretix om én e-postadresse per bestilling, og "
+#~ "bestillingsbekreftelsen vil kun bli sendt til den e-postadressen. Hvis du "
+#~ "aktiverer denne opsjonen, vil systemet i tillegg be om individuelle e-"
+#~ "postadresser for hver personlige billett. Dette kan være nyttig hvis du "
+#~ "ønsker å få individuelle adresser for hver deltaker, selv i tilfelle "
+#~ "gruppebestillinger. Imidlertid vil pretix som standard kun sende "
+#~ "bestillingsbekreftelsen til den primære e-postadressen, ikke til de "
+#~ "individuelle deltakeradressene. Du kan imidlertid aktivere dette i e-"
+#~ "postinnstillingene."
+
+#~ msgid "Require email addresses per ticket"
+#~ msgstr "Vennligst oppgi e-postadresser for hver billett."
+
+#~ msgid ""
+#~ "Require customers to fill in individual email addresses for all "
+#~ "personalized tickets. See the above option for more details. One email "
+#~ "address for the order confirmation will always be required regardless of "
+#~ "this setting."
+#~ msgstr ""
+#~ "Krev at kundene fyller inn individuelle e-postadresser for alle "
+#~ "personlige billetter. Se ovennevnte alternativ for flere detaljer. Én e-"
+#~ "postadresse for bestillingsbekreftelsen vil alltid være påkrevd, "
+#~ "uavhengig av denne innstillingen."
+
+#~ msgid "Ask for company per ticket"
+#~ msgstr "Kan jeg få selskapet per billett?"
+
+#~ msgid "Require company per ticket"
+#~ msgstr "Krev selskap per billett."
+
+#~ msgid "Ask for postal addresses per ticket"
+#~ msgstr "Vennligst oppgi postadressen din per billett."
+
+#~ msgid "Require postal addresses per ticket"
+#~ msgstr "Vi trenger postadresser for hver billett."
+
+#~ msgid "Attendee data explanation"
+#~ msgstr "Forklaring av deltakerdata"
+
+#~ msgid ""
+#~ "This text will be shown above the questions asked for every personalized "
+#~ "product. You can use it e.g. to explain why you need information from "
+#~ "them."
+#~ msgstr ""
+#~ "Denne teksten vil bli vist over spørsmålene som blir stilt for hvert "
+#~ "personlig tilpassede produkt. Du kan bruke den for eksempel til å "
+#~ "forklare hvorfor du trenger informasjon fra dem."
+
+#~ msgid ""
+#~ "You cannot require specifying attendee names if you do not ask for them."
+#~ msgstr ""
+#~ "Du kan ikke kreve at deltakernes navn spesifiseres hvis du ikke ber om "
+#~ "dem."
+
+#~ msgid ""
+#~ "You have to ask for attendee emails if you want to make them required."
+#~ msgstr ""
+#~ "Hvis du ønsker å gjøre deltakeres e-postadresser obligatoriske, må du be "
+#~ "om dem."
+
+#~ msgid "Generate invoices for Sales channels"
+#~ msgstr "Generer fakturaer for salgskanaler."
+
+#~ msgid "The question has been reordered."
+#~ msgstr "Dine endringer er lagret."
+
+#~ msgid "Name and address"
+#~ msgstr "Navn og adresse"
+
+#~ msgid "See invoice settings"
+#~ msgstr "Vis fakturainnstillinger"
+
+#~ msgid "Attendee data (once per personalized ticket)"
+#~ msgstr "Deltakerdata (én gang per personlig billett)"
+
+#~ msgid "Personalization"
+#~ msgstr "Pseudonymiserings-ID"
+
+#~ msgid ""
+#~ "When this ticket is purchased, the system will ask for a name or other "
+#~ "details according to your event settings."
+#~ msgstr ""
+#~ "Når denne billetten blir kjøpt, vil systemet be om et navn eller andre "
+#~ "detaljer i henhold til arrangementets innstillinger."
+
+#~ msgid ""
+#~ "This will currently have no effect since all data fields are turned off "
+#~ "in event settings."
+#~ msgstr ""
+#~ "Dette vil for øyeblikket ikke ha noen effekt, ettersom alle datafelt er "
+#~ "deaktivert i arrangementets innstillinger."
+
+#~ msgid "Change settings"
+#~ msgstr "Produkt"
+
+#~ msgid "Non-personalized ticket"
+#~ msgstr "Ikke-personlig billett"
+
+#~ msgid ""
+#~ "The system will not ask for a name or other attendee details. This only "
+#~ "affects system-provided fields, you can still add your own questions."
+#~ msgstr ""
+#~ "Systemet vil ikke be om navn eller andre opplysninger om deltakerne. "
+#~ "Dette påvirker bare systemets egne felt, du kan fortsatt legge til dine "
+#~ "egne spørsmål."
+
+#~ msgid "Personalized admission ticket"
+#~ msgstr "Eksempel Adgang Billett"
+
+#~ msgid "Admission ticket without personalization"
+#~ msgstr "Adgangsbillett uten personlig tilpasning"
+
+#, python-format
+#~ msgid "Question: %(name)s"
+#~ msgstr "Spørsmål: %(name)s"
+
+#~ msgid "Question history"
+#~ msgstr "Spørsmålshistorikk"
+
+#~ msgid "Delete question"
+#~ msgstr "Remove question"
+
+#~ msgid ""
+#~ "If you mark a Yes/No question as required, it means that the user has to "
+#~ "select Yes and No is not accepted. If you want to allow both options, do "
+#~ "not make this field required."
+#~ msgstr ""
+#~ "Hvis du markerer et Ja/Nei-spørsmål som påkrevd, betyr det at brukeren må "
+#~ "velge Ja og Nei ikke aksepteres. Hvis du ønsker å tillate begge "
+#~ "alternativene, må du ikke gjøre dette feltet påkrevd."
+
+#~ msgid "Question dependency"
+#~ msgstr "Spørsmålsavhengighet"
+
+#~ msgid "Ask during check-in"
+#~ msgstr "Spør under innsjekkingen."
+
+#~ msgid "The requested question does not exist."
+#~ msgstr "Det etterspurte spørsmålet eksisterer ikke."
+
+#~ msgid "The selected question has been deleted."
+#~ msgstr "Det valgte spørsmålet har blitt slettet."
+
+#~ msgid "No attendee name provided"
+#~ msgstr "Ingen deltakernavn oppgitt."
 
 #~ msgid "State"
 #~ msgstr "Stat"

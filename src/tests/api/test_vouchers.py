@@ -618,6 +618,32 @@ def change_voucher(token_client, organizer, event, voucher, data, expected_failu
 
 
 @pytest.mark.django_db
+def test_change_to_subevent_of_other_event(token_client, organizer, event, item):
+    with scopes_disabled():
+        event.has_subevents = True
+        event.save()
+        e2 = Event.objects.create(
+            organizer=organizer,
+            name='Dummy2',
+            slug='dummy2',
+            date_from=datetime.datetime(2017, 12, 27, 10, 0, 0, tzinfo=datetime.timezone.utc),
+            plugins='pretix.plugins.banktransfer,pretix.plugins.ticketoutputpdf',
+            has_subevents=True
+        )
+        se2 = e2.subevents.create(date_from=now(), name="SE 1")
+        v = event.vouchers.create(item=item)
+    change_voucher(
+        token_client, organizer, event, v,
+        data={
+            'subevent': se2.pk
+        },
+        expected_failure=True
+    )
+    v.refresh_from_db()
+    assert v.item == item
+
+
+@pytest.mark.django_db
 def test_change_to_item_of_other_event(token_client, organizer, event, item):
     with scopes_disabled():
         e2 = Event.objects.create(

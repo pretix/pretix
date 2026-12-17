@@ -32,6 +32,7 @@ from django.utils.timezone import now, override
 from django.utils.translation import gettext
 from django_scopes import scopes_disabled
 from i18nfield.strings import LazyI18nString
+from rest_framework.exceptions import PermissionDenied
 
 from pretix.base.email import get_email_context
 from pretix.base.exporter import BaseExporter, OrganizerLevelExportMixin
@@ -72,7 +73,7 @@ def export(self, event: Event, user: User, device: int, token: int, fileid: str,
     if device:
         device = Device.objects.get(pk=device)
     if token:
-        device = TeamAPIToken.objects.get(pk=token)
+        token = TeamAPIToken.objects.get(pk=token)
 
     def set_progress(val):
         if not self.request.called_directly:
@@ -198,6 +199,8 @@ def init_event_exporter(identifier, **kwargs):
 def init_event_exporters(event, user=None, token=None, device=None, request=None, staff_session=False, **kwargs):
     if not user and not token and not device:
         raise ValueError("No auth source given.")
+    if device:
+        raise PermissionDenied("Export not supported with device tokens.")
     perm_holder = device or token or user
 
     responses = register_data_exporters.send(event)
@@ -237,6 +240,8 @@ def init_organizer_exporters(
 ):
     if not user and not token and not device:
         raise ValueError("No auth source given.")
+    if device:
+        raise PermissionDenied("Export not supported with device tokens.")
     perm_holder = device or token or user
 
     _event_list_cache = {}

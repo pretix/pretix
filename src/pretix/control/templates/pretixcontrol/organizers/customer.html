@@ -50,10 +50,12 @@
                                 <dt>{% trans "Email" %}</dt>
                                 <dd>
                                     {{ customer.email|default_if_none:"" }}
-                                    {% if customer.email and not customer.provider %}
-                                        <button type="submit" name="action" value="pwreset" class="btn btn-xs btn-default">
-                                        {% trans "Send password reset link" %}
-                                        </button>
+                                    {% if "organizer.customers:write" in request.orgapermset %}
+                                        {% if customer.email and not customer.provider %}
+                                            <button type="submit" name="action" value="pwreset" class="btn btn-xs btn-default">
+                                            {% trans "Send password reset link" %}
+                                            </button>
+                                        {% endif %}
                                     {% endif %}
                                 </dd>
                                 <dt>{% trans "Name" %}</dt>

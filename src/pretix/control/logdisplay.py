@@ -863,9 +863,12 @@ class OrganizerPluginStateLogEntryType(LogEntryType):
     'pretix.event.added': _('The event has been created.'),
     'pretix.event.changed': _('The event details have been changed.'),
     'pretix.event.footerlinks.changed': _('The footer links have been changed.'),
-    'pretix.event.question.option.added': _('An answer option has been added to the question.'),
-    'pretix.event.question.option.deleted': _('An answer option has been removed from the question.'),
+    'pretix.event.question.option.added': _('An answer option has been added to the data field.'),
+    'pretix.event.question.option.deleted': _('An answer option has been removed from the data field.'),
     'pretix.event.question.option.changed': _('An answer option has been changed.'),
+    'pretix.event.questionnaire.added': _('A questionnaire has been created.'),
+    'pretix.event.questionnaire.deleted': _('A questionnaire has been deleted.'),
+    'pretix.event.questionnaire.changed': _('A questionnaire has been changed.'),
     'pretix.event.permissions.added': _('A user has been added to the event team.'),
     'pretix.event.permissions.invited': _('A user has been invited to the event team.'),
     'pretix.event.permissions.changed': _('A user\'s permissions have been changed.'),
@@ -980,10 +983,10 @@ class CoreQuotaLogEntryType(QuotaLogEntryType):
 
 
 @log_entry_types.new_from_dict({
-    'pretix.event.question.added': _('The question has been added.'),
-    'pretix.event.question.deleted': _('The question has been deleted.'),
-    'pretix.event.question.changed': _('The question has been changed.'),
-    'pretix.event.question.reordered': _('The question has been reordered.'),
+    'pretix.event.question.added': _('The data field has been added.'),
+    'pretix.event.question.deleted': _('The data field has been deleted.'),
+    'pretix.event.question.changed': _('The data field has been changed.'),
+    'pretix.event.question.reordered': _('The data field has been reordered.'),
 })
 class CoreQuestionLogEntryType(QuestionLogEntryType):
     pass
