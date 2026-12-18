@@ -70,7 +70,7 @@ from pretix.base.settings import (
     PERSON_NAME_SALUTATIONS, PERSON_NAME_SCHEMES, PERSON_NAME_TITLE_GROUPS,
 )
 from pretix.base.templatetags.rich_text import rich_text
-from pretix.helpers.i18n import i18n_all_from_gettext
+from pretix.helpers.i18n import i18n_localized_from_gettext
 from pretix.helpers.models import is_prefetched
 
 logger = logging.getLogger(__name__)
@@ -698,14 +698,14 @@ class QuestionFormSerializer(I18nAwareModelSerializer):
                 for k, v, w, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
                     part = dict(row)
                     part["identifier"] += ":" + k
-                    part["question"] = i18n_all_from_gettext(v, settings.locales)
+                    part["question"] = i18n_localized_from_gettext(v, settings.locales)
                     if k == "title" and settings.name_scheme_titles:
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1}
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_localized_from_gettext(k, settings.locales), "position": idx + 1}
                                            for idx, k in enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
                     elif k == "salutation":
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1}
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_localized_from_gettext(v, settings.locales), "position": idx + 1}
                                            for idx, (k, v) in enumerate(PERSON_NAME_SALUTATIONS)]
                     part["id"] = QuestionnaireRow.cook_id_from_parts(row['questionnaire_id'], None, part["identifier"])
                     part["required"] = part["required"] and k in REQUIRED_NAME_PARTS
@@ -879,14 +879,14 @@ class POSCompatQuestionSerializer(QuestionFormSerializer):
                 for k, v, w, *__ in PERSON_NAME_SCHEMES.get(settings.name_scheme)['fields']:
                     part = dict(row)
                     part["identifier"] += ":" + k
-                    part["question"] = i18n_all_from_gettext(v, settings.locales)
+                    part["question"] = i18n_localized_from_gettext(v, settings.locales)
                     if k == "title" and settings.name_scheme_titles:
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales), "position": idx + 1}
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_localized_from_gettext(k, settings.locales), "position": idx + 1}
                                            for idx, k in enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])]
                     elif k == "salutation":
                         part["type"] = Question.FieldType.CHOICE
-                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales), "position": idx + 1}
+                        part["options"] = [{"id": idx + 1, "identifier": k, "answer": i18n_localized_from_gettext(v, settings.locales), "position": idx + 1}
                                            for idx, (k, v) in enumerate(PERSON_NAME_SALUTATIONS)]
                     part["id"] = QuestionnaireRow.cook_id_from_parts(row['questionnaire_id'], None, part["identifier"])
                     part["required"] = part["required"] and k in REQUIRED_NAME_PARTS
@@ -948,14 +948,14 @@ class InlineDatafieldField(serializers.Field):
                     if fieldname == "title" and settings.name_scheme_titles:
                         part["type"] = Question.FieldType.CHOICE
                         part["options"] = [
-                            {"id": None, "identifier": k, "answer": i18n_all_from_gettext(k, settings.locales),
+                            {"id": None, "identifier": k, "answer": i18n_localized_from_gettext(k, settings.locales),
                              "position": idx + 1} for idx, k in
                             enumerate(PERSON_NAME_TITLE_GROUPS.get(settings.name_scheme_titles)[1])
                         ]
                     elif fieldname == "salutation":
                         part["type"] = Question.FieldType.CHOICE
                         part["options"] = [
-                            {"id": None, "identifier": k, "answer": i18n_all_from_gettext(v, settings.locales),
+                            {"id": None, "identifier": k, "answer": i18n_localized_from_gettext(v, settings.locales),
                              "position": idx + 1} for idx, (k, v) in
                             enumerate(PERSON_NAME_SALUTATIONS)
                         ]

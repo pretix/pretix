@@ -35,6 +35,7 @@
 
 import json
 from collections import OrderedDict, namedtuple
+from functools import cache
 from itertools import groupby
 from json.decoder import JSONDecodeError
 
@@ -754,8 +755,9 @@ class QuestionCreate(TellParentFormMixin, EventPermissionRequiredMixin, Question
         return ret
 
 
-def textchoices_to_json(choices, event):
-    return [(c.name, c.value, i18n_all_from_gettext(c.label, event.settings.locales)) for c in choices]
+@cache
+def textchoices_to_json(choices):
+    return [(c.name, c.value, i18n_all_from_gettext(c.label)) for c in choices]
 
 
 class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
@@ -765,9 +767,9 @@ class QuestionnairesEditor(EventPermissionRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['questionnaires_readonly'] = 'event.items:write' not in self.request.eventpermset
-        ctx['questionnaire_type_choices'] = textchoices_to_json(Questionnaire.QuestionnaireType, self.request.event)
-        ctx['system_question_choices'] = textchoices_to_json(QuestionnaireRow.SystemDatafield, self.request.event)
-        ctx['question_type_choices'] = textchoices_to_json(Question.FieldType, self.request.event)
+        ctx['questionnaire_type_choices'] = textchoices_to_json(Questionnaire.QuestionnaireType)
+        ctx['system_question_choices'] = textchoices_to_json(QuestionnaireRow.SystemDatafield)
+        ctx['question_type_choices'] = textchoices_to_json(Question.FieldType)
         ctx['phone_prefix_choices'] = list(WrappedPhonePrefixSelect().choices)
         ctx['person_name_schemes'] = {ident: {"fields": v["fields"], "sample": v["sample"]} for ident, v in PERSON_NAME_SCHEMES.items()}
         ctx['person_name_title_groups'] = PERSON_NAME_TITLE_GROUPS
