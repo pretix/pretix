@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-10-03 23:00+0000\n"
-"Last-Translator: Oksigenia <github@oksigenia.cc>\n"
+"PO-Revision-Date: 2026-12-18 01:06+0000\n"
+"Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix-"
 "js/es/>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
 msgid "Marked as paid"
@@ -62,7 +62,7 @@ msgstr "iDEAL | Wero"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "SEPA Direct Debit"
-msgstr "adeudo directo SEPA"
+msgstr "Adeudo directo SEPA"
 
 #: pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js
 msgid "Bancontact"
@@ -145,19 +145,19 @@ msgstr "Forma de pago no disponible"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Placed orders"
-msgstr "Órdenes enviadas"
+msgstr "Pedidos realizados"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Paid orders"
-msgstr "Órdenes pagadas"
+msgstr "Pedidos pagados"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Attendees (ordered)"
-msgstr "Asistentes (por orden alfabético)"
+msgstr "Asistentes (con pedido)"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Attendees (paid)"
-msgstr "Asistentes (de pago)"
+msgstr "Asistentes (con pedido pagado)"
 
 #: pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js
 msgid "Total revenue"
@@ -177,15 +177,15 @@ msgstr "Contactando con el banco…"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Select a check-in list"
-msgstr "Seleccione una lista de registro"
+msgstr "Seleccione una lista de asistentes"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "No active check-in lists found."
-msgstr "No se encontraron listas de registro activas."
+msgstr "No se han encontrado listas de asistentes activas."
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Switch check-in list"
-msgstr "Cambiar lista de registro"
+msgstr "Cambiar lista de asistentes"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Search results"
@@ -193,7 +193,7 @@ msgstr "Resultados de la búsqueda"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "No tickets found"
-msgstr "No se encontraron tickets"
+msgstr "No se han encontrado entradas"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Result"
@@ -201,15 +201,15 @@ msgstr "Resultado"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "This ticket requires special attention"
-msgstr "Este ticket requiere atención especial"
+msgstr "Esta entrada requiere atención especial"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Switch direction"
-msgstr "Cambiar dirección"
+msgstr "Cambiar sentido del acceso"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Entry"
-msgstr "Ingreso"
+msgstr "Entrada"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Exit"
@@ -217,7 +217,7 @@ msgstr "Salida"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Scan a ticket or search and press return…"
-msgstr "Escanee un ticket o busque y presione regresar…"
+msgstr "Escanee una entrada o realice una búsqueda y pulse Intro…"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Load more"
@@ -229,7 +229,7 @@ msgstr "Válido"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Unpaid"
-msgstr "Por pagar"
+msgstr "Pendiente de pago"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Canceled"
@@ -241,7 +241,7 @@ msgstr "Confirmado"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Approval pending"
-msgstr "Autorización pendiente"
+msgstr "Pendiente de aprobación"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Redeemed"
@@ -259,7 +259,7 @@ msgstr "Entrada no pagada"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "This ticket is not yet paid. Do you want to continue anyways?"
-msgstr "Este ticket aún no ha sido pagado ¿Desea continuar de todos modos?"
+msgstr "Esta entrada aún no se ha pagado. ¿Desea continuar de todos modos?"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Additional information required"
@@ -267,7 +267,7 @@ msgstr "Se requiere información adicional"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Valid ticket"
-msgstr "Ticket válido"
+msgstr "Entrada válida"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Exit recorded"
@@ -275,7 +275,7 @@ msgstr "Salida registrada"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket already used"
-msgstr "Esta entrada ya fue utilizada"
+msgstr "Entrada ya utilizada"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Information required"
@@ -287,7 +287,7 @@ msgstr "Entrada desconocida"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket type not allowed here"
-msgstr "Tipo de entrada no está permitido"
+msgstr "Este tipo de entrada no está permitido aquí"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Entry not allowed"
@@ -295,7 +295,7 @@ msgstr "Entrada no permitida"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket code revoked/changed"
-msgstr "Código de entrada revocada/cambiada"
+msgstr "Código de entrada revocado o modificado"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket blocked"
@@ -311,7 +311,7 @@ msgstr "Pedido cancelado"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Ticket code is ambiguous on list"
-msgstr "El código de la entrada es ambiguo en la lista"
+msgstr "El código de entrada no identifica una única entrada en la lista"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Order not approved"
@@ -319,22 +319,22 @@ msgstr "Pedido no aprobado"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Checked-in Tickets"
-msgstr "Billetes registrados"
+msgstr "Entradas con check-in"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Valid Tickets"
-msgstr "Tickets válidos"
+msgstr "Entradas válidas"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Currently inside"
-msgstr "Actualmente en el interior"
+msgstr "Actualmente dentro"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "Yes"
-msgstr "Si"
+msgstr "Sí"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
@@ -349,7 +349,7 @@ msgstr "cerrar"
 
 #: pretix/static/pretixbase/components/i18n-input.vue
 msgid "This field is required"
-msgstr ""
+msgstr "Este campo es obligatorio"
 
 #: pretix/static/pretixbase/js/addressform.js
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
@@ -357,19 +357,19 @@ msgstr ""
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "required"
-msgstr "campo requerido"
+msgstr "obligatorio"
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid ""
 "Your request is currently being processed. Depending on the size of your "
 "event, this might take up to a few minutes."
 msgstr ""
-"Su solicitud está siendo procesada. Esto puede tardar varios minutos, "
-"dependiendo del tamaño de su evento."
+"Estamos procesando su solicitud. Según el tamaño de su evento, esto puede "
+"tardar unos minutos."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "Your request has been queued on the server and will soon be processed."
-msgstr "Su solicitud ha sido enviada al servidor y será procesada en breve."
+msgstr "Su solicitud está en cola en el servidor y se procesará en breve."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid ""
@@ -377,9 +377,9 @@ msgid ""
 "If this takes longer than two minutes, please contact us or go back in your "
 "browser and try again."
 msgstr ""
-"Su solicitud llegó al servidor pero seguimos esperando a que sea procesada. "
-"Si toma más de dos minutos, por favor contáctenos o regrese a la página "
-"anterior en su navegador e intente de nuevo."
+"Su solicitud ha llegado al servidor, pero aún está pendiente de "
+"procesamiento. Si tarda más de dos minutos, póngase en contacto con nosotros "
+"o vuelva a la página anterior de su navegador e inténtelo de nuevo."
 
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
@@ -391,21 +391,21 @@ msgid ""
 "We currently cannot reach the server, but we keep trying. Last error code: "
 "{code}"
 msgstr ""
-"Ahora mismo no podemos contactar con el servidor, pero lo seguimos "
-"intentando. El último código de error fue: {code}"
+"En este momento no podemos contactar con el servidor, pero seguimos "
+"intentándolo. Último código de error: {code}"
 
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
 msgid "The request took too long. Please try again."
-msgstr "La solicitud ha tomado demasiado tiempo. Por favor, intente de nuevo."
+msgstr "La solicitud ha tardado demasiado. Inténtelo de nuevo."
 
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
 msgid ""
 "We currently cannot reach the server. Please try again. Error code: {code}"
 msgstr ""
-"Ahora mismo no podemos contactar con el servidor. Por favor, intente de "
-"nuevo. Código de error: {code}"
+"En este momento no podemos contactar con el servidor. Inténtelo de nuevo. "
+"Código de error: {code}"
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "We are processing your request …"
@@ -417,9 +417,9 @@ msgid ""
 "than one minute, please check your internet connection and then reload this "
 "page and try again."
 msgstr ""
-"Estamos enviando su solicitud al servidor. Si este proceso toma más de un "
-"minuto, por favor, revise su conexión a Internet, recargue la página e "
-"intente nuevamente."
+"Estamos enviando su solicitud al servidor. Si tarda más de un minuto, "
+"compruebe su conexión a Internet, vuelva a cargar esta página e inténtelo de "
+"nuevo."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "If this takes longer than a few minutes, please contact us."
@@ -435,7 +435,7 @@ msgstr "¡Copiado!"
 
 #: pretix/static/pretixcontrol/js/clipboard.js
 msgid "Press Ctrl-C to copy!"
-msgstr "¡Presione Control+C para copiar!"
+msgstr "¡Pulse Ctrl+C para copiar!"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid "Edit"
@@ -451,13 +451,13 @@ msgid ""
 "or variations are not contained in any of your rule parts so people with "
 "these tickets will not get in:"
 msgstr ""
-"Su regla siempre filtra por producto o variante, pero los siguientes "
-"productos o variantes no figuran en ninguna de las partes de su regla, por "
-"lo que las personas con estos tickets no podrán acceder:"
+"La regla siempre filtra por producto u opción, pero los siguientes productos "
+"u opciones no se incluyen en ninguna de sus condiciones, por lo que las "
+"personas con estas entradas no podrán acceder:"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid "Please double-check if this was intentional."
-msgstr "Por favor, comprueba bien si esto ha sido a propósito."
+msgstr "Compruebe que este es el comportamiento que desea."
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "All of the conditions below (AND)"
@@ -477,15 +477,15 @@ msgstr "Fin del evento"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Event admission"
-msgstr "Admisión al evento"
+msgstr "Apertura de puertas del evento"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "custom date and time"
-msgstr "seleccionar fecha y hora"
+msgstr "fecha y hora personalizadas"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "custom time"
-msgstr "seleccionar hora"
+msgstr "hora personalizada"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Tolerance (minutes)"
@@ -519,11 +519,11 @@ msgstr "es uno de"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "is before"
-msgstr "está antes"
+msgstr "es anterior a"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "is after"
-msgstr "está después"
+msgstr "es posterior a"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "="
@@ -535,7 +535,7 @@ msgstr "Producto"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Product variation"
-msgstr "Variación del producto"
+msgstr "Opción del producto"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Gate"
@@ -543,7 +543,7 @@ msgstr "Puerta"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Current date and time"
-msgstr "Fecha y hora actual"
+msgstr "Fecha y hora actuales"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Current day of the week (1 = Monday, 7 = Sunday)"
@@ -551,60 +551,59 @@ msgstr "Día de la semana actual (1 = lunes, 7 = domingo)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Current entry status"
-msgstr "Estatus de la entrada actual"
+msgstr "Estado actual de acceso"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries"
-msgstr "Número de entradas previas"
+msgstr "Número de accesos anteriores"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries since midnight"
-msgstr "Número de entradas previas desde medianoche"
+msgstr "Número de accesos anteriores desde medianoche"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries since"
-msgstr "Número de entradas desde"
+msgstr "Número de accesos anteriores desde"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of previous entries before"
-msgstr "Número de entradas antes de"
+msgstr "Número de accesos anteriores antes de"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of days with a previous entry"
-msgstr "Número de días con una entrada previa"
+msgstr "Número de días con algún acceso anterior"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of days with a previous entry since"
-msgstr "Número de días con una entrada desde"
+msgstr "Número de días con algún acceso anterior desde"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Number of days with a previous entry before"
-msgstr "Número de días con una entrada antes de"
+msgstr "Número de días con algún acceso anterior antes de"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Minutes since last entry (-1 on first entry)"
-msgstr "Minutos desde última entrada (-1 para la primera entrada)"
+msgstr "Minutos desde el último acceso (-1 en el primer acceso)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts
 msgid "Minutes since first entry (-1 on first entry)"
-msgstr "Minutos desde la primera entrada (-1 para la primera entrada)"
+msgstr "Minutos desde el primer acceso (-1 en el primer acceso)"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts
 msgid "Error: Product not found!"
-msgstr "Error: ¡Producto no encontrado!"
+msgstr "¡Error: producto no encontrado!"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts
 msgid "Error: Variation not found!"
-msgstr "Error: ¡Variación no encontrada!"
+msgstr "!Error: opción no encontrada!"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Check-in QR"
-msgstr "QR de Chequeo"
+msgstr "Código QR de check-in"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "The PDF background file could not be loaded for the following reason:"
-msgstr ""
-"El archivo PDF de fondo no ha podido ser cargado debido al siguiente motivo:"
+msgstr "No se ha podido cargar el PDF de fondo por el siguiente motivo:"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Group of objects"
@@ -612,7 +611,7 @@ msgstr "Grupo de objetos"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Text object (deprecated)"
-msgstr "Objeto texto (obsoleto)"
+msgstr "Objeto de texto (obsoleto)"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Text box"
@@ -628,7 +627,7 @@ msgstr "Área de imagen"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Powered by pretix"
-msgstr "Proveído por pretix"
+msgstr "Con tecnología de pretix"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Object"
@@ -636,17 +635,15 @@ msgstr "Objeto"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Ticket design"
-msgstr "Diseño del entrada"
+msgstr "Diseño de entrada"
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Saving failed."
-msgstr "El guardado falló."
+msgstr "No se han podido guardar los cambios."
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Error while uploading your PDF file, please try again."
-msgstr ""
-"Ha habido un error mientras se cargaba el archivo PDF, por favor, intente de "
-"nuevo."
+msgstr "Se ha producido un error al cargar el archivo PDF. Inténtelo de nuevo."
 
 #: pretix/static/pretixcontrol/js/ui/editor.js
 msgid "Do you really want to leave the editor without saving your changes?"
@@ -667,15 +664,16 @@ msgstr "Error desconocido."
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Your color has great contrast and will provide excellent accessibility."
 msgstr ""
-"El color tiene un gran contraste y proporcionará una excelente accesibilidad."
+"El color tiene un contraste excelente y proporciona un alto nivel de "
+"accesibilidad."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid ""
 "Your color has decent contrast and is sufficient for minimum accessibility "
 "requirements."
 msgstr ""
-"El color tiene un contraste decente y es suficiente para los requisitos "
-"mínimos de accesibilidad."
+"El color tiene un contraste aceptable y cumple los requisitos mínimos de "
+"accesibilidad."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid ""
@@ -699,31 +697,31 @@ msgstr "Ninguno"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Selected only"
-msgstr "Solamente seleccionados"
+msgstr "Solo los seleccionados"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Enter page number between 1 and %(max)s."
-msgstr "Introduce un número de página entre 1 y %(max)s."
+msgstr "Introduzca un número de página entre 1 y %(max)s."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Invalid page number."
-msgstr "Número de página inválido."
+msgstr "Número de página no válido."
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Use a different name internally"
-msgstr "Usar un nombre diferente internamente"
+msgstr "Usar otro nombre interno"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "Click to close"
-msgstr "Click para cerrar"
+msgstr "Haga clic para cerrar"
 
 #: pretix/static/pretixcontrol/js/ui/main.js
 msgid "You have unsaved changes!"
-msgstr "¡Tienes cambios sin guardar!"
+msgstr "¡Tiene cambios sin guardar!"
 
 #: pretix/static/pretixcontrol/js/ui/orderchange.js
 msgid "Calculating default price…"
-msgstr "Calculando el precio por defecto…"
+msgstr "Calculando el precio predeterminado…"
 
 #: pretix/static/pretixcontrol/js/ui/plugins.js
 msgid "No results"
@@ -739,400 +737,382 @@ msgstr "Cantidad"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/App.vue
 msgid "Uncategorized"
-msgstr ""
+msgstr "Sin categoría"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgid "Contacting your bank …"
 msgid "Contact information"
-msgstr "Contactando con el banco…"
+msgstr "Datos de contacto"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "(once per order)"
-msgstr ""
+msgstr "(una vez por pedido)"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "New questionnaire"
-msgstr ""
+msgstr "Nuevo cuestionario"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "Invoice information"
-msgstr ""
+msgstr "Datos de facturación"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "optional"
-msgstr ""
+msgstr "opcional"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgctxt "widget"
-#| msgid "Back"
 msgid "Back"
 msgstr "Atrás"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "Preview of questionnaires for product:"
-msgstr ""
+msgstr "Vista previa de los cuestionarios del producto:"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee data"
-msgstr "Asistentes (de pago)"
+msgstr "Datos del asistente"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "(once per ticket)"
-msgstr ""
+msgstr "(una vez por entrada)"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "Manage questionnaires for product:"
-msgstr ""
+msgstr "Gestionar los cuestionarios del producto:"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "Preview"
-msgstr ""
+msgstr "Vista previa"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "Create"
-msgstr ""
+msgstr "Crear"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "Invalid page number."
 msgid "Email and phone number"
-msgstr "Número de página inválido."
+msgstr "Correo electrónico y teléfono"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
 msgid "Email"
-msgstr ""
+msgstr "Correo electrónico"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
 msgid "Email address (repeated)"
-msgstr ""
+msgstr "Correo electrónico (repetir)"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
 msgid ""
 "Please enter the same email address again to make sure you typed it "
 "correctly."
 msgstr ""
+"Introduzca de nuevo la misma dirección de correo electrónico para asegurarse "
+"de que la ha escrito correctamente."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "November"
 msgid "Phone number"
-msgstr "noviembre"
+msgstr "Número de teléfono"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "Contacting your bank …"
 msgid "Contact info settings"
-msgstr "Contactando con el banco…"
+msgstr "Configuración de los datos de contacto"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
-#, fuzzy
-#| msgid ""
-#| "The PDF background file could not be loaded for the following reason:"
 msgid "Your changes could not be saved due to the following errors:"
-msgstr ""
-"El archivo PDF de fondo no ha podido ser cargado debido al siguiente motivo:"
+msgstr "No se han podido guardar los cambios debido a los siguientes errores:"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Customer name and invoice address"
-msgstr ""
+msgstr "Nombre del cliente y dirección de facturación"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "(No customer name or invoice address asked)"
-msgstr ""
+msgstr "(No se solicita el nombre del cliente ni la dirección de facturación)"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Individual customer"
-msgstr ""
+msgstr "Cliente particular"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Business or institutional customer"
-msgstr ""
+msgstr "Empresa o institución"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Company name"
-msgstr ""
+msgstr "Razón social"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Address"
-msgstr ""
+msgstr "Dirección"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "ZIP code"
-msgstr ""
+msgstr "Código postal"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "City"
-msgstr ""
+msgstr "Ciudad"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
-#, fuzzy
-#| msgid "Count"
 msgid "Country"
-msgstr "Cantidad"
+msgstr "País"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "VAT ID"
-msgstr ""
+msgstr "Número de identificación a efectos del IVA"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid ""
 "Optional, but depending on the country you reside in we might need to charge "
 "you additional taxes if you do not enter it."
 msgstr ""
+"Es opcional, pero, según su país de residencia, es posible que tengamos que "
+"cobrarle impuestos adicionales si no lo introduce."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Internal reference"
-msgstr ""
+msgstr "Referencia interna"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "This reference will be printed on your invoice for your convenience."
-msgstr ""
+msgstr "Esta referencia aparecerá en su factura para su comodidad."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Beneficiary"
-msgstr ""
+msgstr "Destinatario de la prestación"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid ""
 "More fields regarding invoice transmission might show up depending on "
 "invoicing settings and country."
 msgstr ""
+"Pueden aparecer más campos relacionados con el envío de facturas, según la "
+"configuración de facturación y el país."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Configure invoice address form"
-msgstr ""
+msgstr "Configurar el formulario de dirección de facturación"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Configure name format"
-msgstr ""
+msgstr "Configurar el formato del nombre"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
 msgid "Internal name"
-msgstr ""
+msgstr "Nombre interno"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
 msgid "When to ask"
-msgstr ""
+msgstr "Cuándo solicitarlo"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
 msgid "Sales channels"
-msgstr ""
+msgstr "Canales de venta"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
 msgid "All sales channels"
-msgstr ""
+msgstr "Todos los canales de venta"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
 msgid "Visible on products"
-msgstr ""
+msgstr "Visible en los productos"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Unsaved"
-msgstr ""
+msgstr "Sin guardar"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Check-in QR"
 msgid "Check-in"
-msgstr "QR de Chequeo"
+msgstr "Check-in"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee link"
-msgstr "Asistentes (de pago)"
+msgstr "Enlace del asistente"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Hidden"
-msgstr ""
+msgstr "Oculto"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Question from existing data field"
-msgstr ""
+msgstr "Pregunta a partir de un campo de datos existente"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Question from new data field"
-msgstr ""
+msgstr "Pregunta a partir de un nuevo campo de datos"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Text box"
 msgid "Text"
-msgstr "Campo de texto"
+msgstr "Texto"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Save and close"
-msgstr ""
+msgstr "Guardar y cerrar"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "System fields"
-msgstr ""
+msgstr "Campos del sistema"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgctxt "widget"
-#| msgid "Not yet available"
 msgid "No fields available."
-msgstr "Aún no disponible"
+msgstr "No hay campos disponibles."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee address"
-msgstr "Asistentes (de pago)"
+msgstr "Dirección del asistente"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Individual address fields ..."
-msgstr ""
+msgstr "Campos de dirección individuales…"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "User-defined data fields"
-msgstr ""
+msgstr "Campos de datos definidos por el usuario"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Title"
-msgstr ""
+msgstr "Título"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Default questionnaire for creating personalized items via legacy API"
 msgstr ""
+"Cuestionario predeterminado para crear artículos personalizados mediante la "
+"API antigua"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Ask during check-in"
-msgstr ""
+msgstr "Preguntar durante el check-in"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Hidden question"
-msgstr ""
+msgstr "Pregunta oculta"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Click and drag this button to reorder."
-msgstr ""
+msgstr "Haga clic y arrastre este botón para cambiar el orden."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Edit questionnaire"
-msgstr ""
+msgstr "Editar cuestionario"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Add question from existing data field"
-msgstr ""
+msgstr "Añadir pregunta a partir de un campo de datos existente"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Add text block"
-msgstr ""
+msgstr "Añadir bloque de texto"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Are you sure?"
-msgstr ""
+msgstr "¿Está seguro?"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
-#, fuzzy
-#| msgid "Add condition"
 msgid "Shown conditionally"
-msgstr "Añadir condición"
+msgstr "Visible según condiciones"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Question"
-msgstr ""
+msgstr "Pregunta"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Headline"
-msgstr ""
+msgstr "Encabezado"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Help text"
-msgstr ""
+msgstr "Texto de ayuda"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "If the question needs to be explained or clarified, do it here!"
-msgstr ""
+msgstr "Si necesita explicar o aclarar la pregunta, hágalo aquí."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Data field"
-msgstr ""
+msgstr "Campo de datos"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "System-defined field"
-msgstr ""
+msgstr "Campo definido por el sistema"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Question type"
-msgstr ""
+msgstr "Tipo de pregunta"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Manage data field details"
-msgstr ""
+msgstr "Gestionar los detalles del campo de datos"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "View answers"
-msgstr ""
+msgstr "Ver respuestas"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Required question"
-msgstr ""
+msgstr "Pregunta obligatoria"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid ""
 "Always optional if a country is selected where street addresses are not "
 "guaranteed to have this field."
 msgstr ""
+"Siempre será opcional si se selecciona un país en el que las direcciones "
+"postales no incluyen necesariamente este campo."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Only visible if..."
-msgstr ""
+msgstr "Solo visible si…"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "(always visible)"
-msgstr ""
+msgstr "(siempre visible)"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid ""
 "No yes/no questions or choice questions are on this questionnaire before "
 "this question, therefore it cannot be dependent on other questions."
 msgstr ""
+"No hay preguntas de sí/no ni de selección antes de esta pregunta en el "
+"cuestionario, por lo que no puede depender de otras preguntas."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid ""
 "the user selects a country where street addresses usually contain a state."
 msgstr ""
+"el usuario selecciona un país donde las direcciones postales suelen incluir "
+"un estado o provincia."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Remove from questionnaire"
-msgstr ""
+msgstr "Eliminar del cuestionario"
 
 #: pretix/static/pretixcontrol/js/ui/subevent.js
 msgid "(one more date)"
 msgid_plural "({num} more dates)"
 msgstr[0] "(una fecha más)"
-msgstr[1] "({num} más fechas)"
+msgstr[1] "({num} fechas más)"
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they’re available."
 msgstr ""
-"Los elementos en su carrito de compras ya no se encuentran reservados. "
-"Puedes seguir añadiendo más productos mientras estén disponibles."
+"Los productos de su carrito ya no están reservados. Puede finalizar el "
+"pedido siempre que sigan disponibles."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Cart expired"
-msgstr "El carrito de compra ha expirado"
+msgstr "El carrito ha caducado"
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Your cart is about to expire."
@@ -1141,20 +1121,20 @@ msgstr "Su carrito está a punto de caducar."
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "The items in your cart are reserved for you for one minute."
 msgid_plural "The items in your cart are reserved for you for {num} minutes."
-msgstr[0] "Los artículos de la cesta están reservados durante un minuto."
-msgstr[1] "Los artículos de la cesta están reservados durante {num} minutos."
+msgstr[0] "Los productos de su carrito están reservados durante un minuto."
+msgstr[1] "Los productos de su carrito están reservados durante {num} minutos."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Your cart has expired."
-msgstr "Su cesta ha caducado."
+msgstr "Su carrito ha caducado."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they're available."
 msgstr ""
-"Los elementos en su carrito de compras ya no se encuentran reservados. "
-"Puedes seguir añadiendo más productos mientras estén disponibles."
+"Los productos de su carrito ya no están reservados. Puede finalizar el "
+"pedido siempre que sigan disponibles."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Do you want to renew the reservation period?"
@@ -1174,7 +1154,7 @@ msgstr "Se le devolverá %(currency)s %(amount)s"
 
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "Please enter the amount the organizer can keep."
-msgstr "Por favor, ingrese el importe que el organizador puede quedarse."
+msgstr "Introduzca el importe que puede retener el organizador."
 
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "Your local time:"
@@ -1192,12 +1172,12 @@ msgstr "Cantidad"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Decrease quantity"
-msgstr "Disminuir cantidad"
+msgstr "Reducir cantidad"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Increase quantity"
-msgstr "Incrementar cantidad"
+msgstr "Aumentar cantidad"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1229,19 +1209,19 @@ msgstr "Nuevo precio: %s"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Select"
-msgstr "Selecciona"
+msgstr "Seleccione"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 #, javascript-format
 msgctxt "widget"
 msgid "Select %s"
-msgstr "Selecciona %s"
+msgstr "Seleccione %s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 #, javascript-format
 msgctxt "widget"
 msgid "Select variant %s"
-msgstr "Selecciona variaciones %s"
+msgstr "Seleccione la opción %s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1282,7 +1262,7 @@ msgstr "Imagen de %s"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "incl. %(rate)s% %(taxname)s"
-msgstr "incluye %(rate)s% %(taxname)s"
+msgstr "Incl. %(rate)s % %(taxname)s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1303,12 +1283,12 @@ msgstr "más impuestos"
 #, javascript-format
 msgctxt "widget"
 msgid "currently available: %s"
-msgstr "disponible actualmente: %s"
+msgstr "Disponible actualmente: %s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Only available with a voucher"
-msgstr "Solo disponible mediante voucher"
+msgstr "Solo disponible con un vale"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1329,17 +1309,17 @@ msgstr "No disponible actualmente"
 #, javascript-format
 msgctxt "widget"
 msgid "minimum amount to order: %s"
-msgstr "cantidad mínima a ordenar: %s"
+msgstr "Cantidad mínima por pedido: %s"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Close ticket shop"
-msgstr "Cerrar tienda de tickets"
+msgstr "Cerrar tienda de entradas"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "The ticket shop could not be loaded."
-msgstr "No se ha podido cargar la tienda de tickets."
+msgstr "No se ha podido cargar la tienda de entradas."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1347,25 +1327,23 @@ msgid ""
 "There are currently a lot of users in this ticket shop. Please open the shop "
 "in a new tab to continue."
 msgstr ""
-"Actualmente hay muchos usuarios en la tienda de tickets. Por favor abra la "
+"En este momento hay muchos usuarios en esta tienda de entradas. Abra la "
 "tienda en una nueva pestaña para continuar."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Open ticket shop"
-msgstr "Abrir tienda de tickets"
+msgstr "Abrir tienda de entradas"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Checkout"
-msgstr "Pasar por caja"
+msgstr "Finalizar compra"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "The cart could not be created. Please try again later"
-msgstr ""
-"El carrito de compras no ha podido crearse. Por favor, intente de nuevo más "
-"tarde"
+msgstr "No se ha podido crear el carrito. Inténtelo de nuevo más tarde"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1373,8 +1351,8 @@ msgid ""
 "We could not create your cart, since there are currently too many users in "
 "this ticket shop. Please click \"Continue\" to retry in a new tab."
 msgstr ""
-"No pudimos crear su carrito debido a que hay muchos usuarios en la tienda. "
-"Por favor, presione \"Continuar\" para intentarlo en una nueva pestaña."
+"No se ha podido crear su carrito porque hay demasiados usuarios en la tienda "
+"de entradas. Pulse «Continuar» para intentarlo de nuevo en una nueva pestaña."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1387,18 +1365,18 @@ msgid ""
 "You currently have an active cart for this event. If you select more "
 "products, they will be added to your existing cart."
 msgstr ""
-"Ya tiene un carrito de compras activo para este evento. Si selecciona más "
-"productos, estos serán añadidos al carrito actual."
+"Ya tiene un carrito activo para este evento. Si selecciona más productos, se "
+"añadirán al carrito existente."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Resume checkout"
-msgstr "Continuar pago"
+msgstr "Continuar con la compra"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Redeem a voucher"
-msgstr "Canjear un cupón"
+msgstr "Canjear un vale"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1408,7 +1386,7 @@ msgstr "Canjear"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Voucher code"
-msgstr "Código del cupón"
+msgstr "Código del vale"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1418,7 +1396,7 @@ msgstr "Cerrar"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Close checkout"
-msgstr "Cerrar caja"
+msgstr "Cerrar proceso de compra"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1433,22 +1411,22 @@ msgstr "Continuar"
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Show variants"
-msgstr "Mostrar variantes"
+msgstr "Ver opciones"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Hide variants"
-msgstr "Occultar variantes"
+msgstr "Ocultar opciones"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Choose a different event"
-msgstr "Eligir un evento diferente"
+msgstr "Elegir otro evento"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
 msgid "Choose a different date"
-msgstr "Elegir una fecha diferente"
+msgstr "Elegir otra fecha"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1487,9 +1465,9 @@ msgid ""
 "add yourself to the waiting list. We will then notify if seats are available "
 "again."
 msgstr ""
-"Unas o todas de las entradas están agotadas. Si quisiera, puedes añadirte a "
-"la lista de espera. Te notificaremos si los asientos estén disponible de "
-"nuevo."
+"Algunas o todas las categorías de entradas están agotadas. Si lo desea, "
+"puede apuntarse a la lista de espera. Le avisaremos cuando vuelvan a estar "
+"disponibles."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1562,7 +1540,7 @@ msgstr "febrero"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "March"
-msgstr "Marzo"
+msgstr "marzo"
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgid "April"
