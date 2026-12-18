@@ -963,7 +963,7 @@ def _check_positions(event: Event, now_dt: datetime, time_machine_now_dt: dateti
 
 
 def _apply_rounding_and_fees(positions: List[CartPosition], payment_requests: List[dict], address: InvoiceAddress,
-                             meta_info: dict, event: Event, sales_channel: SalesChannel, tax_rounding_mode=None,
+                             meta_info: dict, event: Event, sales_channel: SalesChannel, tax_rounding_mode,
                              require_approval=False):
     fees = []
     # Pre-rounding, pre-fee total is used for fee calculation
