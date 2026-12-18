@@ -169,8 +169,9 @@
                 </strong></p>
             </div>
         {% endif %}
-    {% endif %}
 
+
+    {% endif %}
     {% if messages %}
         {% for message in messages %}
             <div class="alert {{ message.tags }}"{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %} id="error-message"{% endif %}>
