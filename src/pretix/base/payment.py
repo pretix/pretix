@@ -253,6 +253,15 @@ class BasePaymentProvider:
         return True
 
     @property
+    def prepare_payment_needed(self) -> bool:
+        """
+        Set this to ``True`` if your ``checkout_prepare``/``payment_prepare`` function needs to be executed to create
+        a payment. If this is set to ``False``, the backend can create payments without user interaction, for example
+        to auto-restart a payment when the amount of the order has changed.
+        """
+        return True
+
+    @property
     def test_mode_message(self) -> str:
         """
         If this property is set to a string, this will be displayed when this payment provider is selected
@@ -1240,6 +1249,7 @@ class ManualPayment(BasePaymentProvider):
     identifier = 'manual'
     verbose_name = _('Manual payment')
     execute_payment_needs_user = False
+    prepare_payment_needed = False
 
     @property
     def test_mode_message(self):
