@@ -663,6 +663,32 @@ def test_organizer_level(token_client, organizer, team, event, event2, order, or
     assert resp.status_code == 200
 
 
+@pytest.mark.django_db(transaction=True)
+def test_organizer_level_query_count(token_client, organizer, team, event, event2, order, order2,
+                                     django_assert_num_queries):
+    url = '/api/v1/organizers/{}/orders/'.format(organizer.slug)
+    resp = token_client.get(url)  # the first request stores default settings of the payment providers
+    assert len(resp.data['results']) == 2
+
+    query_count = 28
+    with django_assert_num_queries(query_count):
+        resp = token_client.get(url)
+    assert len(resp.data['results']) == 2
+
+    with scopes_disabled():
+        for i in range(3):
+            o = Order.objects.get(pk=order2.pk)
+            o.pk = None
+            o.code = 'BAR{}'.format(i)
+            o.secret = 'secret{}'.format(i)
+            o.save()
+
+    # orders of the same event share it, so more orders do not mean more queries
+    with django_assert_num_queries(query_count):
+        resp = token_client.get(url)
+    assert len(resp.data['results']) == 5
+
+
 @pytest.mark.django_db
 def test_include_exclude_fields(token_client, organizer, event, order, item, taxrule, question):
     resp = token_client.get('/api/v1/organizers/{}/events/{}/orders/{}/?exclude=positions.secret'.format(
