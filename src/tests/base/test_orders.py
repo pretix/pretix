@@ -2436,6 +2436,19 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
         assert self.order.positions.count() == 2
 
     @classscope(attr='o')
+    def test_add_item_and_addon(self):
+        self.shirt.category = self.event.categories.create(name='Add-ons', is_addon=True)
+        self.ticket.addons.create(addon_category=self.shirt.category)
+        p2 = self.ocm.add_position(self.ticket, None, Decimal('13.00'))
+        self.ocm.add_position(self.shirt, None, Decimal('13.00'), p2)
+        self.ocm.commit()
+        self.order.refresh_from_db()
+        assert self.order.positions.count() == 4
+        nop = self.order.positions.last()
+        assert nop.item == self.shirt
+        assert nop.addon_to == p2.position
+
+    @classscope(attr='o')
     def test_add_item_addon(self):
         self.shirt.category = self.event.categories.create(name='Add-ons', is_addon=True)
         self.ticket.addons.create(addon_category=self.shirt.category)
