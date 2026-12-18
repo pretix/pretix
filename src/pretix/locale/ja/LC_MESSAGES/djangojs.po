@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-18 13:24+0000\n"
+"PO-Revision-Date: 2026-12-18 13:36+0000\n"
 "Last-Translator: Yasunobu YesNo Kawaguchi <kawaguti@gmail.com>\n"
 "Language-Team: Japanese <https://translate.pretix.eu/projects/pretix/pretix-"
 "js/ja/>\n"
@@ -738,10 +738,8 @@ msgid "Uncategorized"
 msgstr "未分類"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgid "Contacting your bank …"
 msgid "Contact information"
-msgstr "銀行へ問い合わせ中…"
+msgstr "連絡先情報"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "(once per order)"
@@ -760,9 +758,6 @@ msgid "optional"
 msgstr "任意"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgctxt "widget"
-#| msgid "Back"
 msgid "Back"
 msgstr "戻る"
 
@@ -771,10 +766,8 @@ msgid "Preview of questionnaires for product:"
 msgstr "製品のアンケートのプレビュー:"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee data"
-msgstr "参加者 (支払い済み)"
+msgstr "参加者データ"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
 msgid "(once per ticket)"
@@ -793,10 +786,8 @@ msgid "Create"
 msgstr "作成"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "Invalid page number."
 msgid "Email and phone number"
-msgstr "無効なページ番号。"
+msgstr "メールと電話番号"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
 msgid "Email"
@@ -813,23 +804,16 @@ msgid ""
 msgstr "同じメールアドレスをもう一度入力して、正しく入力したことを確認してください。"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "November"
 msgid "Phone number"
-msgstr "１１月"
+msgstr "電話番号"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "Contacting your bank …"
 msgid "Contact info settings"
-msgstr "銀行へ問い合わせ中…"
+msgstr "連絡先情報の設定"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
-#, fuzzy
-#| msgid ""
-#| "The PDF background file could not be loaded for the following reason:"
 msgid "Your changes could not be saved due to the following errors:"
-msgstr "以下の理由によりPDF背景ファイルの読み込みに失敗しました："
+msgstr "次のエラーのため、変更を保存できませんでした:"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Customer name and invoice address"
@@ -868,10 +852,8 @@ msgid "City"
 msgstr "市区町村"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
-#, fuzzy
-#| msgid "Count"
 msgid "Country"
-msgstr "カウント"
+msgstr "国"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "VAT ID"
@@ -940,16 +922,12 @@ msgid "Unsaved"
 msgstr "未保存"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Check-in QR"
 msgid "Check-in"
-msgstr "チェックイン用QRコード"
+msgstr "チェックイン"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee link"
-msgstr "参加者 (支払い済み)"
+msgstr "参加者のリンク"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Hidden"
@@ -964,10 +942,8 @@ msgid "Question from new data field"
 msgstr "新しいデータ項目から作る質問"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Text box"
 msgid "Text"
-msgstr "テキストボックス"
+msgstr "テキスト"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
@@ -983,17 +959,12 @@ msgid "System fields"
 msgstr "システム項目"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgctxt "widget"
-#| msgid "Not yet available"
 msgid "No fields available."
-msgstr "提供開始前"
+msgstr "利用できる項目がありません。"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Attendees (paid)"
 msgid "Attendee address"
-msgstr "参加者 (支払い済み)"
+msgstr "参加者の住所"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Individual address fields ..."
@@ -1041,10 +1012,8 @@ msgid "Are you sure?"
 msgstr "よろしいですか？"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
-#, fuzzy
-#| msgid "Add condition"
 msgid "Shown conditionally"
-msgstr "条件を追加"
+msgstr "条件付きで表示"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Question"
