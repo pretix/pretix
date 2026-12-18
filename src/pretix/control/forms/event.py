@@ -62,6 +62,7 @@ from pretix.base.forms import (
 )
 from pretix.base.models import Event, Organizer, TaxRule, Team
 from pretix.base.models.event import EventFooterLink, EventMetaValue, SubEvent
+from pretix.base.models.items import QuestionnaireRow
 from pretix.base.models.organizer import TeamQuerySet
 from pretix.base.models.tax import TAX_CODE_LISTS, VAT_ID_COUNTRIES
 from pretix.base.reldate import RelativeDateField, RelativeDateTimeField
@@ -1674,9 +1675,14 @@ class MailSettingsForm(FormPlaceholderMixin, SettingsForm):
         for k, v in self.base_context.items():
             self._set_field_placeholders(k, v, rich=k.startswith('mail_text_') and k not in self.plain_rendering)
 
+        attendee_email_asked = (
+            QuestionnaireRow.objects
+            .filter(questionnaire__event=event, system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_EMAIL)
+            .exists()
+        )
         for k, v in list(self.fields.items()):
             if k.endswith('_attendee'):
-                if not event.settings.attendee_emails_asked:
+                if not attendee_email_asked:
                     # If we don't ask for attendee emails, we can't send them anything and we don't need to clutter
                     # the user interface with it
                     del self.fields[k]
