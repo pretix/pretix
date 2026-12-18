@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-10-05 14:00+0000\n"
-"Last-Translator: Hijiri Umemoto <hijiri@umemoto.org>\n"
+"PO-Revision-Date: 2026-12-18 13:24+0000\n"
+"Last-Translator: Yasunobu YesNo Kawaguchi <kawaguti@gmail.com>\n"
 "Language-Team: Japanese <https://translate.pretix.eu/projects/pretix/pretix/"
 "ja/>\n"
 "Language: ja\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -109,7 +109,7 @@ msgstr "日本語"
 
 #: pretix/_base_settings.py
 msgid "Korean"
-msgstr ""
+msgstr "韓国語"
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -362,19 +362,23 @@ msgstr "このタイプの質問は、チェックイン時に表示すること
 
 #: pretix/api/serializers/item.py
 msgid "Question dependencies can only be set to boolean or choice questions."
-msgstr ""
+msgstr "質問の依存関係は、はい/いいえの質問か選択式の質問にのみ設定できます。"
 
 #: pretix/api/serializers/item.py
 msgid ""
 "The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
 "only be used in combination with the \"country\" field."
 msgstr ""
+"システムのデータ項目「番地」「郵便番号」「市区町村」「州・都道府県」は、「国"
+"」の項目と組み合わせた場合にのみ使用できます。"
 
 #: pretix/api/serializers/item.py
 msgid ""
 "The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
 "only be required if the \"country\" field is also required."
 msgstr ""
+"システムのデータ項目「番地」「郵便番号」「市区町村」「州・都道府県」は、「国"
+"」の項目も必須の場合にのみ必須にできます。"
 
 #: pretix/api/serializers/item.py
 #, fuzzy
@@ -737,7 +741,7 @@ msgstr "{system} のユーザー"
 #: pretix/presale/templates/pretixpresale/event/checkout_customer.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Email"
-msgstr "電子メール"
+msgstr "メール"
 
 #: pretix/base/auth.py pretix/base/forms/auth.py pretix/base/models/auth.py
 #: pretix/base/models/customers.py pretix/control/forms/mailsetup.py
@@ -3134,7 +3138,7 @@ msgstr "この質問はチェックインの際にされます。"
 #: pretix/base/forms/questions.py pretix/base/models/items.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Hidden question"
-msgstr "隠された質問"
+msgstr "非表示の質問"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3851,7 +3855,7 @@ msgstr "製品は、内部ID、正式名称、内部名称で指定できます�
 
 #: pretix/base/modelimport_orders.py
 msgid " (as normal product, not add-on)"
-msgstr ""
+msgstr " (アドオンではなく通常の製品として)"
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
 msgid "No matching product was found."
@@ -5870,11 +5874,8 @@ msgstr ""
 "ません。これはバッジに印刷された写真に一般的に使用されます。"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgctxt "sso_oidc"
-#| msgid "Email field"
 msgid "Data field"
-msgstr "メールフィールド"
+msgstr "データ項目"
 
 #: pretix/base/models/items.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/items/questions.html
@@ -5968,7 +5969,7 @@ msgstr "質問の選択肢"
 
 #: pretix/base/models/items.py
 msgid "Order-wide, before purchase"
-msgstr ""
+msgstr "注文全体、購入前"
 
 #: pretix/base/models/items.py
 #, fuzzy
@@ -6022,7 +6023,7 @@ msgstr "ユーザーIDフィールド"
 #: pretix/base/models/items.py
 #, python-brace-format
 msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
-msgstr ""
+msgstr "{datafield} がアンケート「{questionnaire}」に2回追加されています"
 
 #: pretix/base/models/items.py
 #, python-brace-format
@@ -6030,6 +6031,8 @@ msgid ""
 "{datafield} added twice to order-level questions via questionnaires "
 "\"{questionnaires}\""
 msgstr ""
+"{datafield} がアンケート「{questionnaires}」を通じて、注文単位の質問に2回追加"
+"されています"
 
 #: pretix/base/models/items.py
 #, fuzzy
@@ -6043,6 +6046,8 @@ msgid ""
 "{datafield} added twice to the same product \"{item}\" via questionnaires "
 "\"{questionnaires}\""
 msgstr ""
+"{datafield} がアンケート「{questionnaires}」を通じて、同じ製品「{item}」に2回"
+"追加されています"
 
 #: pretix/base/models/items.py
 msgid "Street"
@@ -6054,7 +6059,7 @@ msgstr "ヘルプテキスト"
 
 #: pretix/base/models/items.py
 msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "質問が説明や明確化が必要な場合は、ここで行ってください！"
+msgstr "質問に説明や補足が必要な場合は、ここに書いてください！"
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -8280,6 +8285,8 @@ msgid ""
 "View access includes the option to e.g. abort pending emails or retry failed "
 "emails."
 msgstr ""
+"閲覧権限には、送信待ちのメールの中止や、送信に失敗したメールの再送などの操作"
+"も含まれます。"
 
 #: pretix/base/plugins.py
 #: pretix/control/templates/pretixcontrol/event/quick_setup.html
@@ -10430,7 +10437,7 @@ msgstr ""
 #: pretix/base/settings.py
 msgid ""
 "Only allow payment methods available for an order's original sales channel"
-msgstr ""
+msgstr "注文が最初に作られた販売チャネルで利用できる決済方法のみを許可する"
 
 #: pretix/base/settings.py
 #, fuzzy
@@ -10447,6 +10454,10 @@ msgid ""
 "We plan to remove this option, please contact us for alternatives if you "
 "rely on this."
 msgstr ""
+"このオプションを設定すると、注文で利用できる決済方法は常に、その注文が作成さ"
+"れた販売チャネルに基づきます。設定しない場合は、注文にアクセスするのに使った"
+"販売チャネルに基づきます。このオプションは削除する予定です。このオプションに"
+"頼っている場合は、代わりの方法についてお問い合わせください。"
 
 #: pretix/base/settings.py
 msgid "Show start date"
@@ -14146,10 +14157,8 @@ msgstr ""
 "可能性があります。"
 
 #: pretix/control/forms/event.py
-#, fuzzy
-#| msgid "Recommended"
 msgid "Not recommended"
-msgstr "おすすめ"
+msgstr "非推奨"
 
 #: pretix/control/forms/event.py
 #, fuzzy
@@ -20504,17 +20513,13 @@ msgstr ""
 "それは組織チームだけが見ることができます。"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
-#, fuzzy
-#| msgid "Ask for invoice address"
 msgid "Customer name and invoice address"
-msgstr "請求先住所を尋ねる"
+msgstr "顧客名と請求先住所"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
-#, fuzzy
-#| msgid "Customer data (once per order)"
 msgid "(once per order)"
-msgstr "顧客データ（1注文ごとに1回）"
+msgstr "(注文ごとに1回)"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 #, fuzzy
@@ -20525,7 +20530,7 @@ msgstr "ベースの設定"
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
 "These settings apply to the names in invoice addresses as well as on tickets."
-msgstr ""
+msgstr "これらの設定は、請求書の宛先とチケットの両方の名前に適用されます。"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #, fuzzy
@@ -20651,7 +20656,7 @@ msgstr "住所フォーム"
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "We moved some settings to a new place."
-msgstr ""
+msgstr "一部の設定を新しい場所に移動しました。"
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/settings.html
@@ -22700,7 +22705,7 @@ msgstr "入場時間"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Personal data of attendees required"
-msgstr ""
+msgstr "参加者の個人データが必須"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 #, fuzzy
@@ -22710,7 +22715,7 @@ msgstr "システム定義の質問"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Personal data of attendees asked"
-msgstr ""
+msgstr "参加者の個人データを質問"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -22856,18 +22861,20 @@ msgstr ""
 msgid ""
 "This data field is referenced by a dependent question and can therefore not "
 "be deleted."
-msgstr ""
+msgstr "このデータ項目は、依存関係のある質問から参照されているため削除できません。"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 msgid ""
 "To delete it, remove it manually from the following questionnaires first:"
-msgstr ""
+msgstr "削除するには、先に次のアンケートから手動で外してください:"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 msgid ""
 "This data field is currently referenced by the following questionnaires. If "
 "you delete it, it will be removed from these questionnaires."
 msgstr ""
+"このデータ項目は現在、次のアンケートから参照されています。削除すると、これら"
+"のアンケートからも外されます。"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 #, fuzzy
@@ -22888,6 +22895,8 @@ msgid ""
 "clicking \"Continue\", there is a second step where you enter the question "
 "and help text that are displayed to your customers."
 msgstr ""
+"この手順では、回答を保存するデータ項目を作成します。「続行」をクリックすると"
+"、2つ目の手順で、顧客に表示する質問とヘルプテキストを入力します。"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
@@ -22927,13 +22936,15 @@ msgstr "新しいオプションを追加"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid "NEW"
-msgstr ""
+msgstr "NEW"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid ""
 "With questionnaires, you can collect additional information about complete "
 "orders or individual order positions."
 msgstr ""
+"アンケートを使うと、注文全体や、注文の個々の座席について、追加の情報を集める"
+"ことができます。"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid ""
@@ -22942,16 +22953,21 @@ msgid ""
 "checkout, in the ticket details for each attendee individually, or during "
 "check-in at the venue."
 msgstr ""
+"アンケートごとに、質問の対象となる製品を割り当て、アンケートを表示する"
+"タイミング（購入手続き中、参加者ごとのチケット詳細、会場でのチェックイン時）"
+"を決められます。"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid ""
 "You can create new questionnaires or manage custom and system data fields "
 "using the buttons below."
 msgstr ""
+"下のボタンから、新しいアンケートを作成したり、カスタムのデータ項目やシステム"
+"のデータ項目を管理したりできます。"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid "Changes you make are saved instantly."
-msgstr ""
+msgstr "変更はすぐに保存されます。"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -22994,7 +23010,7 @@ msgstr "チケットごとの質問"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "These data field can be used on individual tickets."
-msgstr ""
+msgstr "これらのデータ項目は個々のチケットで使用できます。"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
@@ -23874,7 +23890,7 @@ msgstr "キャンセルして再発行"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid ""
 "This data field is not asked for this product, but an answer exists anyway."
-msgstr ""
+msgstr "このデータ項目はこの製品では質問されませんが、回答が存在します。"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
@@ -24723,6 +24739,8 @@ msgid ""
 "Importing add-on products is currently unsupported, they will be added as "
 "normal products instead."
 msgstr ""
+"アドオン製品のインポートには現在対応していないため、通常の製品として追加され"
+"ます。"
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -25993,6 +26011,8 @@ msgid ""
 "After submitting this form, client credentials for your SSO client will be "
 "generated."
 msgstr ""
+"このフォームを送信すると、SSOクライアント用のクライアント認証情報が生成されま"
+"す。"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
@@ -26002,6 +26022,8 @@ msgid ""
 "href=\"%(url)s\">Using pretix as an SSO provider with external SSO clients</"
 "a>."
 msgstr ""
+"詳しくは、ドキュメントの<a href=\"%(url)s\">外部SSOクライアントでpretixをSSO"
+"プロバイダーとして使う</a>を参照してください。"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -26009,6 +26031,9 @@ msgid ""
 "    \t\"Login with pretix\" in external systems\n"
 "    "
 msgstr ""
+"\n"
+"    \t外部システムでの「pretixでログイン」\n"
+"    "
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoclients.html
 msgid ""
@@ -26053,6 +26078,8 @@ msgid ""
 "For more information, refer to our documentation on <a href=\"%(url)s\" "
 "target=\"_blank\">Using pretix as an SSO client</a>."
 msgstr ""
+"詳しくは、ドキュメントの<a href=\"%(url)s\" target=\"_blank\">pretixをSSO"
+"クライアントとして使う</a>を参照してください。"
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html
 msgctxt "sso"
@@ -26065,6 +26092,9 @@ msgid ""
 "    \tConnect to an external login provider\n"
 "    "
 msgstr ""
+"\n"
+"    \t外部のログインプロバイダーに接続\n"
+"    "
 
 #: pretix/control/templates/pretixcontrol/organizers/ssoproviders.html
 msgid ""
@@ -26441,6 +26471,8 @@ msgid ""
 "This layout does not contain a QR code that can be used to scan tickets at "
 "check-in."
 msgstr ""
+"このレイアウトには、チェックイン時にチケットをスキャンするためのQRコードが含"
+"まれていません。"
 
 #: pretix/control/templates/pretixcontrol/pdf/index.html
 msgid "Layout name"
@@ -29504,6 +29536,8 @@ msgid ""
 "have access to all events, therefore you cannot change it to cover "
 "additional events."
 msgstr ""
+"このレポートは別のユーザーの権限で実行されていて、あなたはすべてのイベントへ"
+"のアクセス権を持っていないため、対象のイベントを追加することはできません。"
 
 #: pretix/control/views/organizer.py
 msgid "The selected gate has been deleted."
@@ -31979,6 +32013,10 @@ msgid ""
 "one of those get linked to their own separate order page restricted to only "
 "that product."
 msgstr ""
+"製品で絞り込み、さらに送信先を参加者のみに絞り込んだ場合、1つの注文にその製品"
+"の参加者が複数いると、同じメールアドレスに複数のメールが送られることがありま"
+"す。これは意図した動作で、それぞれのメールは、その製品だけに限定した個別の注"
+"文ページにリンクしています。"
 
 #: pretix/plugins/sendmail/forms.py
 msgid "Filter check-in status"
@@ -32855,11 +32893,11 @@ msgstr "MobilePay"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Wero"
-msgstr ""
+msgstr "Wero"
 
 #: pretix/plugins/stripe/payment.py
 msgid "MB WAY"
-msgstr ""
+msgstr "MB WAY"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Destination"
