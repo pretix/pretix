@@ -32,7 +32,7 @@ const locales = getEventLocales()
 
 const id = useId()
 const props = defineProps(['questionnaire', 'datafields', 'selected_product', 'grouped_items', 'preview_mode', 'err_mes'])
-const emit = defineEmits(['update', 'invalidate:datafields', 'invalidate:questionnaires'])
+const emit = defineEmits(['update', 'invalidate:datafields', 'invalidate:questionnaires', 'previewInput'])
 const sales_channels: Ref<SalesChannel[]> = inject('pretix:env:organizer:sales_channels')
 
 const open = ref<boolean>(props.questionnaire._open || false)
@@ -200,6 +200,7 @@ const readOnly = api.getReadOnlyMode()
               @invalidate:datafields="emit('invalidate:datafields')"
               @invalidate:questionnaires="emit('invalidate:questionnaires')"
               @highlight-datafield="(field) => highlightDatafield = field"
+              @preview-input="emit('previewInput')"
             />
           </SlickItem>
         </SlickList>
