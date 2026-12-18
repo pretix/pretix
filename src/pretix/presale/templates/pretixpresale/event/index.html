@@ -56,6 +56,12 @@
         {% include "pretixpresale/event/fragment_cart_box.html" with open=1 %}
     {% endif %}
 
+    {% if event_logo and event_logo_show_title %}
+        <h1 class="h2 content-header">
+            {{ event.name }}
+        </h1>
+    {% endif %}
+
     {% if request.event.has_subevents %}
         {% if not subevent %}
             {% if frontpage_text %}
