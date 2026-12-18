@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-18 01:06+0000\n"
+"PO-Revision-Date: 2026-12-18 10:00+0000\n"
 "Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix-"
 "js/es/>\n"
@@ -177,15 +177,15 @@ msgstr "Contactando con el banco…"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Select a check-in list"
-msgstr "Seleccione una lista de asistentes"
+msgstr "Seleccione una lista de check-in"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "No active check-in lists found."
-msgstr "No se han encontrado listas de asistentes activas."
+msgstr "No se han encontrado listas de check-in activas."
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Switch check-in list"
-msgstr "Cambiar lista de asistentes"
+msgstr "Cambiar lista de check-in"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 msgid "Search results"
@@ -1035,7 +1035,7 @@ msgstr "Texto de ayuda"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "Si necesita explicar o aclarar la pregunta, hágalo aquí."
+msgstr "Si necesita explicar o aclarar la pregunta, ¡hágalo aquí!"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Data field"
