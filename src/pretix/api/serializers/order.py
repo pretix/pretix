@@ -723,9 +723,10 @@ class PdfDataSerializer(serializers.Field):
             return {}
 
         ev = instance.subevent or instance.order.event
+        import os
         with (
             language(instance.order.locale, instance.order.event.settings.region),
-            assert_num_queries(0) if settings.DEBUG else nullcontext(),  # PDF vars should not introduce additional queries per-order / per-position!
+            assert_num_queries(0) if (settings.DEBUG or os.environ.get("PYTEST_VERSION") is not None) else nullcontext(),  # PDF vars should not introduce additional queries per-order / per-position!
         ):
             # This needs to have some extra performance improvements to avoid creating hundreds of queries when
             # we serialize a list.
