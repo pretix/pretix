@@ -963,7 +963,8 @@ def _check_positions(event: Event, now_dt: datetime, time_machine_now_dt: dateti
 
 
 def _apply_rounding_and_fees(positions: List[CartPosition], payment_requests: List[dict], address: InvoiceAddress,
-                             meta_info: dict, event: Event, sales_channel: SalesChannel, require_approval=False):
+                             meta_info: dict, event: Event, sales_channel: SalesChannel, tax_rounding_mode,
+                             require_approval=False):
     fees = []
     # Pre-rounding, pre-fee total is used for fee calculation
     total = sum([c.gross_price_before_rounding for c in positions])
@@ -984,7 +985,7 @@ def _apply_rounding_and_fees(positions: List[CartPosition], payment_requests: Li
             fee.tax_rule = None  # TODO: deprecate
 
     # Apply rounding to get final total in case no payment fees will be added
-    apply_rounding(event.settings.tax_rounding, address, event.currency, [*positions, *fees])
+    apply_rounding(tax_rounding_mode, address, event.currency, [*positions, *fees])
     total = sum([c.price for c in positions]) + sum([f.value for f in fees])
 
     payments_assigned = Decimal("0.00")
@@ -1042,6 +1043,7 @@ def _create_order(event: Event, *, email: str, positions: List[CartPosition], no
                   customer=None, valid_if_pending=False, api_meta: dict=None, tax_rounding_mode=None,
                   cart_id: str=None):
     payments = []
+    tax_rounding_mode = tax_rounding_mode or event.settings.tax_rounding
 
     try:
         validate_memberships_in_order(customer, positions, event, lock=True, testmode=event.testmode)
@@ -1059,7 +1061,8 @@ def _create_order(event: Event, *, email: str, positions: List[CartPosition], no
             meta_info,
             event,
             sales_channel=sales_channel,
-            require_approval=require_approval
+            require_approval=require_approval,
+            tax_rounding_mode=tax_rounding_mode,
         )
     except TaxRule.SaleNotAllowed:
         raise OrderError(error_messages['country_blocked'])
@@ -1081,7 +1084,7 @@ def _create_order(event: Event, *, email: str, positions: List[CartPosition], no
         sales_channel=sales_channel,
         customer=customer,
         valid_if_pending=valid_if_pending,
-        tax_rounding_mode=tax_rounding_mode or event.settings.tax_rounding,
+        tax_rounding_mode=tax_rounding_mode,
     )
     if customer:
         order.email_known_to_work = customer.is_verified
