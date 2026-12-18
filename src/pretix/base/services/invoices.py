@@ -581,6 +581,7 @@ def build_preview_invoice_pdf(event):
             status=Order.STATUS_PENDING, datetime=timezone.now(),
             expires=timezone.now(), code="PREVIEW", total=100 * event.tax_rules.count(),
             sales_channel=event.organizer.sales_channels.get(identifier="web"),
+            tax_rounding_mode=event.settings.tax_rounding,
         )
         invoice = Invoice(
             order=order, event=event, invoice_no="PREVIEW",
