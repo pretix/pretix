@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-18 10:00+0000\n"
+"PO-Revision-Date: 2026-12-19 00:11+0000\n"
 "Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix/"
 "es/>\n"
@@ -934,13 +934,13 @@ msgstr "Nombre del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee"
-msgstr "Participante"
+msgstr "Asistente"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
 msgid "Attendee email"
-msgstr "Correo electrónico del participante"
+msgstr "Correo electrónico del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee or order email"
@@ -954,29 +954,29 @@ msgstr "Empresa del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee address street"
-msgstr "Dirección del participante (calle)"
+msgstr "Calle de la dirección del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee address ZIP code"
-msgstr "Código postal del participante"
+msgstr "Código postal del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee address city"
-msgstr "Ciudad del participante"
+msgstr "Ciudad del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee address country"
-msgstr "País de residencia del participante"
+msgstr "País del asistente"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/pdf.py
 msgid "Invoice address company"
-msgstr "Dirección de facturación de la empresa"
+msgstr "Dirección de facturación: empresa"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/pdf.py
 msgid "Invoice address name"
-msgstr "Dirección de facturación"
+msgstr "Dirección de facturación: nombre"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/pdf.py
@@ -986,17 +986,17 @@ msgstr "Calle de la dirección de facturación"
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/pdf.py
 msgid "Invoice address ZIP code"
-msgstr "Dirección de facturación Códigos postales"
+msgstr "Código postal de la dirección de facturación"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/pdf.py
 msgid "Invoice address city"
-msgstr "Ciudad de Facturación"
+msgstr "Ciudad de la dirección de facturación"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
 #: pretix/base/pdf.py
 msgid "Invoice address country"
-msgstr "Pais"
+msgstr "País de la dirección de facturación"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Order email"
@@ -1081,7 +1081,7 @@ msgstr "Fecha de finalización del evento"
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 #: pretix/presale/templates/pretixpresale/event/fragment_voucher_form.html
 msgid "Voucher code"
-msgstr "Código del vale de compra"
+msgstr "Código del vale"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/pdf.py
 msgid "Order code and position number"
@@ -2149,7 +2149,7 @@ msgstr "Incluya solo los pedidos creados dentro de este intervalo de fechas."
 #: pretix/plugins/badges/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
 msgid "Event date"
-msgstr "Fecha evento"
+msgstr "Fecha del evento"
 
 #: pretix/base/exporters/orderlist.py
 msgid ""
@@ -3964,7 +3964,7 @@ msgstr "No puede asignar un secreto de posición que ya exista."
 
 #: pretix/base/modelimport_orders.py
 msgid "Please enter a valid language code."
-msgstr "Por favor ingrese un código de idioma válido."
+msgstr "Introduzca un código de idioma válido."
 
 #: pretix/base/modelimport_orders.py
 msgid ""
@@ -3994,9 +3994,7 @@ msgstr "No se encontró ninguna butaca coincidente."
 #: pretix/base/services/cart.py pretix/base/services/modelimport.py
 msgid ""
 "The seat you selected has already been taken. Please select a different seat."
-msgstr ""
-"La butaca que seleccionada ya está ocupada. Por favor seleccione una butaca "
-"diferente."
+msgstr "La butaca que ha seleccionado ya está ocupada. Seleccione otra butaca."
 
 #: pretix/base/modelimport_orders.py pretix/base/services/cart.py
 msgid "You need to select a specific seat."
@@ -6266,7 +6264,7 @@ msgstr ""
 
 #: pretix/base/models/items.py
 msgid "Start"
-msgstr "Iniciar"
+msgstr "Inicio"
 
 #: pretix/base/models/items.py pretix/plugins/reports/accountingreport.py
 msgid "End"
@@ -6388,7 +6386,7 @@ msgstr "expirado"
 #: pretix/base/models/orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 msgid "Locale"
-msgstr "Localización"
+msgstr "Idioma"
 
 #: pretix/base/models/orders.py pretix/control/forms/filter.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/refund_export.html
@@ -6401,7 +6399,7 @@ msgid ""
 "available for your convenience."
 msgstr ""
 "El texto introducido en este campo no será visible para el usuario y está "
-"disponible para su comodidad."
+"destinado a su uso interno."
 
 #: pretix/base/models/orders.py
 msgid "We'll show you this order to be due for a follow-up on this day."
@@ -6495,7 +6493,7 @@ msgstr "<archivo>"
 
 #: pretix/base/models/orders.py
 msgid "Empty, if this product is not an admission ticket"
-msgstr "Vacío, si este producto no es una entrada"
+msgstr "Vacío si este producto no es una entrada"
 
 #: pretix/base/models/orders.py
 msgctxt "payment_state"
@@ -8217,7 +8215,7 @@ msgstr "Nombre del asistente para el saludo"
 #: pretix/base/pdf.py pretix/base/services/placeholders.py
 #: pretix/control/forms/organizer.py
 msgid "Mr Doe"
-msgstr "Señor Doe"
+msgstr "Sr. Doe"
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/checkinlists/exporters.py
@@ -13292,7 +13290,7 @@ msgstr "Esto eliminará todos los números de teléfono de los pedidos."
 
 #: pretix/base/shredder.py
 msgid "Emails"
-msgstr "Correos"
+msgstr "Correos electrónicos"
 
 #: pretix/base/shredder.py
 msgid ""
@@ -15309,7 +15307,7 @@ msgstr "Buscar participante…"
 
 #: pretix/control/forms/filter.py pretix/plugins/checkinlists/exporters.py
 msgid "Check-in status"
-msgstr "Estado del check-in"
+msgstr "Estado de validación de la entrada"
 
 #: pretix/control/forms/filter.py pretix/plugins/checkinlists/exporters.py
 msgid "All attendees"
@@ -15321,7 +15319,7 @@ msgstr "Todos los asistentes"
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Checked in"
-msgstr "Chequeado"
+msgstr "Validada"
 
 #: pretix/control/forms/filter.py pretix/plugins/checkinlists/exporters.py
 msgctxt "checkin state"
@@ -15337,7 +15335,7 @@ msgstr "Se registró pero se fue"
 #: pretix/control/templates/pretixcontrol/checkin/index.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Not checked in"
-msgstr "No chequeado"
+msgstr "Sin validar"
 
 #: pretix/control/forms/filter.py
 msgctxt "subevent"
@@ -19060,7 +19058,7 @@ msgstr "Proveedores de SSO"
 
 #: pretix/control/permissions.py
 msgid "You do not have permission to view this content."
-msgstr "No tienes permiso para ver este contenido."
+msgstr "No tiene permiso para ver este contenido."
 
 #: pretix/control/templates/pretixcontrol/auth/base.html
 #: pretix/control/templates/pretixcontrol/base.html
@@ -19124,7 +19122,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/organizers/customer_login.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_resetpw.html
 msgid "Log in"
-msgstr "Conectarse"
+msgstr "Iniciar sesión"
 
 #: pretix/control/templates/pretixcontrol/auth/login.html
 msgid "Lost password?"
@@ -19427,7 +19425,7 @@ msgstr "Configuración de la cuenta"
 #: pretix/control/templates/pretixcontrol/base.html
 #: pretix/presale/templates/pretixpresale/fragment_login_status.html
 msgid "Log out"
-msgstr "Salir"
+msgstr "Cerrar sesión"
 
 #: pretix/control/templates/pretixcontrol/base.html
 msgid "Organizer account"
@@ -19911,7 +19909,7 @@ msgstr "Seleccione todos los resultados en otras páginas también"
 
 #: pretix/control/templates/pretixcontrol/checkin/index.html
 msgid "unpaid"
-msgstr "no pagada"
+msgstr "sin pagar"
 
 #: pretix/control/templates/pretixcontrol/checkin/index.html
 msgid "Checked in but left"
@@ -24195,7 +24193,7 @@ msgstr "Aprobar"
 #: pretix/control/templates/pretixcontrol/orders/index.html
 #: pretix/control/views/orders.py
 msgid "Deny"
-msgstr "Denegar"
+msgstr "Rechazar"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/order/pay_complete.html
@@ -24572,8 +24570,8 @@ msgid ""
 "This email has been sent with an older version of pretix. We are therefore "
 "not able to display it here accurately."
 msgstr ""
-"Este email ha sido enviado con una versión anterior de pretix. Por lo tanto, "
-"no podemos mostrarlo aquí con precisión."
+"Este correo electrónico se ha enviado con una versión anterior de pretix. "
+"Por tanto, no podemos mostrarlo aquí con precisión."
 
 #: pretix/control/templates/pretixcontrol/order/mail_history.html
 #: pretix/plugins/sendmail/templates/pretixplugins/sendmail/history.html
@@ -25267,12 +25265,12 @@ msgstr "Importar asistentes"
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Data preview"
-msgstr "Previsualización de datos"
+msgstr "Vista previa de los datos"
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
-msgstr "Importar ajustes"
+msgstr "Configuración de importación"
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 msgid ""
@@ -25288,8 +25286,8 @@ msgid ""
 "The import will be performed regardless of your quotas, so it will be "
 "possible to overbook your event using this option."
 msgstr ""
-"La importación se realizará independientemente de tus cuotas, por lo que "
-"será posible un overbooking de tu evento usando esta opción."
+"La importación se realizará independientemente de las cuotas, por lo que "
+"esta opción permite superar las plazas disponibles de su evento."
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -25308,15 +25306,14 @@ msgid ""
 "The uploaded file should be a CSV file with a header row. You will be able "
 "to assign the meanings of the different columns in the next step."
 msgstr ""
-"El archivo cargado debe ser un archivo CSV con una fila de encabezado. "
-"Podrás asignar los significados de las diferentes columnas en el siguiente "
-"paso."
+"El archivo debe ser un CSV con una fila de encabezados. En el siguiente paso "
+"podrá indicar qué representa cada columna."
 
 #: pretix/control/templates/pretixcontrol/orders/import_start.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_start.html
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
 msgid "Import file"
-msgstr "Fichero de importación"
+msgstr "Archivo de importación"
 
 #: pretix/control/templates/pretixcontrol/orders/import_start.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_start.html
@@ -28254,7 +28251,7 @@ msgstr "Crear múltiples vales de compra"
 
 #: pretix/control/templates/pretixcontrol/vouchers/bulk.html
 msgid "Voucher codes"
-msgstr "Códigos vale de compra"
+msgstr "Códigos de vales"
 
 #: pretix/control/templates/pretixcontrol/vouchers/bulk.html
 msgid "Prefix (optional)"
@@ -28418,7 +28415,7 @@ msgstr "Descargar lista"
 
 #: pretix/control/templates/pretixcontrol/vouchers/index.html
 msgid "Redemptions"
-msgstr "Amortizaciones"
+msgstr "Canjes"
 
 #: pretix/control/templates/pretixcontrol/vouchers/index.html
 msgid "Expiry"
@@ -28427,7 +28424,7 @@ msgstr "Vencimiento"
 #: pretix/control/templates/pretixcontrol/vouchers/index.html
 #, python-format
 msgid "Any product in quota \"%(quota)s\""
-msgstr "Cualquier producto incluido en la cuota \"%(quota)s\""
+msgstr "Cualquier producto incluido en la cuota «%(quota)s»"
 
 #: pretix/control/templates/pretixcontrol/vouchers/index.html
 msgid "Use as a template for new vouchers"
@@ -28695,8 +28692,8 @@ msgid ""
 "before."
 msgstr ""
 "Ha utilizado un enlace no válido. Copie el enlace de su correo electrónico "
-"en la barra de direcciones y asegúrese de que es correcto y de que el enlace "
-"no se ha utilizado antes."
+"en la barra de direcciones y asegúrese de que es correcto y de que no se ha "
+"utilizado antes."
 
 #: pretix/control/views/auth.py
 msgid ""
@@ -28807,7 +28804,7 @@ msgstr "Se ha creado la nueva lista de check-in."
 #: pretix/plugins/stripe/views.py pretix/plugins/ticketoutputpdf/views.py
 msgid "We could not save your changes. See below for details."
 msgstr ""
-"No se pudieron guardar los cambios. Consulta los detalles a continuación."
+"No se han podido guardar los cambios. Consulte los detalles a continuación."
 
 #: pretix/control/views/checkin.py
 msgid "The requested list does not exist."
@@ -29007,7 +29004,7 @@ msgstr ""
 #: pretix/control/views/event.py pretix/control/views/organizer.py
 #: pretix/control/views/vouchers.py
 msgid "invalid item"
-msgstr "artículo inválido"
+msgstr "artículo no válido"
 
 #: pretix/control/views/event.py
 #, python-format
@@ -31238,7 +31235,7 @@ msgstr "Por favor ingrese los detalles de su cuenta bancaria."
 #: pretix/plugins/banktransfer/payment.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/pending.html
 msgid "Please transfer the full amount to the following bank account:"
-msgstr "Por favor, transfiera el importe total a la siguiente cuenta bancaria:"
+msgstr "Transfiera el importe total a la siguiente cuenta bancaria:"
 
 #: pretix/plugins/banktransfer/payment.py
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/checkout_payment_form.html
@@ -31458,7 +31455,7 @@ msgstr "hasta"
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
 msgid "Clear"
-msgstr "Claro"
+msgstr "Borrar"
 
 #: pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html
 msgid "Discard all"
@@ -31885,7 +31882,7 @@ msgstr "Fecha de envío"
 
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Upload time"
-msgstr "Tiempo de carga"
+msgstr "Hora de subida"
 
 #: pretix/plugins/checkinlists/exporters.py
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
@@ -31931,7 +31928,7 @@ msgstr ""
 
 #: pretix/plugins/paypal2/payment.py pretix/plugins/stripe/payment.py
 msgid "Endpoint"
-msgstr "Punto final"
+msgstr "Punto de conexión de la API"
 
 #: pretix/plugins/paypal2/payment.py
 msgid ""
@@ -32863,7 +32860,7 @@ msgstr "programado"
 
 #: pretix/plugins/sendmail/models.py
 msgid "completed"
-msgstr "Completado"
+msgstr "completada"
 
 #: pretix/plugins/sendmail/models.py
 msgid "missed"
@@ -33379,8 +33376,8 @@ msgid ""
 "The provided key \"%(value)s\" does not look valid. It should start with "
 "\"%(prefix)s\"."
 msgstr ""
-"La clave \"%(value)s\" suministrada no parece válida. Debería comenzar con "
-"\"%(prefix)s\"."
+"La clave «%(value)s» proporcionada no parece válida. Debe comenzar por «%"
+"(prefix)s»."
 
 #: pretix/plugins/stripe/forms.py pretix/plugins/stripe/signals.py
 msgid "Stripe Connect: App fee (percent)"
@@ -34270,8 +34267,9 @@ msgid ""
 "We're waiting for an answer from the payment provider regarding your "
 "payment. Please contact us if this takes more than a few days."
 msgstr ""
-"Se esta esperando una respuesta del proveedor de pagos en relación con su "
-"pago. Póngase en contacto con nosotros si tarda más de unos días."
+"Estamos esperando una respuesta del proveedor de servicios de pago en "
+"relación con su pago. Póngase en contacto con nosotros si tarda más de unos "
+"días."
 
 #: pretix/plugins/stripe/templates/pretixplugins/stripe/pending.html
 msgid ""
@@ -35655,7 +35653,7 @@ msgstr "Estamos aplicando este vale de compra a su carrito..."
 #: pretix/presale/templates/pretixpresale/event/fragment_cart_box.html
 #: pretix/presale/templates/pretixpresale/event/fragment_voucher_form.html
 msgid "Redeem voucher"
-msgstr "Canjear un vale de compra"
+msgstr "Canjear vale"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html
 msgid "Change summary"
