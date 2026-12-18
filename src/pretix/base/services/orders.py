@@ -2147,6 +2147,7 @@ class OrderChangeManager:
             if item.require_bundling:
                 raise OrderError(error_messages['unavailable'])
 
+            assert a.get('count', 1) >= 0
             input_addons[op.id][a['item'], a['variation']] = a.get('count', 1)
             selected_addons[op.id, item.category_id][a['item'], a['variation']] = a.get('count', 1)
 
