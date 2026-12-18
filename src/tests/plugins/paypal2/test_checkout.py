@@ -33,13 +33,21 @@
 # License for the specific language governing permissions and limitations under the License.
 
 import datetime
+import logging
+from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 from django.utils.timezone import now
+from django_scopes import scopes_disabled
+from paypalhttp.http_response import HttpResponse
 
 from pretix.base.models import (
-    CartPosition, Event, Item, ItemCategory, Organizer, Quota,
+    CartPosition, Event, Item, ItemCategory, Order, OrderPayment, Organizer,
+    Quota,
 )
+from pretix.base.payment import PaymentException
+from pretix.plugins.paypal2.payment import PaypalWallet
 from pretix.testutils.sessions import add_cart_session, get_cart_session_key
 
 
@@ -138,3 +146,36 @@ def test_payment(env, monkeypatch):
         'payment_paypal_wallet_payer': 'Q739JNKWH67HE',
     })
     assert response['Location'] == '/ccc/30c3/checkout/confirm/'
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("amount,status", [
+    (Decimal('12.00'), 'APPROVED'),
+    (Decimal('43.59'), 'VOIDED'),
+])
+@scopes_disabled()
+def test_failed_payment_does_not_log_payer(env, monkeypatch, caplog, amount, status):
+    event = env[1].event
+    order = Order.objects.create(
+        code='FOOBAR', event=event, email='admin@localhost', status=Order.STATUS_PENDING,
+        datetime=now(), expires=now() + datetime.timedelta(days=10), total=amount,
+        sales_channel=event.organizer.sales_channels.get(identifier="web"),
+    )
+    payment = order.payments.create(provider='paypal', amount=amount, state=OrderPayment.PAYMENT_STATE_CREATED)
+
+    pp_order = get_test_order()
+    pp_order['status'] = status
+    pp_order['purchase_units'][0]['payments'] = {'captures': [{'id': '22A4162004478570J', 'status': 'COMPLETED'}]}
+
+    def init_api(self):
+        self.client = SimpleNamespace(execute=lambda request: HttpResponse(pp_order, 200))
+
+    monkeypatch.setattr("pretix.plugins.paypal2.payment.PaypalMethod.init_api", init_api)
+    request = SimpleNamespace(session={'payment_paypal_oid': pp_order['id']})
+
+    with caplog.at_level(logging.ERROR, logger='pretix.plugins.paypal2'), pytest.raises(PaymentException):
+        PaypalWallet(event).execute_payment(request, payment)
+
+    assert pp_order['id'] in caplog.text
+    for value in ('buyer', 'dummy@dummy.dummy', 'Q739JNKWH67HE'):
+        assert value not in caplog.text

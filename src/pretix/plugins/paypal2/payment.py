@@ -720,7 +720,11 @@ class PaypalMethod(BasePaymentProvider):
                 pass
             if Decimal(pp_captured_order.purchase_units[0].amount.value) != payment.amount or \
                     pp_captured_order.purchase_units[0].amount.currency_code != self.event.currency:
-                logger.error('Value mismatch: Payment %s vs paypal trans %s' % (payment.id, str(pp_captured_order.dict())))
+                logger.error('Value mismatch: Payment %s (%s %s) vs paypal order %s (%s %s)' % (
+                    payment.id, payment.amount, self.event.currency, pp_captured_order.id,
+                    pp_captured_order.purchase_units[0].amount.value,
+                    pp_captured_order.purchase_units[0].amount.currency_code,
+                ))
                 payment.fail(info={
                     "error": {
                         "name": "ValidationError",
@@ -853,7 +857,9 @@ class PaypalMethod(BasePaymentProvider):
             elif any_captures and all_captures_completed:
                 if pp_captured_order.status != 'COMPLETED':
                     payment.fail(info=pp_captured_order.dict())
-                    logger.error('Invalid state: %s' % repr(pp_captured_order.dict()))
+                    logger.error('Invalid state: Payment %s, paypal order %s is %s' % (
+                        payment.id, pp_captured_order.id, pp_captured_order.status
+                    ))
                     raise PaymentException(
                         _('We were unable to process your payment. See below for details on how to proceed.')
                     )
