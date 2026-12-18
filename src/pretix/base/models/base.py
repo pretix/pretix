@@ -212,6 +212,16 @@ class LoggedModel(models.Model, LoggingMixin):
         elif hasattr(self, 'event'):
             event = self.event
         else:
+            if hasattr(self, 'organizer'):
+                return reverse(
+                    'control:organizer.log',
+                    kwargs={
+                        'organizer': self.organizer.slug,
+                    }
+                ) + '?content_type={}&object={}'.format(
+                    self.logs_content_type.pk,
+                    self.pk
+                )
             return None
         return reverse(
             'control:event.log',
