@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-18 01:05+0000\n"
+"PO-Revision-Date: 2026-12-18 10:00+0000\n"
 "Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix/"
 "es/>\n"
@@ -109,7 +109,7 @@ msgstr "Japonés"
 
 #: pretix/_base_settings.py
 msgid "Korean"
-msgstr ""
+msgstr "Coreano"
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -365,34 +365,38 @@ msgstr "Este tipo de pregunta no se puede mostrar durante el check-in."
 #: pretix/api/serializers/item.py
 msgid "Question dependencies can only be set to boolean or choice questions."
 msgstr ""
+"Las dependencias entre preguntas solo pueden configurarse con preguntas de "
+"tipo sí/no o de selección."
 
 #: pretix/api/serializers/item.py
 msgid ""
 "The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
 "only be used in combination with the \"country\" field."
 msgstr ""
+"Los campos de datos del sistema «calle», «código postal», «ciudad» y «estado"
+"» solo pueden utilizarse junto con el campo «país»."
 
 #: pretix/api/serializers/item.py
 msgid ""
 "The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
 "only be required if the \"country\" field is also required."
 msgstr ""
+"Los campos de datos del sistema «calle», «código postal», «ciudad» o «estado"
+"» solo pueden ser obligatorios si el campo «país» también lo es."
 
 #: pretix/api/serializers/item.py
-#, fuzzy
-#| msgid "Question cannot depend on a question asked during check-in."
 msgid ""
 "A question can only depend on a previous question from the same "
 "questionnaire."
 msgstr ""
-"La pregunta no puede depender de otra pregunta realizada durante el check-in."
+"Una pregunta solo puede depender de una pregunta anterior del mismo "
+"cuestionario."
 
 #: pretix/api/serializers/item.py
-#, fuzzy
-#| msgid "Question cannot depend on a question asked during check-in."
 msgid "A question can only depend on a boolean or choice question."
 msgstr ""
-"La pregunta no puede depender de otra pregunta realizada durante el check-in."
+"Una pregunta solo puede depender de una pregunta de tipo sí/no o de "
+"selección."
 
 #: pretix/api/serializers/media.py
 msgid ""
@@ -882,10 +886,8 @@ msgid "Attendee details"
 msgstr "Datos de los asistentes"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy
-#| msgid "Order position details"
 msgid "Order position data fields"
-msgstr "Detalles de la orden"
+msgstr "Campos de datos de las posiciones del pedido"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Product details"
@@ -899,10 +901,8 @@ msgid "Order details"
 msgstr "Detalles del pedido"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy
-#| msgid "Order details"
 msgid "Order data fields"
-msgstr "Detalles del pedido"
+msgstr "Campos de datos del pedido"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
 #: pretix/control/forms/filter.py
@@ -950,7 +950,7 @@ msgstr "Correo electrónico del asistente o del pedido"
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
 msgid "Attendee company"
-msgstr "Empresa asistente"
+msgstr "Empresa del asistente"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Attendee address street"
@@ -1132,17 +1132,14 @@ msgid "Check-in datetime on list {}"
 msgstr "Fecha y hora de registro en la lista {}"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy, python-brace-format
-#| msgctxt "invoice"
-#| msgid "Attendee: {name}"
+#, python-brace-format
 msgid "Data field: {name}"
-msgstr "Asistente: {name}"
+msgstr "Campo de datos: {name}"
 
 #: pretix/base/datasync/sourcefields.py
-#, fuzzy, python-brace-format
-#| msgid "Order denied: {code}"
+#, python-brace-format
 msgid "Order data field: {name}"
-msgstr "Pedidos denegado: {code}"
+msgstr "Campo de datos del pedido: {name}"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -2120,7 +2117,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/organizers/customer_orders.html
 #: pretix/presale/views/customer.py
 msgid "Orders"
-msgstr "Órdenes"
+msgstr "Pedidos"
 
 #: pretix/base/exporters/orderlist.py pretix/base/models/orders.py
 #: pretix/base/notifications.py
@@ -2451,7 +2448,7 @@ msgstr "Estado o provincia para la dirección de la factura"
 #: pretix/control/templates/pretixcontrol/subevents/edit.html
 #: pretix/plugins/checkinlists/apps.py
 msgid "Check-in lists"
-msgstr "Lista de asistentes"
+msgstr "Listas de check-in"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Position order link"
@@ -3495,7 +3492,7 @@ msgstr "Referencia del cliente: {reference}"
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
 msgid "Customer VAT ID"
-msgstr "Cliente VAT ID"
+msgstr "NIF-IVA del cliente"
 
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
@@ -3761,11 +3758,9 @@ msgid "Category {val}"
 msgstr "Categoría {val}"
 
 #: pretix/base/logentrytypes.py
-#, fuzzy, python-brace-format
-#| msgctxt "subevent"
-#| msgid "Date {val}"
+#, python-brace-format
 msgid "Data field {val}"
-msgstr "Fecha {val}"
+msgstr "Campo de datos {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3787,32 +3782,24 @@ msgid "Default list"
 msgstr "Lista predeterminada"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
-#| msgid "All personalized products"
 msgid "personalized products"
-msgstr "Todos los productos personalizados"
+msgstr "productos personalizados"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
-#| msgid "Check-in history"
 msgid "Check-in questions for"
-msgstr "Historial de check-in"
+msgstr "Preguntas durante el check-in para"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
-#| msgid "Hidden question"
 msgid "Hidden questions for"
-msgstr "Pregunta oculta"
+msgstr "Preguntas ocultas para"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
 msgid "Per-order questions"
 msgstr "Preguntas por pedido"
 
 #: pretix/base/migrations/0312_questionnaire_questionnairechild.py
-#, fuzzy
-#| msgid "Per-order questions"
 msgid "Hidden per-order questions"
-msgstr "Preguntas por pedido"
+msgstr "Preguntas ocultas por pedido"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3881,21 +3868,18 @@ msgid "You need to select a date."
 msgstr "Necesitas seleccionar una fecha."
 
 #: pretix/base/modelimport_orders.py
-#, fuzzy
-#| msgid ""
-#| "The product can be specified by its internal ID, full name or internal "
-#| "name."
 msgid ""
 "The product can be specified by its internal ID, full name or internal name. "
 "Importing add-on products is currently unsupported, they will be added as "
 "normal products instead."
 msgstr ""
-"El producto se puede especificar por su ID interno, nombre completo o nombre "
-"interno."
+"El producto puede especificarse mediante su ID interno, su nombre completo o "
+"su nombre interno. Actualmente no se admite la importación de productos "
+"adicionales; se añadirán como productos normales."
 
 #: pretix/base/modelimport_orders.py
 msgid " (as normal product, not add-on)"
-msgstr ""
+msgstr " (como producto normal, no como adicional)"
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
 msgid "No matching product was found."
@@ -4281,9 +4265,9 @@ msgid ""
 "there is always exactly one matching add-on ticket. Ambiguous scans will be "
 "rejected.."
 msgstr ""
-"Solamente se puede escanear si la Lista de asistentes de forma tal que "
-"siempre hay una única entrada complementaria. Los escaneos ambiguos se "
-"rechazarán..."
+"El escaneo solo será posible si la lista de check-in está configurada de "
+"modo que siempre haya exactamente una entrada adicional coincidente. Se "
+"rechazarán los escaneos ambiguos."
 
 #: pretix/base/models/checkin.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/organizers/gates.html
@@ -5948,10 +5932,8 @@ msgid "Print answer on invoices"
 msgstr "Imprimir respuesta en las facturas"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Text on invoice"
 msgid "Label on invoice"
-msgstr "Texto en factura"
+msgstr "Texto en la factura"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -5991,10 +5973,8 @@ msgstr "Campo de datos"
 
 #: pretix/base/models/items.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Custom fields"
 msgid "Data fields"
-msgstr "Campos personalizados"
+msgstr "Campos de datos"
 
 #: pretix/base/models/items.py
 msgid "This identifier is already used for a different question."
@@ -6081,61 +6061,48 @@ msgstr "Opciones de preguntas"
 
 #: pretix/base/models/items.py
 msgid "Order-wide, before purchase"
-msgstr ""
+msgstr "Para todo el pedido, antes de la compra"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Order denied"
 msgid "Order-wide, hidden"
-msgstr "Pedido denegado"
+msgstr "Para todo el pedido, oculto"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "The product has been changed."
 msgid "Per product, before purchase"
-msgstr "El producto ha sido cambiado."
+msgstr "Por producto, antes de la compra"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Perform update checks"
 msgid "Per product, at check-in"
-msgstr "Realizar verificaciones de actualización"
+msgstr "Por producto, durante el check-in"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Set product price to"
 msgid "Per product, hidden"
-msgstr "Establecer el precio en"
+msgstr "Por producto, oculto"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Question type"
 msgid "Questionnaire type"
-msgstr "Tipo de pregunta"
+msgstr "Tipo de cuestionario"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "This question will be asked to buyers of the selected products"
 msgid "This questionnaire will be asked to buyers of the selected products"
-msgstr "Esta pregunta se hará a los compradores de los productos seleccionados"
+msgstr ""
+"Este cuestionario se mostrará a los compradores de los productos "
+"seleccionados"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "Custom fields"
 msgid "System data field"
-msgstr "Campos personalizados"
+msgstr "Campo de datos del sistema"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgctxt "sso_oidc"
-#| msgid "User ID field"
 msgid "User-defined data field"
-msgstr "Campo identificador del usuario"
+msgstr "Campo de datos definido por el usuario"
 
 #: pretix/base/models/items.py
 #, python-brace-format
 msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
 msgstr ""
+"El campo {datafield} se ha añadido dos veces al cuestionario «{questionnaire}"
+"»"
 
 #: pretix/base/models/items.py
 #, python-brace-format
@@ -6143,12 +6110,12 @@ msgid ""
 "{datafield} added twice to order-level questions via questionnaires "
 "\"{questionnaires}\""
 msgstr ""
+"El campo {datafield} se ha añadido dos veces a las preguntas del pedido "
+"mediante los cuestionarios «{questionnaires}»"
 
 #: pretix/base/models/items.py
-#, fuzzy
-#| msgid "End"
 msgid "and"
-msgstr "Fin"
+msgstr "y"
 
 #: pretix/base/models/items.py
 #, python-brace-format
@@ -6156,6 +6123,8 @@ msgid ""
 "{datafield} added twice to the same product \"{item}\" via questionnaires "
 "\"{questionnaires}\""
 msgstr ""
+"El campo {datafield} se ha añadido dos veces al mismo producto «{item}» "
+"mediante los cuestionarios «{questionnaires}»"
 
 #: pretix/base/models/items.py
 msgid "Street"
@@ -6167,7 +6136,7 @@ msgstr "Texto de ayuda"
 
 #: pretix/base/models/items.py
 msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "Si necesita explicar o aclarar la pregunta, hágalo aquí."
+msgstr "Si necesita explicar o aclarar la pregunta, ¡hágalo aquí!"
 
 #: pretix/base/models/items.py
 msgid "An answer to this question is required to proceed."
@@ -6243,10 +6212,10 @@ msgstr ""
 "Con esta opción, el cupo se liberará tan pronto como se escaneen las "
 "personas a la salida de su evento. Esto sólo sucederá si han sido escaneados "
 "tanto en una entrada como en una salida y la salida es el escaneo más "
-"reciente. No importa en qué lista de asistentes se encontraba cada uno de "
-"los escaneos, pero las Lista de asistentes se ignoran si están configuradas "
-"en \"Permitir volver a ingresar después de un escaneo de salida\" para "
-"evitar una sobreventa accidental."
+"reciente. No importa en qué lista de check-in se encontraba cada uno de los "
+"escaneos, pero las listas de check-in se ignoran si están configuradas en "
+"\"Permitir volver a ingresar después de un escaneo de salida\" para evitar "
+"una sobreventa accidental."
 
 #: pretix/base/models/items.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -7806,7 +7775,7 @@ msgstr "Ha introducido un pedido que no se ha podido encontrar."
 #: pretix/base/payment.py
 #, python-format
 msgid "Balanced against orders: %s"
-msgstr "Equilibrado con órdenes: %s"
+msgstr "Compensado con pedidos: %s"
 
 #: pretix/base/payment.py
 msgid "Payment method description"
@@ -7947,11 +7916,11 @@ msgstr "Código postal del asistente"
 
 #: pretix/base/pdf.py
 msgid "Attendee city"
-msgstr "Ciudad asistente"
+msgstr "Ciudad del asistente"
 
 #: pretix/base/pdf.py
 msgid "Attendee state"
-msgstr "Estado del asistente"
+msgstr "Estado o provincia del asistente"
 
 #: pretix/base/pdf.py
 msgid "Attendee country"
@@ -8223,10 +8192,9 @@ msgstr "Tarjeta regalo: Fecha de caducidad"
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#, fuzzy, python-brace-format
-#| msgid "Question: {question}"
+#, python-brace-format
 msgid "Data field: {question}"
-msgstr "Pregunta: {question}"
+msgstr "Campo de datos: {question}"
 
 #: pretix/base/pdf.py
 #, python-brace-format
@@ -8234,10 +8202,9 @@ msgid "<Answer: {question}>"
 msgstr "<Respuesta: {question}>"
 
 #: pretix/base/pdf.py
-#, fuzzy, python-brace-format
-#| msgid "Create a new question"
+#, python-brace-format
 msgid "Order data field: {question}"
-msgstr "Crear una nueva pregunta"
+msgstr "Campo de datos del pedido: {question}"
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -9077,14 +9044,14 @@ msgstr "Esta entrada sólo era válida antes del {datetime}."
 #: pretix/base/services/checkin.py
 msgid "This order position has an invalid product for this check-in list."
 msgstr ""
-"Esta posición de pedido tiene un producto no válido para esta lista de "
-"asistentes."
+"Esta posición de pedido tiene un producto no válido para esta lista de check-"
+"in."
 
 #: pretix/base/services/checkin.py
 msgid "This order position has an invalid date for this check-in list."
 msgstr ""
-"Esta posición de pedido tiene una fecha no válida para esta lista de "
-"asistentes."
+"Esta posición de pedido tiene una fecha no válida para esta lista de check-"
+"in."
 
 #: pretix/base/services/checkin.py
 msgid "This order is not marked as paid."
@@ -9444,7 +9411,7 @@ msgstr ""
 #: pretix/base/services/modelimport.py pretix/base/services/orders.py
 #, python-format
 msgid "Orders cannot have more than %(max)s positions."
-msgstr "Las órdenes no pueden tener más del %(max)s de posiciones."
+msgstr "Los pedidos no pueden tener más de %(max)s posiciones."
 
 #: pretix/base/services/modelimport.py
 #, python-format
@@ -9785,8 +9752,8 @@ msgid ""
 "You cannot change the ticket secret of a position that has been used to "
 "issue a gift card."
 msgstr ""
-"No se puede modificar el código secreto de un ticket correspondiente a una "
-"posición que se haya utilizado para emitir una tarjeta regalo."
+"No se puede modificar el código secreto de una entrada correspondiente a una "
+"posición que se haya utilizado para emitir una tarjeta de regalo."
 
 #: pretix/base/services/orders.py
 #, python-brace-format
@@ -9806,10 +9773,8 @@ msgstr ""
 "organizador del evento por información adicional."
 
 #: pretix/base/services/placeholders.py
-#, fuzzy
-#| msgid "Anonymize user"
 msgid "anonymous user"
-msgstr "Anonimizar usuario"
+msgstr "usuario anónimo"
 
 #: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
@@ -10720,13 +10685,12 @@ msgstr ""
 msgid ""
 "Only allow payment methods available for an order's original sales channel"
 msgstr ""
+"Permitir únicamente los métodos de pago disponibles en el canal de venta "
+"original del pedido"
 
 #: pretix/base/settings.py
-#, fuzzy
-#| msgctxt "payment_state"
-#| msgid "created"
 msgid "Deprecated"
-msgstr "creado"
+msgstr "Obsoleto"
 
 #: pretix/base/settings.py
 msgid ""
@@ -10736,6 +10700,11 @@ msgid ""
 "We plan to remove this option, please contact us for alternatives if you "
 "rely on this."
 msgstr ""
+"Si esta opción está activada, un pedido solo tendrá disponibles los métodos "
+"de pago del canal de venta en el que se creó. De lo contrario, los métodos "
+"de pago dependerán del canal de venta utilizado para acceder al pedido. "
+"Tenemos previsto eliminar esta opción; póngase en contacto con nosotros para "
+"conocer las alternativas si depende de ella."
 
 #: pretix/base/settings.py
 msgid "Show start date"
@@ -10786,7 +10755,7 @@ msgstr "Automáticamente a petición del usuario para los pedidos pagados"
 
 #: pretix/base/settings.py
 msgid "Automatically for all created orders"
-msgstr "Automáticamente para todas las órdenes creadas"
+msgstr "Automáticamente para todos los pedidos creados"
 
 #: pretix/base/settings.py
 msgid "Automatically on payment or when required by payment method"
@@ -11222,7 +11191,7 @@ msgstr ""
 "combinación con entradas que se pueden usar una cantidad específica de "
 "veces, para que los clientes puedan ver cuántas veces ya se han usado. Las "
 "salidas o escaneos fallidos no se contabilizarán y el usuario no verá las "
-"diferentes listas de asistentes."
+"diferentes listas de check-in."
 
 #: pretix/base/settings.py
 msgid "Allow users to download tickets"
@@ -11396,7 +11365,8 @@ msgstr "Solo la persona que hizo el pedido puede hacer cambios"
 
 #: pretix/base/settings.py
 msgid "Both the attendee and the person who ordered can make changes"
-msgstr "Ambos el/la asistente y el/la comprador(a) pueden hacer cambios"
+msgstr ""
+"Tanto el asistente como la persona que hizo el pedido pueden realizar cambios"
 
 #: pretix/base/settings.py
 msgid "Allow customers to modify their information"
@@ -11917,15 +11887,15 @@ msgid ""
 "Best regards,  \n"
 "Your {event} team"
 msgstr ""
-"Hola, \n"
+"Hola:\n"
 "\n"
-"alguien pidió una lista de sus órdenes para {event} . \n"
-"La lista es la siguiente: \n"
+"Alguien ha solicitado una lista de sus pedidos para {event}.\n"
+"La lista es la siguiente:\n"
 "\n"
-"{orders} \n"
+"{orders}\n"
 "\n"
 "Saludos cordiales,  \n"
-"su equipo {event}"
+"El equipo de {event}"
 
 #: pretix/base/settings.py
 #, python-brace-format
@@ -14181,7 +14151,7 @@ msgstr "Número de identificación fiscal / TIN"
 #: pretix/base/views/js_helpers.py
 msgctxt "tax_id_spain"
 msgid "VAT ID / NIF"
-msgstr "Número de identificación fiscal / NIF"
+msgstr "NIF"
 
 #. Translators: Translate to only "NIF" in Portuguese
 #: pretix/base/views/js_helpers.py
@@ -14244,7 +14214,7 @@ msgid ""
 msgstr ""
 "Si permite registrar entradas adicionales escaneando la entrada principal, "
 "debe seleccionar un conjunto específico de productos para esta lista de "
-"asistentes, incluyendo solo los posibles productos adicionales."
+"check-in, incluyendo solo los posibles productos adicionales."
 
 #: pretix/control/forms/checkin.py
 msgid "Barcode"
@@ -14565,10 +14535,8 @@ msgstr ""
 "es posible obtenerlos a partir de un precio neto redondeado."
 
 #: pretix/control/forms/event.py
-#, fuzzy
-#| msgid "Do not generate invoices"
 msgid "Sales channels to generate invoices for"
-msgstr "No generar facturas"
+msgstr "Canales de venta para los que se generarán facturas"
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -14988,16 +14956,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Exigir a todos los asistentes que rellenen sus nombres"
 
 #: pretix/control/forms/event.py
-#, fuzzy
-#| msgid ""
-#| "By default, we will ask for names but not require them. You can turn this "
-#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
 "off completely by changing the attendee data questionnaire."
 msgstr ""
-"De forma predeterminada, solicitaremos nombres pero no los exigiremos. "
-"Puedes desactivar esto por completo en la configuración."
+"De forma predeterminada, solicitaremos los nombres, pero no serán "
+"obligatorios. Puede desactivar esta opción por completo modificando el "
+"cuestionario de datos de los asistentes."
 
 #: pretix/control/forms/event.py
 msgid "Payment via Stripe"
@@ -15505,7 +15470,7 @@ msgstr "Fecha de fin"
 
 #: pretix/control/forms/filter.py pretix/plugins/checkinlists/exporters.py
 msgid "All check-in lists"
-msgstr "Todas las lista de asistentes"
+msgstr "Todas las listas de check-in"
 
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/checkin/checkins.html
@@ -15514,7 +15479,7 @@ msgstr "Todas las lista de asistentes"
 #: pretix/plugins/autocheckin/templates/pretixplugins/autocheckin/index.html
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Check-in list"
-msgstr "lista de asistentes"
+msgstr "Lista de check-in"
 
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
@@ -15882,10 +15847,8 @@ msgstr ""
 #: pretix/control/forms/item.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/items/index.html
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
-#, fuzzy
-#| msgid "Questions"
 msgid "Questionnaires"
-msgstr "Preguntas"
+msgstr "Cuestionarios"
 
 #: pretix/control/forms/item.py
 msgid "No category"
@@ -16010,23 +15973,16 @@ msgstr ""
 "de suscripción válida."
 
 #: pretix/control/forms/item.py
-#, fuzzy
-#| msgid ""
-#| "Your product grants a non-transferable membership and should therefore be "
-#| "a personalized admission ticket. Otherwise customers might not be able to "
-#| "use the membership later. If you want the membership to be non-"
-#| "personalized, set the membership type to be transferable."
 msgid ""
 "Your product grants a non-transferable membership and should therefore ask "
 "for attendee name. Otherwise customers might not be able to use the "
 "membership later. If you want the membership to be non-personalized, set the "
 "membership type to be transferable."
 msgstr ""
-"Su producto otorga una suscripción intransferible y por lo tanto debe ser "
-"una entrada personalizada. De lo contrario, es posible que los clientes no "
+"Su producto otorga una suscripción intransferible, por lo que debe solicitar "
+"el nombre del asistente. De lo contrario, es posible que los clientes no "
 "puedan utilizar la suscripción más adelante. Si desea que la suscripción no "
-"sea personalizable, configure el tipo de suscripción para que sea "
-"transferible."
+"sea personalizada, configure el tipo de suscripción como transferible."
 
 #: pretix/control/forms/item.py
 msgid "The start of validity must be before the end of validity."
@@ -16411,7 +16367,7 @@ msgstr "Número de productos que se van a añadir"
 
 #: pretix/control/forms/orders.py
 msgid "Add-on to"
-msgstr "Agregado a"
+msgstr "Producto adicional de"
 
 #: pretix/control/forms/orders.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
@@ -18115,7 +18071,7 @@ msgstr "Dejaste de hacerte pasar por {}."
 
 #: pretix/control/logdisplay.py
 msgid "This object has been created by cloning."
-msgstr "El objeto ha sido cloneado."
+msgstr "Se ha creado mediante clonación."
 
 #: pretix/control/logdisplay.py
 msgid "The organizer has been changed."
@@ -18633,38 +18589,28 @@ msgid "The event details have been changed."
 msgstr "Se han cambiado los ajustes del evento."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "An answer option has been added to the question."
 msgid "An answer option has been added to the data field."
-msgstr "Se ha añadido una opción de respuesta a la pregunta."
+msgstr "Se ha añadido una opción de respuesta al campo de datos."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "An answer option has been removed from the question."
 msgid "An answer option has been removed from the data field."
-msgstr "Se ha eliminado una opción de respuesta de la pregunta."
+msgstr "Se ha eliminado una opción de respuesta del campo de datos."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Se ha cambiado una opción de respuesta."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The new question has been created."
 msgid "A questionnaire has been created."
-msgstr "La nueva pregunta ha sido creada."
+msgstr "Se ha creado un cuestionario."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The question has been deleted."
 msgid "A questionnaire has been deleted."
-msgstr "La pregunta ha sido eliminada."
+msgstr "Se ha eliminado un cuestionario."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The question has been changed."
 msgid "A questionnaire has been changed."
-msgstr "La pregunta ha cambiado."
+msgstr "Se ha modificado un cuestionario."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -18684,20 +18630,20 @@ msgstr "Un usuario ha sido eliminado del equipo de eventos."
 
 #: pretix/control/logdisplay.py
 msgid "The check-in list has been added."
-msgstr "Se ha añadido la lista de asistentes."
+msgstr "Se ha añadido la lista de check-in."
 
 #: pretix/control/logdisplay.py
 msgid "The check-in list has been deleted."
-msgstr "Se ha borrado la lista de asistentes."
+msgstr "Se ha borrado la lista de check-in."
 
 #: pretix/control/logdisplay.py
 msgid "The check-in list has been changed."
-msgstr "Se ha modificado la lista de asistentes."
+msgstr "Se ha modificado la lista de check-in."
 
 #: pretix/control/logdisplay.py
 #, python-brace-format
 msgid "Check-in list {val}"
-msgstr "Lista de asistentes {val}"
+msgstr "Lista de check-in {val}"
 
 #: pretix/control/logdisplay.py
 msgid "The product has been created."
@@ -18850,28 +18796,20 @@ msgid "The quota has been re-opened."
 msgstr "La cuota ha sido reabierta."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The tax rule has been added."
 msgid "The data field has been added."
-msgstr "Se ha añadido la norma fiscal."
+msgstr "Se ha añadido el campo de datos."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The gate has been deleted."
 msgid "The data field has been deleted."
-msgstr "La puerta ha sido eliminada."
+msgstr "Se ha eliminado el campo de datos."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The gate has been changed."
 msgid "The data field has been changed."
-msgstr "La taquilla ha sido modificada."
+msgstr "Se ha modificado el campo de datos."
 
 #: pretix/control/logdisplay.py
-#, fuzzy
-#| msgid "The category has been reordered."
 msgid "The data field has been reordered."
-msgstr "Se ha reorganizado la categoría."
+msgstr "Se ha cambiado el orden del campo de datos."
 
 #: pretix/control/logdisplay.py
 msgid "The discount has been added."
@@ -19915,7 +19853,7 @@ msgstr "Copiar al portapapeles"
 #: pretix/control/templates/pretixcontrol/checkin/simulator.html
 #, python-format
 msgid "Check-in list: %(name)s"
-msgstr "lista de asistentes: %(name)s"
+msgstr "Lista de check-in: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/checkin/index.html
 #: pretix/control/templates/pretixcontrol/checkin/simulator.html
@@ -20002,14 +19940,14 @@ msgstr "Eliminar todos los check-in de los asistentes seleccionados"
 
 #: pretix/control/templates/pretixcontrol/checkin/list_delete.html
 msgid "Delete check-in list"
-msgstr "Borrar lista de asistentes"
+msgstr "Borrar lista de check-in"
 
 #: pretix/control/templates/pretixcontrol/checkin/list_delete.html
 #, python-format
 msgid ""
 "Are you sure you want to delete the check-in list <strong>%(name)s</strong>?"
 msgstr ""
-"¿Está seguro de que desea eliminar la lista de asistentes <strong>%(name)s</"
+"¿Está seguro de que desea eliminar la lista de check-in <strong>%(name)s</"
 "strong>?"
 
 #: pretix/control/templates/pretixcontrol/checkin/list_delete.html
@@ -20067,7 +20005,7 @@ msgid ""
 "do this process by printing out the list on paper, using this web interface "
 "or by using one of our mobile or desktop apps to automatically scan tickets."
 msgstr ""
-"Puede crear lista de asistentes que puede utilizar, por ejemplo, en la "
+"Puede crear listas de check-in que puede utilizar, por ejemplo, en la "
 "entrada de su evento para hacer un seguimiento de quién viene y si realmente "
 "compró una entrada. Puede realizar este proceso imprimiendo la lista en "
 "papel, utilizando esta interfaz web o utilizando una de nuestras "
@@ -20083,13 +20021,13 @@ msgid ""
 "festival with festival passes that allow access to every or multiple "
 "performances as well as tickets only valid for single performances."
 msgstr ""
-"Puede crear varias lista de asistentes para separar varias partes del "
-"evento, por ejemplo, si tiene entradas separadas para varios tipos de "
-"entradas. Las diferentes lista de asistentes son completamente "
-"independientes: Si una entrada aparece en dos listas, es válido una vez en "
-"cada lista. Esto puede ser útil si dirige un festival con abonos que "
-"permiten el acceso a todos o a varios espectáculos, así como entradas "
-"válidas sólo para espectáculos individuales."
+"Puede crear varias listas de check-in para separar varias partes del evento, "
+"por ejemplo, si tiene entradas separadas para varios tipos de entradas. Las "
+"diferentes lista de check-in son completamente independientes: Si una "
+"entrada aparece en dos listas, es válida una vez en cada lista. Esto puede "
+"ser útil si dirige un festival con abonos que permiten el acceso a todos o a "
+"varios espectáculos, así como entradas válidas sólo para espectáculos "
+"individuales."
 
 #: pretix/control/templates/pretixcontrol/checkin/lists.html
 msgid ""
@@ -20106,15 +20044,15 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/checkin/lists.html
 msgid "Your search did not match any check-in lists."
-msgstr "Su búsqueda no coincidió con ninguna lista de asistentes."
+msgstr "Su búsqueda no coincidió con ninguna lista de check-in."
 
 #: pretix/control/templates/pretixcontrol/checkin/lists.html
 msgid "You haven't created any check-in lists yet."
-msgstr "Aún no ha creado ninguna lista de asistentes."
+msgstr "Aún no ha creado ninguna lista de check-in."
 
 #: pretix/control/templates/pretixcontrol/checkin/lists.html
 msgid "Create a new check-in list"
-msgstr "Crear una nueva lista de asistentes"
+msgstr "Crear una nueva lista de check-in"
 
 #: pretix/control/templates/pretixcontrol/checkin/lists.html
 #: pretix/control/templates/pretixcontrol/organizers/devices.html
@@ -20196,7 +20134,7 @@ msgid ""
 msgstr ""
 "Esta herramienta le permite validar su configuración de check-in. Puedes "
 "ingresar un código de barras más algunos parámetros opcionales y te "
-"mostraremos la respuesta de lalista de asistentes. No se realizará ningún "
+"mostraremos la respuesta de la lista de check-in. No se realizará ningún "
 "registro real ni se realizará ninguna modificación en el estado del sistema."
 
 #: pretix/control/templates/pretixcontrol/checkin/simulator.html
@@ -20971,7 +20909,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/event/dashboard_partial_warnings.html
 msgid "Show orders pending approval"
-msgstr "Mostrar órdenes pendientes de aprobación"
+msgstr "Mostrar pedidos pendientes de aprobación"
 
 #: pretix/control/templates/pretixcontrol/event/dashboard_partial_warnings.html
 msgid ""
@@ -21034,8 +20972,8 @@ msgid ""
 "pretix does not allow deleting orders once they have been placed in order to "
 "be audit-proof and trustable by financial authorities."
 msgstr ""
-"pretix no permite borrar órdenes una vez que han sido colocadas para que "
-"sean seguras y confiables para las autoridades financieras."
+"pretix no permite eliminar pedidos una vez realizados para garantizar la "
+"trazabilidad de las auditorías y la fiabilidad ante las autoridades fiscales."
 
 #: pretix/control/templates/pretixcontrol/event/delete.html
 msgid ""
@@ -21063,23 +21001,21 @@ msgid "(once per order)"
 msgstr "(una vez por pedido)"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
-#, fuzzy
-#| msgid "Base settings"
 msgid "Name settings"
-msgstr "Ajustes básicos"
+msgstr "Configuración de nombres"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
 msgid ""
 "These settings apply to the names in invoice addresses as well as on tickets."
 msgstr ""
+"Esta configuración se aplica tanto a los nombres de las direcciones de "
+"facturación como a los de las entradas."
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Contact info settings"
 msgstr "Configuración de los datos de contacto"
 
 #: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
-#, fuzzy
-#| msgid "Contact information"
 msgid "Contact info"
 msgstr "Información de contacto"
 
@@ -21196,22 +21132,17 @@ msgstr "Formulario de dirección"
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "We moved some settings to a new place."
-msgstr ""
+msgstr "Hemos cambiado la ubicación de algunos ajustes."
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                                        from %(start_date)s\n"
-#| "                                    "
+#, python-format
 msgid ""
 "To customize the information requested from your customers during checkout, "
 "use the %(link)squestionnaire editor%(endlink)s."
 msgstr ""
-"\n"
-"                                        de %(start_date)s\n"
-"                                    "
+"Para personalizar la información solicitada a sus clientes durante el "
+"proceso de compra, utilice el %(link)seditor de cuestionarios%(endlink)s."
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21325,8 +21256,8 @@ msgid ""
 "Your shop is currently in test mode. All orders are not persistent and can "
 "be deleted at any point."
 msgstr ""
-"Tu tienda está actualmente en modo de prueba. Todas estas órdenes no son "
-"persistentes y pueden ser eliminadas en cualquier momento."
+"Su tienda está en modo de prueba. Los pedidos no son permanentes y pueden "
+"eliminarse en cualquier momento."
 
 #: pretix/control/templates/pretixcontrol/event/live.html
 msgid "Permanently delete all orders created in test mode"
@@ -21378,9 +21309,9 @@ msgid ""
 "recommend enabling test mode if your customers already know your shop, as it "
 "will confuse them."
 msgstr ""
-"Parece que todavía tienes algunas órdenes reales en tu tienda. No "
-"recomendamos habilitar el modo de prueba si tus clientes ya conocen de tu "
-"tienda, porque podría confundirlos."
+"Parece que ya tiene pedidos reales en su tienda. No recomendamos activar el "
+"modo de prueba si sus clientes ya conocen la tienda, ya que podría "
+"confundirlos."
 
 #: pretix/control/templates/pretixcontrol/event/live.html
 msgid "Enable test mode"
@@ -21808,30 +21739,22 @@ msgid "Customer and attendee data"
 msgstr "Datos de clientes y asistentes"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy
-#| msgid "Products, quotas and questions"
 msgid "Contact details and custom questions"
-msgstr "Productos, cuotas y preguntas"
+msgstr "Datos de contacto y preguntas personalizadas"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgid "Manage questions"
 msgid "Manage questionnaires"
-msgstr "Gestionar las preguntas"
+msgstr "Gestionar cuestionarios"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
-#, fuzzy
-#| msgid "Change details"
 msgid "Manage data fields"
-msgstr "Cambiar detalles"
+msgstr "Gestionar campos de datos"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy
-#| msgid "Invoice address form"
 msgid "Manage invoice address form"
-msgstr "Formulario de la dirección de la factura"
+msgstr "Gestionar el formulario de dirección de facturación"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Form settings"
@@ -21866,18 +21789,13 @@ msgid "Add confirmation text"
 msgstr "Añadir texto de confirmación"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "                                        from %(start_date)s\n"
-#| "                                    "
+#, python-format
 msgid ""
 "To change the help texts of questions asked during checkout, use the "
 "%(link)squestionnaire editor%(endlink)s."
 msgstr ""
-"\n"
-"                                        de %(start_date)s\n"
-"                                    "
+"Para cambiar los textos de ayuda de las preguntas que se muestran durante el "
+"proceso de compra, utilice el %(link)seditor de cuestionarios%(endlink)s."
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -22932,7 +22850,7 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/item/include_addons.html
 msgid "Add-On"
-msgstr "Agregado"
+msgstr "Producto adicional"
 
 #: pretix/control/templates/pretixcontrol/item/include_addons.html
 msgid "Add a new add-on"
@@ -23315,23 +23233,19 @@ msgstr "Crear un nuevo producto"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Admission ticket"
-msgstr "ticket de entrada"
+msgstr "Entrada de acceso"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Personal data of attendees required"
-msgstr ""
+msgstr "Datos personales obligatorios de los asistentes"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-#, fuzzy
-#| msgid "System question"
 msgid "Custom questions asked"
-msgstr "Pregunta del sistema"
+msgstr "Preguntas personalizadas que se formulan"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-#, fuzzy
-#| msgid "Last part of attendee name"
 msgid "Personal data of attendees asked"
-msgstr "Última parte del nombre del participante"
+msgstr "Datos personales que se solicitan a los asistentes"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -23348,7 +23262,7 @@ msgstr "Producto asignado al plan de asientos"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Only available as an add-on product"
-msgstr "Solo disponible como un producto agregado"
+msgstr "Solo disponible como producto adicional"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Only available as part of a bundle"
@@ -23374,18 +23288,13 @@ msgstr "incl. %(taxname)s %(rate)s%%"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, fuzzy, python-format
-#| msgctxt "subevent"
-#| msgid "Date: %(name)s"
+#, python-format
 msgid "Data field: %(name)s"
-msgstr "Fecha: %(name)s"
+msgstr "Campo de datos: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgctxt "sso_oidc"
-#| msgid "Email field"
 msgid "Edit data field"
-msgstr "Campo de correo electrónico"
+msgstr "Editar campo de datos"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "No permission to view answers."
@@ -23396,11 +23305,9 @@ msgid "No matching answers found."
 msgstr "No se encontraron respuestas coincidentes."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgid "You need to assign the question to a product to collect answers."
 msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr ""
-"Es necesario asignar la pregunta a un producto para obtener respuestas."
+"Debe añadir el campo de datos a un cuestionario para recopilar respuestas."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "Count"
@@ -23412,9 +23319,9 @@ msgid "%% of answers"
 msgstr "%% de respuestas"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy, python-format
+#, python-format
 msgid "%% of orders"
-msgstr "Lista de órdenes (CSV)"
+msgstr "%% de los pedidos"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, python-format
@@ -23428,51 +23335,35 @@ msgid "Sum"
 msgstr "Total"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "Date history"
 msgid "Data field history"
-msgstr "Historial de fechas"
+msgstr "Historial del campo de datos"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "Delete date"
 msgid "Delete data field"
-msgstr "Borrar fecha"
+msgstr "Eliminar campo de datos"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy, python-format
-#| msgid ""
-#| "Are you sure you want to delete the question <strong>%(question)s</"
-#| "strong>?"
+#, python-format
 msgid ""
 "Are you sure you want to delete the data field <strong>%(question)s</strong>?"
 msgstr ""
-"¿Está seguro de que desea eliminar la pregunta <strong>%(question)s</strong>?"
+"¿Está seguro de que desea eliminar el campo de datos <strong>%(question)s</"
+"strong>?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy, python-format
-#| msgid ""
-#| "All answers to the question given by the buyers of the following products "
-#| "will be <strong>lost</strong>."
+#, python-format
 msgid ""
 "All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
-"Todas las respuestas a las preguntas de los compradores de los siguientes "
-"productos serán <strong>perdidas</strong>."
+"Se <strong>perderán</strong> las %(num_answers)s respuestas a la pregunta."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy
-#| msgid ""
-#| "If you want to keep the answers, <a href=\"%(url)s\">edit the question</"
-#| "a> and set it to hidden."
 msgid ""
 "If you want to keep the answers, remove the data field from its "
 "questionnaires or set them to hidden."
 msgstr ""
-"Si desea conservar las respuestas, <a href=\"%(url)s\">edite la pregunta</a> "
-"y configúrela como oculta."
+"Si desea conservar las respuestas, retire el campo de datos de sus "
+"cuestionarios o configure dichos cuestionarios como ocultos."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 #: pretix/control/views/item.py
@@ -23480,30 +23371,31 @@ msgid ""
 "This data field is referenced by a dependent question and can therefore not "
 "be deleted."
 msgstr ""
+"Otra pregunta depende de este campo de datos, por lo que no se puede "
+"eliminar."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 msgid ""
 "To delete it, remove it manually from the following questionnaires first:"
 msgstr ""
+"Para eliminarlo, retírelo primero manualmente de los siguientes "
+"cuestionarios:"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
 msgid ""
 "This data field is currently referenced by the following questionnaires. If "
 "you delete it, it will be removed from these questionnaires."
 msgstr ""
+"Actualmente, los siguientes cuestionarios hacen referencia a este campo de "
+"datos. Si lo elimina, se retirará de dichos cuestionarios."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, fuzzy
-#| msgid "Delete question and all answers"
 msgid "Delete data field and all answers"
-msgstr "Eliminar pregunta y todas las respuestas"
+msgstr "Eliminar el campo de datos y todas las respuestas"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "Create a new date"
 msgid "Create new data field"
-msgstr "Crear una nueva fecha"
+msgstr "Crear un nuevo campo de datos"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
@@ -23511,6 +23403,9 @@ msgid ""
 "clicking \"Continue\", there is a second step where you enter the question "
 "and help text that are displayed to your customers."
 msgstr ""
+"En este paso se crea el campo de datos en el que se almacenan las "
+"respuestas. Después de pulsar «Continuar», en un segundo paso podrá "
+"introducir la pregunta y el texto de ayuda que se mostrarán a sus clientes."
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
@@ -23551,13 +23446,15 @@ msgstr "Añadir una nueva opción"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid "NEW"
-msgstr ""
+msgstr "NUEVO"
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid ""
 "With questionnaires, you can collect additional information about complete "
 "orders or individual order positions."
 msgstr ""
+"Los cuestionarios permiten recopilar información adicional sobre pedidos "
+"completos o posiciones individuales de un pedido."
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid ""
@@ -23566,16 +23463,22 @@ msgid ""
 "checkout, in the ticket details for each attendee individually, or during "
 "check-in at the venue."
 msgstr ""
+"Puede asignar a cada cuestionario los productos para los que se formularán "
+"las preguntas y decidir cuándo se mostrará: durante el proceso de compra, en "
+"los detalles de la entrada de cada asistente o durante el check-in en el "
+"recinto."
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid ""
 "You can create new questionnaires or manage custom and system data fields "
 "using the buttons below."
 msgstr ""
+"Puede crear nuevos cuestionarios o gestionar los campos de datos "
+"personalizados y del sistema mediante los botones de abajo."
 
 #: pretix/control/templates/pretixcontrol/items/questionnaires.html
 msgid "Changes you make are saved instantly."
-msgstr ""
+msgstr "Los cambios que realice se guardarán de inmediato."
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -23588,44 +23491,32 @@ msgstr ""
 "sus usuarios acerca de las necesidades dietéticas."
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "View order details"
 msgid "Per-order data fields"
-msgstr "Ver detalles del pedido"
+msgstr "Campos de datos por pedido"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "These questions are asked once per order."
 msgid "These data fields can be used on orders."
-msgstr "Estas preguntas se formulan una vez por pedido."
+msgstr "Estos campos de datos pueden utilizarse en los pedidos."
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new order-level question"
 msgid "Create a new order-level data field"
-msgstr "Crear una nueva pregunta a nivel de pedido"
+msgstr "Crear un nuevo campo de datos por pedido"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Show answer during check-in"
 msgid "Show during check-in"
-msgstr "Mostrar respuesta durante el check-in"
+msgstr "Mostrar durante el check-in"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Per-ticket questions"
 msgid "Per-ticket data fields"
-msgstr "Preguntas por entrada"
+msgstr "Campos de datos por entrada"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "These data field can be used on individual tickets."
-msgstr ""
+msgstr "Estos campos de datos pueden utilizarse en entradas individuales."
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new per-ticket question"
 msgid "Create a new per-ticket data field"
-msgstr "Crear una nueva pregunta por ticket"
+msgstr "Crear un nuevo campo de datos por entrada"
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -23823,10 +23714,8 @@ msgstr ""
 "aparecerán en inglés."
 
 #: pretix/control/templates/pretixcontrol/notify_parent.html
-#, fuzzy
-#| msgid "Please try again."
 msgid "Please wait..."
-msgstr "Por favor, inténtalo de nuevo."
+msgstr "Espere, por favor..."
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
 msgid "Disable application"
@@ -24523,6 +24412,8 @@ msgstr "Cancelar y volver a emitir"
 msgid ""
 "This data field is not asked for this product, but an answer exists anyway."
 msgstr ""
+"Existe una respuesta a este campo de datos, aunque no se solicita para este "
+"producto."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
@@ -24576,7 +24467,7 @@ msgstr ""
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #, python-format
 msgid "Valid %(datetime_range)s"
-msgstr "%(datetime_range)s válidos"
+msgstr "Validez: %(datetime_range)s"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
@@ -24969,9 +24860,8 @@ msgid ""
 "<strong>%(allowed)s</strong> of the selected <strong>%(total)s</strong> "
 "orders."
 msgstr ""
-"La operación <strong>%(label)s</strong> se puede aplicar a "
-"<strong>%(allowed)s</strong> de las órdenes <strong>%(total)s</strong> "
-"seleccionadas."
+"La operación <strong>%(label)s</strong> se puede aplicar a <strong>%(allowed)"
+"s</strong> de los <strong>%(total)s</strong> pedidos seleccionados."
 
 #: pretix/control/templates/pretixcontrol/orders/bulk_action.html
 msgid "Do you want to continue?"
@@ -25389,6 +25279,8 @@ msgid ""
 "Importing add-on products is currently unsupported, they will be added as "
 "normal products instead."
 msgstr ""
+"Actualmente no se admite la importación de productos adicionales; se "
+"añadirán como productos normales."
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -27592,8 +27484,8 @@ msgid ""
 "or even overlapping time slots, working with just one large check-in list "
 "will be easier."
 msgstr ""
-"Puede optar por agregar una o más listas de asistentes para cada fecha de su "
-"serie individualmente, o usar solo una lista de assistentespara todas sus "
+"Puede optar por agregar una o más listas de check-in para cada fecha de su "
+"serie individualmente, o usar solo una lista de check-in para todas sus "
 "fechas y limitar la admisión mediante reglas de check-in. El mejor enfoque "
 "depende de múltiples factores, como la cantidad de fechas de su serie. Para "
 "una serie con una o menos fechas de eventos por día, las listas individuales "
@@ -27605,7 +27497,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 #: pretix/control/templates/pretixcontrol/subevents/edit.html
 msgid "Add a new check-in list"
-msgstr "Añadir una nueva lista de asistentes"
+msgstr "Añadir una nueva lista de check-in"
 
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgctxt "subevent"
@@ -27702,8 +27594,8 @@ msgid ""
 "The following dates can't be deleted as they already have orders, but will "
 "be disabled instead."
 msgstr ""
-"Las siguientes fechas no pueden ser borradas porque ya tienen órdenes, pero "
-"serán desactivadas."
+"Las siguientes fechas no se pueden eliminar porque ya tienen pedidos; en su "
+"lugar, se desactivarán."
 
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #, python-format
@@ -28904,7 +28796,7 @@ msgstr "Las solicitudes seleccionadas se han marcado como recibidas."
 
 #: pretix/control/views/checkin.py
 msgid "The new check-in list has been created."
-msgstr "Se ha creado la nueva lista de asistentes."
+msgstr "Se ha creado la nueva lista de check-in."
 
 #: pretix/control/views/checkin.py pretix/control/views/discounts.py
 #: pretix/control/views/event.py pretix/control/views/item.py
@@ -29215,10 +29107,8 @@ msgid "Your event is not empty, you need to set it up manually."
 msgstr "Su evento no está vacío, necesita configurarlo manualmente."
 
 #: pretix/control/views/event.py
-#, fuzzy
-#| msgid "You do not have permission to clone this event."
 msgid "You do not have sufficient permission to use this feature."
-msgstr "Usted no tiene permiso para clonar este evento."
+msgstr "No tiene permisos suficientes para utilizar esta función."
 
 #: pretix/control/views/event.py
 msgid ""
@@ -29365,29 +29255,20 @@ msgid "Not all objects have been selected."
 msgstr "No se han seleccionado todos los objetos."
 
 #: pretix/control/views/item.py
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "The requested date does not exist."
 msgid "The requested data field does not exist."
-msgstr "La fecha solicitada no existe."
+msgstr "El campo de datos solicitado no existe."
 
 #: pretix/control/views/item.py
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "The selected date has been deleted."
 msgid "The selected data field has been deleted."
-msgstr "Se ha borrado la fecha seleccionada."
+msgstr "Se ha eliminado el campo de datos seleccionado."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr "Archivo subido"
 
 #: pretix/control/views/item.py
-#, fuzzy
-#| msgctxt "subevent"
-#| msgid "The new date has been created."
 msgid "The new data field has been created."
-msgstr "Se ha creado la nueva fecha."
+msgstr "Se ha creado el nuevo campo de datos."
 
 #: pretix/control/views/item.py
 msgid "The selected quotas have been deleted or disabled."
@@ -29873,7 +29754,8 @@ msgstr "No se especifica ningún país."
 #: pretix/control/views/orders.py
 msgid "VAT ID could not be checked since this country is not supported."
 msgstr ""
-"No se ha podido comprobar el tipo de IVA ya que no se admite este país."
+"No se ha podido comprobar el número de identificación a efectos del IVA, ya "
+"que no se admite este país."
 
 #: pretix/control/views/orders.py
 msgid ""
@@ -29966,7 +29848,7 @@ msgstr ""
 
 #: pretix/control/views/orders.py
 msgid "This action is only allowed for pending orders."
-msgstr "Esta acción sólo se permite para órdenes pendientes."
+msgstr "Esta acción solo se permite para pedidos pendientes."
 
 #: pretix/control/views/orders.py
 msgid "This action is only allowed for canceled orders."
@@ -30981,7 +30863,7 @@ msgstr ""
 #: pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
 msgid "Include pending orders"
-msgstr "Incluir órdenes pendientes"
+msgstr "Incluir pedidos pendientes"
 
 #: pretix/plugins/badges/exporters.py
 msgid "Include add-on or bundled positions"
@@ -31889,15 +31771,15 @@ msgstr ""
 
 #: pretix/plugins/banktransfer/views.py
 msgid "No valid orders have been found."
-msgstr "No se han encontrado órdenes válidos."
+msgstr "No se han encontrado pedidos válidos."
 
 #: pretix/plugins/checkinlists/apps.py
 msgid "Check-in list exporter"
-msgstr "Exportador de la lista de asistentes"
+msgstr "Exportador de la lista de check-in"
 
 #: pretix/plugins/checkinlists/apps.py
 msgid "This plugin allows you to generate check-in lists for your conference."
-msgstr "Este plugin le permite generar lista de asistentes para conferencias."
+msgstr "Este plugin le permite generar listas de check-in para conferencias."
 
 #: pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
@@ -31918,7 +31800,7 @@ msgstr "Incluir preguntas"
 
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Check-in list (PDF)"
-msgstr "lista de asistentes (PDF)"
+msgstr "Lista de check-in (PDF)"
 
 #: pretix/plugins/checkinlists/exporters.py
 msgctxt "export_category"
@@ -31930,8 +31812,8 @@ msgid ""
 "Download a PDF version of a check-in list that can be used to check people "
 "in at the event without digital methods."
 msgstr ""
-"Descargue una versión en PDF de una lista de asistentes que se puede "
-"utilizar para registrar a las personas en el evento sin métodos digitales."
+"Descargue una versión en PDF de una lista de check-in que se puede utilizar "
+"para registrar a las personas en el evento sin métodos digitales."
 
 #. Translators: maximum 5 characters
 #: pretix/plugins/checkinlists/exporters.py
@@ -31945,7 +31827,7 @@ msgid ""
 "list."
 msgstr ""
 "Descarga una hoja de cálculo con todos los asistentes que están incluidos en "
-"una lista de asistentes."
+"una lista de check-in."
 
 #: pretix/plugins/checkinlists/exporters.py
 msgid "Checked out"
@@ -33133,7 +33015,7 @@ msgstr "Enviar un nuevo correo electrónico basado en esto"
 
 #: pretix/plugins/sendmail/templates/pretixplugins/sendmail/history_fragment_orders.html
 msgid "Sent to orders:"
-msgstr "Enviado a órdenes:"
+msgstr "Enviado a pedidos:"
 
 #: pretix/plugins/sendmail/templates/pretixplugins/sendmail/history_fragment_orders.html
 msgid "All customers not checked in"
@@ -33962,7 +33844,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "Bancontact via Stripe"
-msgstr "Bancontact via Stripe"
+msgstr "Bancontact a través de Stripe"
 
 #: pretix/plugins/stripe/payment.py
 msgid "SOFORT via Stripe"
@@ -33970,7 +33852,7 @@ msgstr "SOFORT via Stripe"
 
 #: pretix/plugins/stripe/payment.py
 msgid "SOFORT (instant bank transfer)"
-msgstr "SOFORT (instant bank transfer)"
+msgstr "SOFORT (transferencia bancaria instantánea)"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Country of your bank"
@@ -34007,7 +33889,7 @@ msgstr "EPS via Stripe"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Multibanco via Stripe"
-msgstr "Multibanco via Stripe"
+msgstr "Multibanco a través de Stripe"
 
 #: pretix/plugins/stripe/payment.py
 msgid ""
@@ -34032,7 +33914,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "WeChat Pay via Stripe"
-msgstr "WeChat Pay via Stripe"
+msgstr "WeChat Pay a través de Stripe"
 
 #: pretix/plugins/stripe/payment.py
 msgid ""
@@ -34044,7 +33926,7 @@ msgstr ""
 
 #: pretix/plugins/stripe/payment.py
 msgid "Revolut Pay via Stripe"
-msgstr "Revolut Pay via Stripe"
+msgstr "Revolut Pay a través de Stripe"
 
 #: pretix/plugins/stripe/payment.py
 msgid "Revolut Pay"
@@ -35025,8 +34907,8 @@ msgid ""
 "Orders made through this sales channel cannot be deleted - even if the "
 "ticket shop is in test mode!"
 msgstr ""
-"Las órdenes ejecutadas a través de este canal de ventas no se pueden "
-"eliminar - ¡incluso si la taquilla virtual está en modo de prueba!"
+"Los pedidos realizados a través de este canal de venta no se pueden "
+"eliminar, ¡incluso si la tienda de entradas está en modo de prueba!"
 
 #: pretix/presale/templates/pretixpresale/event/base.html
 msgctxt "alert-messages"
