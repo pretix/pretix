@@ -1,0 +1,29 @@
+{% load i18n %}
+{% load icon %}
+{% if confirm_messages %}
+    <div class="panel {% if show_only %}panel-default{% else %}panel-primary{% endif %} panel-confirm" role="group" aria-labelledby="confirm_heading">
+        <div class="panel-heading">
+            <h3 class="panel-title" id="confirm_heading">
+                {% trans "Confirmations" %}
+            </h3>
+        </div>
+        <div class="panel-body">
+            {% if show_only %}
+                <ul class="fa-ul confirmed-texts">
+                    {% for desc in confirm_messages %}
+                        <li>{% icon "check" class="fa-li" %}<span class="sr-only">{% trans "Confirmed:" %}</span> {{ desc }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                {% for key, desc in confirm_messages.items %}
+                    <div class="checkbox">
+                        <label for="input_confirm_{{ key }}">
+                            <input type="checkbox" class="checkbox" value="yes" name="confirm_{{ key }}" id="input_confirm_{{ key }}" required>
+                            {{ desc }}
+                        </label>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+{% endif %}

@@ -33,6 +33,7 @@
 # License for the specific language governing permissions and limitations under the License.
 
 import datetime
+import json
 import re
 from decimal import Decimal
 
@@ -40,6 +41,8 @@ from bs4 import BeautifulSoup
 from django.core import mail as djmail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
+from django.utils.html import conditional_escape
+from django.utils.safestring import mark_safe
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
 
@@ -50,6 +53,7 @@ from pretix.base.models import (
 from pretix.base.models.orders import OrderFee, OrderPayment
 from pretix.base.reldate import RelativeDate, RelativeDateWrapper
 from pretix.base.services.invoices import generate_invoice
+from pretix.base.templatetags.rich_text import rich_text
 from pretix.testutils.scope import classscope
 
 
@@ -238,6 +242,39 @@ class OrdersTest(BaseOrdersTest):
         assert "pending" in doc.select(".order-details")[0].text.lower()
         assert "Peter" in response.content.decode()
         assert "Lukas" not in response.content.decode()
+
+    def test_orders_detail_confirmed_texts(self):
+        confirmed = [
+            rich_text("**Foo** bar"),
+            mark_safe('<span class="plugin-text" data-foo="1">Plugin</span>'),
+            '<b>Plain</b>',
+        ]
+        with scopes_disabled():
+            self.order.meta_info = json.dumps({
+                'confirm_messages': [conditional_escape(str(m)) for m in confirmed]
+            })
+            self.order.save()
+        response = self.client.get(
+            '/%s/%s/order/%s/%s/' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret)
+        )
+        assert response.status_code == 200
+        content = response.content.decode()
+        doc = BeautifulSoup(content, "lxml")
+        items = doc.select(".panel-confirm .confirmed-texts li")
+        assert len(items) == 3
+        assert all(i.select_one(".fa-check") for i in items)
+        assert not doc.select(".panel-confirm input[type=checkbox]")
+        assert '<p><strong>Foo</strong> bar</p>' in content
+        assert '<span class="plugin-text" data-foo="1">Plugin</span>' in content
+        assert '&lt;b&gt;Plain&lt;/b&gt;' in content
+
+    def test_orders_detail_without_confirmed_texts(self):
+        response = self.client.get(
+            '/%s/%s/order/%s/%s/' % (self.orga.slug, self.event.slug, self.order.code, self.order.secret)
+        )
+        assert response.status_code == 200
+        doc = BeautifulSoup(response.content.decode(), "lxml")
+        assert not doc.select(".panel-confirm")
 
     def test_ticket_detail(self):
         response = self.client.get(

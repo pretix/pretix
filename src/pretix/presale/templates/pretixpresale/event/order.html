@@ -357,6 +357,7 @@
         </div>
         <div class="clearfix"></div>
     </div>
+    {% include "pretixpresale/event/fragment_confirm_text.html" with confirm_messages=confirmed_messages show_only=True %}
     {% if user_change_allowed or user_cancel_allowed %}
         <div class="panel panel-default panel-cancellation">
             <div class="panel-heading">
