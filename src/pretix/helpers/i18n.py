@@ -247,11 +247,12 @@ def parse_date_localized(date_str) -> Optional[datetime]:
     return dt
 
 
-def i18n_all_from_gettext(gettext_str, locales):
-    return i18n_all(LazyI18nString.from_gettext(gettext_str).data, locales)
+def i18n_all_from_gettext(gettext_str):
+    return LazyI18nString.from_gettext_evaluated(gettext_str).data
 
 
-def i18n_all(data, locales):
+def i18n_localized_from_gettext(gettext_str, locales):
+    data = LazyI18nString.from_gettext(gettext_str).data
     out = {}
     for locale in locales:
         out[locale] = data[locale]
