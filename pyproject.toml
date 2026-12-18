@@ -51,7 +51,7 @@ dependencies = [
   "django-localflavor==5.1",
   "django-markup",
   "django-oauth-toolkit==2.3.*",
-  "django-otp==1.7.*",
+  "django-otp==1.8.*",
   "django-phonenumber-field==8.5.*",
   "django-querytagger==0.0.3",
   "django-redis==7.0.*",
