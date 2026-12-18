@@ -1342,6 +1342,11 @@ class GiftCardAcceptanceInviteForm(forms.Form):
                     "material required to interact with the media type."),
         required=False,
     )
+    confirm = forms.BooleanField(
+        label=_("I understand that using this feature will grant the other organizer access to parts of my data, "
+                "including any details stored as part of gift card records."),
+        required=True,
+    )
 
     def __init__(self, *args, **kwargs):
         self.organizer = kwargs.pop('organizer')

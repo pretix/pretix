@@ -179,23 +179,27 @@ def test_manage_acceptance(organizer, organizer2, admin_user, gift_card, client,
 
     client.login(email='dummy@dummy.dummy', password='dummy')
     client.post('/control/organizer/dummy/giftcards/acceptance', {
-        'accept_issuer': organizer2.slug
+        'accept_issuer': organizer2.slug,
+        'confirm': 'on',
     })
 
     gca.refresh_from_db()
     assert gca.active
 
     client.post('/control/organizer/dummy/giftcards/acceptance', {
-        'delete_issuer': organizer2.slug
+        'delete_issuer': organizer2.slug,
+        'confirm': 'on',
     })
     assert not organizer.gift_card_issuer_acceptance.filter(issuer=organizer2).exists()
 
     client.post('/control/organizer/dummy/giftcards/acceptance/invite', {
-        'acceptor': organizer2.slug
+        'acceptor': organizer2.slug,
+        'confirm': 'on',
     })
     assert organizer.gift_card_acceptor_acceptance.filter(acceptor=organizer2).exists()
     client.post('/control/organizer/dummy/giftcards/acceptance', {
-        'delete_acceptor': organizer2.slug
+        'delete_acceptor': organizer2.slug,
+        'confirm': 'on',
     })
     assert not organizer.gift_card_acceptor_acceptance.filter(acceptor=organizer2).exists()
 
