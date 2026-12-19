@@ -191,3 +191,11 @@ def _evaluate_simple_filter(obj, **filter_kwargs):
         if o != expected_value:
             return False
     return True
+
+
+def make_defer_by_default_manager(deferred_fields, parent=models.Manager):
+    class DeferByDefaultManager(parent):
+        def get_queryset(self):
+            return super().get_queryset().defer(**deferred_fields)
+
+    return DeferByDefaultManager
