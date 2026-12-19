@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-19 00:11+0000\n"
+"PO-Revision-Date: 2026-12-19 00:23+0000\n"
 "Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix/"
 "es/>\n"
@@ -77,7 +77,7 @@ msgstr "Francés"
 
 #: pretix/_base_settings.py
 msgid "Finnish"
-msgstr "Danés"
+msgstr "Finlandés"
 
 #: pretix/_base_settings.py
 msgid "Galician"
@@ -161,7 +161,7 @@ msgstr "Tailandés"
 
 #: pretix/_base_settings.py
 msgid "Turkish"
-msgstr "Turko"
+msgstr "Turco"
 
 #: pretix/_base_settings.py
 msgid "Ukrainian"
@@ -15197,7 +15197,7 @@ msgstr "Pagado desde"
 
 #: pretix/control/forms/filter.py
 msgid "Paid until"
-msgstr "Pagado  hasta"
+msgstr "Pagado hasta"
 
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/orders/fragment_order_status.html
