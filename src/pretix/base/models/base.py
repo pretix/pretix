@@ -205,33 +205,6 @@ class LoggedModel(models.Model, LoggingMixin):
 
     @cached_property
     def all_logentries_link(self):
-        from pretix.base.models import Event
-
-        if isinstance(self, Event):
-            event = self
-        elif hasattr(self, 'event'):
-            event = self.event
-        else:
-            if hasattr(self, 'organizer'):
-                return reverse(
-                    'control:organizer.log',
-                    kwargs={
-                        'organizer': self.organizer.slug,
-                    }
-                ) + '?content_type={}&object={}'.format(
-                    self.logs_content_type.pk,
-                    self.pk
-                )
-            return None
-        return reverse(
-            'control:event.log',
-            kwargs={
-                'event': event.slug,
-                'organizer': event.organizer.slug,
-            }
-        ) + '?content_type={}&object={}'.format(
-            self.logs_content_type.pk,
-            self.pk
         from pretix.base.models import Event, Organizer
 
         def _url(viewname, **kwargs):
