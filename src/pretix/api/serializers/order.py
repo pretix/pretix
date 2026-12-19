@@ -722,6 +722,10 @@ class PdfDataSerializer(serializers.Field):
         if 'event' not in self.context:
             return {}
 
+        # performance optimization to avoid loading event object and event settings repeatedly
+        assert instance.order.event_id == self.context['event'].id
+        instance.order.event = self.context['event']
+
         ev = instance.subevent or instance.order.event
         import os
         with (
