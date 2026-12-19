@@ -232,7 +232,24 @@ class LoggedModel(models.Model, LoggingMixin):
         ) + '?content_type={}&object={}'.format(
             self.logs_content_type.pk,
             self.pk
-        )
+        from pretix.base.models import Event, Organizer
+
+        def _url(viewname, **kwargs):
+            return reverse(viewname, kwargs=kwargs) + '?content_type={}&object={}'.format(
+                self.logs_content_type.pk,
+                self.pk
+            )
+
+        if isinstance(self, Event):
+            return _url('control:event.log', event=self.slug, organizer=self.organizer.slug)
+        elif hasattr(self, 'event'):
+            return _url('control:event.log', event=self.event.slug, organizer=self.event.organizer.slug)
+        elif isinstance(self, Organizer):
+            return _url('control:organizer.log', organizer=self.slug)
+        elif hasattr(self, 'organizer'):
+            return _url('control:organizer.log', organizer=self.organizer.slug)
+        else:
+            return None
 
     def top_logentries(self):
         qs = self.all_logentries()
