@@ -71,7 +71,6 @@ from pretix.base.models.fields import MultiStringField
 from pretix.base.models.tax import TaxedPrice
 from pretix.base.timemachine import time_machine_now
 from pretix.helpers.images import ImageSizeValidator
-from pretix.helpers.models import make_defer_by_default_manager
 
 
 class ItemCategory(LoggedModel):
@@ -483,10 +482,7 @@ class Item(LoggedModel):
          _('Require either an existing or a new medium to be used, adding to any previous tickets')),
     )
 
-    objects = make_defer_by_default_manager(
-        ["tbd_personalized"],
-        parent=ItemQuerySetManager()
-    )
+    objects = ItemQuerySetManager()
 
     event = models.ForeignKey(
         Event,
@@ -1767,10 +1763,7 @@ class Question(LoggedModel):
                     'printed on badges.')
     )
 
-    objects = make_defer_by_default_manager(
-        ["tbd_question", "tbd_required", "tbd_items", "tbd_position", "tbd_ask_during_checkin", "tbd_hidden", "dependency_question", "dependency_values"],
-        parent=ScopedManager(organizer='event__organizer')
-    )
+    objects = ScopedManager(organizer='event__organizer')
 
     class Meta:
         verbose_name = _("Data field")
