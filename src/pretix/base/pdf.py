@@ -46,6 +46,7 @@ import uuid
 from collections import OrderedDict, defaultdict
 from functools import partial
 from io import BytesIO
+from typing import List
 
 import pypdf
 import pypdf.generic
@@ -545,15 +546,16 @@ DEFAULT_VARIABLES = OrderedDict((
         "evaluate": lambda op, order, ev: get_first_scan(op)
     }),
     ("giftcard_issuance_date", {
-
         "label": _("Gift card: Issuance date"),
         "editor_sample": _("2017-05-31"),
-        "evaluate": lambda op, order, ev: get_giftcard_issuance(op, ev)
+        "evaluate": lambda op, order, ev: get_giftcard_aggregation_bulk([op], Max('issuance'))[0],
+        "evaluate_bulk": lambda ops: get_giftcard_aggregation_bulk(ops, Max('issuance')),
     }),
     ("giftcard_expiry_date", {
         "label": _("Gift card: Expiration date"),
         "editor_sample": _("2017-05-31"),
-        "evaluate": lambda op, order, ev: get_giftcard_expiry(op, ev)
+        "evaluate": lambda op, order, ev: get_giftcard_aggregation_bulk([op], Min('expires'))[0],
+        "evaluate_bulk": lambda ops: get_giftcard_aggregation_bulk(ops, Min('expires')),
     }),
 ))
 DEFAULT_IMAGES = OrderedDict([])
@@ -719,22 +721,28 @@ def get_variables(event, allow_non_bulk_evaluatable=False):
     return v
 
 
-def get_giftcard_expiry(op: OrderPosition, ev):
-    if not op.item.issue_giftcard:
-        return ""  # performance optimization
-    m = op.issued_gift_cards.aggregate(m=Min('expires'))['m']
-    if not m:
-        return ""
-    return date_format(m.astimezone(ev.timezone), "SHORT_DATE_FORMAT")
+def get_giftcard_aggregation_bulk(ops: List[OrderPosition], aggregate) -> List[str]:
+    relevant_ids = [op.pk for op in ops if op.item.issue_giftcard]
 
+    aggregate_by_op = {}
+    if relevant_ids:
+        from pretix.base.models import GiftCard
+        aggregate_by_op = dict(
+            GiftCard.objects
+                .filter(issued_in_id__in=relevant_ids)
+                .order_by()
+                .values('issued_in_id')
+                .annotate(m=aggregate)
+                .values_list('issued_in_id', 'm')
+        )
 
-def get_giftcard_issuance(op: OrderPosition, ev):
-    if not op.item.issue_giftcard:
-        return ""  # performance optimization
-    m = op.issued_gift_cards.aggregate(m=Max('issuance'))['m']
-    if not m:
-        return ""
-    return date_format(m.astimezone(ev.timezone), "SHORT_DATE_FORMAT")
+    result = []
+    for op in ops:
+        if m := aggregate_by_op.get(op.pk):
+            result.append(date_format(m.astimezone(op.order.event.timezone), "SHORT_DATE_FORMAT"))
+        else:
+            result.append("")
+    return result
 
 
 def get_first_scan(op: OrderPosition):
