@@ -51,13 +51,13 @@ from i18nfield.strings import LazyI18nString
 from pretix.base.datasync.datasync import datasync_providers
 from pretix.base.logentrytypes import (
     DiscountLogEntryType, EventLogEntryType, ItemCategoryLogEntryType,
-    ItemLogEntryType, LogEntryType, OrderLogEntryType, QuestionLogEntryType,
-    QuotaLogEntryType, TaxRuleLogEntryType, VoucherLogEntryType,
-    WaitingListEntryLogEntryType, log_entry_types,
+    ItemLogEntryType, LogEntryType, OrderLogEntryType, OrganizerLogEntryType,
+    QuestionLogEntryType, QuotaLogEntryType, TaxRuleLogEntryType,
+    VoucherLogEntryType, WaitingListEntryLogEntryType, log_entry_types,
 )
 from pretix.base.models import (
-    Checkin, CheckinList, Event, ItemVariation, LogEntry, OrderPosition,
-    TaxRule,
+    Checkin, CheckinList, Event, GiftCard, ItemVariation, LogEntry,
+    OrderPosition, TaxRule,
 )
 from pretix.base.models.orders import PrintLog
 from pretix.base.signals import (
@@ -816,11 +816,6 @@ class CoreUserImpersonatedLogEntryType(UserImpersonatedLogEntryType):
     'pretix.device.initialized': _('The device has been initialized.'),
     'pretix.device.keyroll': _('The access token of the device has been regenerated.'),
     'pretix.device.updated': _('The device has notified the server of an hardware or software update.'),
-    'pretix.giftcards.created': _('The gift card has been created.'),
-    'pretix.giftcards.modified': _('The gift card has been changed.'),
-    'pretix.giftcards.transaction.manual': _('A manual transaction has been performed.'),
-    'pretix.giftcards.transaction.payment': _('A payment has been performed.'),
-    'pretix.giftcards.transaction.refund': _('A refund has been performed. '),
     'pretix.team.token.created': _('The token "{name}" has been created.'),
     'pretix.team.token.deleted': _('The token "{name}" has been revoked.'),
     'pretix.event.checkin.reset': _('The check-in and print log state has been reset.')
@@ -846,6 +841,25 @@ class OrganizerPluginStateLogEntryType(LogEntryType):
                     }) + '#plugin_' + logentry.parsed_data['plugin'],
                     'val': app.PretixPluginMeta.name
                 }
+
+
+@log_entry_types.new_from_dict({
+    'pretix.giftcards.created': _('The gift card has been created.'),
+    'pretix.giftcards.modified': _('The gift card has been changed.'),
+    'pretix.giftcards.transaction.manual': _('A manual transaction has been performed.'),
+    'pretix.giftcards.transaction.payment': _('A payment has been performed.'),
+    'pretix.giftcards.transaction.refund': _('A refund has been performed. '),
+})
+class CoreGiftcardLogEntryType(OrganizerLogEntryType):
+    object_link_wrapper = _('Gift card {val}')
+    object_link_viewname = 'control:organizer.giftcard'
+    object_link_argname = 'giftcard'
+    content_type = GiftCard
+
+    def object_link_display_name(self, giftcard):
+        if len(giftcard.secret) > 4:
+            return giftcard.secret[:4] + "…"
+        return giftcard.secret
 
 
 @log_entry_types.new_from_dict({
