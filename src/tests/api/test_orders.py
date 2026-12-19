@@ -2293,6 +2293,21 @@ def test_pdf_data(token_client, organizer, event, order, item, question, orderqu
 
 
 @pytest.mark.django_db
+def test_orderposition_pdf_data_with_variation(token_client, organizer, event, order, item):
+    with scopes_disabled():
+        position = order.positions.get(positionid=1)
+        position.variation = item.variations.create(value="Standard")
+        position.save(update_fields=["variation"])
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/orderpositions/?pdf_data=true'.format(
+        organizer.slug, event.slug
+    ))
+
+    assert resp.status_code == 200
+    assert resp.data['results'][0]['pdf_data']['positionid'] == '1'
+
+
+@pytest.mark.django_db
 def test_order_compat_answers(device_client, token_client, organizer, event, order, item, taxrule, question, questionnaire, device):
     res = copy.deepcopy(TEST_ORDER_RES)
     with scopes_disabled():
