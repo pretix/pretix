@@ -214,9 +214,6 @@ def mark_order_paid(*args, **kwargs):
 
 
 def _release_voucher_usage(voucher):
-    # Vouchers sent out through the waiting list are bound to one specific person. If we gave back the usage
-    # when the order is canceled, that person could re-use the voucher and it would block quota again, instead
-    # of the waiting list moving on to the next person.
     Voucher.objects.filter(
         pk=voucher.pk, waitinglistentries__isnull=True
     ).update(redeemed=Greatest(0, F('redeemed') - 1))
@@ -252,7 +249,6 @@ def reactivate_order(order: Order, force: bool=False, user: User=None, auth=None
             )
             for position in order.positions.all():
                 if position.voucher:
-                    # Usages of waiting list vouchers are not released on cancellation, see _release_voucher_usage()
                     Voucher.objects.filter(
                         pk=position.voucher.pk, waitinglistentries__isnull=True
                     ).update(redeemed=Greatest(0, F('redeemed') + 1))
