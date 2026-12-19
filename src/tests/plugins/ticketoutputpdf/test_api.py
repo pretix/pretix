@@ -270,7 +270,12 @@ def test_api_delete(env, token_client):
 
 
 @pytest.mark.django_db
-def test_renderer_batch_valid(env, token_client, position):
+@pytest.mark.parametrize("with_variation", [False, True])
+def test_renderer_batch_valid(env, token_client, position, with_variation):
+    if with_variation:
+        with scopes_disabled():
+            position.variation = position.item.variations.create(value="Standard")
+            position.save(update_fields=["variation"])
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/ticketpdfrenderer/render_batch/'.format(env[0].slug, env[0].slug),
         {
