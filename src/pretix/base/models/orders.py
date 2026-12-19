@@ -1061,6 +1061,12 @@ class Order(LoggedModel):
         }
         now_dt = now_dt or time_machine_now()
         positions = list(self.positions.all().select_related('item', 'variation', 'seat', 'voucher'))
+        if check_voucher_usage:
+            # Usages of waiting list vouchers are not released on cancellation, so they must not be counted again
+            wl_voucher_ids = set(self.event.vouchers.filter(
+                pk__in={op.voucher_id for op in positions if op.voucher_id},
+                waitinglistentries__isnull=False,
+            ).values_list('pk', flat=True))
         quota_cache = {}
         v_budget = {}
         v_usage = Counter()
@@ -1099,7 +1105,7 @@ class Order(LoggedModel):
                         ))
                     v_budget[op.voucher] -= disc
 
-                if op.voucher and check_voucher_usage:
+                if op.voucher and check_voucher_usage and op.voucher_id not in wl_voucher_ids:
                     v_usage[op.voucher.pk] += 1
                     if v_usage[op.voucher.pk] + op.voucher.redeemed > op.voucher.max_usages:
                         raise Quota.QuotaExceededException(error_messages['voucher_usages'].format(

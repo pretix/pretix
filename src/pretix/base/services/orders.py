@@ -213,6 +213,15 @@ def mark_order_paid(*args, **kwargs):
     raise NotImplementedError("This method is no longer supported since pretix 1.17.")
 
 
+def _release_voucher_usage(voucher):
+    # Vouchers sent out through the waiting list are bound to one specific person. If we gave back the usage
+    # when the order is canceled, that person could re-use the voucher and it would block quota again, instead
+    # of the waiting list moving on to the next person.
+    Voucher.objects.filter(
+        pk=voucher.pk, waitinglistentries__isnull=True
+    ).update(redeemed=Greatest(0, F('redeemed') - 1))
+
+
 def reactivate_order(order: Order, force: bool=False, user: User=None, auth=None):
     """
     Reactivates a canceled order. If ``force`` is not set to ``True``, this will fail if there is not
@@ -243,7 +252,10 @@ def reactivate_order(order: Order, force: bool=False, user: User=None, auth=None
             )
             for position in order.positions.all():
                 if position.voucher:
-                    Voucher.objects.filter(pk=position.voucher.pk).update(redeemed=Greatest(0, F('redeemed') + 1))
+                    # Usages of waiting list vouchers are not released on cancellation, see _release_voucher_usage()
+                    Voucher.objects.filter(
+                        pk=position.voucher.pk, waitinglistentries__isnull=True
+                    ).update(redeemed=Greatest(0, F('redeemed') + 1))
 
                 for gc in position.issued_gift_cards.all():
                     gc = GiftCard.objects.select_for_update(of=OF_SELF).get(pk=gc.pk)
@@ -496,7 +508,7 @@ def deny_order(order, comment='', user=None, send_mail: bool=True, auth=None):
 
         for position in order.positions.all():
             if position.voucher:
-                Voucher.objects.filter(pk=position.voucher.pk).update(redeemed=Greatest(0, F('redeemed') - 1))
+                _release_voucher_usage(position.voucher)
         order.create_transactions()
 
     order_denied.send(order.event, order=order)
@@ -579,7 +591,7 @@ def _cancel_order(order, user=None, send_mail: bool=True, api_token=None, device
             for position in order.positions.all():
                 positions.append(position)
                 if position.voucher:
-                    Voucher.objects.filter(pk=position.voucher.pk).update(redeemed=Greatest(0, F('redeemed') - 1))
+                    _release_voucher_usage(position.voucher)
                 position.canceled = True
                 assign_ticket_secret(
                     event=order.event, position=position, force_invalidate_if_revokation_list_used=True, force_invalidate=False, save=False
@@ -653,7 +665,7 @@ def _cancel_order(order, user=None, send_mail: bool=True, api_token=None, device
                     event=order.event, position=position, force_invalidate_if_revokation_list_used=True, force_invalidate=False, save=True
                 )
                 if position.voucher:
-                    Voucher.objects.filter(pk=position.voucher.pk).update(redeemed=Greatest(0, F('redeemed') - 1))
+                    _release_voucher_usage(position.voucher)
 
         order.log_action('pretix.event.order.canceled', user=user, auth=api_token or oauth_application or device,
                          data={'cancellation_fee': cancellation_fee, 'comment': comment})
@@ -2621,7 +2633,7 @@ class OrderChangeManager:
                     })
                     opa.canceled = True
                     if opa.voucher:
-                        Voucher.objects.filter(pk=opa.voucher.pk).update(redeemed=Greatest(0, F('redeemed') - 1))
+                        _release_voucher_usage(opa.voucher)
                     if opa in secret_dirty:
                         secret_dirty.remove(opa)
                     assign_ticket_secret(
@@ -2638,7 +2650,7 @@ class OrderChangeManager:
                 })
                 position.canceled = True
                 if position.voucher:
-                    Voucher.objects.filter(pk=position.voucher.pk).update(redeemed=Greatest(0, F('redeemed') - 1))
+                    _release_voucher_usage(position.voucher)
                 assign_ticket_secret(
                     event=self.event, position=position, force_invalidate_if_revokation_list_used=True, force_invalidate=False, save=False
                 )
