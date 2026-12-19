@@ -746,11 +746,17 @@ class PdfDataSerializer(serializers.Field):
                     # Will be evaluated later by our list serializers
                     res[k] = (f['evaluate_bulk'], instance)
                 else:
-                    try:
-                        res[k] = f['evaluate'](instance, instance.order, ev)
-                    except:
-                        logger.exception('Evaluating PDF variable failed')
-                        res[k] = '(error)'
+                    # XXX TEST finding out why it still fetches event settings very often in Order Create calls (seems to be something with 'dirty' Hierarkey objects in transaction)
+                    print(k, f, instance)
+                    with (
+                        assert_num_queries(0) if (settings.DEBUG or os.environ.get(
+                            "PYTEST_VERSION") is not None) else nullcontext(),  # PDF vars should not introduce additional queries per-order / per-position!
+                    ):
+                        try:
+                            res[k] = f['evaluate'](instance, instance.order, ev)
+                        except:
+                            logger.exception('Evaluating PDF variable failed')
+                            res[k] = '(error)'
 
             if not hasattr(ev, '_cached_meta_data'):
                 ev._cached_meta_data = ev.meta_data
