@@ -2753,6 +2753,60 @@ class CheckoutTestCase(BaseCheckoutTestCase, TimemachineTestMixin, TestCase):
             assert of1.tax_value == Decimal("15.97")
             assert of1.tax_value_includes_rounding_correction == Decimal("0.00")
 
+    def _perform_order_with_payment_fee_and_rounding_mode(self, tax_rounding_mode):
+        self.event.settings.tax_rule_payment = "default"
+        self.event.settings.set('payment_banktransfer__fee_abs', Decimal("1.00"))
+        self.ticket.default_price = Decimal("10.00")
+        self.ticket.save()
+        with scopes_disabled():
+            cm = CartManager(event=self.event, cart_id=self.session_key, sales_channel=self.orga.sales_channels.get(identifier="web"))
+            cm.add_new_items([{
+                'item': self.ticket.pk,
+                'variation': None,
+                'count': 2
+            }])
+            cm.commit()
+            cp_ids = list(CartPosition.objects.filter(cart_id=self.session_key).values_list('pk', flat=True))
+            oid = _perform_order(self.event, [{
+                "id": "test1",
+                "provider": "banktransfer",
+                "max_value": None,
+                "min_value": None,
+                "multi_use_supported": False,
+                "info_data": {},
+            }], cp_ids, 'admin@example.org', 'en', None, {}, 'web', tax_rounding_mode=tax_rounding_mode)
+            return Order.objects.get(pk=oid['order_id'])
+
+    def test_rounding_mode_parameter_respected_with_payment_fee(self):
+        self.event.settings.tax_rounding = "sum_by_net"
+        o = self._perform_order_with_payment_fee_and_rounding_mode("line")
+        with scopes_disabled():
+            assert o.tax_rounding_mode == "line"
+            assert o.total == Decimal("21.00")
+            assert o.payments.get().amount == Decimal("21.00")
+            op1, op2 = o.positions.all()
+            of1 = o.fees.get()
+            for op in (op1, op2):
+                assert op.price == Decimal("10.00")
+                assert op.price_includes_rounding_correction == Decimal("0.00")
+                assert op.tax_value == Decimal("1.60")
+                assert op.tax_value_includes_rounding_correction == Decimal("0.00")
+            assert of1.value == Decimal("1.00")
+            assert of1.tax_rate == Decimal("19.00")
+            assert of1.tax_value == Decimal("0.16")
+            assert of1.price_includes_rounding_correction == Decimal("0.00")
+
+    def test_rounding_mode_parameter_same_as_event_with_payment_fee(self):
+        self.event.settings.tax_rounding = "sum_by_net"
+        o = self._perform_order_with_payment_fee_and_rounding_mode("sum_by_net")
+        with scopes_disabled():
+            assert o.tax_rounding_mode == "sum_by_net"
+            assert o.total == Decimal("20.99")
+            assert o.payments.get().amount == Decimal("20.99")
+            lines = [*o.positions.all(), *o.fees.all()]
+            assert sum(line.tax_value for line in lines) == Decimal("3.35")
+            assert sum(line.price_includes_rounding_correction for line in lines) == Decimal("-0.01")
+
     def test_rounding_sum_by_net_with_payment_fee_that_makes_card_insufficient(self):
         # Our built-in gift card payment does not actually support setting a payment fee, but we still want to
         # test the core behavior in case a gift-card plugin does
