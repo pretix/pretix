@@ -75,7 +75,7 @@ from pretix.base.validators import EventSlugBanlistValidator
 from pretix.helpers.database import GroupConcat
 from pretix.helpers.daterange import daterange
 from pretix.helpers.hierarkey import clean_filename
-from pretix.helpers.i18n import i18n_all_from_gettext
+from pretix.helpers.i18n import i18n_localized_from_gettext
 from pretix.helpers.json import CustomJSONEncoder, safe_string
 from pretix.helpers.models import copy_objects, filter_with_cache
 from pretix.helpers.thumb import get_thumbnail
@@ -761,7 +761,7 @@ class Event(EventMixin, LoggedModel):
             })
         if created:
             questionnaire.rows.create(
-                position=0, label=i18n_all_from_gettext(_('Attendee name'), self.settings.locales),
+                position=0, label=i18n_localized_from_gettext(_('Attendee name'), self.settings.locales),
                 system_datafield=QuestionnaireRow.SystemDatafield.ATTENDEE_NAME_PARTS)
         return questionnaire
 
