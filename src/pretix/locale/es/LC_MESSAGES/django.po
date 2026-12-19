@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-19 00:23+0000\n"
+"PO-Revision-Date: 2026-12-19 00:34+0000\n"
 "Last-Translator: Tim <plicnetwork@gmail.com>\n"
 "Language-Team: Spanish <https://translate.pretix.eu/projects/pretix/pretix/"
 "es/>\n"
@@ -2253,17 +2253,17 @@ msgstr "Tasas"
 #: pretix/base/exporters/orderlist.py
 #, python-brace-format
 msgid "Gross at {rate} % tax"
-msgstr "Impuesto bruto {rate}%"
+msgstr "Importe bruto ({rate} % de impuesto)"
 
 #: pretix/base/exporters/orderlist.py
 #, python-brace-format
 msgid "Net at {rate} % tax"
-msgstr "Impuesto Neto {rate}%"
+msgstr "Importe neto ({rate} % de impuesto)"
 
 #: pretix/base/exporters/orderlist.py
 #, python-brace-format
 msgid "Tax value at {rate} % tax"
-msgstr "Valor de los impuestos {rate}%"
+msgstr "Importe del impuesto al {rate} %"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Invoice numbers"
@@ -2369,7 +2369,7 @@ msgstr "Uso del presupuesto del vale"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Voucher tag"
-msgstr "Código de cupón"
+msgstr "Etiqueta del vale"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Pseudonymization ID"
@@ -3530,7 +3530,7 @@ msgstr "Cant."
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
 msgid "Tax rate"
-msgstr "Tasas"
+msgstr "Tipo impositivo"
 
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
@@ -14032,7 +14032,7 @@ msgstr "El producto \"{name}\" pasa a estar disponible"
 #, python-brace-format
 msgctxt "timeline"
 msgid "Product \"{name}\" becomes unavailable"
-msgstr "Producto \"{name}\" esta ocupado"
+msgstr "El producto «{name}» deja de estar disponible"
 
 #: pretix/base/timeline.py
 #, python-brace-format
@@ -15023,7 +15023,7 @@ msgstr "Pedidos válidos"
 
 #: pretix/control/forms/filter.py pretix/plugins/sendmail/forms.py
 msgid "Paid (or canceled with paid fee)"
-msgstr "Pagado (o cancelado con impuestos pagados)"
+msgstr "Pagado (o cancelado con gastos de cancelación pagados)"
 
 #: pretix/control/forms/filter.py
 msgid "Paid or confirmed"
@@ -17810,7 +17810,8 @@ msgstr "Se ha cambiado el texto de check-in del pedido."
 msgid ""
 "The order's flag to be considered valid even if unpaid has been toggled."
 msgstr ""
-"El indicador del pedido se considerará válida incluso si no se ha pagado."
+"Se ha cambiado la opción del pedido que permite considerarlo válido aunque "
+"no esté pagado."
 
 #: pretix/control/logdisplay.py
 #, python-brace-format
@@ -24785,7 +24786,7 @@ msgstr "¿Cuánto quiere que se devuelva?"
 
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 msgid "Refund full paid amount"
-msgstr "Rembolsar el total del importe pagado"
+msgstr "Reembolsar el importe total pagado"
 
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 msgid "Refund only"
@@ -29367,7 +29368,7 @@ msgstr[1] "Se programó un reintento de {num} correos electrónicos."
 #, python-brace-format
 msgid "One email was aborted and will not be sent."
 msgid_plural "{num} emails were aborted and will not be sent."
-msgstr[0] "El correo electrónico ha sido puesto en cola para ser enviado."
+msgstr[0] "Se ha cancelado el envío de un correo electrónico y no se enviará."
 msgstr[1] "{num} correos electrónicos se han cancelado y no se enviarán."
 
 #: pretix/control/views/mailsetup.py
