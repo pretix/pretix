@@ -80,10 +80,10 @@ class BaseOrdersTest(TestCase):
                                           category=self.category, default_price=23,
                                           admission=True)
         self.quota_tickets.items.add(self.ticket)
-        self.event.settings.set('attendee_names_asked', True)
-        self.question = Question.objects.create(question='Foo', type=Question.TYPE_STRING, event=self.event,
-                                                required=False)
-        self.ticket.questions.add(self.question)
+        self.question = Question.objects.create(internal_name='Foo', type=Question.TYPE_STRING, event=self.event)
+        qaire = self.event.get_or_create_default_questionnaire()
+        qaire.items.add(self.ticket)
+        qaire.rows.create(label='Foo', required=False, user_datafield=self.question)
 
         self.order = Order.objects.create(
             status=Order.STATUS_PENDING,
@@ -2152,6 +2152,32 @@ class OrderChangeAddonsTest(BaseOrdersTest):
             follow=True
         )
         assert 'alert-danger' not in response.content.decode()
+
+    def test_attendee_needs_to_keep_price_unexpected_change(self):
+        self.event.settings.change_allow_user_price = 'any'  # ignored, for attendees its always "eq"
+        self.event.settings.change_allow_attendee = True
+        # guess_totaldiff can be wrong, e.g. if rounding or payment fees change. To simplify test setup,
+        # we simulate the situation through a wrong total on the order.
+        self.order.total = Decimal('5.00')
+        self.order.save()
+        self.workshop2a.default_price = Decimal('0.00')
+        self.workshop2a.save()
+        response = self.client.post(
+            '/%s/%s/ticket/%s/%s/%s/change' % (self.orga.slug, self.event.slug, self.order.code, self.ticket_pos.positionid, self.ticket_pos.web_secret),
+            {
+                f'cp_{self.ticket_pos.pk}_variation_{self.workshop2.pk}_{self.workshop2a.pk}': '1'
+            },
+            follow=True
+        )
+        doc = BeautifulSoup(response.content.decode(), "lxml")
+        form_data = extract_form_fields(doc.select('.main-box form')[0])
+        form_data['confirm'] = 'true'
+        response = self.client.post(
+            '/%s/%s/ticket/%s/%s/%s/change' % (self.orga.slug, self.event.slug, self.order.code, self.ticket_pos.positionid, self.ticket_pos.web_secret),
+            form_data,
+        )
+        assert 'alert-danger' in response.content.decode()
+        assert 'unexpected change in total price' in response.content.decode()
 
     def test_attendee_price_hidden(self):
         self.event.settings.change_allow_attendee = True

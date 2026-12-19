@@ -83,7 +83,7 @@ ALLOWED_TAGS_SNIPPET = {
     'span',
     'strike',
     's',
-    # Update doc/user/markdown.rst if you change this!
+    # Update doc/user/markdown.rst and src/pretix/static/pretixbase/js/rich_text.ts if you change this!
 }
 ALLOWED_TAGS = ALLOWED_TAGS_SNIPPET | {
     'blockquote',
@@ -106,7 +106,7 @@ ALLOWED_TAGS = ALLOWED_TAGS_SNIPPET | {
     'h5',
     'h6',
     'pre',
-    # Update doc/user/markdown.rst if you change this!
+    # Update doc/user/markdown.rst and src/pretix/static/pretixbase/js/rich_text.ts if you change this!
 }
 
 ALLOWED_ATTRIBUTES = {
@@ -119,7 +119,7 @@ ALLOWED_ATTRIBUTES = {
     'p': ['class'],
     'span': ['class', 'title'],
     'ol': ['start'],
-    # Update doc/user/markdown.rst if you change this!
+    # Update doc/user/markdown.rst and src/pretix/static/pretixbase/js/rich_text.ts if you change this!
 }
 
 ALLOWED_PROTOCOLS = {'http', 'https', 'mailto', 'tel'}

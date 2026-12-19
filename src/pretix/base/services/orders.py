@@ -41,6 +41,7 @@ from collections import Counter, defaultdict, namedtuple
 from datetime import datetime, time, timedelta
 from decimal import Decimal
 from functools import reduce
+from itertools import chain
 from time import sleep
 from typing import List, Optional
 
@@ -203,6 +204,7 @@ error_messages = {
     ),
     'addon_no_multi': gettext_lazy('You can select every add-on from the category %(cat)s for the product %(base)s at most once.'),
     'addon_already_checked_in': gettext_lazy('You cannot remove the position %(addon)s since it has already been checked in.'),
+    'assert_total_condition': gettext_lazy('This change causes an unexpected change in total price which is not allowed.'),
     'currency_XXX': gettext_lazy('Paid products not supported without a valid currency.'),
 }
 
@@ -962,7 +964,8 @@ def _check_positions(event: Event, now_dt: datetime, time_machine_now_dt: dateti
 
 
 def _apply_rounding_and_fees(positions: List[CartPosition], payment_requests: List[dict], address: InvoiceAddress,
-                             meta_info: dict, event: Event, sales_channel: SalesChannel, require_approval=False):
+                             meta_info: dict, event: Event, sales_channel: SalesChannel, tax_rounding_mode,
+                             require_approval=False):
     fees = []
     # Pre-rounding, pre-fee total is used for fee calculation
     total = sum([c.gross_price_before_rounding for c in positions])
@@ -983,7 +986,7 @@ def _apply_rounding_and_fees(positions: List[CartPosition], payment_requests: Li
             fee.tax_rule = None  # TODO: deprecate
 
     # Apply rounding to get final total in case no payment fees will be added
-    apply_rounding(event.settings.tax_rounding, address, event.currency, [*positions, *fees])
+    apply_rounding(tax_rounding_mode, address, event.currency, [*positions, *fees])
     total = sum([c.price for c in positions]) + sum([f.value for f in fees])
 
     payments_assigned = Decimal("0.00")
@@ -1041,6 +1044,7 @@ def _create_order(event: Event, *, email: str, positions: List[CartPosition], no
                   customer=None, valid_if_pending=False, api_meta: dict=None, tax_rounding_mode=None,
                   cart_id: str=None):
     payments = []
+    tax_rounding_mode = tax_rounding_mode or event.settings.tax_rounding
 
     try:
         validate_memberships_in_order(customer, positions, event, lock=True, testmode=event.testmode)
@@ -1058,7 +1062,8 @@ def _create_order(event: Event, *, email: str, positions: List[CartPosition], no
             meta_info,
             event,
             sales_channel=sales_channel,
-            require_approval=require_approval
+            require_approval=require_approval,
+            tax_rounding_mode=tax_rounding_mode,
         )
     except TaxRule.SaleNotAllowed:
         raise OrderError(error_messages['country_blocked'])
@@ -1080,7 +1085,7 @@ def _create_order(event: Event, *, email: str, positions: List[CartPosition], no
         sales_channel=sales_channel,
         customer=customer,
         valid_if_pending=valid_if_pending,
-        tax_rounding_mode=tax_rounding_mode or event.settings.tax_rounding,
+        tax_rounding_mode=tax_rounding_mode,
     )
     if customer:
         order.email_known_to_work = customer.is_verified
@@ -1690,8 +1695,9 @@ class OrderChangeManager:
     class AddPositionResult:
         _positions: Optional[List[OrderPosition]]
 
-        def __init__(self):
+        def __init__(self, item):
             self._positions = None
+            self.item = item
 
         @property
         def position(self) -> OrderPosition:
@@ -1858,11 +1864,20 @@ class OrderChangeManager:
 
     def recalculate_taxes(self, keep='net'):
         positions = self.order.positions.select_related('item', 'item__tax_rule')
+        fees = self.order.fees.select_related('tax_rule')
         ia = self._invoice_address
         tax_rules = self._current_tax_rules()
         self._operations.append(self.ForceRecomputeOperation())
 
-        for pos in positions:
+        for pos in chain(positions, fees):
+            if (
+                    isinstance(pos, OrderFee) and
+                    pos.fee_type == pos.FEE_TYPE_PAYMENT and
+                    pos.payments.last() == self.open_payment
+            ):
+                # payment fees for open payments are handled by self._recalculate_rounding_total_and_payment_fee()
+                continue
+
             tax_rule = tax_rules.get(pos.pk, pos.tax_rule)
             if not tax_rule:
                 continue
@@ -1881,7 +1896,10 @@ class OrderChangeManager:
                     new_tax = tax_rule.tax(pos.price, base_price_is='gross', currency=self.event.currency,
                                            override_tax_rate=new_rate, override_tax_code=new_code)
                 self._totaldiff_guesstimate += new_tax.gross - pos.price
-                self._operations.append(self.PriceOperation(pos, new_tax, new_tax.gross - pos.price))
+                if isinstance(pos, OrderPosition):
+                    self._operations.append(self.PriceOperation(pos, new_tax, new_tax.gross - pos.price))
+                if isinstance(pos, OrderFee):
+                    self._operations.append(self.FeeValueOperation(pos, new_tax, new_tax.gross - pos.price))
                 if pos.price:
                     # We do not consider the invoice dirty if only 0€-valued taxes are changed
                     self._invoice_dirty = True
@@ -1913,7 +1931,8 @@ class OrderChangeManager:
         if self.order.event.settings.invoice_include_free or position.price != Decimal('0.00'):
             self._invoice_dirty = True
 
-    def add_position(self, item: Item, variation: ItemVariation, price: Decimal, addon_to: OrderPosition = None,
+    def add_position(self, item: Item, variation: ItemVariation, price: Decimal,
+                     addon_to: OrderPosition | AddPositionResult = None,
                      subevent: SubEvent = None, seat: Seat = None, membership: Membership = None,
                      valid_from: datetime = None, valid_until: datetime = None, count: int = 1) -> 'OrderChangeManager.AddPositionResult':
         if count < 1:
@@ -1979,7 +1998,7 @@ class OrderChangeManager:
         if seat:
             self._seatdiff.update([seat])
 
-        result = self.AddPositionResult()
+        result = self.AddPositionResult(item=item)
         self._operations.append(self.AddOperation(item, variation, price, addon_to, subevent, seat, membership,
                                                   valid_from, valid_until, is_bundled, result, count))
         return result
@@ -2649,8 +2668,14 @@ class OrderChangeManager:
                 new_pos = []
                 new_logs = []
                 for i in range(op.count):
+                    addon_to = op.addon_to
+                    if isinstance(op.addon_to, self.AddPositionResult):
+                        if op.addon_to._positions is None:
+                            raise RuntimeError('Parent positions must be added before child positions.')
+                        addon_to = op.addon_to.position
+
                     pos = OrderPosition.objects.create(
-                        item=op.item, variation=op.variation, addon_to=op.addon_to,
+                        item=op.item, variation=op.variation, addon_to=addon_to,
                         price=op.price.gross, order=self.order, tax_rate=op.price.rate, tax_code=op.price.code,
                         tax_value=op.price.tax, tax_rule=op.item.tax_rule,
                         positionid=nextposid, subevent=op.subevent, seat=op.seat,
@@ -2663,7 +2688,7 @@ class OrderChangeManager:
                         'position': pos.pk,
                         'item': op.item.pk,
                         'variation': op.variation.pk if op.variation else None,
-                        'addon_to': op.addon_to.pk if op.addon_to else None,
+                        'addon_to': addon_to.pk if addon_to else None,
                         'price': op.price.gross,
                         'positionid': pos.positionid,
                         'membership': pos.used_membership_id,
@@ -3144,7 +3169,7 @@ class OrderChangeManager:
         """
         return self._totaldiff_guesstimate
 
-    def commit(self, check_quotas=True):
+    def commit(self, check_quotas=True, assert_new_total=None):
         if self._committed:
             # an order change can only be committed once
             raise OrderError(error_messages['internal'])
@@ -3167,11 +3192,11 @@ class OrderChangeManager:
                 raise OrderError(error_messages['race_condition'])
 
             original_total = self.order.total
+            self._create_locks()
             if self.order.status in (Order.STATUS_PENDING, Order.STATUS_PAID):
                 if check_quotas:
                     self._check_quotas()
                 self._check_seats()
-            self._create_locks()
             self._check_complete_cancel()
             self._check_and_lock_memberships()
             try:
@@ -3179,6 +3204,10 @@ class OrderChangeManager:
             except TaxRule.SaleNotAllowed:
                 raise OrderError(self.error_messages['tax_rule_country_blocked'])
             new_total = self._recalculate_rounding_total_and_payment_fee()
+
+            if assert_new_total is not None and assert_new_total != new_total:
+                raise OrderError(error_messages['assert_total_condition'])
+
             totaldiff = new_total - original_total
             self._check_paid_price_change(totaldiff)
             self._check_paid_to_free(totaldiff)

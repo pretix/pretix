@@ -68,7 +68,7 @@ from pretix.helpers.compat import date_fromisocalendar
 from pretix.helpers.formats.en.formats import (
     SHORT_MONTH_DAY_FORMAT, WEEK_FORMAT,
 )
-from pretix.helpers.http import redirect_to_url
+from pretix.helpers.http import filter_pass_through_params, redirect_to_url
 from pretix.multidomain.urlreverse import eventreverse
 from pretix.presale.ical import get_public_ical
 from pretix.presale.productlist import (
@@ -83,7 +83,7 @@ from pretix.presale.views.organizer import (
 )
 
 from . import (
-    CartMixin, EventViewMixin, allow_frame_if_namespaced, get_cart,
+    CartMixin, EventViewMixin, allow_frame_if_namespaced, get_cart_positions,
     iframe_entry_view_wrapper,
 )
 
@@ -116,7 +116,7 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
         from pretix.presale.views.cart import get_or_create_cart_id
 
         self.subevent = None
-        utm_params = {k: v for k, v in request.GET.items() if k.startswith("utm_")}
+        utm_params = filter_pass_through_params(self.request.GET)
         pass_through_url_params = utm_params | \
             {k: v for k, v in request.GET.items() if k in ("locale", "consent")} | \
             ({"widget_data": request.GET.get('widget_data')} if len(self.request.GET.get('widget_data', '{}')) > 3 else {})
@@ -246,7 +246,7 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
 
         context['cart'] = self.get_cart()
         context['itemvarsums'] = get_item_var_sums(context['cart'].get('raw', []), self.subevent)
-        context['has_addon_choices'] = any(cp.has_addon_choices for cp in get_cart(self.request))
+        context['has_addon_choices'] = any(cp.has_addon_choices for cp in get_cart_positions(self.request))
 
         templating_context = PlaceholderContext(event_or_subevent=self.subevent or self.request.event, event=self.request.event)
 
@@ -362,6 +362,8 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
                 future_only=self.request.event.settings.event_calendar_future_only
             )
             context['any_events'] = any(ebd)
+            context['is_single'] = (len(ebd) == 1 and len(list(ebd.values())[0]) == 1
+                                    and not context['has_before'] and not context['has_after'])
         elif context['list_type'] == "week":
             self._set_week_year()
             tz = self.request.event.timezone
@@ -437,6 +439,8 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
                 future_only=self.request.event.settings.event_calendar_future_only
             )
             context['any_events'] = any(ebd)
+            context['is_single'] = (len(ebd) == 1 and len(list(ebd.values())[0]) == 1
+                                    and not context['has_before'] and not context['has_after'])
         else:
             subevents = self.request.event.subevents_sorted(
                 filter_qs_by_attr(
@@ -453,6 +457,8 @@ class EventIndex(EventViewMixin, EventListMixin, CartMixin, TemplateView):
                 if not should_hide_subevent(self.request.event.settings, se, voucher)
             ]
             context['visible_events'] = len(subevents) > 0
+            context['is_single'] = len(subevents) == 1
+
         return context
 
 
@@ -465,7 +471,7 @@ class SeatingPlanView(EventViewMixin, TemplateView):
         from pretix.presale.views.cart import get_or_create_cart_id
 
         self.subevent = None
-        utm_params = {k: v for k, v in request.GET.items() if k.startswith("utm_")}
+        utm_params = filter_pass_through_params(self.request.GET)
         if request.GET.get('src', '') == 'widget' and 'take_cart_id' in request.GET:
             # User has clicked "Open in a new tab" link in widget
             get_or_create_cart_id(request)
@@ -509,8 +515,7 @@ class SeatingPlanView(EventViewMixin, TemplateView):
         if context['cart_redirect'].startswith('https:'):
             context['cart_redirect'] = '/' + context['cart_redirect'].split('/', 3)[3]
 
-        utm_params = {k: v for k, v in self.request.GET.items() if k.startswith("utm_")}
-        if utm_params:
+        if utm_params := filter_pass_through_params(self.request.GET):
             context['cart_redirect'] += '?' + urlencode(utm_params)
 
         v = self.request.GET.get('voucher')

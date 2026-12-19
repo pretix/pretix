@@ -46,7 +46,7 @@ from django import forms
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.db.models import Count, Q, QuerySet
+from django.db.models import Count, Exists, OuterRef, Q, QuerySet
 from django.http import FileResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -213,7 +213,7 @@ class ActionView(View):
             if 'event' in kwargs:
                 trans = get_object_or_404(BankTransaction, id=k.split('_')[1], event=request.event)
             else:
-                trans = get_object_or_404(BankTransaction, id=k.split('_')[1], organizer=request.organizer)
+                trans = get_object_or_404(BankTransaction, id=k.split('_')[1], organizer=request.organizer, event__isnull=True)
 
             if v == 'discard' and trans.state in (BankTransaction.STATE_INVALID, BankTransaction.STATE_ERROR,
                                                   BankTransaction.STATE_NOMATCH, BankTransaction.STATE_DUPLICATE):
@@ -289,6 +289,7 @@ class JobDetailView(DetailView):
     template_name = 'pretixplugins/banktransfer/job_detail.html'
     permission = 'event.orders:write'
     context_objectname = 'job'
+    queryset = BankImportJob.objects.none()  # not used, job() below does its own logic
 
     def redirect_form(self):
         kwargs = {
@@ -312,7 +313,7 @@ class JobDetailView(DetailView):
         if 'event' in self.kwargs:
             kwargs = {'event': self.request.event}
         else:
-            kwargs = {'organizer': self.request.organizer}
+            kwargs = {'organizer': self.request.organizer, 'event__isnull': True}
         return get_object_or_404(BankImportJob, id=self.kwargs['job'], **kwargs)
 
     def get(self, request, *args, **kwargs):
@@ -382,13 +383,9 @@ class ImportView(ListView):
 
     def get_queryset(self):
         if 'event' in self.kwargs:
-            qs = BankTransaction.objects.filter(
-                Q(event=self.request.event)
-            )
+            qs = BankTransaction.objects.filter(event=self.request.event)
         else:
-            qs = BankTransaction.objects.filter(
-                Q(organizer=self.request.organizer)
-            )
+            qs = BankTransaction.objects.filter(organizer=self.request.organizer, event__isnull=True)
         qs = qs.select_related('order').filter(state__in=[
             BankTransaction.STATE_INVALID, BankTransaction.STATE_ERROR,
             BankTransaction.STATE_DUPLICATE, BankTransaction.STATE_NOMATCH
@@ -533,13 +530,9 @@ class ImportView(ListView):
     @cached_property
     def job_running(self):
         if 'event' in self.kwargs:
-            qs = BankImportJob.objects.filter(
-                Q(event=self.request.event) | Q(organizer=self.request.organizer)
-            )
+            qs = BankImportJob.objects.filter(event=self.request.event)
         else:
-            qs = BankImportJob.objects.filter(
-                Q(organizer=self.request.organizer)
-            )
+            qs = BankImportJob.objects.filter(organizer=self.request.organizer, event__isnull=True)
         return qs.filter(
             state=BankImportJob.STATE_RUNNING,
             created__lte=now() - timedelta(minutes=30)  # safety timeout
@@ -634,14 +627,38 @@ class ImportView(ListView):
 class OrganizerBanktransferView:
     def dispatch(self, request, *args, **kwargs):
         # Users can use the bank transfer views if they have sufficient permission for at least one event.
-        # Yes, this allows them to cauase changes in events they don't have access to. This is an accepted
+        # Yes, this allows them to cause changes in events they don't have access to. This is an accepted
         # risk because every other way, the bank transfer feature becomes basically unusable.
+        # See also PERMISSIONS.md
         has_any_event_perm = request.user.get_events_with_permission(
             "event.orders:write", request=request
         ).filter(organizer=request.organizer).exists()
         if not has_any_event_perm:
             raise PermissionDenied()
         return super().dispatch(request, *args, **kwargs)
+
+
+class OrganizerBanktransferRefundView:
+    def dispatch(self, request, *args, **kwargs):
+        # See also PERMISSIONS.md
+        if self.events_without_permission_exist:
+            raise PermissionDenied()
+        return super().dispatch(request, *args, **kwargs)
+
+    @cached_property
+    def events_without_permission_exist(self):
+        if self.request.user.has_active_staff_session(self.request.session.session_key):
+            return False
+        return self.request.organizer.events.filter(
+            ~Exists(
+                self.request.user.teams.with_event_permission(
+                    self.everywhere_permission,
+                ).filter(
+                    Q(all_events=True) | Q(limit_events=OuterRef("pk")),
+                    organizer_id=OuterRef("organizer_id"),
+                )
+            )
+        ).exists()
 
 
 class EventImportView(EventPermissionRequiredMixin, ImportView):
@@ -798,7 +815,8 @@ class EventRefundExportListView(EventPermissionRequiredMixin, RefundExportListVi
         )
 
 
-class OrganizerRefundExportListView(OrganizerBanktransferView, RefundExportListView):
+class OrganizerRefundExportListView(OrganizerBanktransferRefundView, RefundExportListView):
+    everywhere_permission = 'event.orders:read'
 
     def get_success_url(self):
         return reverse('plugins:banktransfer:refunds.list', kwargs={
@@ -841,7 +859,8 @@ class EventDownloadRefundExportView(EventPermissionRequiredMixin, DownloadRefund
         )
 
 
-class OrganizerDownloadRefundExportView(OrganizerBanktransferView, OrganizerDetailViewMixin, DownloadRefundExportView):
+class OrganizerDownloadRefundExportView(OrganizerBanktransferRefundView, OrganizerDetailViewMixin, DownloadRefundExportView):
+    everywhere_permission = 'event.orders:write'
 
     def get_object(self, *args, **kwargs):
         return get_object_or_404(
@@ -903,7 +922,8 @@ class EventSepaXMLExportView(EventPermissionRequiredMixin, SepaXMLExportView):
         return form
 
 
-class OrganizerSepaXMLExportView(OrganizerBanktransferView, OrganizerDetailViewMixin, SepaXMLExportView):
+class OrganizerSepaXMLExportView(OrganizerBanktransferRefundView, OrganizerDetailViewMixin, SepaXMLExportView):
+    everywhere_permission = 'event.orders:write'
 
     def get_object(self, *args, **kwargs):
         return get_object_or_404(

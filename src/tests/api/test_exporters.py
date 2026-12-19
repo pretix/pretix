@@ -149,15 +149,31 @@ def test_event_validate(token_client, organizer, team, event):
 def test_org_validate_events(token_client, organizer, team, event):
     resp = token_client.post('/api/v1/organizers/{}/exporters/orderlist/run/'.format(organizer.slug), data={
         '_format': 'xlsx',
+        'all_events': True,
     }, format='json')
     assert resp.status_code == 202
 
     resp = token_client.post('/api/v1/organizers/{}/exporters/orderlist/run/'.format(organizer.slug), data={
         '_format': 'xlsx',
+        'all_events': False,
         'events': ["nonexisting"]
     }, format='json')
     assert resp.status_code == 400
     assert resp.data == {"events": ["Object with slug=nonexisting does not exist."]}
+
+    resp = token_client.post('/api/v1/organizers/{}/exporters/orderlist/run/'.format(organizer.slug), data={
+        '_format': 'xlsx',
+        'events': [],
+    }, format='json')
+    assert resp.status_code == 400
+    assert resp.data == {"events": ["You need to either set all_events or provide a non-empty list of events."]}
+
+    resp = token_client.post('/api/v1/organizers/{}/exporters/orderlist/run/'.format(organizer.slug), data={
+        '_format': 'xlsx',
+        'events': [],
+        'all_events': True,
+    }, format='json')
+    assert resp.status_code == 202
 
     resp = token_client.post('/api/v1/organizers/{}/exporters/orderlist/run/'.format(organizer.slug), data={
         'events': [event.slug],
@@ -180,6 +196,7 @@ def test_org_validate_events(token_client, organizer, team, event):
 def test_org_run_limit_events(token_client, organizer, team, event, event2):
     resp = token_client.post('/api/v1/organizers/{}/exporters/eventdata/run/'.format(organizer.slug), data={
         '_format': 'default',
+        'all_events': True,
     }, format='json')
     assert resp.status_code == 202
     assert "download" in resp.data
@@ -203,6 +220,7 @@ def test_org_run_limit_events(token_client, organizer, team, event, event2):
 
     resp = token_client.post('/api/v1/organizers/{}/exporters/eventdata/run/'.format(organizer.slug), data={
         '_format': 'default',
+        'all_events': True,
     }, format='json')
     assert resp.status_code == 202
     assert "download" in resp.data
@@ -585,7 +603,7 @@ def test_org_scheduled_export_create(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "foo@example.org",
             "mail_additional_recipients_cc": "",
@@ -599,7 +617,7 @@ def test_org_scheduled_export_create(user_client, organizer, user):
     )
     assert resp.status_code == 201
     created = organizer.scheduled_exports.get(id=resp.data["id"])
-    assert created.export_form_data == {"_format": "xlsx", "date_range": "year_this", "event_date_range": "/"}
+    assert created.export_form_data == {"_format": "xlsx", "date_range": "year_this", "event_date_range": "/", "all_events": True}
     assert created.owner == user
     assert created.schedule_next_run > now()
 
@@ -610,7 +628,7 @@ def test_org_scheduled_export_create_requires_user(token_client, organizer, user
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "foo@example.org",
             "mail_additional_recipients_cc": "",
@@ -643,14 +661,14 @@ def test_org_scheduled_export_update_token(token_client, organizer, user, org_sc
             organizer.slug, org_scheduled_export.pk,
         ),
         data={
-            "export_form_data": {"_format": "xlsx", "date_range": "month_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "month_this", "all_events": True},
             "timezone": "America/New_York"
         },
         format='json'
     )
     assert resp.status_code == 200
     created = organizer.scheduled_exports.get(id=resp.data["id"])
-    assert created.export_form_data == {"_format": "xlsx", "date_range": "month_this", "event_date_range": "/"}
+    assert created.export_form_data == {"_format": "xlsx", "date_range": "month_this", "event_date_range": "/", "all_events": True}
     assert created.timezone == "America/New_York"
 
 
@@ -662,7 +680,7 @@ def test_org_scheduled_export_update_identifier_readonly(token_client, organizer
         ),
         data={
             "export_identifier": "transactions",
-            "export_form_data": {"_format": "xlsx", "date_range": "month_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "month_this", "all_events": True},
             "timezone": "America/New_York"
         },
         format='json'
@@ -677,7 +695,7 @@ def test_org_scheduled_export_validate_identifier(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "unknownorg",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "foo@example.org",
             "mail_additional_recipients_cc": "",
@@ -699,7 +717,7 @@ def test_org_scheduled_export_validate_form_data(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "UNKNOWN"},
+            "export_form_data": {"_format": "xlsx", "date_range": "UNKNOWN", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "foo@example.org",
             "mail_additional_recipients_cc": "",
@@ -721,7 +739,7 @@ def test_org_scheduled_export_validate_locale(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "BLÖDSINN",
             "mail_additional_recipients": "",
             "mail_additional_recipients_cc": "",
@@ -743,7 +761,7 @@ def test_org_scheduled_export_validate_timezone(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "de",
             "mail_additional_recipients": "",
             "mail_additional_recipients_cc": "",
@@ -766,7 +784,7 @@ def test_org_scheduled_export_validate_additional_recipients(user_client, organi
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "aaaaaa",
             "mail_additional_recipients_cc": "",
@@ -785,7 +803,7 @@ def test_org_scheduled_export_validate_additional_recipients(user_client, organi
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,"
                                           "a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,a@b.com,"
@@ -809,7 +827,7 @@ def test_org_scheduled_export_validate_rrule(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "",
             "mail_additional_recipients_cc": "",
@@ -828,7 +846,7 @@ def test_org_scheduled_export_validate_rrule(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "",
             "mail_additional_recipients_cc": "",
@@ -847,7 +865,7 @@ def test_org_scheduled_export_validate_rrule(user_client, organizer, user):
         '/api/v1/organizers/{}/scheduled_exports/'.format(organizer.slug),
         data={
             "export_identifier": "orderlist",
-            "export_form_data": {"_format": "xlsx", "date_range": "year_this"},
+            "export_form_data": {"_format": "xlsx", "date_range": "year_this", "all_events": True},
             "locale": "en",
             "mail_additional_recipients": "",
             "mail_additional_recipients_cc": "",
@@ -884,7 +902,10 @@ def _get_and_patch_org_export(client, scheduled, can_see=True, can_edit=None):
     if can_edit:
         assert response.status_code == 200
     else:
-        assert response.status_code > 400 or (response.status_code == 400 and "export_identifier" in response.data)
+        assert response.status_code > 400 or (
+            (response.status_code == 400 and "export_identifier" in response.data) or
+            (response.status_code == 400 and "events" in response.data.get("export_form_data", {}))
+        )
     return True
 
 
@@ -1116,6 +1137,13 @@ def test_organizer_edit_restrictions_event_expansion(client, event, organizer, u
         format='json',
     )
     assert response.status_code == 403
+    response = user1_client.patch(
+        # Missing event spec is treated as all events during execution
+        '/api/v1/organizers/{}/scheduled_exports/{}/'.format("dummy", s1.pk),
+        data={"export_form_data": {"_format": "xlsx", "date_range": "year_this", "items": []}},
+        format='json',
+    )
+    assert response.status_code == 400
     # User 2 can expand
     response = user2_client.patch(
         '/api/v1/organizers/{}/scheduled_exports/{}/'.format("dummy", s1.pk),

@@ -83,6 +83,7 @@ from pretix.base.signals import layout_image_variables, layout_text_variables
 from pretix.base.templatetags.money import money_filter
 from pretix.base.templatetags.phone_format import phone_format
 from pretix.helpers.daterange import datetimerange
+from pretix.helpers.models import find_first_with_cache, is_prefetched
 from pretix.helpers.reportlab import (
     ThumbnailingImageReader, register_ttf_font_if_new, reshaper,
 )
@@ -95,6 +96,11 @@ if not settings.DEBUG:
 
 
 DEFAULT_VARIABLES = OrderedDict((
+    # For performance reasons, `evaluate` functions are not allowed to cause additional database
+    # queries, except if an additional `evaluate_bulk` function is provided.
+    # Alternatively, `evaluate_bulk` can be set to False, hiding the variable by default, making
+    # it only available to consumers that call get_variables with allow_non_bulk_evaluatable=True.
+    # Note that this means they are not available during offline badge printing with our apps!
     ("secret", {
         "label": _("Ticket code (barcode content)"),
         "editor_sample": "tdmruoekvkpbv1o2mv8xccvqcikvr58u",
@@ -390,7 +396,8 @@ DEFAULT_VARIABLES = OrderedDict((
         "editor_sample": _("Add-on 1\n2x Add-on 2"),
         "evaluate": lambda op, order, ev: "\n".join([
             str(p) for p in generate_compressed_addon_list(op, order, ev, only_checked_in=True)
-        ])
+        ]),
+        "evaluate_bulk": False,
     }),
     ("organizer", {
         "label": _("Organizer name"),
@@ -555,23 +562,9 @@ DEFAULT_IMAGES = OrderedDict([])
 @receiver(layout_image_variables, dispatch_uid="pretix_base_layout_image_variables_questions")
 def images_from_questions(sender, *args, **kwargs):
     def get_answer(op, order, event, question_id, etag):
-        a = None
-        if op.addon_to:
-            if 'answers' in getattr(op.addon_to, '_prefetched_objects_cache', {}):
-                try:
-                    a = [a for a in op.addon_to.answers.all() if a.question_id == question_id][0]
-                except IndexError:
-                    pass
-            else:
-                a = op.addon_to.answers.filter(question_id=question_id).first()
-
-        if 'answers' in getattr(op, '_prefetched_objects_cache', {}):
-            try:
-                a = [a for a in op.answers.all() if a.question_id == question_id][0]
-            except IndexError:
-                pass
-        else:
-            a = op.answers.filter(question_id=question_id).first() or a
+        a = find_first_with_cache(op.answers, question_id=question_id)
+        if a is None and op.addon_to:
+            a = find_first_with_cache(op.addon_to.answers, question_id=question_id)
 
         if not a or not a.file or not any(a.file.name.lower().endswith(e) for e in settings.FILE_UPLOAD_EXTENSIONS_QUESTION_IMAGE):
             return None
@@ -581,11 +574,11 @@ def images_from_questions(sender, *args, **kwargs):
             return a.file
 
     d = {}
-    for q in sender.questions.all():
+    for q in sender.positiondatafields:
         if q.type != Question.TYPE_FILE:
             continue
         d['question_{}'.format(q.identifier)] = {
-            'label': _('Question: {question}').format(question=q.question),
+            'label': _('Data field: {question}').format(question=q.internal_name),
             'evaluate': partial(get_answer, question_id=q.pk, etag=False),
             'etag': partial(get_answer, question_id=q.pk, etag=True),
         }
@@ -595,44 +588,45 @@ def images_from_questions(sender, *args, **kwargs):
 @receiver(layout_text_variables, dispatch_uid="pretix_base_layout_text_variables_questions")
 def variables_from_questions(sender, *args, **kwargs):
     def get_answer(op, order, event, question_id):
-        a = None
-        if op.addon_to:
-            if 'answers' in getattr(op.addon_to, '_prefetched_objects_cache', {}):
-                try:
-                    a = [a for a in op.addon_to.answers.all() if a.question_id == question_id][0]
-                except IndexError:
-                    pass
-            else:
-                a = op.addon_to.answers.filter(question_id=question_id).first()
-
-        if 'answers' in getattr(op, '_prefetched_objects_cache', {}):
-            try:
-                a = [a for a in op.answers.all() if a.question_id == question_id][0]
-            except IndexError:
-                pass
-        else:
-            a = op.answers.filter(question_id=question_id).first() or a
+        a = find_first_with_cache(op.answers, question_id=question_id)
+        if a is None and op.addon_to:
+            a = find_first_with_cache(op.addon_to.answers, question_id=question_id)
 
         if not a:
             return ""
         else:
             return a.to_string_i18n()
 
+    def get_order_answer(op, order, event, question_id):
+        a = find_first_with_cache(order.answers, question_id=question_id)
+        if not a:
+            return ""
+        else:
+            return a.to_string_i18n()
+
     d = {}
-    for q in sender.questions.all():
+    for q in sender.positiondatafields:
         if q.type == Question.TYPE_FILE:
             continue
         d['question_{}'.format(q.identifier)] = {
-            'label': _('Question: {question}').format(question=q.question),
-            'editor_sample': _('<Answer: {question}>').format(question=q.question),
+            'label': _('Data field: {question}').format(question=q.internal_name),
+            'editor_sample': _('<Answer: {question}>').format(question=q.internal_name),
             'evaluate': partial(get_answer, question_id=q.pk),
             'migrate_from': 'question_{}'.format(q.pk)
         }
-        d['question_{}'.format(q.pk)] = {
-            'label': _('Question: {question}').format(question=q.question),
-            'editor_sample': _('<Answer: {question}>').format(question=q.question),
+        d['question_{}'.format(q.pk)] = {  # For legacy reasons
+            'label': _('Data field: {question}').format(question=q.internal_name),
+            'editor_sample': _('<Answer: {question}>').format(question=q.internal_name),
             'evaluate': partial(get_answer, question_id=q.pk),
             'hidden': True,
+        }
+    for q in sender.orderdatafields:
+        if q.type == Question.TYPE_FILE:
+            continue
+        d['order_datafield_{}'.format(q.identifier)] = {
+            'label': _('Order data field: {question}').format(question=q.internal_name),
+            'editor_sample': _('<Answer: {question}>').format(question=q.internal_name),
+            'evaluate': partial(get_order_answer, question_id=q.pk),
         }
     return d
 
@@ -664,7 +658,7 @@ def get_images(event):
     return v
 
 
-def get_variables(event):
+def get_variables(event, allow_non_bulk_evaluatable=False):
     v = copy.copy(DEFAULT_VARIABLES)
 
     templating_context = PlaceholderContext(event=event)
@@ -716,6 +710,11 @@ def get_variables(event):
 
     for recv, res in layout_text_variables.send(sender=event):
         v.update(res)
+
+    if not allow_non_bulk_evaluatable:
+        for k in list(v.keys()):
+            if v[k].get('evaluate_bulk') is False:
+                del v[k]
 
     return v
 
@@ -776,7 +775,7 @@ def get_program_times(op: OrderPosition, ev: Event):
 def generate_compressed_addon_list(op, order, event, only_checked_in=False):
     itemcount = defaultdict(int)
     addon_qs = (
-        op.addons.all() if 'addons' in getattr(op, '_prefetched_objects_cache', {})
+        op.addons.all() if is_prefetched(op.addons)
         else op.addons.select_related('item', 'variation')
     )
     if only_checked_in:
@@ -818,7 +817,7 @@ class Renderer:
     def __init__(self, event, layout, background_file):
         self.layout = layout
         self.background_file = background_file
-        self.variables = get_variables(event)
+        self.variables = get_variables(event, allow_non_bulk_evaluatable=True)
         self.images = get_images(event)
         self.event = event
         if self.background_file:

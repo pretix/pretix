@@ -2436,6 +2436,19 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
         assert self.order.positions.count() == 2
 
     @classscope(attr='o')
+    def test_add_item_and_addon(self):
+        self.shirt.category = self.event.categories.create(name='Add-ons', is_addon=True)
+        self.ticket.addons.create(addon_category=self.shirt.category)
+        p2 = self.ocm.add_position(self.ticket, None, Decimal('13.00'))
+        self.ocm.add_position(self.shirt, None, Decimal('13.00'), p2)
+        self.ocm.commit()
+        self.order.refresh_from_db()
+        assert self.order.positions.count() == 4
+        nop = self.order.positions.last()
+        assert nop.item == self.shirt
+        assert nop.addon_to == p2.position
+
+    @classscope(attr='o')
     def test_add_item_addon(self):
         self.shirt.category = self.event.categories.create(name='Add-ons', is_addon=True)
         self.ticket.addons.create(addon_category=self.shirt.category)
@@ -3735,6 +3748,25 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
         assert nop.tax_rule == self.tr19
         assert nop.tax_rate == Decimal('19.00')
         assert nop.tax_value == Decimal('4.09')
+
+    @classscope(attr='o')
+    def test_change_fee_taxrate(self):
+        self.order.fees.create(fee_type=OrderFee.FEE_TYPE_SERVICE, tax_rule=self.tr19, value=Decimal('2.50'))
+        self.order.total += Decimal('2.50')
+        self.order.save()
+
+        fee = self.order.fees.get(fee_type=OrderFee.FEE_TYPE_SERVICE)
+        fee.tax_value = Decimal('0.40')
+
+        self.tr19.rate = Decimal('7.00')
+        self.tr19.save()
+        self.ocm.recalculate_taxes(keep='gross')
+        self.ocm.commit()
+        self.order.refresh_from_db()
+
+        fee.refresh_from_db()
+        assert fee.value == Decimal('2.50')
+        assert fee.tax_value == Decimal('0.16')
 
     @classscope(attr='o')
     def test_change_taxrate_to_country_specific(self):

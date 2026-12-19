@@ -108,11 +108,21 @@ class JobRunSerializer(serializers.Serializer):
         data = super().to_internal_value(data)
 
         # Translate between events as a list of slugs (API) and list of ints (database)
-        if self.ex.is_multievent and not isinstance(self.ex, OrganizerLevelExportMixin) and "events" in data and isinstance(data["events"], list):
-            if data["events"] and isinstance(data["events"][0], Event):
-                data["events"] = [e.pk for e in data["events"]]
-            elif data["events"] and isinstance(data["events"][0], str):
-                data["events"] = [e.pk for e in self.ex.events.filter(slug__in=data["events"]).only("pk")]
+        if self.ex.is_multievent and not isinstance(self.ex, OrganizerLevelExportMixin):
+            if "events" in data and isinstance(data["events"], list) and data["events"]:
+                if data["events"] and isinstance(data["events"][0], Event):
+                    data["events"] = [e.pk for e in data["events"]]
+                elif data["events"] and isinstance(data["events"][0], str):
+                    expected_length = len(data["events"])
+                    data["events"] = [e.pk for e in self.ex.events.filter(slug__in=data["events"]).only("pk")]
+                    if len(data["events"]) != expected_length:
+                        raise ValidationError({
+                            "events": ["Unknown event slug."]
+                        })
+            elif not data.get("all_events"):
+                raise ValidationError({
+                    "events": ["You need to either set all_events or provide a non-empty list of events."]
+                })
 
         return data
 

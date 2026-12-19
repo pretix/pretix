@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 09:53+0000\n"
+"POT-Creation-Date: 2026-12-15 15:35+0000\n"
 "PO-Revision-Date: 2026-09-30 17:00+0000\n"
 "Last-Translator: szurofkamarciidfbe08444ef04788 <szurofkamarcii@gmail.com>\n"
 "Language-Team: Hungarian <https://translate.pretix.eu/projects/pretix/pretix/"
@@ -106,6 +106,10 @@ msgstr "olasz"
 #: pretix/_base_settings.py
 msgid "Japanese"
 msgstr "Japán"
+
+#: pretix/_base_settings.py
+msgid "Korean"
+msgstr ""
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -241,7 +245,6 @@ msgid "Comment"
 msgstr "Megjegyzés"
 
 #: pretix/api/serializers/cart.py pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not assigned to a quota."
 msgstr "\"{}\" termékhez nincs kvóta rendelve."
 
@@ -251,7 +254,7 @@ msgid "One or more items do not belong to this event."
 msgstr "Egy vagy több tétel nem ehhez az eseményhez tartozik."
 
 #: pretix/api/serializers/checkin.py pretix/base/models/items.py
-#: pretix/base/models/waitinglist.py
+#: pretix/base/models/vouchers.py pretix/base/models/waitinglist.py
 msgid "The subevent does not belong to this event."
 msgstr "A részesemény nem ehhez az eseményhez tartozik."
 
@@ -313,6 +316,14 @@ msgid "You cannot use program times on an event series."
 msgstr "Nem jelölhetsz időpontokat eseménysorozathoz."
 
 #: pretix/api/serializers/item.py
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#: pretix/base/models/event.py
+#, fuzzy
+#| msgid "Attendee details"
+msgid "Attendee data"
+msgstr "Résztvevő adatai"
+
+#: pretix/api/serializers/item.py
 msgid ""
 "Updating add-ons, bundles, program times or variations via PATCH/PUT is not "
 "supported. Please use the dedicated nested endpoint."
@@ -320,10 +331,6 @@ msgstr ""
 "A kiegészítők, csomagok, időpontok vagy variációk frissítése PATCH/PUT "
 "használatával nem támogatott. Kérem használja a dedikált beágyazott "
 "végpontot."
-
-#: pretix/api/serializers/item.py
-msgid "Only admission products can currently be personalized."
-msgstr "Jelenleg csak a belépési termékeket lehet személyre szabni."
 
 #: pretix/api/serializers/item.py
 msgid ""
@@ -337,6 +344,11 @@ msgstr ""
 msgid "Gift card products should not be admission products at the same time."
 msgstr "Ajándékkártya termékek nem lehetnek egyszerre belépési termékek is."
 
+#: pretix/api/serializers/item.py pretix/api/serializers/order.py
+#, python-brace-format
+msgid "\"{input}\" is not a valid choice."
+msgstr "\"{input}\" nem választható."
+
 #: pretix/api/serializers/item.py
 msgid ""
 "Updating options via PATCH/PUT is not supported. Please use the dedicated "
@@ -346,31 +358,44 @@ msgstr ""
 "a dedikált beágyazott végpontot."
 
 #: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Question cannot depend on a question asked during check-in."
-msgstr "A kérdés nem függhet a becsekkolás során kérdezett kérdésen."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "Circular dependency between questions detected."
-msgstr "Körkörös függőség észlelve a kérdések között."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
-msgid "This type of question cannot be asked during check-in."
-msgstr "Ezt a fajta kérdést nem lehet kérdezni becsekkolás közben."
-
-#: pretix/api/serializers/item.py pretix/control/forms/item.py
 msgid "This type of question cannot be shown during check-in."
 msgstr "Ezt a fajta kérdést nem lehet megmutatni becsekkolás közben."
+
+#: pretix/api/serializers/item.py
+msgid "Question dependencies can only be set to boolean or choice questions."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", and \"state\" can "
+"only be used in combination with the \"country\" field."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+msgid ""
+"The system data fields \"street\", \"zip code\", \"city\", or \"state\", can "
+"only be required if the \"country\" field is also required."
+msgstr ""
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid ""
+"A question can only depend on a previous question from the same "
+"questionnaire."
+msgstr "A kérdés nem függhet a becsekkolás során kérdezett kérdésen."
+
+#: pretix/api/serializers/item.py
+#, fuzzy
+#| msgid "Question cannot depend on a question asked during check-in."
+msgid "A question can only depend on a boolean or choice question."
+msgstr "A kérdés nem függhet a becsekkolás során kérdezett kérdésen."
 
 #: pretix/api/serializers/media.py
 msgid ""
 "A medium with the same identifier and type already exists in your organizer "
 "account."
 msgstr "Már létező médium (azonos azonosító és típus)."
-
-#: pretix/api/serializers/order.py
-#, python-brace-format
-msgid "\"{input}\" is not a valid choice."
-msgstr "\"{input}\" nem választható."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
 #: pretix/base/services/orders.py
@@ -379,12 +404,10 @@ msgid "The selected seat \"{seat}\" is not available."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/api/serializers/order.py
-#, python-brace-format
 msgid "The product \"{}\" is not available on this date."
 msgstr "\"{}\" termékhnem elérhető ezen a dátumon."
 
 #: pretix/api/serializers/order.py pretix/api/views/cart.py
-#, python-brace-format
 msgid ""
 "There is not enough quota available on quota \"{}\" to perform the operation."
 msgstr "Nem áll elegendő \"{}\" kvóta rendelkezésre a művelet végrehajtásához."
@@ -702,7 +725,7 @@ msgstr "{system} felhasználó"
 #: pretix/base/models/notifications.py pretix/base/models/orders.py
 #: pretix/base/pdf.py pretix/control/navigation.py
 #: pretix/control/templates/pretixcontrol/checkin/index.html
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/customers.html
@@ -845,11 +868,11 @@ msgstr "Rendelési tétel adatai"
 msgid "Attendee details"
 msgstr "Résztvevő adatai"
 
-#: pretix/base/datasync/sourcefields.py pretix/base/exporters/answers.py
-#: pretix/base/models/items.py pretix/control/navigation.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Questions"
-msgstr "Kérdések"
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order position details"
+msgid "Order position data fields"
+msgstr "Rendelési tétel adatai"
 
 #: pretix/base/datasync/sourcefields.py
 msgid "Product details"
@@ -860,6 +883,12 @@ msgstr "Termék adatai"
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/order.html
 msgid "Order details"
+msgstr "Rendelés adatok"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy
+#| msgid "Order details"
+msgid "Order data fields"
 msgstr "Rendelés adatok"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/modelimport_orders.py
@@ -877,15 +906,13 @@ msgid "Event or date information"
 msgstr "Esemény vagy időpont adatai"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/pdf.py pretix/control/forms/filter.py
-#: pretix/control/forms/organizer.py
-#: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/event.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/pdf.py
+#: pretix/control/forms/filter.py pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/plugins/badges/exporters.py pretix/plugins/checkinlists/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 #: pretix/presale/templates/pretixpresale/event/fragment_change_form.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_membership.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
@@ -897,10 +924,8 @@ msgid "Attendee"
 msgstr "Résztvevő"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/models/customers.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
 #: pretix/base/models/orders.py pretix/base/pdf.py
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee email"
 msgstr "Résztvevő e-mail címe"
 
@@ -909,10 +934,8 @@ msgid "Attendee or order email"
 msgstr "Résztvevő vagy rendelés e-mail címe"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/exporters/orderlist.py
-#: pretix/base/pdf.py pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/plugins/badges/exporters.py
+#: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee company"
 msgstr "Résztvevő cége"
 
@@ -1092,14 +1115,21 @@ msgid "Ticket link"
 msgstr "Jegy linkje"
 
 #: pretix/base/datasync/sourcefields.py
-#, python-brace-format
 msgid "Check-in datetime on list {}"
 msgstr "Beléptetés időpontja a(z) {} listán"
 
 #: pretix/base/datasync/sourcefields.py
-#, python-brace-format
-msgid "Question: {name}"
-msgstr "Kérdés: {name}"
+#, fuzzy, python-brace-format
+#| msgctxt "invoice"
+#| msgid "Attendee: {name}"
+msgid "Data field: {name}"
+msgstr "Résztvevő: {name}"
+
+#: pretix/base/datasync/sourcefields.py
+#, fuzzy, python-brace-format
+#| msgid "Order denied: {code}"
+msgid "Order data field: {name}"
+msgstr "Rendelés elutasítva: {code}"
 
 #: pretix/base/datasync/sourcefields.py pretix/base/settings.py
 msgid "Given name"
@@ -1166,6 +1196,10 @@ msgid ""
 msgstr ""
 "ZIP fájl letöltése, amely tartalmazza az összes fájlt, amelyet ügyfelei "
 "töltöttek fel a rendelés leadása során."
+
+#: pretix/base/exporters/answers.py
+msgid "Questions"
+msgstr "Kérdések"
 
 #: pretix/base/exporters/answers.py pretix/base/exporters/orderlist.py
 #: pretix/base/models/checkin.py pretix/base/models/items.py
@@ -1658,16 +1692,16 @@ msgid "Address"
 msgstr "Cím"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "ZIP code"
 msgstr "Irányítószám"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 msgid "City"
@@ -1675,9 +1709,9 @@ msgstr "Település"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
 #: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
-#: pretix/base/settings.py pretix/base/views/js_helpers.py
-#: pretix/control/forms/event.py
+#: pretix/base/models/customers.py pretix/base/models/items.py
+#: pretix/base/models/orders.py pretix/base/settings.py
+#: pretix/base/views/js_helpers.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -1687,8 +1721,8 @@ msgid "State"
 msgstr "Állam/tartomány"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
-#: pretix/base/models/customers.py pretix/base/models/orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/customers.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/base/settings.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/email/login_notice.txt
 #: pretix/control/templates/pretixcontrol/order/index.html
@@ -1717,7 +1751,7 @@ msgid "Invoice recipient:"
 msgstr "Számla címzettje:"
 
 #: pretix/base/exporters/invoices.py pretix/base/exporters/orderlist.py
-#: pretix/base/forms/questions.py pretix/base/modelimport_orders.py
+#: pretix/base/modelimport_orders.py pretix/base/models/items.py
 #: pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/plugins/checkinlists/exporters.py pretix/plugins/reports/exporters.py
@@ -1860,6 +1894,7 @@ msgstr "Termékkategória"
 #: pretix/base/models/items.py pretix/base/models/tax.py
 #: pretix/control/forms/organizer.py
 #: pretix/control/templates/pretixcontrol/items/discounts.html
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Internal name"
 msgstr "Belső név"
 
@@ -1913,8 +1948,6 @@ msgid "Is an admission ticket"
 msgstr "Belépőjegynek minősül"
 
 #: pretix/base/exporters/items.py
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
 msgid "Personalized ticket"
 msgstr "Személyre szabott jegy"
 
@@ -2120,7 +2153,6 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/items/base.html
 #: pretix/control/templates/pretixcontrol/items/discounts.html
 #: pretix/control/templates/pretixcontrol/items/index.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/items/quotas.html
 #: pretix/control/templates/pretixcontrol/subevents/detail.html
 #: pretix/plugins/autocheckin/forms.py pretix/plugins/autocheckin/models.py
@@ -2545,8 +2577,9 @@ msgstr "Fizetési állapotok"
 msgid "Refund states"
 msgstr "Visszatérítési állapotok"
 
-#: pretix/base/exporters/orderlist.py pretix/base/models/items.py
-#: pretix/base/models/orders.py
+#: pretix/base/exporters/orderlist.py
+#: pretix/base/management/commands/check_translations_loadable.py
+#: pretix/base/models/items.py pretix/base/models/orders.py
 #: pretix/control/templates/pretixcontrol/datasync/failed_jobs.html
 #: pretix/control/templates/pretixcontrol/organizers/customer.html
 #: pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html
@@ -3060,17 +3093,13 @@ msgstr ""
 "A feltöltött fájl túl sok képpontot tartalmaz, kérjük, töltsön fel "
 "legfeljebb 10000 x 10000 képpont méretű képet."
 
-#: pretix/base/forms/questions.py pretix/helpers/images.py
+#: pretix/base/forms/questions.py
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
 msgstr ""
 "Töltsön fel egy érvényes képet. A feltöltött fájl nem volt kép, vagy sérült "
 "volt."
-
-#: pretix/base/forms/questions.py
-msgid "Street"
-msgstr "Utca"
 
 #: pretix/base/forms/questions.py
 #, python-brace-format
@@ -3101,6 +3130,16 @@ msgstr "Kérjük, adjon meg egy {min}-nél nem korábbi dátumot és időpontot.
 #, python-brace-format
 msgid "Please enter a date and time no later than {max}."
 msgstr "Kérjük, adjon meg egy {max}-nál nem későbbi dátumot és időpontot."
+
+#: pretix/base/forms/questions.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "This question will be asked during check-in."
+msgstr "Ez a kérdés a beléptetés során kerül feltevésre."
+
+#: pretix/base/forms/questions.py pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/order/index.html
+msgid "Hidden question"
+msgstr "Rejtett kérdés"
 
 #: pretix/base/forms/questions.py
 msgid ""
@@ -3693,9 +3732,11 @@ msgid "Category {val}"
 msgstr "Kategória: {val}"
 
 #: pretix/base/logentrytypes.py
-#, python-brace-format
-msgid "Question {val}"
-msgstr "Kérdés: {val}"
+#, fuzzy, python-brace-format
+#| msgctxt "subevent"
+#| msgid "Date {val}"
+msgid "Data field {val}"
+msgstr "Dátum: {val}"
 
 #: pretix/base/logentrytypes.py
 #, python-brace-format
@@ -3715,6 +3756,36 @@ msgstr "NFC-azonosító alapú"
 #: pretix/base/migrations/0077_auto_20171124_1629_squashed_0088_auto_20180328_1217.py
 msgid "Default list"
 msgstr "Alapértelmezett lista"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "All personalized products"
+msgid "personalized products"
+msgstr "Minden személyre szabott termék"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Check-in history"
+msgid "Check-in questions for"
+msgstr "Kifizetett megrendelések"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Hidden question"
+msgid "Hidden questions for"
+msgstr "Rejtett kérdés"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Per-order questions"
+msgstr "Kérdések belefoglalása"
+
+#: pretix/base/migrations/0312_questionnaire_questionnairechild.py
+#, fuzzy
+#| msgid "Include questions"
+msgid "Hidden per-order questions"
+msgstr "Kérdések belefoglalása"
 
 #: pretix/base/modelimport.py
 msgid "Keep empty"
@@ -3784,11 +3855,21 @@ msgid "You need to select a date."
 msgstr "Válassz egy dátumot."
 
 #: pretix/base/modelimport_orders.py
+#, fuzzy
+#| msgid ""
+#| "The product can be specified by its internal ID, full name or internal "
+#| "name."
 msgid ""
-"The product can be specified by its internal ID, full name or internal name."
+"The product can be specified by its internal ID, full name or internal name. "
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
 msgstr ""
 "A termék megadható a belső azonosítójával, a teljes nevével vagy a belső "
 "nevével."
+
+#: pretix/base/modelimport_orders.py
+msgid " (as normal product, not add-on)"
+msgstr ""
 
 #: pretix/base/modelimport_orders.py pretix/base/modelimport_vouchers.py
 msgid "No matching product was found."
@@ -3846,7 +3927,6 @@ msgstr "Résztvevő e-mail címe"
 
 #: pretix/base/modelimport_orders.py pretix/control/forms/filter.py
 #: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "Attendee address"
 msgstr "Látogató címe"
 
@@ -3908,9 +3988,6 @@ msgid "You need to select a specific seat."
 msgstr "Ki kell választania egy konkrét ülőhelyet."
 
 #: pretix/base/modelimport_orders.py pretix/base/models/items.py
-#: pretix/control/forms/item.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Question"
 msgstr "Kérdés"
 
@@ -5803,19 +5880,10 @@ msgstr ""
 "aláhúzásjeleket tartalmazhat."
 
 #: pretix/base/models/items.py
-msgid "Help text"
-msgstr "Súgószöveg"
-
-#: pretix/base/models/items.py
-msgid "If the question needs to be explained or clarified, do it here!"
-msgstr "Ha a kérdést magyarázni vagy pontosítani kell, itt teheti meg!"
-
-#: pretix/base/models/items.py
 msgid "Question type"
 msgstr "Kérdés típusa"
 
 #: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Required question"
 msgstr "Kötelező kérdés"
 
@@ -5832,21 +5900,24 @@ msgid "Not supported by all check-in apps for all question types."
 msgstr "Nem minden beléptető alkalmazás támogatja minden kérdéstípusnál."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Show answer during check-in"
 msgstr "Válasz megjelenítése a beléptetéskor"
-
-#: pretix/base/models/items.py
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Hidden question"
-msgstr "Rejtett kérdés"
 
 #: pretix/base/models/items.py
 msgid "This question will only show up in the backend."
 msgstr "Ez a kérdés csak a háttérrendszerben jelenik meg."
 
 #: pretix/base/models/items.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
 msgid "Print answer on invoices"
 msgstr "Válasz nyomtatása a számlákon"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Text on invoice"
+msgid "Label on invoice"
+msgstr "Szöveg a számlán"
 
 #: pretix/base/models/items.py
 msgid "Minimum value"
@@ -5881,12 +5952,22 @@ msgstr ""
 "általában a kitűzőkre nyomtatott fotóknál használják."
 
 #: pretix/base/models/items.py
-msgid "This identifier is already used for a different question."
-msgstr "Ez az azonosító már egy másik kérdéshez van felhasználva."
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Data field"
+msgstr "E-mail mező"
+
+#: pretix/base/models/items.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Custom fields"
+msgid "Data fields"
+msgstr "Egyéni mezők"
 
 #: pretix/base/models/items.py
-msgid "An answer to this question is required to proceed."
-msgstr "A folytatáshoz kötelező választ adni erre a kérdésre."
+msgid "This identifier is already used for a different question."
+msgstr "Ez az azonosító már egy másik kérdéshez van felhasználva."
 
 #: pretix/base/models/items.py
 msgid "Invalid input type."
@@ -5956,7 +6037,6 @@ msgid "Answer"
 msgstr "Válasz"
 
 #: pretix/base/models/items.py
-#, python-brace-format
 msgid "The identifier \"{}\" is already used for a different option."
 msgstr "A(z) „{}” azonosító már használatban van egy másik opciónál."
 
@@ -5967,6 +6047,100 @@ msgstr "Kérdés válaszlehetősége"
 #: pretix/base/models/items.py
 msgid "Question options"
 msgstr "Kérdés válaszlehetőségei"
+
+#: pretix/base/models/items.py
+msgid "Order-wide, before purchase"
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Order denied"
+msgid "Order-wide, hidden"
+msgstr "Rendelés elutasítva"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "The product has been changed."
+msgid "Per product, before purchase"
+msgstr "A termék módosításra került."
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Perform update checks"
+msgid "Per product, at check-in"
+msgstr "Frissítés-ellenőrzések végrehajtása"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Set product price to"
+msgid "Per product, hidden"
+msgstr "Termékár beállítása erre"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Question type"
+msgid "Questionnaire type"
+msgstr "Kérdés típusa"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "This question will be asked to buyers of the selected products"
+msgid "This questionnaire will be asked to buyers of the selected products"
+msgstr "Ez a kérdés a kiválasztott termékek vásárlóinak kerül feltevésre"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "Custom fields"
+msgid "System data field"
+msgstr "Egyéni mezők"
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "User ID field"
+msgid "User-defined data field"
+msgstr "Felhasználói azonosító mező"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid "{datafield} added twice to questionnaire \"{questionnaire}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to order-level questions via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+#, fuzzy
+#| msgid "End"
+msgid "and"
+msgstr "Vég"
+
+#: pretix/base/models/items.py
+#, python-brace-format
+msgid ""
+"{datafield} added twice to the same product \"{item}\" via questionnaires "
+"\"{questionnaires}\""
+msgstr ""
+
+#: pretix/base/models/items.py
+msgid "Street"
+msgstr "Utca"
+
+#: pretix/base/models/items.py
+msgid "Help text"
+msgstr "Súgószöveg"
+
+#: pretix/base/models/items.py
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr "Ha a kérdést magyarázni vagy pontosítani kell, itt teheti meg!"
+
+#: pretix/base/models/items.py
+msgid "An answer to this question is required to proceed."
+msgstr "A folytatáshoz kötelező választ adni erre a kérdésre."
 
 #: pretix/base/models/items.py pretix/control/forms/event.py
 #: pretix/control/templates/pretixcontrol/items/quotas.html
@@ -6607,7 +6781,6 @@ msgid "Your layout file is not a valid JSON file."
 msgstr "Az elrendezésfájlja nem érvényes JSON-fájl."
 
 #: pretix/base/models/seating.py
-#, python-brace-format
 msgid "Your layout file is not a valid seating plan. Error message: {}"
 msgstr "Az elrendezésfájlja nem érvényes ülésrend. Hibaüzenet: {}"
 
@@ -6777,7 +6950,6 @@ msgstr ""
 "miatti ÁFA-lemondása miatt"
 
 #: pretix/base/models/tax.py
-#, python-brace-format
 msgid "Your set of rules is not valid. Error message: {}"
 msgstr "A megadott szabálykészlet nem érvényes. Hibaüzenet: {}"
 
@@ -8010,14 +8182,21 @@ msgstr "Ajándékkártya: lejárati dátum"
 
 #: pretix/base/pdf.py pretix/plugins/badges/exporters.py
 #: pretix/plugins/ticketoutputpdf/exporters.py
-#, python-brace-format
-msgid "Question: {question}"
+#, fuzzy, python-brace-format
+#| msgid "Question: {question}"
+msgid "Data field: {question}"
 msgstr "Kérdés: {question}"
 
 #: pretix/base/pdf.py
 #, python-brace-format
 msgid "<Answer: {question}>"
 msgstr "<Válasz: {question}>"
+
+#: pretix/base/pdf.py
+#, fuzzy, python-brace-format
+#| msgid "Create a new question"
+msgid "Order data field: {question}"
+msgstr "Új kérdés létrehozása"
 
 #: pretix/base/pdf.py
 msgid "Event info text"
@@ -8049,7 +8228,6 @@ msgid "Invoice address name: {part}"
 msgstr "Számlázási cím neve: {part}"
 
 #: pretix/base/pdf.py
-#, python-brace-format
 msgid "Your layout file is not a valid layout. Error message: {}"
 msgstr "Az elrendezésfájl nem érvényes elrendezés. Hibaüzenet: {}"
 
@@ -8311,22 +8489,18 @@ msgid "Not set"
 msgstr "Nincs beállítva"
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative date cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"before\" for \"{}\""
 msgstr ""
 
 #: pretix/base/reldate.py
-#, python-brace-format
 msgid "A relative time cannot be expressed as \"after\" for \"{}\""
 msgstr ""
 
@@ -8973,7 +9147,6 @@ msgid "Attendee: {name}"
 msgstr "Résztvevő: {name}"
 
 #: pretix/base/services/invoices.py pretix/plugins/reports/exporters.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "Date: {}"
 msgstr "Dátum: {}"
@@ -8991,7 +9164,6 @@ msgid "012345"
 msgstr "012345"
 
 #: pretix/base/services/invoices.py
-#, python-brace-format
 msgid "Sample product {}"
 msgstr "Minta termék {}"
 
@@ -9584,6 +9756,12 @@ msgstr ""
 "információért forduljon az esemény szervezőjéhez."
 
 #: pretix/base/services/placeholders.py
+#, fuzzy
+#| msgid "Anonymize user"
+msgid "anonymous user"
+msgstr "Felhasználó anonimizálása"
+
+#: pretix/base/services/placeholders.py
 #: pretix/base/templates/pretixbase/email/order_details.html
 msgid "View registration details"
 msgstr "Regisztrációs adatok megtekintése"
@@ -9940,76 +10118,6 @@ msgstr ""
 "Ha valaki több jegyet vásárol, és Ön e-mailt küld az összes résztvevőnek, "
 "ezzel az opcióval a jegy ára nem jelenik meg az egyes résztvevők "
 "jegyoldalán. A jegy vásárlója természetesen látni fogja az árat."
-
-#: pretix/base/settings.py
-msgid "Ask for attendee names"
-msgstr "Résztvevők nevének bekérése"
-
-#: pretix/base/settings.py
-msgid "Ask for a name for all personalized tickets."
-msgstr "Név bekérése minden személyre szóló jegyhez."
-
-#: pretix/base/settings.py
-msgid "Require attendee names"
-msgstr "Résztvevők nevének megkövetelése"
-
-#: pretix/base/settings.py
-msgid "Require customers to fill in the names of all attendees."
-msgstr "Az ügyfeleknek meg kell adniuk az összes résztvevő nevét."
-
-#: pretix/base/settings.py
-msgid "Ask for email addresses per ticket"
-msgstr "E-mail címek bekérése jegyenként"
-
-#: pretix/base/settings.py
-msgid ""
-"Normally, pretix asks for one email address per order and the order "
-"confirmation will be sent only to that email address. If you enable this "
-"option, the system will additionally ask for individual email addresses for "
-"every personalized ticket. This might be useful if you want to obtain "
-"individual addresses for every attendee even in case of group orders. "
-"However, pretix will send the order confirmation by default only to the one "
-"primary email address, not to the per-attendee addresses. You can however "
-"enable this in the email settings."
-msgstr ""
-"Alapesetben a pretix rendelésenként egy e-mail címet kér, és a rendelés-"
-"visszaigazolást csak erre az e-mail címre küldi el. Ha engedélyezi ezt az "
-"opciót, a rendszer minden személyre szóló jegyhez külön e-mail címet is "
-"bekér. Ez akkor lehet hasznos, ha csoportos rendelések esetén is szeretne "
-"minden résztvevőhöz külön címet kapni. A pretix azonban alapértelmezés "
-"szerint a rendelés-visszaigazolást csak az elsődleges e-mail címre küldi el, "
-"nem a résztvevőnkénti címekre. Ezt azonban engedélyezheti az e-mail "
-"beállításokban."
-
-#: pretix/base/settings.py
-msgid "Require email addresses per ticket"
-msgstr "E-mail címek megkövetelése jegyenként"
-
-#: pretix/base/settings.py
-msgid ""
-"Require customers to fill in individual email addresses for all personalized "
-"tickets. See the above option for more details. One email address for the "
-"order confirmation will always be required regardless of this setting."
-msgstr ""
-"Az ügyfeleknek meg kell adniuk az egyéni e-mail címeket minden személyre "
-"szóló jegyhez. További részletekért lásd a fenti opciót. Egy e-mail cím a "
-"rendelés-visszaigazoláshoz ettől a beállítástól függetlenül mindig kötelező."
-
-#: pretix/base/settings.py
-msgid "Ask for company per ticket"
-msgstr "Cégnév bekérése jegyenként"
-
-#: pretix/base/settings.py
-msgid "Require company per ticket"
-msgstr "Cégnév megkövetelése jegyenként"
-
-#: pretix/base/settings.py
-msgid "Ask for postal addresses per ticket"
-msgstr "Postai cím bekérése jegyenként"
-
-#: pretix/base/settings.py
-msgid "Require postal addresses per ticket"
-msgstr "Postai cím megkövetelése jegyenként"
 
 #: pretix/base/settings.py
 msgid "Ask for the order email address twice"
@@ -10535,6 +10643,27 @@ msgid ""
 "If postponed payment is allowed on a sales channel, customers can complete "
 "their order without selecting a payment method. This is useful whenever "
 "orders are not created by the same person who is making the payment."
+msgstr ""
+
+#: pretix/base/settings.py
+msgid ""
+"Only allow payment methods available for an order's original sales channel"
+msgstr ""
+
+#: pretix/base/settings.py
+#, fuzzy
+#| msgctxt "payment_state"
+#| msgid "created"
+msgid "Deprecated"
+msgstr "létrehozva"
+
+#: pretix/base/settings.py
+msgid ""
+"If this option is set, an order will always only have payment methods "
+"available based on the sales channel it was created on. Otherwise, the "
+"payment methods will be based on the sales channel used to access the order. "
+"We plan to remove this option, please contact us for alternatives if you "
+"rely on this."
 msgstr ""
 
 #: pretix/base/settings.py
@@ -12798,19 +12927,6 @@ msgstr ""
 "szerezni."
 
 #: pretix/base/settings.py
-msgid "Attendee data explanation"
-msgstr "Résztvevői adatok magyarázata"
-
-#: pretix/base/settings.py
-msgid ""
-"This text will be shown above the questions asked for every personalized "
-"product. You can use it e.g. to explain why you need information from them."
-msgstr ""
-"Ez a szöveg minden személyre szabott termékhez feltett kérdés felett fog "
-"megjelenni. Felhasználhatja például annak elmagyarázására, hogy miért van "
-"szüksége az adataikra."
-
-#: pretix/base/settings.py
 msgid "Additional success message"
 msgstr "Kiegészítő sikerüzenet"
 
@@ -12886,7 +13002,6 @@ msgid "Length of gift card codes"
 msgstr "Ajándékkártya-kódok hossza"
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid ""
 "The system generates by default {}-character long gift card codes. However, "
 "if a different length is required, it can be set here."
@@ -13087,19 +13202,6 @@ msgstr ""
 
 #: pretix/base/settings.py
 msgid ""
-"You cannot require specifying attendee names if you do not ask for them."
-msgstr ""
-"Nem tehet kötelezővé a résztvevők nevének megadását, ha nem kérdezi le "
-"azokat."
-
-#: pretix/base/settings.py
-msgid "You have to ask for attendee emails if you want to make them required."
-msgstr ""
-"Ha kötelezővé szeretné tenni a résztvevők e-mail-címét, akkor azt is le kell "
-"kérdeznie."
-
-#: pretix/base/settings.py
-msgid ""
 "You have to ask for invoice addresses if you want to make them required."
 msgstr ""
 "Ha kötelezővé szeretné tenni a számlázási címeket, akkor azokat is le kell "
@@ -13112,7 +13214,6 @@ msgstr ""
 "tennie."
 
 #: pretix/base/settings.py
-#, python-brace-format
 msgid "VAT-ID is not supported for \"{}\"."
 msgstr "Az adószám nem támogatott ehhez: „{}”."
 
@@ -14259,41 +14360,6 @@ msgstr ""
 "Hiba történt egy olyan beállítás ellenőrzése során, amely nem része ennek az "
 "űrlapnak: {error}"
 
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Name format"
-msgstr "Névformátum"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"This defines how pretix will ask for human names. Changing this after you "
-"already received orders might lead to unexpected behavior when sorting or "
-"changing names."
-msgstr ""
-"Ez határozza meg, hogy a pretix hogyan kérdezi le a személynevek adatait. Ha "
-"ezt már beérkezett rendelések után módosítja, az váratlan viselkedést "
-"okozhat a nevek rendezésekor vagy módosításakor."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Allowed titles"
-msgstr "Engedélyezett titulusok"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid ""
-"If the naming scheme you defined above allows users to input a title, you "
-"can use this to restrict the set of selectable titles."
-msgstr ""
-"Ha a fent megadott névséma lehetővé teszi a felhasználók számára titulus "
-"megadását, ezzel korlátozhatja a kiválasztható titulusok körét."
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-#, python-brace-format
-msgid "Ask for {fields}, display like {example}"
-msgstr "Kérdezze le: {fields}, megjelenítés így: {example}"
-
-#: pretix/control/forms/event.py pretix/control/forms/organizer.py
-msgid "Free text input"
-msgstr "Szabad szöveges bevitel"
-
 #: pretix/control/forms/event.py
 msgid "Do not ask"
 msgstr "Ne kérdezze"
@@ -14303,12 +14369,11 @@ msgid "Ask, but do not require input"
 msgstr "Kérdezze, de ne követelje meg a kitöltést"
 
 #: pretix/control/forms/event.py
-#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 msgid "Ask and require input"
 msgstr "Kérdezze és követelje meg a kitöltést"
 
 #: pretix/control/forms/event.py
-#, python-brace-format
 msgid ""
 "You have configured gift cards to be valid {} years plus the year the gift "
 "card is issued in."
@@ -14468,8 +14533,10 @@ msgstr ""
 "nettó árból."
 
 #: pretix/control/forms/event.py
-msgid "Generate invoices for Sales channels"
-msgstr "Számlák létrehozása értékesítési csatornákhoz"
+#, fuzzy
+#| msgid "Do not generate invoices"
+msgid "Sales channels to generate invoices for"
+msgstr "Ne készítsen számlákat"
 
 #: pretix/control/forms/event.py
 msgid ""
@@ -14511,6 +14578,41 @@ msgstr ""
 #: pretix/control/forms/event.py
 msgid "Recommended"
 msgstr "Ajánlott"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Name format"
+msgstr "Névformátum"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"This defines how pretix will ask for human names. Changing this after you "
+"already received orders might lead to unexpected behavior when sorting or "
+"changing names."
+msgstr ""
+"Ez határozza meg, hogy a pretix hogyan kérdezi le a személynevek adatait. Ha "
+"ezt már beérkezett rendelések után módosítja, az váratlan viselkedést "
+"okozhat a nevek rendezésekor vagy módosításakor."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Allowed titles"
+msgstr "Engedélyezett titulusok"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid ""
+"If the naming scheme you defined above allows users to input a title, you "
+"can use this to restrict the set of selectable titles."
+msgstr ""
+"Ha a fent megadott névséma lehetővé teszi a felhasználók számára titulus "
+"megadását, ezzel korlátozhatja a kiválasztható titulusok körét."
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+#, python-brace-format
+msgid "Ask for {fields}, display like {example}"
+msgstr "Kérdezze le: {fields}, megjelenítés így: {example}"
+
+#: pretix/control/forms/event.py pretix/control/forms/organizer.py
+msgid "Free text input"
+msgstr "Szabad szöveges bevitel"
 
 #: pretix/control/forms/event.py
 msgid "The online shop must be selected to receive these emails."
@@ -14845,9 +14947,13 @@ msgid "Require all attendees to fill in their names"
 msgstr "Minden résztvevőtől kötelezővé teszi a nevük megadását"
 
 #: pretix/control/forms/event.py
+#, fuzzy
+#| msgid ""
+#| "By default, we will ask for names but not require them. You can turn this "
+#| "off completely in the settings."
 msgid ""
 "By default, we will ask for names but not require them. You can turn this "
-"off completely in the settings."
+"off completely by changing the attendee data questionnaire."
 msgstr ""
 "Alapértelmezés szerint kérjük a neveket, de nem tesszük kötelezővé. Ezt a "
 "beállításokban teljesen ki is kapcsolhatja."
@@ -15737,6 +15843,14 @@ msgstr ""
 "Válassza ezt a lehetőséget például olyan pólóknál, amelyek több méretben "
 "kaphatók. A változatokat a következő lépésben választhatja ki."
 
+#: pretix/control/forms/item.py pretix/control/navigation.py
+#: pretix/control/templates/pretixcontrol/items/index.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Questions"
+msgid "Questionnaires"
+msgstr "Kérdések"
+
 #: pretix/control/forms/item.py
 msgid "No category"
 msgstr "Nincs kategória"
@@ -15860,11 +15974,17 @@ msgstr ""
 "választani."
 
 #: pretix/control/forms/item.py
+#, fuzzy
+#| msgid ""
+#| "Your product grants a non-transferable membership and should therefore be "
+#| "a personalized admission ticket. Otherwise customers might not be able to "
+#| "use the membership later. If you want the membership to be non-"
+#| "personalized, set the membership type to be transferable."
 msgid ""
-"Your product grants a non-transferable membership and should therefore be a "
-"personalized admission ticket. Otherwise customers might not be able to use "
-"the membership later. If you want the membership to be non-personalized, set "
-"the membership type to be transferable."
+"Your product grants a non-transferable membership and should therefore ask "
+"for attendee name. Otherwise customers might not be able to use the "
+"membership later. If you want the membership to be non-personalized, set the "
+"membership type to be transferable."
 msgstr ""
 "A terméke nem átruházható tagságot biztosít, ezért személyre szabott "
 "belépőjegynek kell lennie. Ellenkező esetben előfordulhat, hogy az ügyfelek "
@@ -15905,6 +16025,12 @@ msgstr "Kiegészítők"
 #: pretix/control/forms/item.py
 msgid "You added the same add-on category twice"
 msgstr "Ugyanazt a kiegészítő kategóriát kétszer adta hozzá"
+
+#: pretix/control/forms/item.py
+#: pretix/control/templates/pretixcontrol/items/categories.html
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Create a new category"
+msgstr "Új kategória létrehozása"
 
 #: pretix/control/forms/item.py
 msgid ""
@@ -16395,7 +16521,6 @@ msgid "Do nothing and keep the order as it is."
 msgstr "Ne történjen semmi, a rendelés maradjon változatlan."
 
 #: pretix/control/forms/orders.py
-#, python-brace-format
 msgid "The refund amount needs to be positive and less than {}."
 msgstr ""
 "A visszatérítés összegének pozitívnak és {} értéknél kisebbnek kell lennie."
@@ -16824,7 +16949,6 @@ msgid "Events with active plugin"
 msgstr "Aktív bővítménnyel rendelkező események"
 
 #: pretix/control/forms/renderers.py
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgctxt "form"
 msgid "Optional"
 msgstr "Opcionális"
@@ -17464,7 +17588,6 @@ msgstr ""
 "lett olvasva a(z) \"{list}\" listán."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "The user confirmed the following message: \"{}\""
 msgstr "A felhasználó megerősítette a következő üzenetet: \"{}\""
 
@@ -17946,12 +18069,10 @@ msgid "Your email address {email} has been confirmed."
 msgstr "A(z) {email} e-mail cím megerősítésre került."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You impersonated {}."
 msgstr "Ön megszemélyesítette a következő felhasználót: {}."
 
 #: pretix/control/logdisplay.py
-#, python-brace-format
 msgid "You stopped impersonating {}."
 msgstr "Ön befejezte a következő felhasználó megszemélyesítését: {}."
 
@@ -18476,16 +18597,38 @@ msgid "The event details have been changed."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been added to the question."
+#, fuzzy
+#| msgid "An answer option has been added to the question."
+msgid "An answer option has been added to the data field."
 msgstr "Válaszlehetőség került hozzáadásra a kérdéshez."
 
 #: pretix/control/logdisplay.py
-msgid "An answer option has been removed from the question."
+#, fuzzy
+#| msgid "An answer option has been removed from the question."
+msgid "An answer option has been removed from the data field."
 msgstr "Válaszlehetőség került eltávolításra a kérdésből."
 
 #: pretix/control/logdisplay.py
 msgid "An answer option has been changed."
 msgstr "Egy válaszlehetőség módosításra került."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The new question has been created."
+msgid "A questionnaire has been created."
+msgstr "Az új kérdés létrejött."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been deleted."
+msgid "A questionnaire has been deleted."
+msgstr "A kérdés törlésre került."
+
+#: pretix/control/logdisplay.py
+#, fuzzy
+#| msgid "The question has been changed."
+msgid "A questionnaire has been changed."
+msgstr "A kérdés módosításra került."
 
 #: pretix/control/logdisplay.py
 msgid "A user has been added to the event team."
@@ -18671,19 +18814,27 @@ msgid "The quota has been re-opened."
 msgstr "A kvóta újranyitásra került."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been added."
-msgstr "A kérdés hozzáadásra került."
+#, fuzzy
+#| msgid "The tax rule has been added."
+msgid "The data field has been added."
+msgstr "Az adószabály hozzáadásra került."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been deleted."
-msgstr "A kérdés törlésre került."
+#, fuzzy
+#| msgid "The gate has been deleted."
+msgid "The data field has been deleted."
+msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been changed."
-msgstr "A kérdés módosításra került."
+#, fuzzy
+#| msgid "The gate has been changed."
+msgid "The data field has been changed."
+msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/control/logdisplay.py
-msgid "The question has been reordered."
+#, fuzzy
+#| msgid "The category has been reordered."
+msgid "The data field has been reordered."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/control/logdisplay.py
@@ -18753,7 +18904,6 @@ msgstr "Irányítópult"
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
 #: pretix/control/templates/pretixcontrol/item/index.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/device_edit.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -19043,6 +19193,7 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/auth/login_2fa.html
 #: pretix/control/templates/pretixcontrol/email_setup.html
 #: pretix/control/templates/pretixcontrol/events/create_base.html
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 #: pretix/control/templates/pretixcontrol/order/refund_start.html
 #: pretix/control/templates/pretixcontrol/shredder/download.html
 #: pretix/control/templates/pretixcontrol/shredder/index.html
@@ -19199,6 +19350,9 @@ msgstr "Új jelszó beállítása"
 #: pretix/control/templates/pretixcontrol/email_setup_simple.html
 #: pretix/control/templates/pretixcontrol/email_setup_smtp.html
 #: pretix/control/templates/pretixcontrol/event/cancel.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 #: pretix/control/templates/pretixcontrol/event/mail.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
@@ -19830,7 +19984,6 @@ msgstr "Lista és összes beléptetés törlése"
 #: pretix/control/templates/pretixcontrol/checkin/list_edit.html
 #: pretix/control/templates/pretixcontrol/event/payment.html
 #: pretix/control/templates/pretixcontrol/event/tax_edit.html
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Advanced"
 msgstr "Speciális"
 
@@ -20862,6 +21015,42 @@ msgstr ""
 "Mivel azonban a webáruháza offline állapotban van, az csak a szervező csapat "
 "számára látható, az Ön által beállított jogosultságoknak megfelelően."
 
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#, fuzzy
+#| msgid "Ask for invoice address"
+msgid "Customer name and invoice address"
+msgstr "Számlázási cím bekérése"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Customer data (once per order)"
+msgid "(once per order)"
+msgstr "Vásárlói adatok (rendelésenként egyszer)"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+#, fuzzy
+#| msgid "Base settings"
+msgid "Name settings"
+msgstr "Alapbeállítások"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html
+msgid ""
+"These settings apply to the names in invoice addresses as well as on tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info settings"
+msgstr "Kapcsolati adatok"
+
+#: pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html
+#, fuzzy
+#| msgid "Contact information"
+msgid "Contact info"
+msgstr "Kapcsolati adatok"
+
 #: pretix/control/templates/pretixcontrol/event/fragment_geodata.html
 #: pretix/control/templates/pretixcontrol/subevents/bulk_edit.html
 msgid "Geo coordinates"
@@ -20969,6 +21158,26 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Address form"
 msgstr "Címűrlap"
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+msgid "We moved some settings to a new place."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/event/invoicing.html
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"To customize the information requested from your customers during checkout, "
+"use the %(link)squestionnaire editor%(endlink)s."
+msgstr ""
+"\n"
+"                                        ettől: %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/invoicing.html
 msgid "Issuer details"
@@ -21358,7 +21567,6 @@ msgid "Top recommendation"
 msgstr "Legjobban ajánlott"
 
 #: pretix/control/templates/pretixcontrol/event/plugins.html
-#: pretix/control/templates/pretixcontrol/items/questions.html
 #: pretix/control/templates/pretixcontrol/organizers/plugins.html
 msgid "Experimental feature"
 msgstr "Kísérleti funkció"
@@ -21561,28 +21769,30 @@ msgid "Customer and attendee data"
 msgstr "Vásárlói és résztvevői adatok"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Customer data (once per order)"
-msgstr "Vásárlói adatok (rendelésenként egyszer)"
+#, fuzzy
+#| msgid "Products, quotas and questions"
+msgid "Contact details and custom questions"
+msgstr "Termékek, kvóták és kérdések"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Name and address"
-msgstr "Név és cím"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "See invoice settings"
-msgstr "Lásd a számlázási beállításokat"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Attendee data (once per personalized ticket)"
-msgstr "Résztvevői adatok (személyre szabott jegyenként egyszer)"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Custom fields"
-msgstr "Egyéni mezők"
-
-#: pretix/control/templates/pretixcontrol/event/settings.html
-msgid "Manage questions"
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy
+#| msgid "Manage questions"
+msgid "Manage questionnaires"
 msgstr "Kérdések kezelése"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+#, fuzzy
+#| msgid "Change details"
+msgid "Manage data fields"
+msgstr "Adatok módosítása"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy
+#| msgid "Invoice address name"
+msgid "Manage invoice address form"
+msgstr "Számlázási név"
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Form settings"
@@ -21616,6 +21826,20 @@ msgstr ""
 #: pretix/control/templates/pretixcontrol/event/settings.html
 msgid "Add confirmation text"
 msgstr "Megerősítő szöveg hozzáadása"
+
+#: pretix/control/templates/pretixcontrol/event/settings.html
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                                        from %(start_date)s\n"
+#| "                                    "
+msgid ""
+"To change the help texts of questions asked during checkout, use the "
+"%(link)squestionnaire editor%(endlink)s."
+msgstr ""
+"\n"
+"                                        ettől: %(start_date)s\n"
+"                                    "
 
 #: pretix/control/templates/pretixcontrol/event/settings.html
 #: pretix/control/templates/pretixcontrol/organizers/edit.html
@@ -22556,48 +22780,6 @@ msgstr ""
 "jegyhez."
 
 #: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Personalization"
-msgstr "Személyre szabás"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"When this ticket is purchased, the system will ask for a name or other "
-"details according to your event settings."
-msgstr ""
-"Amikor ezt a jegyet megvásárolják, a rendszer az esemény beállításainak "
-"megfelelően nevet vagy egyéb adatokat kér."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"This will currently have no effect since all data fields are turned off in "
-"event settings."
-msgstr ""
-"Ennek jelenleg nincs hatása, mivel az esemény beállításaiban minden adatmező "
-"ki van kapcsolva."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Change settings"
-msgstr "Beállítások módosítása"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid "Non-personalized ticket"
-msgstr "Nem személyre szabott jegy"
-
-#: pretix/control/templates/pretixcontrol/item/create.html
-#: pretix/control/templates/pretixcontrol/item/index.html
-msgid ""
-"The system will not ask for a name or other attendee details. This only "
-"affects system-provided fields, you can still add your own questions."
-msgstr ""
-"A rendszer nem kér nevet vagy egyéb résztvevői adatokat. Ez csak a rendszer "
-"által biztosított mezőket érinti, saját kérdéseket továbbra is hozzáadhat."
-
-#: pretix/control/templates/pretixcontrol/item/create.html
 msgid "Product without variations"
 msgstr "Termék változatok nélkül"
 
@@ -22848,10 +23030,6 @@ msgid "You haven't created any categories yet."
 msgstr "Még nem hozott létre kategóriát."
 
 #: pretix/control/templates/pretixcontrol/items/categories.html
-msgid "Create a new category"
-msgstr "Új kategória létrehozása"
-
-#: pretix/control/templates/pretixcontrol/items/categories.html
 msgid "Category type"
 msgstr "Kategóriatípus"
 
@@ -23085,12 +23263,24 @@ msgid "Create a new product"
 msgstr "Új termék létrehozása"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Personalized admission ticket"
-msgstr "Személyre szabott belépőjegy"
+#, fuzzy
+#| msgid "Admission time"
+msgid "Admission ticket"
+msgstr "Beengedés időpontja"
 
 #: pretix/control/templates/pretixcontrol/items/index.html
-msgid "Admission ticket without personalization"
-msgstr "Belépőjegy személyre szabás nélkül"
+msgid "Personal data of attendees required"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+#, fuzzy
+#| msgid "System question"
+msgid "Custom questions asked"
+msgstr "Rendszerkérdés"
+
+#: pretix/control/templates/pretixcontrol/items/index.html
+msgid "Personal data of attendees asked"
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/index.html
 msgid "Product with variations"
@@ -23133,13 +23323,18 @@ msgstr "tartalmazza: %(rate)s%% %(taxname)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
-#, python-format
-msgid "Question: %(name)s"
-msgstr "Kérdés: %(name)s"
+#, fuzzy, python-format
+#| msgctxt "subevent"
+#| msgid "Date: %(name)s"
+msgid "Data field: %(name)s"
+msgstr "Dátum: %(name)s"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Edit question"
-msgstr "Kérdés szerkesztése"
+#, fuzzy
+#| msgctxt "sso_oidc"
+#| msgid "Email field"
+msgid "Edit data field"
+msgstr "E-mail mező"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 msgid "No permission to view answers."
@@ -23150,7 +23345,9 @@ msgid "No matching answers found."
 msgstr "Nem található megfelelő válasz."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "You need to assign the question to a product to collect answers."
+#, fuzzy
+#| msgid "You need to assign the question to a product to collect answers."
+msgid "You need to add the data field to a questionnaire to collect answers."
 msgstr "A válaszok gyűjtéséhez hozzá kell rendelnie a kérdést egy termékhez."
 
 #: pretix/control/templates/pretixcontrol/items/question.html
@@ -23161,6 +23358,12 @@ msgstr "Darabszám"
 #, python-format
 msgid "%% of answers"
 msgstr "Válaszok %%-a"
+
+#: pretix/control/templates/pretixcontrol/items/question.html
+#, fuzzy, python-format
+#| msgid "Modify orders"
+msgid "%% of orders"
+msgstr "Kifizetett megrendelések"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
 #, python-format
@@ -23174,49 +23377,93 @@ msgid "Sum"
 msgstr "Összeg"
 
 #: pretix/control/templates/pretixcontrol/items/question.html
-msgid "Question history"
-msgstr "Kérdés előzményei"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Date history"
+msgid "Data field history"
+msgstr "Dátum előzményei"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question"
-msgstr "Kérdés törlése"
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Delete date"
+msgid "Delete data field"
+msgstr "Dátum törlése"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#, fuzzy, python-format
+#| msgid ""
+#| "Are you sure you want to delete the question <strong>%(question)s</"
+#| "strong>?"
 msgid ""
-"Are you sure you want to delete the question <strong>%(question)s</strong>?"
+"Are you sure you want to delete the data field <strong>%(question)s</strong>?"
 msgstr "Biztosan törölni szeretné a(z) <strong>%(question)s</strong> kérdést?"
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy, python-format
+#| msgid ""
+#| "All answers to the question given by the buyers of the following products "
+#| "will be <strong>lost</strong>."
 msgid ""
-"All answers to the question given by the buyers of the following products "
-"will be <strong>lost</strong>."
+"All %(num_answers)s answers to the question will be <strong>lost</strong>."
 msgstr ""
 "A következő termékek vásárlói által megadott kérdésre adott összes válasz "
 "<strong>elvész</strong>."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-#, python-format
+#, fuzzy
+#| msgid ""
+#| "If you want to keep the answers, <a href=\"%(url)s\">edit the question</"
+#| "a> and set it to hidden."
 msgid ""
-"If you want to keep the answers, <a href=\"%(url)s\">edit the question</a> "
-"and set it to hidden."
+"If you want to keep the answers, remove the data field from its "
+"questionnaires or set them to hidden."
 msgstr ""
 "Ha meg szeretné tartani a válaszokat, <a href=\"%(url)s\">szerkessze a "
 "kérdést</a>, és állítsa rejtettre."
 
 #: pretix/control/templates/pretixcontrol/items/question_delete.html
-msgid "Delete question and all answers"
+#: pretix/control/views/item.py
+msgid ""
+"This data field is referenced by a dependent question and can therefore not "
+"be deleted."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"To delete it, remove it manually from the following questionnaires first:"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+msgid ""
+"This data field is currently referenced by the following questionnaires. If "
+"you delete it, it will be removed from these questionnaires."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/question_delete.html
+#, fuzzy
+#| msgid "Delete question and all answers"
+msgid "Delete data field and all answers"
 msgstr "Kérdés és összes válasz törlése"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "Create a new date"
+msgid "Create new data field"
+msgstr "Új dátum létrehozása"
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid ""
-"If you mark a Yes/No question as required, it means that the user has to "
-"select Yes and No is not accepted. If you want to allow both options, do not "
-"make this field required."
+"In this step, you create the data field in which answers are stored. After "
+"clicking \"Continue\", there is a second step where you enter the question "
+"and help text that are displayed to your customers."
 msgstr ""
-"Ha egy Igen/Nem kérdést kötelezőként jelöl meg, az azt jelenti, hogy a "
-"felhasználónak Igen-t kell választania, a Nem nem elfogadott. Ha mindkét "
-"lehetőséget engedélyezni szeretné, ne tegye kötelezővé ezt a mezőt."
+
+#: pretix/control/templates/pretixcontrol/items/question_edit.html
+#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
+msgid "Validation"
+msgstr "Kifizetett megrendelések"
 
 #: pretix/control/templates/pretixcontrol/items/question_edit.html
 msgid "Answer options"
@@ -23252,9 +23499,33 @@ msgstr "Új válaszlehetőség"
 msgid "Add a new option"
 msgstr "Új lehetőség hozzáadása"
 
-#: pretix/control/templates/pretixcontrol/items/question_edit.html
-msgid "Question dependency"
-msgstr "Kérdésfüggőség"
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "NEW"
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"With questionnaires, you can collect additional information about complete "
+"orders or individual order positions."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"For each questionnaire, you can assign related products for which the "
+"questions are asked and decide when the questionnaire will be shown – at "
+"checkout, in the ticket details for each attendee individually, or during "
+"check-in at the venue."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid ""
+"You can create new questionnaires or manage custom and system data fields "
+"using the buttons below."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questionnaires.html
+msgid "Changes you make are saved instantly."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 msgid ""
@@ -23268,67 +23539,43 @@ msgstr ""
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new per-ticket question"
-msgstr "Új kérdés létrehozása"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Create a new question"
-msgid "Create a new order-level question"
-msgstr "Új kérdés létrehozása"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Delete question"
-msgid "Per-ticket questions"
-msgstr "Kérdés törlése"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"These questions are asked for every ticket, so possibly multiple times in "
-"the same order."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Create a new question"
-msgstr "Új kérdés létrehozása"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "System question"
-msgstr "Rendszerkérdés"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "Ask during check-in"
-msgstr "Kérdezze meg beléptetéskor"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid "All personalized products"
-msgstr "Minden személyre szabott termék"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-#, fuzzy
-#| msgid "Include questions"
-msgid "Per-order questions"
-msgstr "Kérdések belefoglalása"
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"This functionality is in active development and expected to change "
-"significantly over the coming months."
-msgstr ""
-
-#: pretix/control/templates/pretixcontrol/items/questions.html
-msgid ""
-"Per-order questions are currently not supported and will not be displayed in "
-"pretixPOS."
-msgstr ""
+#| msgid "View order details"
+msgid "Per-order data fields"
+msgstr "Részletek megtekintése"
 
 #: pretix/control/templates/pretixcontrol/items/questions.html
 #, fuzzy
 #| msgid "The question has been reordered."
-msgid "These questions are asked once per order."
+msgid "These data fields can be used on orders."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new order-level data field"
+msgstr "Új kérdés létrehozása"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Show answer during check-in"
+msgid "Show during check-in"
+msgstr "Válasz megjelenítése a beléptetéskor"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Delete question"
+msgid "Per-ticket data fields"
+msgstr "Kérdés törlése"
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+msgid "These data field can be used on individual tickets."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/items/questions.html
+#, fuzzy
+#| msgid "Create a new question"
+msgid "Create a new per-ticket data field"
+msgstr "Új kérdés létrehozása"
 
 #: pretix/control/templates/pretixcontrol/items/quota.html
 #: pretix/control/templates/pretixcontrol/items/quota_edit.html
@@ -23523,6 +23770,12 @@ msgstr ""
 "beleértve a legtöbb bővítményt is. Akár alacsony érték is elegendő lehet, ha "
 "csak bizonyos funkciókat használ. A le nem fordított szövegek angolul "
 "jelennek meg."
+
+#: pretix/control/templates/pretixcontrol/notify_parent.html
+#, fuzzy
+#| msgid "Please try again."
+msgid "Please wait..."
+msgstr "Kérjük, próbálja meg újra."
 
 #: pretix/control/templates/pretixcontrol/oauth/app_delete.html
 msgid "Disable application"
@@ -23916,6 +24169,13 @@ msgid "Change order information"
 msgstr "Rendelési információk módosítása"
 
 #: pretix/control/templates/pretixcontrol/order/change_questions.html
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
+#: pretix/presale/templates/pretixpresale/event/order_modify.html
+msgid "Contact information"
+msgstr "Kapcsolati adatok"
+
+#: pretix/control/templates/pretixcontrol/order/change_questions.html
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 #: pretix/presale/templates/pretixpresale/event/checkout_questions.html
@@ -23928,15 +24188,6 @@ msgstr "Számlainformáció"
 #: pretix/presale/templates/pretixpresale/event/order_modify.html
 msgid "(optional)"
 msgstr "(nem kötelező megadni)"
-
-#: pretix/control/templates/pretixcontrol/order/change_questions.html
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-#, fuzzy
-#| msgid "Additional information"
-msgid "Additional order information"
-msgstr "További információk"
 
 #: pretix/control/templates/pretixcontrol/order/delete.html
 msgid "Delete order"
@@ -24103,6 +24354,12 @@ msgid "Delete request"
 msgstr "Törlési kérelem"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+#: pretix/presale/templates/pretixpresale/event/base.html
+#: pretix/presale/templates/pretixpresale/event/timemachine.html
+msgid "Change"
+msgstr "Módosítás"
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Cancellation date"
 msgstr "Lemondási dátum"
 
@@ -24208,6 +24465,11 @@ msgid "Cancel and reissue"
 msgstr "Törlés és újbóli kiállítás"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
+msgid ""
+"This data field is not asked for this product, but an answer exists anyway."
+msgstr ""
+
+#: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Change answers"
 msgstr "Válaszok módosítása"
 
@@ -24264,10 +24526,6 @@ msgstr "Érvényes %(datetime_range)s"
 #: pretix/control/templates/pretixcontrol/order/index.html
 msgid "Ticket page"
 msgstr "Jegyoldal"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-msgid "This question will be asked during check-in."
-msgstr "Ez a kérdés a beléptetés során kerül feltevésre."
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/control/templates/pretixcontrol/orders/overview.html
@@ -24338,12 +24596,6 @@ msgstr "Figyelmen kívül hagyás"
 #: pretix/control/templates/pretixcontrol/orders/refunds.html
 msgid "Process refund"
 msgstr "Visszatérítés feldolgozása"
-
-#: pretix/control/templates/pretixcontrol/order/index.html
-#: pretix/presale/templates/pretixpresale/event/base.html
-#: pretix/presale/templates/pretixpresale/event/timemachine.html
-msgid "Change"
-msgstr "Módosítás"
 
 #: pretix/control/templates/pretixcontrol/order/index.html
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
@@ -25072,6 +25324,12 @@ msgstr "Adatok előnézete"
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
 msgid "Import settings"
 msgstr "Importálási beállítások"
+
+#: pretix/control/templates/pretixcontrol/orders/import_process.html
+msgid ""
+"Importing add-on products is currently unsupported, they will be added as "
+"normal products instead."
+msgstr ""
 
 #: pretix/control/templates/pretixcontrol/orders/import_process.html
 #: pretix/control/templates/pretixcontrol/vouchers/import_process.html
@@ -26279,10 +26537,6 @@ msgstr "Biztosan törli a tulajdonságot?"
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Property:"
 msgstr "Tulajdonság:"
-
-#: pretix/control/templates/pretixcontrol/organizers/property_edit.html
-msgid "Validation"
-msgstr "Kifizetett megrendelések"
 
 #: pretix/control/templates/pretixcontrol/organizers/property_edit.html
 msgid "Allowed values"
@@ -28474,7 +28728,6 @@ msgstr ""
 "nem használták."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid ""
 "You cannot accept the invitation for \"{}\" as you already are part of this "
 "team. If you want to add a different user or create a new account, log out "
@@ -28482,12 +28735,10 @@ msgid ""
 msgstr ""
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "You are now part of the team \"{}\"."
 msgstr "Mostantól tagja a(z) „{}” csapatnak."
 
 #: pretix/control/views/auth.py
-#, python-brace-format
 msgid "Welcome to pretix! You are now part of the team \"{}\"."
 msgstr "Üdvözöljük a pretixben! Mostantól tagja a(z) „{}” csapatnak."
 
@@ -28758,12 +29009,10 @@ msgstr ""
 "a teljes szervezői fiók számára kell engedélyezni."
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active, you can configure it here:"
 msgstr "A(z) {} bővítmény mostantól aktív, itt konfigurálhatja:"
 
 #: pretix/control/views/event.py pretix/control/views/organizer.py
-#, python-brace-format
 msgid "The plugin {} is now active."
 msgstr "A(z) {} bővítmény mostantól aktív."
 
@@ -28873,6 +29122,12 @@ msgstr "A kiválasztott adószabály nem törölhető."
 #: pretix/control/views/event.py
 msgid "Your event is not empty, you need to set it up manually."
 msgstr "A rendezvénye nem üres, ezért manuálisan kell beállítania."
+
+#: pretix/control/views/event.py
+#, fuzzy
+#| msgid "You do not have permission to clone this event."
+msgid "You do not have sufficient permission to use this feature."
+msgstr "Nincs jogosultsága ennek a rendezvénynek a klónozásához."
 
 #: pretix/control/views/event.py
 msgid ""
@@ -29021,20 +29276,29 @@ msgid "Not all objects have been selected."
 msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
 
 #: pretix/control/views/item.py
-msgid "The requested question does not exist."
-msgstr "A kért kérdés nem létezik."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The requested date does not exist."
+msgid "The requested data field does not exist."
+msgstr "A kért al-esemény nem létezik."
 
 #: pretix/control/views/item.py
-msgid "The selected question has been deleted."
-msgstr "A kiválasztott kérdés törölve lett."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The selected date has been deleted."
+msgid "The selected data field has been deleted."
+msgstr "A kiválasztott al-esemény törölve lett."
 
 #: pretix/control/views/item.py
 msgid "File uploaded"
 msgstr "Fájl feltöltve"
 
 #: pretix/control/views/item.py
-msgid "The new question has been created."
-msgstr "Az új kérdés létrejött."
+#, fuzzy
+#| msgctxt "subevent"
+#| msgid "The new date has been created."
+msgid "The new data field has been created."
+msgstr "Az új dátum létrejött."
 
 #: pretix/control/views/item.py
 msgid "The selected quotas have been deleted or disabled."
@@ -29467,7 +29731,6 @@ msgstr ""
 "visszatérítési összeggel."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "One of the refunds failed to be processed. You should retry to refund in a "
 "different way. The error message was: {}"
@@ -29476,12 +29739,10 @@ msgstr ""
 "végrehajtani a visszatérítést. A hibaüzenet a következő volt: {}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "A refund of {} has been processed."
 msgstr "{} összegű visszatérítés feldolgozásra került."
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid ""
 "A refund of {} has been saved, but not yet fully executed. You can mark it "
 "as complete below."
@@ -29676,7 +29937,6 @@ msgid "Subject: {subject}"
 msgstr "Tárgy: {subject}"
 
 #: pretix/control/views/orders.py
-#, python-brace-format
 msgid "Your message has been queued and will be sent to {}."
 msgstr ""
 "Az üzenete a küldési sorba került, és el lesz küldve a következő címre: {}."
@@ -29829,7 +30089,6 @@ msgid "This plugin is currently not allowed for this organizer account."
 msgstr "A rendeléshez tartozó fizetés jelenleg függőben van."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid "This plugin cannot be activated for event {}."
 msgstr "Ez a bővítmény nem aktiválható a(z) {} rendezvényhez."
 
@@ -29912,7 +30171,6 @@ msgid "The new member has been added to the team."
 msgstr "Az új tag hozzáadásra került a csapathoz."
 
 #: pretix/control/views/organizer.py
-#, python-brace-format
 msgid ""
 "A new API token has been created with the following secret: {}\n"
 "Please copy this secret to a safe place. You will not be able to view it "
@@ -30141,7 +30399,6 @@ msgstr ""
 "Az összes al-esemény kimaradna, mert ütköznek a már meglévő al-eseményekkel."
 
 #: pretix/control/views/subevents.py
-#, python-brace-format
 msgctxt "subevent"
 msgid "{} new dates have been created."
 msgstr "{} új al-esemény jött létre."
@@ -30151,12 +30408,10 @@ msgid "Series:"
 msgstr "Sorozat:"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Order {}"
 msgstr "Rendelés {}"
 
 #: pretix/control/views/typeahead.py
-#, python-brace-format
 msgid "Voucher {}"
 msgstr "Kupon {}"
 
@@ -30428,49 +30683,6 @@ msgstr "A kiválasztott bejegyzés törlésre került."
 #: pretix/control/views/waitinglist.py
 msgid "The waitinglist entry has been changed."
 msgstr "A várólista-bejegyzés módosításra került."
-
-#: pretix/helpers/countries.py
-msgid "Belarus"
-msgstr "Fehéroroszország"
-
-#: pretix/helpers/countries.py
-msgid "French Guiana"
-msgstr "Francia Guyana"
-
-#: pretix/helpers/countries.py
-msgid "North Macedonia"
-msgstr "Észak-Macedónia"
-
-#: pretix/helpers/countries.py
-msgid "Macao"
-msgstr "Makaó"
-
-#: pretix/helpers/daterange.py
-#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
-#: pretix/presale/templates/pretixpresale/fragment_calendar.html
-#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
-#: pretix/presale/templates/pretixpresale/organizers/index.html
-msgctxt "timerange"
-msgid "until"
-msgstr "-ig"
-
-#: pretix/helpers/images.py
-msgid ""
-"The file you uploaded has a very large number of pixels, please upload a "
-"picture with smaller dimensions."
-msgstr ""
-"A feltöltött fájl képpontjainak száma nagyon nagy, kérjük, töltsön fel egy "
-"kisebb méretű képet."
-
-#: pretix/helpers/payment.py
-msgid "Open BezahlCode in your banking app to start the payment process."
-msgstr ""
-"Nyissa meg a BezahlCode-ot a banki alkalmazásában a fizetési folyamat "
-"elindításához."
-
-#: pretix/helpers/security.py
-msgid "New sign-in to your account"
-msgstr "Új bejelentkezés a fiókjába"
 
 #: pretix/multidomain/models.py
 msgid "Organizer domain"
@@ -30876,7 +31088,6 @@ msgid "The selected badge layout been deleted."
 msgstr "A kiválasztott kitűzősablon törlésre került."
 
 #: pretix/plugins/badges/views.py
-#, python-brace-format
 msgid "Badge layout: {}"
 msgstr "Kitűzősablon: {}"
 
@@ -31997,7 +32208,6 @@ msgstr ""
 "fizetés nem tartalmazza az automatikus visszatérítéshez szükséges adatokat."
 
 #: pretix/plugins/paypal2/payment.py
-#, python-brace-format
 msgid "Refunding the amount via PayPal failed: {}"
 msgstr "Az összeg PayPalon keresztüli visszatérítése sikertelen volt: {}"
 
@@ -32062,7 +32272,6 @@ msgid "Capture pending."
 msgstr "A terhelés függőben."
 
 #: pretix/plugins/paypal2/signals.py
-#, python-brace-format
 msgid "PayPal reported an event: {}"
 msgstr "A PayPal a következő eseményt jelentette: {}"
 
@@ -33880,27 +34089,22 @@ msgid "Payment authorization failed."
 msgstr "A fizetés jóváhagyása sikertelen."
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Charge failed. Reason: {}"
 msgstr "A terhelés sikertelen. Ok: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute created. Reason: {}"
 msgstr "Vitatás létrehozva. Ok: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute updated. Reason: {}"
 msgstr "Vitatás frissítve. Ok: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Dispute closed. Status: {}"
 msgstr "Vitatás lezárva. Állapot: {}"
 
 #: pretix/plugins/stripe/signals.py
-#, python-brace-format
 msgid "Stripe reported an event: {}"
 msgstr "A Stripe eseményt jelentett: {}"
 
@@ -34151,7 +34355,6 @@ msgstr ""
 "Hiba történt a Stripe-hoz való csatlakozás során, kérjük, próbálja újra."
 
 #: pretix/plugins/stripe/views.py
-#, python-brace-format
 msgid "Stripe returned an error: {}"
 msgstr "A Stripe hibát adott vissza: {}"
 
@@ -34318,7 +34521,6 @@ msgid "The selected ticket layout been deleted."
 msgstr "A kiválasztott jegyelrendezés törölve lett."
 
 #: pretix/plugins/ticketoutputpdf/views.py
-#, python-brace-format
 msgid "Ticket PDF layout: {}"
 msgstr "Jegy PDF elrendezés: {}"
 
@@ -34418,7 +34620,6 @@ msgid "Payment"
 msgstr "Fizetés"
 
 #: pretix/presale/checkoutflow.py
-#, python-brace-format
 msgid ""
 "Your payment method has been applied, but {} still need to be paid. Please "
 "select a payment method for the remainder."
@@ -34855,14 +35056,14 @@ msgid "Modify invoice information"
 msgstr "Számlaadatok módosítása"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
-#: pretix/presale/templates/pretixpresale/event/checkout_questions.html
-#: pretix/presale/templates/pretixpresale/event/order_modify.html
-msgid "Contact information"
-msgstr "Kapcsolati adatok"
-
-#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Modify contact information"
 msgstr "Kapcsolati adatok módosítása"
+
+#: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
+#, fuzzy
+#| msgid "Additional information"
+msgid "Additional order information"
+msgstr "További információk"
 
 #: pretix/presale/templates/pretixpresale/event/checkout_confirm.html
 msgid "Confirmations"
@@ -35322,10 +35523,6 @@ msgid "This ticket has been used once."
 msgid_plural "This ticket has been used %(count)s times."
 msgstr[0] "Ez a jegy fel lett már használva egyszer."
 msgstr[1] "Ez a jegy fel lett már használva ennyiszer: %(count)s."
-
-#: pretix/presale/templates/pretixpresale/event/fragment_cart.html
-msgid "No attendee name provided"
-msgstr "Nincs megadva látogató név"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_cart.html
 msgid "The price of this product was reduced because of an automatic discount."
@@ -35815,6 +36012,14 @@ msgstr "Kifizetett megrendelések"
 #, python-format
 msgid "Show next week, %(week)s"
 msgstr "Következő hét mutatása, %(week)s"
+
+#: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
+#: pretix/presale/templates/pretixpresale/fragment_calendar.html
+#: pretix/presale/templates/pretixpresale/fragment_week_calendar.html
+#: pretix/presale/templates/pretixpresale/organizers/index.html
+msgctxt "timerange"
+msgid "until"
+msgstr "-ig"
 
 #: pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html
 #: pretix/presale/templates/pretixpresale/organizers/index.html
@@ -37497,6 +37702,228 @@ msgstr "Írási jog"
 #: pretix/settings.py
 msgid "Kosovo"
 msgstr "Koszovó"
+
+#, fuzzy
+#~| msgid "Edit question"
+#~ msgid "Edit questionnaires"
+#~ msgstr "Kérdés szerkesztése"
+
+#~ msgid "Belarus"
+#~ msgstr "Fehéroroszország"
+
+#~ msgid "French Guiana"
+#~ msgstr "Francia Guyana"
+
+#~ msgid "North Macedonia"
+#~ msgstr "Észak-Macedónia"
+
+#~ msgid "Macao"
+#~ msgstr "Makaó"
+
+#~ msgid ""
+#~ "The file you uploaded has a very large number of pixels, please upload a "
+#~ "picture with smaller dimensions."
+#~ msgstr ""
+#~ "A feltöltött fájl képpontjainak száma nagyon nagy, kérjük, töltsön fel "
+#~ "egy kisebb méretű képet."
+
+#~ msgid "Open BezahlCode in your banking app to start the payment process."
+#~ msgstr ""
+#~ "Nyissa meg a BezahlCode-ot a banki alkalmazásában a fizetési folyamat "
+#~ "elindításához."
+
+#~ msgid "New sign-in to your account"
+#~ msgstr "Új bejelentkezés a fiókjába"
+
+#~ msgid "Only admission products can currently be personalized."
+#~ msgstr "Jelenleg csak a belépési termékeket lehet személyre szabni."
+
+#~ msgid "Circular dependency between questions detected."
+#~ msgstr "Körkörös függőség észlelve a kérdések között."
+
+#~ msgid "This type of question cannot be asked during check-in."
+#~ msgstr "Ezt a fajta kérdést nem lehet kérdezni becsekkolás közben."
+
+#, python-brace-format
+#~ msgid "Question: {name}"
+#~ msgstr "Kérdés: {name}"
+
+#, python-brace-format
+#~ msgid "Question {val}"
+#~ msgstr "Kérdés: {val}"
+
+#~ msgid "Ask for attendee names"
+#~ msgstr "Résztvevők nevének bekérése"
+
+#~ msgid "Ask for a name for all personalized tickets."
+#~ msgstr "Név bekérése minden személyre szóló jegyhez."
+
+#~ msgid "Require attendee names"
+#~ msgstr "Résztvevők nevének megkövetelése"
+
+#~ msgid "Require customers to fill in the names of all attendees."
+#~ msgstr "Az ügyfeleknek meg kell adniuk az összes résztvevő nevét."
+
+#~ msgid "Ask for email addresses per ticket"
+#~ msgstr "E-mail címek bekérése jegyenként"
+
+#~ msgid ""
+#~ "Normally, pretix asks for one email address per order and the order "
+#~ "confirmation will be sent only to that email address. If you enable this "
+#~ "option, the system will additionally ask for individual email addresses "
+#~ "for every personalized ticket. This might be useful if you want to obtain "
+#~ "individual addresses for every attendee even in case of group orders. "
+#~ "However, pretix will send the order confirmation by default only to the "
+#~ "one primary email address, not to the per-attendee addresses. You can "
+#~ "however enable this in the email settings."
+#~ msgstr ""
+#~ "Alapesetben a pretix rendelésenként egy e-mail címet kér, és a rendelés-"
+#~ "visszaigazolást csak erre az e-mail címre küldi el. Ha engedélyezi ezt az "
+#~ "opciót, a rendszer minden személyre szóló jegyhez külön e-mail címet is "
+#~ "bekér. Ez akkor lehet hasznos, ha csoportos rendelések esetén is szeretne "
+#~ "minden résztvevőhöz külön címet kapni. A pretix azonban alapértelmezés "
+#~ "szerint a rendelés-visszaigazolást csak az elsődleges e-mail címre küldi "
+#~ "el, nem a résztvevőnkénti címekre. Ezt azonban engedélyezheti az e-mail "
+#~ "beállításokban."
+
+#~ msgid "Require email addresses per ticket"
+#~ msgstr "E-mail címek megkövetelése jegyenként"
+
+#~ msgid ""
+#~ "Require customers to fill in individual email addresses for all "
+#~ "personalized tickets. See the above option for more details. One email "
+#~ "address for the order confirmation will always be required regardless of "
+#~ "this setting."
+#~ msgstr ""
+#~ "Az ügyfeleknek meg kell adniuk az egyéni e-mail címeket minden személyre "
+#~ "szóló jegyhez. További részletekért lásd a fenti opciót. Egy e-mail cím a "
+#~ "rendelés-visszaigazoláshoz ettől a beállítástól függetlenül mindig "
+#~ "kötelező."
+
+#~ msgid "Ask for company per ticket"
+#~ msgstr "Cégnév bekérése jegyenként"
+
+#~ msgid "Require company per ticket"
+#~ msgstr "Cégnév megkövetelése jegyenként"
+
+#~ msgid "Ask for postal addresses per ticket"
+#~ msgstr "Postai cím bekérése jegyenként"
+
+#~ msgid "Require postal addresses per ticket"
+#~ msgstr "Postai cím megkövetelése jegyenként"
+
+#~ msgid "Attendee data explanation"
+#~ msgstr "Résztvevői adatok magyarázata"
+
+#~ msgid ""
+#~ "This text will be shown above the questions asked for every personalized "
+#~ "product. You can use it e.g. to explain why you need information from "
+#~ "them."
+#~ msgstr ""
+#~ "Ez a szöveg minden személyre szabott termékhez feltett kérdés felett fog "
+#~ "megjelenni. Felhasználhatja például annak elmagyarázására, hogy miért van "
+#~ "szüksége az adataikra."
+
+#~ msgid ""
+#~ "You cannot require specifying attendee names if you do not ask for them."
+#~ msgstr ""
+#~ "Nem tehet kötelezővé a résztvevők nevének megadását, ha nem kérdezi le "
+#~ "azokat."
+
+#~ msgid ""
+#~ "You have to ask for attendee emails if you want to make them required."
+#~ msgstr ""
+#~ "Ha kötelezővé szeretné tenni a résztvevők e-mail-címét, akkor azt is le "
+#~ "kell kérdeznie."
+
+#~ msgid "Generate invoices for Sales channels"
+#~ msgstr "Számlák létrehozása értékesítési csatornákhoz"
+
+#~ msgid "The question has been added."
+#~ msgstr "A kérdés hozzáadásra került."
+
+#~ msgid "The question has been reordered."
+#~ msgstr "A kiválasztott \"{seat}\" ülés nem elérhető."
+
+#~ msgid "Name and address"
+#~ msgstr "Név és cím"
+
+#~ msgid "See invoice settings"
+#~ msgstr "Lásd a számlázási beállításokat"
+
+#~ msgid "Attendee data (once per personalized ticket)"
+#~ msgstr "Résztvevői adatok (személyre szabott jegyenként egyszer)"
+
+#~ msgid "Personalization"
+#~ msgstr "Személyre szabás"
+
+#~ msgid ""
+#~ "When this ticket is purchased, the system will ask for a name or other "
+#~ "details according to your event settings."
+#~ msgstr ""
+#~ "Amikor ezt a jegyet megvásárolják, a rendszer az esemény beállításainak "
+#~ "megfelelően nevet vagy egyéb adatokat kér."
+
+#~ msgid ""
+#~ "This will currently have no effect since all data fields are turned off "
+#~ "in event settings."
+#~ msgstr ""
+#~ "Ennek jelenleg nincs hatása, mivel az esemény beállításaiban minden "
+#~ "adatmező ki van kapcsolva."
+
+#~ msgid "Change settings"
+#~ msgstr "Beállítások módosítása"
+
+#~ msgid "Non-personalized ticket"
+#~ msgstr "Nem személyre szabott jegy"
+
+#~ msgid ""
+#~ "The system will not ask for a name or other attendee details. This only "
+#~ "affects system-provided fields, you can still add your own questions."
+#~ msgstr ""
+#~ "A rendszer nem kér nevet vagy egyéb résztvevői adatokat. Ez csak a "
+#~ "rendszer által biztosított mezőket érinti, saját kérdéseket továbbra is "
+#~ "hozzáadhat."
+
+#~ msgid "Personalized admission ticket"
+#~ msgstr "Személyre szabott belépőjegy"
+
+#~ msgid "Admission ticket without personalization"
+#~ msgstr "Belépőjegy személyre szabás nélkül"
+
+#, python-format
+#~ msgid "Question: %(name)s"
+#~ msgstr "Kérdés: %(name)s"
+
+#~ msgid "Question history"
+#~ msgstr "Kérdés előzményei"
+
+#~ msgid "Delete question"
+#~ msgstr "Kérdés törlése"
+
+#~ msgid ""
+#~ "If you mark a Yes/No question as required, it means that the user has to "
+#~ "select Yes and No is not accepted. If you want to allow both options, do "
+#~ "not make this field required."
+#~ msgstr ""
+#~ "Ha egy Igen/Nem kérdést kötelezőként jelöl meg, az azt jelenti, hogy a "
+#~ "felhasználónak Igen-t kell választania, a Nem nem elfogadott. Ha mindkét "
+#~ "lehetőséget engedélyezni szeretné, ne tegye kötelezővé ezt a mezőt."
+
+#~ msgid "Question dependency"
+#~ msgstr "Kérdésfüggőség"
+
+#~ msgid "Ask during check-in"
+#~ msgstr "Kérdezze meg beléptetéskor"
+
+#~ msgid "The requested question does not exist."
+#~ msgstr "A kért kérdés nem létezik."
+
+#~ msgid "The selected question has been deleted."
+#~ msgstr "A kiválasztott kérdés törölve lett."
+
+#~ msgid "No attendee name provided"
+#~ msgstr "Nincs megadva látogató név"
 
 #~ msgid "State"
 #~ msgstr "Állam/tartomány"

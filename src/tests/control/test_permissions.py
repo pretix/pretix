@@ -312,7 +312,7 @@ event_permission_urls = [
     ("event.settings.general:write", "live/", 200, HTTP_GET),
     ("event.settings.general:write", "delete/", 200, HTTP_GET),
     ("event.settings.general:write", "dangerzone/", 200, HTTP_GET),
-    ("event.settings.general:write", "quickstart/", 200, HTTP_GET),
+    ("event.settings.general:write", "quickstart/", 302, HTTP_GET),  # 302 because other permissions are missing
     ("event.settings.general:write", "settings/", 200, HTTP_GET),
     # ("event.settings.payment:write", "settings/payment", 200, HTTP_GET),  GET allowed also with other permissions
     ("event.settings.payment:write", "settings/payment", 200, HTTP_POST),
@@ -349,8 +349,8 @@ event_permission_urls = [
     (None, "questions/", 200, HTTP_GET),
     (None, "questions/2/", 404, HTTP_GET),
     ("event.items:write", "questions/2/delete", 404, HTTP_GET),
-    ("event.items:write", "questions/reorder", 400, HTTP_POST),
     ("event.items:write", "questions/add", 200, HTTP_GET),
+    (None, "questionnaires/", 200, HTTP_GET),
     (None, "quotas/", 200, HTTP_GET),
     ("event.items:write", "quotas/2/change", 404, HTTP_GET),
     ("event.items:write", "quotas/2/delete", 404, HTTP_GET),
@@ -408,6 +408,8 @@ event_permission_urls = [
     ("event.orders:read", "checkinlists/1/", 404, HTTP_GET),
     ("event.orders:write", "checkinlists/1/bulk_action", 404, HTTP_POST),
     ("event.orders:checkin", "checkinlists/1/bulk_action", 404, HTTP_POST),
+    ("event.orders:checkin", "checkinlists/1/bulk_revert", 404, HTTP_POST),
+    ("event.orders:read", "checkinlists/1/simulator", 404, HTTP_POST),
     ("event.settings.general:write", "checkinlists/add", 200, HTTP_GET),
     ("event.settings.general:write", "checkinlists/1/change", 404, HTTP_GET),
     ("event.settings.general:write", "checkinlists/1/delete", 404, HTTP_GET),
@@ -591,8 +593,8 @@ organizer_permission_urls = [
     ("event.orders:write", "organizer/dummy/banktransfer/import/", 200),
     ("event.orders:write", "organizer/dummy/banktransfer/job/1/", 404),
     ("event.orders:write", "organizer/dummy/banktransfer/action/", 200),
-    ("event.orders:write", "organizer/dummy/banktransfer/refunds/", 200),
-    ("event.orders:write", "organizer/dummy/banktransfer/export/1/", 404),
+    # ("event.orders:write", "organizer/dummy/banktransfer/refunds/", 200), special case, tested in plugin tests
+    # ("event.orders:write", "organizer/dummy/banktransfer/export/1/", 404), special case, tested in plugin tests
     ("event.orders:write", "organizer/dummy/banktransfer/sepa-export/1/", 404),
 ]
 

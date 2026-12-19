@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
-"PO-Revision-Date: 2026-07-07 09:17+0000\n"
-"Last-Translator: Hijiri Umemoto <hijiri@umemoto.org>\n"
+"POT-Creation-Date: 2026-12-15 15:35+0000\n"
+"PO-Revision-Date: 2026-12-18 13:36+0000\n"
+"Last-Translator: Yasunobu YesNo Kawaguchi <kawaguti@gmail.com>\n"
 "Language-Team: Japanese <https://translate.pretix.eu/projects/pretix/pretix-"
 "js/ja/>\n"
 "Language: ja\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js
 msgid "Marked as paid"
@@ -248,6 +248,8 @@ msgid "Redeemed"
 msgstr "引き換え済み"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -329,12 +331,14 @@ msgstr "現在入場中"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "Yes"
 msgstr "はい"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "No"
 msgstr "いいえ"
@@ -343,7 +347,14 @@ msgstr "いいえ"
 msgid "close"
 msgstr "閉じる"
 
+#: pretix/static/pretixbase/components/i18n-input.vue
+msgid "This field is required"
+msgstr "このフィールドは必須です"
+
 #: pretix/static/pretixbase/js/addressform.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "required"
 msgstr "必須"
@@ -721,6 +732,361 @@ msgstr "その他"
 #: pretix/static/pretixcontrol/js/ui/question.js
 msgid "Count"
 msgstr "カウント"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/App.vue
+msgid "Uncategorized"
+msgstr "未分類"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Contact information"
+msgstr "連絡先情報"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per order)"
+msgstr "(注文ごとに1回)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "New questionnaire"
+msgstr "新しいアンケート"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Invoice information"
+msgstr "請求書の情報"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "optional"
+msgstr "任意"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Back"
+msgstr "戻る"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview of questionnaires for product:"
+msgstr "製品のアンケートのプレビュー:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Attendee data"
+msgstr "参加者データ"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per ticket)"
+msgstr "(チケットごとに1回)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Manage questionnaires for product:"
+msgstr "製品のアンケートを管理:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview"
+msgstr "プレビュー"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Create"
+msgstr "作成"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email and phone number"
+msgstr "メールと電話番号"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email"
+msgstr "メール"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email address (repeated)"
+msgstr "メールアドレス（再入力）"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid ""
+"Please enter the same email address again to make sure you typed it "
+"correctly."
+msgstr "同じメールアドレスをもう一度入力して、正しく入力したことを確認してください。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Phone number"
+msgstr "電話番号"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Contact info settings"
+msgstr "連絡先情報の設定"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
+msgid "Your changes could not be saved due to the following errors:"
+msgstr "次のエラーのため、変更を保存できませんでした:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Customer name and invoice address"
+msgstr "顧客名と請求先住所"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "(No customer name or invoice address asked)"
+msgstr "(顧客名と請求先住所は質問しません)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Individual customer"
+msgstr "個人の顧客"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Business or institutional customer"
+msgstr "企業・団体顧客"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Company name"
+msgstr "会社名"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Name"
+msgstr "名前"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Address"
+msgstr "住所"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "ZIP code"
+msgstr "郵便番号"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "City"
+msgstr "市区町村"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Country"
+msgstr "国"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "VAT ID"
+msgstr "消費税登録番号又はVAT ID"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"Optional, but depending on the country you reside in we might need to charge "
+"you additional taxes if you do not enter it."
+msgstr ""
+"任意ですが、あなたが居住する国によっては、それを入力しない場合に追加の税金を"
+"請求する必要があるかもしれません。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Internal reference"
+msgstr "内部参考情報"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "This reference will be printed on your invoice for your convenience."
+msgstr "この参照は、お客様の便宜のために請求書に印刷されます。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Beneficiary"
+msgstr "受益者"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"More fields regarding invoice transmission might show up depending on "
+"invoicing settings and country."
+msgstr ""
+"請求書の送付に関する項目が、請求書の設定や国に応じて追加で表示されることがあ"
+"ります。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Configure invoice address form"
+msgstr "請求先住所のフォームを設定"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Configure name format"
+msgstr "名前の形式を設定"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Internal name"
+msgstr "内部名称"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "When to ask"
+msgstr "質問するタイミング"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Sales channels"
+msgstr "販売チャネル"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "All sales channels"
+msgstr "すべての販売チャネル"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Visible on products"
+msgstr "表示する製品"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Unsaved"
+msgstr "未保存"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Check-in"
+msgstr "チェックイン"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Attendee link"
+msgstr "参加者のリンク"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden"
+msgstr "非表示"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from existing data field"
+msgstr "既存のデータ項目から作る質問"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from new data field"
+msgstr "新しいデータ項目から作る質問"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Text"
+msgstr "テキスト"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Save and close"
+msgstr "保存して閉じる"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Delete"
+msgstr "削除"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "System fields"
+msgstr "システム項目"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "No fields available."
+msgstr "利用できる項目がありません。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Attendee address"
+msgstr "参加者の住所"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Individual address fields ..."
+msgstr "個別の住所項目 ..."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "User-defined data fields"
+msgstr "ユーザー定義のデータ項目"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Title"
+msgstr "題名"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Default questionnaire for creating personalized items via legacy API"
+msgstr "旧APIで個人向けの項目を作成するときの既定のアンケート"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Ask during check-in"
+msgstr "チェックイン時に質問"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden question"
+msgstr "非表示の質問"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Click and drag this button to reorder."
+msgstr "このボタンをクリックしてドラッグすると並べ替えられます。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Edit questionnaire"
+msgstr "アンケートを編集"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add question from existing data field"
+msgstr "既存のデータ項目から質問を追加"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add text block"
+msgstr "テキストブロックを追加"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Are you sure?"
+msgstr "よろしいですか？"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Shown conditionally"
+msgstr "条件付きで表示"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question"
+msgstr "質問"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Headline"
+msgstr "見出し"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Help text"
+msgstr "ヘルプテキスト"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr "質問に説明や補足が必要な場合は、ここに書いてください！"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Data field"
+msgstr "データ項目"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "System-defined field"
+msgstr "システム定義の項目"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question type"
+msgstr "質問の種類"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Manage data field details"
+msgstr "データ項目の詳細を管理"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "View answers"
+msgstr "回答を表示"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Required question"
+msgstr "必須の質問"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"Always optional if a country is selected where street addresses are not "
+"guaranteed to have this field."
+msgstr ""
+"番地にこの項目が必ず含まれるとは限らない国を選んだ場合は、常に任意になります"
+"。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Only visible if..."
+msgstr "表示する条件..."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "(always visible)"
+msgstr "(常に表示)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"No yes/no questions or choice questions are on this questionnaire before "
+"this question, therefore it cannot be dependent on other questions."
+msgstr ""
+"このアンケートでは、この質問より前に、はい/いいえの質問や選択式の質問がないた"
+"め、ほかの質問に依存させることはできません。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"the user selects a country where street addresses usually contain a state."
+msgstr "番地に通常は州・都道府県が含まれる国をユーザーが選んだ場合。"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Remove from questionnaire"
+msgstr "アンケートから外す"
 
 #: pretix/static/pretixcontrol/js/ui/subevent.js
 msgid "(one more date)"

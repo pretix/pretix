@@ -387,6 +387,8 @@ class Voucher(LoggedModel):
             raise ValidationError(_('If you want this voucher to block quota, you need to select a specific date.'))
         elif data.get('subevent') and not event.has_subevents:
             raise ValidationError(_('You can not select a subevent if your event is not an event series.'))
+        elif data.get('subevent') and data['subevent'].event != event:
+            raise ValidationError(_('The subevent does not belong to this event.'))
 
     @staticmethod
     def clean_quota_needs_checking(data, old_instance, item_changed, creating):

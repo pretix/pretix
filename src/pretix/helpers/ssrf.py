@@ -22,19 +22,35 @@
 
 import ipaddress
 
+IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
+
 _cgnat_net = ipaddress.ip_network('100.64.0.0/10')
+_nat64_net = ipaddress.ip_network('64:ff9b::/96')
+
+
+def unwrap_address(ip_addr: IPAddress) -> IPAddress:
+    if isinstance(ip_addr, ipaddress.IPv4Address):
+        return ip_addr
+
+    if mapped_ipv4 := getattr(ip_addr, "ipv4_mapped", None):
+        return mapped_ipv4
+
+    if ip_addr in _nat64_net:
+        return ipaddress.IPv4Address(int(ip_addr) & 0xFFFFFFFF)
+
+    return ip_addr
 
 
 def should_block_access(sa):
     ip_addr = ipaddress.ip_address(sa[0])
-    check_ip4 = ip_addr.ipv4_mapped if getattr(ip_addr, "ipv4_mapped", None) else ip_addr
+    ip_addr = unwrap_address(ip_addr)
     if ip_addr.is_multicast:
         return True, f"Request to multicast address {sa[0]} blocked"
     if ip_addr.is_loopback or ip_addr.is_link_local:
         return True, f"Request to local address {sa[0]} blocked"
     if ip_addr.is_private:
         return True, f"Request to private address {sa[0]} blocked"
-    if check_ip4 in _cgnat_net:
+    if ip_addr in _cgnat_net:
         return True, f"Request to RFC 6598 address {sa[0]} blocked"
 
     return False, None

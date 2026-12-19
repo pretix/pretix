@@ -155,6 +155,7 @@ class EventViewSet(viewsets.ModelViewSet):
             return self.request.auth.get_events_with_any_permission()
         elif self.request.user.is_authenticated:
             return self.request.user.get_events_with_any_permission(self.request)
+
         return Event.objects.none()
 
     def get_queryset(self):
