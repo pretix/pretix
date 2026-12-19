@@ -554,14 +554,6 @@ class Item(LoggedModel):
         ),
         default=False
     )
-    tbd_personalized = models.BooleanField(  # TODO(questionnaires-later): field to be deleted
-        verbose_name=_("Is a personalized ticket"),
-        help_text=_(
-            'Whether or not buying this product allows to enter attendee information'
-        ),
-        default=False,
-        db_column='personalized',
-    )
     generate_tickets = models.BooleanField(
         verbose_name=_("Generate tickets"),
         blank=True, null=True,
@@ -1710,10 +1702,6 @@ class Question(LoggedModel):
         verbose_name=_("Internal name"),
         max_length=255,
     )
-    tbd_question = I18nTextField(  # TODO(questionnaires-later) : to be removed
-        verbose_name=_("Internal name"),
-        null=True, blank=True, db_column="question",
-    )
     identifier = models.CharField(
         max_length=190,
         verbose_name=_("Internal identifier"),
@@ -1731,40 +1719,10 @@ class Question(LoggedModel):
         choices=FieldType.choices,
         verbose_name=_("Question type")
     )
-    tbd_required = models.BooleanField(  # TODO(questionnaires-later) : to be removed, -> QuestionnaireRow
-        default=False,
-        verbose_name=_("Required question"),
-        db_column="required",
-    )
-    tbd_items = models.ManyToManyField(  # TODO(questionnaires-later) : to be removed, -> Questionnaire
-        Item,
-        related_name='tbd_questions',
-        verbose_name=_("Products"),
-        blank=True,
-        help_text=_('This question will be asked to buyers of the selected products'),
-        db_table="pretixbase_question_items",
-    )
-    tbd_position = models.PositiveIntegerField(  # TODO(questionnaires-later) : to be removed, -> Questionnaire + QuestionnaireRow
-        default=0,
-        verbose_name=_("Position"),
-        db_column="position",
-    )
-    tbd_ask_during_checkin = models.BooleanField(  # TODO(questionnaires-later) : to be removed
-        verbose_name=_('Ask during check-in instead of in the ticket buying process'),
-        help_text=_('Not supported by all check-in apps for all question types.'),
-        default=False,
-        db_column="ask_during_checkin",
-    )
     show_during_checkin = models.BooleanField(
         verbose_name=_('Show answer during check-in'),
         help_text=_('Not supported by all check-in apps for all question types.'),
         default=False
-    )
-    tbd_hidden = models.BooleanField(  # to be removed
-        verbose_name=_('Hidden question'),
-        help_text=_('This question will only show up in the backend.'),
-        default=False,
-        db_column="hidden",
     )
     print_on_invoice = models.BooleanField(
         verbose_name=_('Print answer on invoices'),
@@ -1774,10 +1732,6 @@ class Question(LoggedModel):
         verbose_name=_('Label on invoice'),
         null=True, blank=True,
     )
-    dependency_question = models.ForeignKey(  # TODO(questionnaires-later) : to be removed, -> QuestionnaireRow
-        'Question', null=True, blank=True, on_delete=models.SET_NULL, related_name='dependent_questions'
-    )
-    dependency_values = MultiStringField(default=[])  # TODO(questionnaires-later) : to be removed, -> QuestionnaireRow
     valid_number_min = models.DecimalField(decimal_places=6, max_digits=30, null=True, blank=True,
                                            verbose_name=_('Minimum value'),
                                            help_text=_('Currently not supported in our apps and during check-in'))
