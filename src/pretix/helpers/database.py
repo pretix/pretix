@@ -33,7 +33,6 @@ from django.db.models import (
     OrderBy, Value,
 )
 from django.dispatch import receiver
-from django.utils.functional import lazy
 
 logger = logging.getLogger(__name__)
 
