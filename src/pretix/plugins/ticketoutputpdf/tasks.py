@@ -28,7 +28,7 @@ from django.db.models import Prefetch, prefetch_related_objects
 from pypdf import PdfWriter
 
 from pretix.base.models import (
-    CachedFile, Checkin, Event, EventMetaValue, ItemMetaValue,
+    CachedFile, Checkin, Event, EventMetaValue, ItemMetaValue, ItemVariation,
     ItemVariationMetaValue, OrderPosition, SalesChannel, SubEventMetaValue,
     cachedfile_name,
 )
@@ -97,7 +97,7 @@ def bulk_render(event: Event, fileid: int, parts: list) -> int:
                         Prefetch('meta_values', ItemMetaValue.objects.select_related('property'),
                                  to_attr='meta_values_cached')
                     )),
-                    Prefetch('variation', queryset=event.items.prefetch_related(
+                    Prefetch('variation', queryset=ItemVariation.objects.prefetch_related(
                         Prefetch('meta_values', ItemVariationMetaValue.objects.select_related('property'),
                                  to_attr='meta_values_cached')
                     )),

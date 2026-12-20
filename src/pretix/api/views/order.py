@@ -1179,7 +1179,7 @@ class OrderPositionViewSetMixin:
                                 Prefetch('meta_values', ItemMetaValue.objects.select_related('property'),
                                          to_attr='meta_values_cached')
                             )),
-                            Prefetch('variation', queryset=self.request.event.items.prefetch_related(
+                            Prefetch('variation', queryset=ItemVariation.objects.prefetch_related(
                                 Prefetch('meta_values', ItemVariationMetaValue.objects.select_related('property'),
                                          to_attr='meta_values_cached')
                             )),
