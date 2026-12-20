@@ -46,8 +46,7 @@ from tests.const import SAMPLE_PNG
 
 from pretix.base.models import (
     CartPosition, InvoiceAddress, Item, ItemAddOn, ItemBundle, ItemCategory,
-    ItemProgramTime, ItemVariation, Order, OrderPosition, Question,
-    QuestionOption, Quota,
+    ItemProgramTime, ItemVariation, Order, OrderPosition, Quota,
 )
 from pretix.base.models.orders import OrderFee
 from pretix.testutils.queries import assert_num_queries
@@ -284,13 +283,27 @@ def item(event):
 
 
 @pytest.fixture
-def item2(event2):
+def item_on_event2(event2):
     return event2.items.create(name="Budget Ticket", default_price=23)
 
 
 @pytest.fixture
-def item3(event):
+def item2(event):
     return event.items.create(name="Budget Ticket", default_price=23)
+
+
+@pytest.fixture
+def questionnaire(event, item):
+    questionnaire = event.questionnaires.create(type='position_purchase', internal_name='Clothes questions')
+    questionnaire.items.add(item)
+    return questionnaire
+
+
+@pytest.fixture
+def personalized_item(event, questionnaire):
+    item = event.items.create(name="Personalized Ticket", default_price=23, admission=True)
+    item.questionnaires.set([event.get_or_create_default_questionnaire(), questionnaire])
+    return item
 
 
 TEST_ITEM_RES = {
@@ -358,14 +371,16 @@ TEST_ITEM_RES = {
     "validity_dynamic_duration_months": None,
     "validity_dynamic_start_choice": False,
     "validity_dynamic_start_choice_day_limit": None,
+    "questionnaires": [],
 }
 
 
 @pytest.mark.django_db
-def test_item_list(token_client, organizer, event, team, item):
+def test_item_list(token_client, organizer, event, team, item, questionnaire):
     cat = event.categories.create(name="foo")
     res = dict(TEST_ITEM_RES)
     res["id"] = item.pk
+    res["questionnaires"] = [questionnaire.pk]
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
     assert [res] == resp.data['results']
@@ -424,16 +439,17 @@ def test_item_list(token_client, organizer, event, team, item):
 
 
 @pytest.mark.django_db
-def test_item_list_queries(token_client, organizer, event, team, item, item3):
-    with assert_num_queries(16):
+def test_item_list_queries(token_client, organizer, event, team, item, item2, personalized_item):
+    with assert_num_queries(17):
         resp = token_client.get('/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug))
         assert resp.status_code == 200
 
 
 @pytest.mark.django_db
-def test_item_detail(token_client, organizer, event, team, item):
+def test_item_detail(token_client, organizer, event, team, item, questionnaire):
     res = dict(TEST_ITEM_RES)
     res["id"] = item.pk
+    res["questionnaires"] = [questionnaire.pk]
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug,
                                                                                item.pk))
     assert resp.status_code == 200
@@ -441,11 +457,12 @@ def test_item_detail(token_client, organizer, event, team, item):
 
 
 @pytest.mark.django_db
-def test_item_detail_variations(token_client, organizer, event, team, item):
+def test_item_detail_variations(token_client, organizer, event, team, item, questionnaire):
     with scopes_disabled():
         var = item.variations.create(value="Children")
         res = dict(TEST_ITEM_RES)
         res["id"] = item.pk
+        res["questionnaires"] = [questionnaire.pk]
         res["variations"] = [{
             "id": var.pk,
             "value": {"en": "Children"},
@@ -480,11 +497,12 @@ def test_item_detail_variations(token_client, organizer, event, team, item):
 
 
 @pytest.mark.django_db
-def test_item_detail_addons(token_client, organizer, event, team, item, category):
+def test_item_detail_addons(token_client, organizer, event, team, item, category, questionnaire):
     item.addons.create(addon_category=category)
     res = dict(TEST_ITEM_RES)
 
     res["id"] = item.pk
+    res["questionnaires"] = [questionnaire.pk]
     res["addons"] = [{
         "addon_category": category.pk,
         "min_count": 0,
@@ -500,13 +518,14 @@ def test_item_detail_addons(token_client, organizer, event, team, item, category
 
 
 @pytest.mark.django_db
-def test_item_detail_bundles(token_client, organizer, event, team, item, category):
+def test_item_detail_bundles(token_client, organizer, event, team, item, category, questionnaire):
     with scopes_disabled():
         i = event.items.create(name="Included thing", default_price=2)
         item.bundles.create(bundled_item=i, count=1, designated_price=2)
     res = dict(TEST_ITEM_RES)
 
     res["id"] = item.pk
+    res["questionnaires"] = [questionnaire.pk]
     res["bundles"] = [{
         "bundled_item": i.pk,
         "bundled_variation": None,
@@ -520,13 +539,14 @@ def test_item_detail_bundles(token_client, organizer, event, team, item, categor
 
 
 @pytest.mark.django_db
-def test_item_detail_program_times(token_client, organizer, event, team, item, category):
+def test_item_detail_program_times(token_client, organizer, event, team, item, category, questionnaire):
     with scopes_disabled():
         item.program_times.create(item=item, start=datetime(2017, 12, 27, 0, 0, 0, tzinfo=timezone.utc),
                                   end=datetime(2017, 12, 28, 0, 0, 0, tzinfo=timezone.utc))
     res = dict(TEST_ITEM_RES)
 
     res["id"] = item.pk
+    res["questionnaires"] = [questionnaire.pk]
     res["program_times"] = [{
         "start": "2017-12-27T00:00:00Z",
         "end": "2017-12-28T00:00:00Z",
@@ -540,39 +560,39 @@ def test_item_detail_program_times(token_client, organizer, event, team, item, c
 
 @pytest.mark.django_db
 def test_item_create(token_client, organizer, event, item, category, taxrule, membership_type):
+    create_data = {
+        "category": category.pk,
+        "name": {
+            "en": "Ticket"
+        },
+        "active": True,
+        "sales_channels": ["web", "bar"],
+        "description": None,
+        "default_price": "23.00",
+        "free_price": False,
+        "tax_rate": "19.00",
+        "tax_rule": taxrule.pk,
+        "admission": True,
+        "issue_giftcard": False,
+        "position": 0,
+        "picture": None,
+        "available_from": None,
+        "available_until": None,
+        "require_voucher": False,
+        "hide_without_voucher": False,
+        "allow_cancel": True,
+        "min_per_order": None,
+        "max_per_order": None,
+        "checkin_attention": False,
+        "has_variations": True,
+        "require_membership_types": [membership_type.pk],
+        "meta_data": {
+            "day": "Wednesday"
+        }
+    }
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug),
-        {
-            "category": category.pk,
-            "name": {
-                "en": "Ticket"
-            },
-            "active": True,
-            "sales_channels": ["web", "bar"],
-            "description": None,
-            "default_price": "23.00",
-            "free_price": False,
-            "tax_rate": "19.00",
-            "tax_rule": taxrule.pk,
-            "admission": True,
-            "issue_giftcard": False,
-            "position": 0,
-            "picture": None,
-            "available_from": None,
-            "available_until": None,
-            "require_voucher": False,
-            "hide_without_voucher": False,
-            "allow_cancel": True,
-            "min_per_order": None,
-            "max_per_order": None,
-            "checkin_attention": False,
-
-            "has_variations": True,
-            "require_membership_types": [membership_type.pk],
-            "meta_data": {
-                "day": "Wednesday"
-            }
-        },
+        create_data,
         format='json'
     )
     assert resp.status_code == 201
@@ -582,7 +602,24 @@ def test_item_create(token_client, organizer, event, item, category, taxrule, me
         assert sorted(i.limit_sales_channels.values_list("identifier", flat=True)) == ["bar", "web"]
         assert i.meta_data == {'day': 'Wednesday'}
         assert i.require_membership_types.count() == 1
-        assert i.personalized is True  # auto-set for backwards-compatibility
+        assert i.questionnaires.count() == 0  # no auto-add to Attendee data questionnaire, we removed the `personalized` default
+        assert i.admission is True
+
+    create_data['personalized'] = True
+    resp = token_client.post(
+        '/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug),
+        create_data,
+        format='json'
+    )
+    assert resp.status_code == 201
+    with scopes_disabled():
+        i = Item.objects.get(pk=resp.data['id'])
+        assert not i.all_sales_channels
+        assert sorted(i.limit_sales_channels.values_list("identifier", flat=True)) == ["bar", "web"]
+        assert i.meta_data == {'day': 'Wednesday'}
+        assert i.require_membership_types.count() == 1
+        assert i.questionnaires.count() == 1  # add to Attendee data questionnaire if `personalized` == true
+        assert i.questionnaires.get().compat_personalization
         assert i.admission is True
 
 
@@ -1012,7 +1049,7 @@ def test_item_create_with_addon(token_client, organizer, event, item, category, 
 
 
 @pytest.mark.django_db
-def test_item_create_with_bundle(token_client, organizer, event, item, category, item2, taxrule):
+def test_item_create_with_bundle(token_client, organizer, event, item, category, item_on_event2, taxrule):
     with scopes_disabled():
         i = event.items.create(name="Included thing", default_price=2)
     resp = token_client.post(
@@ -1090,7 +1127,7 @@ def test_item_create_with_bundle(token_client, organizer, event, item, category,
             "has_variations": True,
             "bundles": [
                 {
-                    "bundled_item": item2.pk,
+                    "bundled_item": item_on_event2.pk,
                     "bundled_variation": None,
                     "count": 2,
                     "designated_price": "3.00",
@@ -1103,7 +1140,7 @@ def test_item_create_with_bundle(token_client, organizer, event, item, category,
     assert resp.content.decode() == '{"bundles":["The bundled item must belong to the same event as the item."]}'
 
     with scopes_disabled():
-        v = item2.variations.create(value="foo")
+        v = item_on_event2.variations.create(value="foo")
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug),
         {
@@ -1144,7 +1181,7 @@ def test_item_create_with_bundle(token_client, organizer, event, item, category,
     assert resp.status_code == 400
     assert resp.content.decode() == '{"bundles":["The chosen variation does not belong to this item."]}'
     with scopes_disabled():
-        v = item2.variations.create(value="foo")
+        v = item_on_event2.variations.create(value="foo")
 
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/'.format(organizer.slug, event.slug),
@@ -1239,7 +1276,7 @@ def test_item_create_with_product_time(token_client, organizer, event, item, cat
 
 
 @pytest.mark.django_db(transaction=True)
-def test_item_update(token_client, organizer, event, item, category, item2, category2, taxrule2):
+def test_item_update(token_client, organizer, event, item, category, item_on_event2, category2, taxrule2):
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
         {
@@ -1321,7 +1358,7 @@ def test_item_update(token_client, organizer, event, item, category, item2, cate
         {
             "bundles": [
                 {
-                    "bundled_item": item2.pk,
+                    "bundled_item": item_on_event2.pk,
                     "bundled_variation": None,
                     "count": 2,
                     "designated_price": "3.00",
@@ -1334,7 +1371,6 @@ def test_item_update(token_client, organizer, event, item, category, item2, cate
     assert resp.content.decode() == '{"non_field_errors":["Updating add-ons, bundles, program times or variations via ' \
                                     'PATCH/PUT is not supported. Please use the dedicated nested endpoint."]}'
 
-    item.personalized = True
     item.admission = True
     item.save()
 
@@ -1353,7 +1389,6 @@ def test_item_update(token_client, organizer, event, item, category, item2, cate
 
     item.refresh_from_db()
     assert item.admission
-    assert item.personalized
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
@@ -1370,13 +1405,36 @@ def test_item_update(token_client, organizer, event, item, category, item2, cate
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
         {
+            "admission": True,
+            "personalized": True,
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.content.decode() == '{"personalized":{"personalized":["Deprecated field \\"personalized\\" can not be updated."]}}'
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
+        {
             "admission": False,
             "personalized": True,
         },
         format='json'
     )
     assert resp.status_code == 400
-    assert resp.content.decode() == '{"non_field_errors":["Only admission products can currently be personalized."]}'
+    assert resp.content.decode() == '{"personalized":{"personalized":["Deprecated field \\"personalized\\" can not be updated."]}}'
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
+        {
+            "admission": False,
+            "personalized": False,
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    item.refresh_from_db()
+    assert not item.admission
 
     resp = token_client.patch(
         '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, item.pk),
@@ -1388,7 +1446,66 @@ def test_item_update(token_client, organizer, event, item, category, item2, cate
     assert resp.status_code == 200
     item.refresh_from_db()
     assert not item.admission
-    assert not item.personalized  # also set for backwards compatibility
+
+
+@pytest.mark.django_db(transaction=True)
+def test_item_update_personalized(token_client, organizer, event, personalized_item):
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug,
+                                                                               personalized_item.pk))
+    assert resp.status_code == 200
+    assert resp.data['admission'] is True
+    assert resp.data['personalized'] is True
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, personalized_item.pk),
+        {
+            "admission": True,
+            "personalized": False,
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.content.decode() == '{"personalized":{"personalized":["Deprecated field \\"personalized\\" can not be updated."]}}'
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, personalized_item.pk),
+        {
+            "admission": False,
+            "personalized": False,
+        },
+        format='json'
+    )
+    assert resp.status_code == 400
+    assert resp.content.decode() == '{"personalized":{"personalized":["Deprecated field \\"personalized\\" can not be updated."]}}'
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, personalized_item.pk),
+        {
+            "admission": False,
+            "personalized": True,
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    personalized_item.refresh_from_db()
+    assert not personalized_item.admission
+
+    resp = token_client.patch(
+        '/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug, personalized_item.pk),
+        {
+            "admission": False
+        },
+        format='json'
+    )
+    assert resp.status_code == 200
+    personalized_item.refresh_from_db()
+    assert not personalized_item.admission
+
+    resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/'.format(organizer.slug, event.slug,
+                                                                               personalized_item.pk))
+    assert resp.status_code == 200
+    assert resp.data['admission'] is False
+    assert resp.data['personalized'] is True
 
 
 @pytest.mark.django_db
@@ -1548,10 +1665,10 @@ def variations(item):
 
 
 @pytest.fixture
-def variations2(item2):
+def variations2(item_on_event2):
     v = []
-    v.append(item2.variations.create(value="ChildB1"))
-    v.append(item2.variations.create(value="ChildB2"))
+    v.append(item_on_event2.variations.create(value="ChildB1"))
+    v.append(item_on_event2.variations.create(value="ChildB2"))
     return v
 
 
@@ -1708,7 +1825,7 @@ def test_variations_create_not_allowed(token_client, organizer, event, item):
 
 
 @pytest.mark.django_db
-def test_variations_update(token_client, organizer, event, item, item3, variation):
+def test_variations_update(token_client, organizer, event, item, item2, variation):
     res = dict(TEST_VARIATIONS_UPDATE)
     res["id"] = variation.pk
     res["price"] = "20.00"
@@ -1736,7 +1853,7 @@ def test_variations_update(token_client, organizer, event, item, item3, variatio
 
     # Variation exists but do not belong to item
     resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/items/{}/variations/{}/'.format(organizer.slug, event.slug, item3.pk, variation.pk),
+        '/api/v1/organizers/{}/events/{}/items/{}/variations/{}/'.format(organizer.slug, event.slug, item2.pk, variation.pk),
         {
             "position": 1
         },
@@ -1793,8 +1910,8 @@ def test_only_variation_not_delete(token_client, organizer, event, item, variati
 
 
 @pytest.fixture
-def bundle(item, item3, category):
-    return item.bundles.create(bundled_item=item3, count=1, designated_price=2)
+def bundle(item, item2, category):
+    return item.bundles.create(bundled_item=item2, count=1, designated_price=2)
 
 
 TEST_BUNDLE_RES = {
@@ -1806,10 +1923,10 @@ TEST_BUNDLE_RES = {
 
 
 @pytest.mark.django_db
-def test_bundles_list(token_client, organizer, event, item, bundle, item3):
+def test_bundles_list(token_client, organizer, event, item, bundle, item2):
     res = dict(TEST_BUNDLE_RES)
     res["id"] = bundle.pk
-    res["bundled_item"] = item3.pk
+    res["bundled_item"] = item2.pk
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug,
                                                                                        item.pk))
     assert resp.status_code == 200
@@ -1817,10 +1934,10 @@ def test_bundles_list(token_client, organizer, event, item, bundle, item3):
 
 
 @pytest.mark.django_db
-def test_bundles_detail(token_client, organizer, event, item, bundle, item3):
+def test_bundles_detail(token_client, organizer, event, item, bundle, item2):
     res = dict(TEST_BUNDLE_RES)
     res["id"] = bundle.pk
-    res["bundled_item"] = item3.pk
+    res["bundled_item"] = item2.pk
     resp = token_client.get('/api/v1/organizers/{}/events/{}/items/{}/bundles/{}/'.format(organizer.slug, event.slug,
                                                                                           item.pk, bundle.pk))
     assert resp.status_code == 200
@@ -1828,11 +1945,11 @@ def test_bundles_detail(token_client, organizer, event, item, bundle, item3):
 
 
 @pytest.mark.django_db
-def test_bundles_create(token_client, organizer, event, item, item2, item3):
+def test_bundles_create(token_client, organizer, event, item, item_on_event2, item2):
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug, item.pk),
         {
-            "bundled_item": item3.pk,
+            "bundled_item": item2.pk,
             "bundled_variation": None,
             "count": 1,
             "designated_price": "1.50",
@@ -1842,7 +1959,7 @@ def test_bundles_create(token_client, organizer, event, item, item2, item3):
     assert resp.status_code == 201
     with scopes_disabled():
         b = ItemBundle.objects.get(pk=resp.data['id'])
-    assert b.bundled_item == item3
+    assert b.bundled_item == item2
     assert b.bundled_variation is None
     assert b.designated_price == 1.5
     assert b.count == 1
@@ -1850,7 +1967,7 @@ def test_bundles_create(token_client, organizer, event, item, item2, item3):
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug, item.pk),
         {
-            "bundled_item": item2.pk,
+            "bundled_item": item_on_event2.pk,
             "bundled_variation": None,
             "count": 1,
             "designated_price": "1.50",
@@ -1874,11 +1991,11 @@ def test_bundles_create(token_client, organizer, event, item, item2, item3):
     assert resp.content.decode() == '{"non_field_errors":["The bundled item must not be the same item as the bundling one."]}'
 
     with scopes_disabled():
-        item3.bundles.create(bundled_item=item, count=1, designated_price=3)
+        item2.bundles.create(bundled_item=item, count=1, designated_price=3)
     resp = token_client.post(
         '/api/v1/organizers/{}/events/{}/items/{}/bundles/'.format(organizer.slug, event.slug, item.pk),
         {
-            "bundled_item": item3.pk,
+            "bundled_item": item2.pk,
             "bundled_variation": None,
             "count": 1,
             "designated_price": "1.50",
@@ -1916,11 +2033,6 @@ def test_bundles_delete(token_client, organizer, event, item, bundle):
 @pytest.fixture
 def addon(item, category):
     return item.addons.create(addon_category=category, min_count=0, max_count=10, position=1)
-
-
-@pytest.fixture
-def option(question):
-    return question.options.create(answer='XL', identifier='LVETRWVU')
 
 
 TEST_ADDONS_RES = {
@@ -2268,11 +2380,11 @@ TEST_QUOTA_RES = {
 
 
 @pytest.mark.django_db
-def test_quota_list(token_client, organizer, event, quota, item, item3, subevent):
-    quota.items.add(item3)
+def test_quota_list(token_client, organizer, event, quota, item, item2, subevent):
+    quota.items.add(item2)
     res = dict(TEST_QUOTA_RES)
     res["id"] = quota.pk
-    res["items"] = [item.pk, item3.pk]
+    res["items"] = [item.pk, item2.pk]
 
     resp = token_client.get('/api/v1/organizers/{}/events/{}/quotas/'.format(organizer.slug, event.slug))
     assert resp.status_code == 200
@@ -2291,7 +2403,7 @@ def test_quota_list(token_client, organizer, event, quota, item, item3, subevent
     assert [] == resp.data['results']
 
     resp = token_client.get(
-        '/api/v1/organizers/{}/events/{}/quotas/?items__in={},{},0'.format(organizer.slug, event.slug, item.pk, item3.pk))
+        '/api/v1/organizers/{}/events/{}/quotas/?items__in={},{},0'.format(organizer.slug, event.slug, item.pk, item2.pk))
     assert [res] == resp.data['results']
     resp = token_client.get(
         '/api/v1/organizers/{}/events/{}/quotas/?items__in=0'.format(organizer.slug, event.slug))
@@ -2540,537 +2652,3 @@ def test_quota_availability(token_client, organizer, event, quota, item):
             'total_size': 200,
             'paid_orders': 0,
             'waiting_list': 0} == resp.data
-
-
-@pytest.fixture
-def question(event, item):
-    q = event.questions.create(
-        question="T-Shirt size", type="C", identifier="ABC", help_text="This is an example question"
-    )
-    q.items.add(item)
-    q.options.create(answer="XL", identifier="LVETRWVU")
-    return q
-
-
-TEST_QUESTION_RES = {
-    "question": {"en": "T-Shirt size"},
-    "type": "C",
-    "required": False,
-    "items": [],
-    "ask_during_checkin": False,
-    "show_during_checkin": False,
-    "hidden": False,
-    "print_on_invoice": False,
-    "identifier": "ABC",
-    "position": 0,
-    "dependency_question": None,
-    "dependency_value": None,
-    "dependency_values": [],
-    "valid_number_min": None,
-    "valid_number_max": None,
-    "valid_date_min": None,
-    "valid_date_max": None,
-    "valid_datetime_min": None,
-    "valid_datetime_max": None,
-    "valid_file_portrait": False,
-    "valid_string_length_min": None,
-    "valid_string_length_max": None,
-    "help_text": {"en": "This is an example question"},
-    "options": [
-        {
-            "id": 0,
-            "position": 0,
-            "identifier": "LVETRWVU",
-            "answer": {"en": "XL"}
-        }
-    ]
-}
-
-
-@pytest.mark.django_db
-def test_question_list(token_client, organizer, event, question, item):
-    res = dict(TEST_QUESTION_RES)
-    res["id"] = question.pk
-    res["items"] = [item.pk]
-    res["options"][0]["id"] = question.options.first().pk
-
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug))
-    assert resp.status_code == 200
-    assert [res] == resp.data['results']
-
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?required=false'.format(
-        organizer.slug, event.slug
-    ))
-    assert [res] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?ask_during_checkin=false'.format(
-        organizer.slug, event.slug
-    ))
-    assert [res] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?identifier=ABC'.format(
-        organizer.slug, event.slug
-    ))
-    assert [res] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?required=true'.format(
-        organizer.slug, event.slug
-    ))
-    assert [] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?ask_during_checkin=true'.format(
-        organizer.slug, event.slug
-    ))
-    assert [] == resp.data['results']
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/?identifier=DEF'.format(
-        organizer.slug, event.slug
-    ))
-    assert [] == resp.data['results']
-
-
-@pytest.mark.django_db
-def test_question_detail(token_client, organizer, event, question, item):
-    res = dict(TEST_QUESTION_RES)
-
-    res["id"] = question.pk
-    res["items"] = [item.pk]
-    res["options"][0]["id"] = question.options.first().pk
-
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug,
-                                                                                   question.pk))
-    assert resp.status_code == 200
-    assert res == resp.data
-
-
-@pytest.mark.django_db
-def test_question_create(token_client, organizer, event, event2, item):
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "identifier": None
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        question = Question.objects.get(pk=resp.data['id'])
-        assert question.question == "What's your name?"
-        assert question.type == "S"
-        assert question.identifier is not None
-        assert len(question.items.all()) == 1
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event2.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "identifier": None
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"non_field_errors":["One or more items do not belong to this event."]}'
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "identifier": question.identifier
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"identifier":["This identifier is already used for a different question."]}'
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "dependency_question": question.pk,
-            "dependency_value": "1",
-            "identifier": None
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"dependency_question":["Question dependencies can only be set to boolean or choice questions."]}'
-
-    question.type = Question.TYPE_BOOLEAN
-    question.save()
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": True,
-            "dependency_question": question.pk,
-            "dependency_value": "1",
-            "identifier": None
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"non_field_errors":["Dependencies are not supported during check-in."]}'
-
-    question.type = Question.TYPE_BOOLEAN
-    question.save()
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "dependency_question": question.pk,
-            "dependency_value": "1",
-            "identifier": None
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        q2 = Question.objects.get(pk=resp.data['id'])
-    assert q2.dependency_question == question
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "identifier": None,
-            "dependency_question": None,
-            "dependency_values": [],
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        question = Question.objects.get(pk=resp.data['id'])
-        assert question.question == "What's your name?"
-        assert question.type == "S"
-        assert question.identifier is not None
-        assert len(question.items.all()) == 1
-        assert question.dependency_question is None
-        assert question.dependency_values == []
-
-
-@pytest.mark.django_db
-def test_question_update(token_client, organizer, event, question):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "question": "What's your shoe size?",
-            "type": "N",
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-    with scopes_disabled():
-        question = Question.objects.get(pk=resp.data['id'])
-    assert question.question == "What's your shoe size?"
-    assert question.type == "N"
-
-
-@pytest.mark.django_db
-def test_question_update_type_changes(token_client, organizer, event, question):
-    # Allowed because no answers exist
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "type": "B",
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-
-    with scopes_disabled():
-        question.answers.create(answer="12")
-
-    # Allowed change
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "type": "S",
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-
-    # Forbidden change
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "type": "B",
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == ('{"type":["The system already contains answers to this question that are not '
-                                     'compatible with changing the type of question without data loss. Consider hiding '
-                                     'this question and creating a new one instead."]}')
-
-
-@pytest.mark.django_db
-def test_question_update_circular_dependency(token_client, organizer, event, question):
-    with scopes_disabled():
-        q2 = event.questions.create(question="T-Shirt size", type="B", identifier="FOO", dependency_question=question)
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "dependency_question": q2.pk
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"non_field_errors":["Circular dependency between questions detected."]}'
-
-
-@pytest.mark.django_db
-def test_question_self_dependency(token_client, organizer, event, question):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "dependency_question": question.pk
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"dependency_question":["A question cannot depend on itself."]}'
-
-
-@pytest.mark.django_db
-def test_question_update_options(token_client, organizer, event, question, item):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "options": [
-            ]
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"non_field_errors":["Updating options via PATCH/PUT is not supported. Please use the dedicated nested endpoint."]}'
-
-
-@pytest.mark.django_db
-def test_question_delete(token_client, organizer, event, question):
-    resp = token_client.delete('/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk))
-    assert resp.status_code == 204
-    with scopes_disabled():
-        assert not event.questions.filter(pk=question.id).exists()
-
-
-@pytest.mark.django_db
-def test_question_update_dependency_values(token_client, organizer, event, question):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "dependency_values": ["a", "b"]
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-    question.refresh_from_db()
-    assert question.dependency_values == ["a", "b"]
-
-
-@pytest.mark.django_db
-def test_question_update_dependency_value_legacy(token_client, organizer, event, question):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "dependency_value": "a"
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-    question.refresh_from_db()
-    assert question.dependency_values == ["a"]
-
-
-@pytest.mark.django_db
-def test_question_update_dependency_value_legacy_conflict(token_client, organizer, event, question):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "dependency_values": ["a", "b"],
-            "dependency_value": "a"
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-    question.refresh_from_db()
-    assert question.dependency_values == ["a"]
-
-
-TEST_OPTIONS_RES = {
-    "identifier": "LVETRWVU",
-    "answer": {"en": "XL"},
-    "position": 0
-}
-
-
-@pytest.mark.django_db
-def test_options_list(token_client, organizer, event, question, option):
-    res = dict(TEST_OPTIONS_RES)
-    res["id"] = option.pk
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/{}/options/'.format(
-        organizer.slug, event.slug, question.pk)
-    )
-    assert resp.status_code == 200
-    assert res['identifier'] == resp.data['results'][0]['identifier']
-    assert res['answer'] == resp.data['results'][0]['answer']
-
-
-@pytest.mark.django_db
-def test_options_detail(token_client, organizer, event, question, option):
-    res = dict(TEST_OPTIONS_RES)
-    res["id"] = option.pk
-    resp = token_client.get('/api/v1/organizers/{}/events/{}/questions/{}/options/{}/'.format(
-        organizer.slug, event.slug, question.pk, option.pk
-    ))
-    assert resp.status_code == 200
-    assert res == resp.data
-
-
-@pytest.mark.django_db
-def test_options_create(token_client, organizer, event, question):
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/{}/options/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "identifier": "DFEMJWMJ",
-            "answer": "A",
-            "position": 0
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        option = QuestionOption.objects.get(pk=resp.data['id'])
-    assert option.answer == "A"
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/{}/options/'.format(organizer.slug, event.slug, question.pk),
-        {
-            "identifier": "DFEMJWMJ",
-            "answer": "A",
-            "position": 0
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"identifier":["The identifier \\"DFEMJWMJ\\" is already used for a different option."]}'
-
-
-@pytest.mark.django_db
-def test_options_update(token_client, organizer, event, question, option):
-    resp = token_client.patch(
-        '/api/v1/organizers/{}/events/{}/questions/{}/options/{}/'.format(organizer.slug, event.slug, question.pk, option.pk),
-        {
-            "answer": "B",
-        },
-        format='json'
-    )
-    assert resp.status_code == 200
-    with scopes_disabled():
-        a = QuestionOption.objects.get(pk=option.pk)
-    assert a.answer == "B"
-
-
-@pytest.mark.django_db
-def test_options_delete(token_client, organizer, event, question, option):
-    resp = token_client.delete('/api/v1/organizers/{}/events/{}/questions/{}/options/{}/'.format(
-        organizer.slug, event.slug, question.pk, option.pk
-    ))
-    assert resp.status_code == 204
-    with scopes_disabled():
-        assert not question.options.filter(pk=option.id).exists()
-
-
-@pytest.mark.django_db
-def test_question_create_with_option(token_client, organizer, event, item):
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "identifier": None,
-            "options": [
-                {
-                    "identifier": None,
-                    "answer": {"en": "A"},
-                    "position": 0,
-                },
-                {
-                    "identifier": None,
-                    "answer": {"en": "B"},
-                    "position": 1,
-                },
-            ]
-        },
-        format='json'
-    )
-    assert resp.status_code == 201
-    with scopes_disabled():
-        question = Question.objects.get(pk=resp.data['id'])
-        assert str(question.options.first().answer) == "A"
-        assert question.options.first().identifier is not None
-        assert str(question.options.last().answer) == "B"
-        assert 2 == question.options.count()
-
-    resp = token_client.post(
-        '/api/v1/organizers/{}/events/{}/questions/'.format(organizer.slug, event.slug),
-        {
-            "question": "What's your name?",
-            "type": "S",
-            "required": True,
-            "items": [item.pk],
-            "position": 0,
-            "ask_during_checkin": False,
-            "identifier": None,
-            "options": [
-                {
-                    "identifier": "ABC",
-                    "answer": {"en": "A"},
-                    "position": 0,
-                },
-                {
-                    "identifier": "ABC",
-                    "answer": {"en": "B"},
-                    "position": 1,
-                },
-            ]
-        },
-        format='json'
-    )
-    assert resp.status_code == 400
-    assert resp.content.decode() == '{"options":["The identifier \\"ABC\\" is already used for a different option."]}'

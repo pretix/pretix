@@ -351,6 +351,12 @@ class EventWizard(SafeSessionWizardView):
                         name=_('Default'),
                         all_products=True
                     )
+
+            event.settings.set('timezone', basics_data['timezone'])
+            event.settings.set('locale', basics_data['locale'])
+            event.settings.set('locales', foundation_data['locales'])
+
+            if not copy_from_event:
                 event.set_defaults()
 
             if basics_data['tax_rate'] is not None:
@@ -364,10 +370,6 @@ class EventWizard(SafeSessionWizardView):
                         rate=basics_data['tax_rate'],
                         default=not default_tax_rule,
                     )
-
-            event.settings.set('timezone', basics_data['timezone'])
-            event.settings.set('locale', basics_data['locale'])
-            event.settings.set('locales', foundation_data['locales'])
 
         if copy_from_event or event.has_subevents or not QuickSetupView.user_has_permission(self.request, event):
             return redirect(reverse('control:event.settings', kwargs={
