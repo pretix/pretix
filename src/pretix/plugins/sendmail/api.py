@@ -39,6 +39,10 @@ class RuleSerializer(I18nAwareModelSerializer):
                   'offset_to_event_end', 'offset_is_after', 'send_to', 'enabled']
         read_only_fields = ['id']
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['limit_products'].child_relation.queryset = self.context['event'].items.all()
+
     def to_internal_value(self, data):
         if "restrict_to_status" not in data:
             if "include_pending" in data:
@@ -115,6 +119,11 @@ class RuleViewSet(viewsets.ModelViewSet):
     ordering = ('id',)
     ordering_fields = ('id',)
     permission = 'event.settings.general:write'
+
+    def get_serializer_context(self):
+        return super().get_serializer_context() | {
+            "event": self.request.event,
+        }
 
     def get_queryset(self):
         return Rule.objects.filter(event=self.request.event)

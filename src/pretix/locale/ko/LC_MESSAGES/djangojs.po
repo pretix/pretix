@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-30 07:26+0000\n"
+"POT-Creation-Date: 2026-12-15 15:35+0000\n"
 "PO-Revision-Date: 2026-12-07 05:00+0000\n"
 "Last-Translator: Sungjoon Moon <sumoon@seoulsaram.org>\n"
 "Language-Team: Korean <https://translate.pretix.eu/projects/pretix/pretix-js/"
@@ -248,6 +248,8 @@ msgid "Redeemed"
 msgstr "사용됨"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Cancel"
 msgstr "취소"
 
@@ -329,12 +331,14 @@ msgstr "현재 입장 중"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "Yes"
 msgstr "예"
 
 #: pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts
 #: pretix/static/pretixcontrol/js/ui/question.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/questions.js
 msgid "No"
 msgstr "아니요"
@@ -343,7 +347,14 @@ msgstr "아니요"
 msgid "close"
 msgstr "닫기"
 
+#: pretix/static/pretixbase/components/i18n-input.vue
+msgid "This field is required"
+msgstr ""
+
 #: pretix/static/pretixbase/js/addressform.js
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 #: pretix/static/pretixpresale/js/ui/main.js
 msgid "required"
 msgstr "필수"
@@ -353,8 +364,8 @@ msgid ""
 "Your request is currently being processed. Depending on the size of your "
 "event, this might take up to a few minutes."
 msgstr ""
-"요청을 처리하고 있습니다. 행사 규모에 따라 최대 몇 분 정도 소요될 수 "
-"있습니다."
+"요청을 처리하고 있습니다. 행사 규모에 따라 최대 몇 분 정도 소요될 수 있습니"
+"다."
 
 #: pretix/static/pretixbase/js/asynctask.js
 msgid "Your request has been queued on the server and will soon be processed."
@@ -366,8 +377,8 @@ msgid ""
 "If this takes longer than two minutes, please contact us or go back in your "
 "browser and try again."
 msgstr ""
-"요청이 서버에 도착했으나 아직 처리 중입니다. 2분 이상 소요되는 경우, "
-"저희에게 연락하시거나 브라우저에서 뒤로 가기를 누른 후 다시 시도해 주세요."
+"요청이 서버에 도착했으나 아직 처리 중입니다. 2분 이상 소요되는 경우, 저희에"
+"게 연락하시거나 브라우저에서 뒤로 가기를 누른 후 다시 시도해 주세요."
 
 #: pretix/static/pretixbase/js/asynctask.js
 #: pretix/static/pretixcontrol/js/ui/mail.js
@@ -435,8 +446,8 @@ msgid ""
 "or variations are not contained in any of your rule parts so people with "
 "these tickets will not get in:"
 msgstr ""
-"설정하신 규칙은 항상 상품 또는 세부 옵션으로 필터링하지만, 다음 상품 또는 "
-"세부 옵션은 규칙에 포함되어 있지 않아 해당 티켓 소지자는 입장할 수 없습니다:"
+"설정하신 규칙은 항상 상품 또는 세부 옵션으로 필터링하지만, 다음 상품 또는 세"
+"부 옵션은 규칙에 포함되어 있지 않아 해당 티켓 소지자는 입장할 수 없습니다:"
 
 #: pretix/static/pretixcontrol/js/ui/checkinrules/App.vue
 msgid "Please double-check if this was intentional."
@@ -712,6 +723,384 @@ msgstr "기타"
 msgid "Count"
 msgstr "개수"
 
+#: pretix/static/pretixcontrol/js/ui/questionnaires/App.vue
+msgid "Uncategorized"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#, fuzzy
+#| msgid "Contacting your bank …"
+msgid "Contact information"
+msgstr "은행 연결 중…"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per order)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "New questionnaire"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Invoice information"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "optional"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#, fuzzy
+#| msgctxt "widget"
+#| msgid "Back"
+msgid "Back"
+msgstr "뒤로"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview of questionnaires for product:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+#, fuzzy
+#| msgid "Attendees (paid)"
+msgid "Attendee data"
+msgstr "참석자 (결제 기준)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "(once per ticket)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Manage questionnaires for product:"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Preview"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue
+msgid "Create"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#, fuzzy
+#| msgid "Invalid page number."
+msgid "Email and phone number"
+msgstr "잘못된 페이지 번호입니다."
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid "Email address (repeated)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+msgid ""
+"Please enter the same email address again to make sure you typed it "
+"correctly."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#, fuzzy
+#| msgid "November"
+msgid "Phone number"
+msgstr "11월"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
+#, fuzzy
+#| msgid "Contacting your bank …"
+msgid "Contact info settings"
+msgstr "은행 연결 중…"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
+#, fuzzy
+#| msgid ""
+#| "The PDF background file could not be loaded for the following reason:"
+msgid "Your changes could not be saved due to the following errors:"
+msgstr "다음과 같은 이유로 PDF 배경 파일을 로드할 수 없습니다:"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Customer name and invoice address"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "(No customer name or invoice address asked)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Individual customer"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Business or institutional customer"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Company name"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Name"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Address"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "ZIP code"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "City"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#, fuzzy
+#| msgid "Count"
+msgid "Country"
+msgstr "개수"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "VAT ID"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"Optional, but depending on the country you reside in we might need to charge "
+"you additional taxes if you do not enter it."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Internal reference"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "This reference will be printed on your invoice for your convenience."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Beneficiary"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid ""
+"More fields regarding invoice transmission might show up depending on "
+"invoicing settings and country."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+msgid "Configure invoice address form"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Configure name format"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Internal name"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "When to ask"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Sales channels"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "All sales channels"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue
+msgid "Visible on products"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Unsaved"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "Check-in QR"
+msgid "Check-in"
+msgstr "체크인 QR"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "Attendees (paid)"
+msgid "Attendee link"
+msgstr "참석자 (결제 기준)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from existing data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Question from new data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "Text box"
+msgid "Text"
+msgstr "텍스트 상자"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Save and close"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Delete"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "System fields"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgctxt "widget"
+#| msgid "Not yet available"
+msgid "No fields available."
+msgstr "아직 판매 전입니다"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#, fuzzy
+#| msgid "Attendees (paid)"
+msgid "Attendee address"
+msgstr "참석자 (결제 기준)"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Individual address fields ..."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "User-defined data fields"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Title"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Default questionnaire for creating personalized items via legacy API"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Ask during check-in"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Hidden question"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Click and drag this button to reorder."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Edit questionnaire"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add question from existing data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
+msgid "Add text block"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Are you sure?"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+#, fuzzy
+#| msgid "Add condition"
+msgid "Shown conditionally"
+msgstr "조건 추가"
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Headline"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Help text"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "If the question needs to be explained or clarified, do it here!"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Data field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "System-defined field"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Question type"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Manage data field details"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "View answers"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Required question"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"Always optional if a country is selected where street addresses are not "
+"guaranteed to have this field."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Only visible if..."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "(always visible)"
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"No yes/no questions or choice questions are on this questionnaire before "
+"this question, therefore it cannot be dependent on other questions."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid ""
+"the user selects a country where street addresses usually contain a state."
+msgstr ""
+
+#: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
+msgid "Remove from questionnaire"
+msgstr ""
+
 #: pretix/static/pretixcontrol/js/ui/subevent.js
 msgid "(one more date)"
 msgid_plural "({num} more dates)"
@@ -722,8 +1111,8 @@ msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they’re available."
 msgstr ""
-"장바구니에 담긴 상품의 예약 시간이 만료되었습니다. 상품 재고가 있는 경우에 "
-"한해 주문을 완료할 수 있습니다."
+"장바구니에 담긴 상품의 예약 시간이 만료되었습니다. 상품 재고가 있는 경우에 한"
+"해 주문을 완료할 수 있습니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Cart expired"
@@ -747,8 +1136,8 @@ msgid ""
 "The items in your cart are no longer reserved for you. You can still "
 "complete your order as long as they're available."
 msgstr ""
-"장바구니에 담긴 상품의 예약 시간이 만료되었습니다. 상품 재고가 있는 경우에 "
-"한해 주문을 완료할 수 있습니다."
+"장바구니에 담긴 상품의 예약 시간이 만료되었습니다. 상품 재고가 있는 경우에 한"
+"해 주문을 완료할 수 있습니다."
 
 #: pretix/static/pretixpresale/js/ui/cart.js
 msgid "Do you want to renew the reservation period?"
@@ -941,8 +1330,8 @@ msgid ""
 "There are currently a lot of users in this ticket shop. Please open the shop "
 "in a new tab to continue."
 msgstr ""
-"현재 예매 페이지에 접속자가 많습니다. 계속하시려면 새 탭에서 예매 페이지를 "
-"열어 주세요."
+"현재 예매 페이지에 접속자가 많습니다. 계속하시려면 새 탭에서 예매 페이지를 열"
+"어 주세요."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -965,8 +1354,8 @@ msgid ""
 "We could not create your cart, since there are currently too many users in "
 "this ticket shop. Please click \"Continue\" to retry in a new tab."
 msgstr ""
-"현재 예매 페이지에 사용자가 너무 많아 장바구니를 생성할 수 없었습니다. "
-"\"계속\"을 클릭하여 새 탭에서 다시 시도하세요."
+"현재 예매 페이지에 사용자가 너무 많아 장바구니를 생성할 수 없었습니다. \"계속"
+"\"을 클릭하여 새 탭에서 다시 시도하세요."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -979,8 +1368,8 @@ msgid ""
 "You currently have an active cart for this event. If you select more "
 "products, they will be added to your existing cart."
 msgstr ""
-"현재 이 행사에 대해 활성화된 장바구니가 있습니다. 상품을 추가로 선택하면 "
-"기존 장바구니에 추가됩니다."
+"현재 이 행사에 대해 활성화된 장바구니가 있습니다. 상품을 추가로 선택하면 기"
+"존 장바구니에 추가됩니다."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"
@@ -1079,8 +1468,8 @@ msgid ""
 "add yourself to the waiting list. We will then notify if seats are available "
 "again."
 msgstr ""
-"현재 일부 또는 모든 티켓 상품이 매진되었습니다. 원하시면 대기 명단에 "
-"등록하실 수 있으며, 좌석에 여유가 생기면 안내해 드리겠습니다."
+"현재 일부 또는 모든 티켓 상품이 매진되었습니다. 원하시면 대기 명단에 등록하"
+"실 수 있으며, 좌석에 여유가 생기면 안내해 드리겠습니다."
 
 #: pretix/static/pretixpresale/widget/src/i18n.ts
 msgctxt "widget"

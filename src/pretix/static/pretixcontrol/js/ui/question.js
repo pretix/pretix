@@ -113,7 +113,7 @@ $(function () {
 
 	let $val = $('#id_dependency_values')
 	let $dq = $('#id_dependency_question')
-	let oldval = JSON.parse($('#dependency_value_val').text())
+	let oldval = JSON.parse($('#dependency_value_val').text() || 'null')
 	function update_dependency_options () {
 		$val.parent().find('.loading-indicator').remove()
 		$('#id_dependency_values option').remove()

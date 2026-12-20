@@ -56,6 +56,7 @@ id                                    integer                    Internal ID of 
 type                                  string                     The type of questionnaire. Valid options:
 
                                                                  * ``order_purchase`` — Order-wide, before purchase
+                                                                 * ``order_hidden`` — Order-wide, hidden
                                                                  * ``position_purchase`` — Per product, before purchase
                                                                  * ``position_attendee`` — Per product, via attendee link
                                                                  * ``position_checkin`` — Per product, at check-in

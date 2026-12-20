@@ -87,7 +87,6 @@ def env(client):
     ticket = Item.objects.create(event=event, name='Early-bird ticket',
                                  category=category, default_price=23, admission=True)
     quota_tickets.items.add(ticket)
-    event.settings.set('attendee_names_asked', False)
     event.settings.set('payment_stripe__enabled', True)
     event.settings.set('payment_stripe_publishable_key', 'nokey')
     add_cart_session(client, event, {'email': 'admin@localhost'})
