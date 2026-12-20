@@ -229,7 +229,7 @@ def test_validate_membership_ensure_locking(event, customer, membership, requiri
             ignored_order=None
         )
     if 'sqlite' not in settings.DATABASES['default']['ENGINE']:
-        assert any('FOR UPDATE' in s['sql'] for s in captured)
+        assert any('FOR NO KEY UPDATE' in s['sql'] for s in captured)
 
 
 @pytest.mark.django_db
