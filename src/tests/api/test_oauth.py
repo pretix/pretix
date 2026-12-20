@@ -37,9 +37,13 @@ import json
 import time
 from datetime import timedelta
 from decimal import Decimal
+from unittest.mock import patch
 from urllib.parse import quote
 
 import pytest
+from django.conf import settings
+from django.contrib.sessions.models import Session
+from django.test import Client
 from django.utils.crypto import get_random_string
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
@@ -48,6 +52,10 @@ from pretix.api.models import (
     OAuthAccessToken, OAuthApplication, OAuthGrant, OAuthRefreshToken,
 )
 from pretix.base.models import Order, Organizer, Team, User
+from pretix.helpers.security import (
+    Session2FASetupRequired, SessionInvalid, SessionPasswordChangeRequired,
+    SessionReauthRequired,
+)
 
 
 @pytest.fixture
@@ -441,6 +449,36 @@ def test_use_token_for_access_one_organizer(client, admin_user, organizer, appli
     assert resp.status_code == 200
     data = json.loads(resp.content.decode())
     access_token = data['access_token']
+
+    # OAuth requests must enforce user security requirements in every permission class.
+    for endpoint in ['/api/v1/organizers/dummy/events/', '/api/v1/me', '/api/v1/version']:
+        for exception in (
+            SessionInvalid,
+            SessionReauthRequired,
+            Session2FASetupRequired,
+            SessionPasswordChangeRequired,
+        ):
+            with patch('pretix.api.auth.permission.assert_user_security_requirements', side_effect=exception):
+                api_client = Client()
+                response = api_client.get(
+                    endpoint,
+                    HTTP_AUTHORIZATION='Bearer %s' % access_token,
+                )
+            assert response.status_code == 403
+
+    # OAuth API requests without browser cookies must not create sessions.
+    session_count = Session.objects.count()
+    for _ in range(3):
+        api_client = Client()
+        resp = api_client.get(
+            '/api/v1/organizers/dummy/events/',
+            HTTP_AUTHORIZATION='Bearer %s' % access_token,
+        )
+        assert resp.status_code == 200
+        assert settings.SESSION_COOKIE_NAME not in resp.cookies
+    # OAuth requests must not create server-side sessions either.
+    assert Session.objects.count() == session_count
+
     resp = client.get('/api/v1/organizers/', HTTP_AUTHORIZATION='Bearer %s' % access_token)
     assert resp.status_code == 200
     data = json.loads(resp.content.decode())
@@ -916,6 +954,23 @@ def test_reject_other_response_types(client, admin_user, organizer, application:
     ))
     assert resp.status_code == 302
     assert 'error=unsupported_response_type' in resp['Location']
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('endpoint', ['/api/v1/me', '/api/v1/version'])
+@pytest.mark.parametrize('exception', [
+    SessionInvalid,
+    SessionReauthRequired,
+    Session2FASetupRequired,
+    SessionPasswordChangeRequired,
+])
+def test_api_permissions_reject_invalid_sessions(client, admin_user, endpoint, exception):
+    client.login(email='dummy@dummy.dummy', password='dummy')
+
+    with patch('pretix.api.auth.permission.assert_session_valid', side_effect=exception):
+        response = client.get(endpoint)
+
+    assert response.status_code == 403
 
 
 def _setup_one_org(client, admin_user, organizer, application):
