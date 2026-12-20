@@ -43,7 +43,6 @@ from django.core.mail import get_connection
 from django.core.validators import MinLengthValidator, RegexValidator
 from django.db import models
 from django.db.models import Exists, OuterRef, Q
-from django.urls import reverse
 from django.utils.crypto import get_random_string
 from django.utils.functional import cached_property
 from django.utils.timezone import get_current_timezone, make_aware, now
@@ -224,15 +223,6 @@ class Organizer(LoggedModel):
     @property
     def timezone(self):
         return pytz_deprecation_shim.timezone(self.settings.timezone)
-
-    @cached_property
-    def all_logentries_link(self):
-        return reverse(
-            'control:organizer.log',
-            kwargs={
-                'organizer': self.slug,
-            }
-        )
 
     @property
     def has_gift_cards(self):
