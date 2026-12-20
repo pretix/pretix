@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-03-11 00:00+0000\n"
-"Last-Translator: Demir Kaya <demir@indieturk.org>\n"
+"PO-Revision-Date: 2026-12-20 11:00+0000\n"
+"Last-Translator: EsseEstDeus <burakalkan1289@gmail.com>\n"
 "Language-Team: Turkish <https://translate.pretix.eu/projects/pretix/pretix/"
 "tr/>\n"
 "Language: tr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pretix/_base_settings.py
 msgid "English"
@@ -61,7 +61,7 @@ msgstr "Hırvatça"
 
 #: pretix/_base_settings.py
 msgid "Danish"
-msgstr "Danimarkalı"
+msgstr "Danca"
 
 #: pretix/_base_settings.py
 msgid "Dutch"
@@ -69,7 +69,7 @@ msgstr "Flemenkçe"
 
 #: pretix/_base_settings.py
 msgid "Dutch (informal)"
-msgstr "Almanca (gayri resmi)"
+msgstr "Flemenkçe (gayri resmi)"
 
 #: pretix/_base_settings.py
 msgid "French"
@@ -93,11 +93,11 @@ msgstr "İbranice"
 
 #: pretix/_base_settings.py
 msgid "Hungarian"
-msgstr ""
+msgstr "Macarca"
 
 #: pretix/_base_settings.py
 msgid "Indonesian"
-msgstr "Endonezyaca"
+msgstr "Endonezce"
 
 #: pretix/_base_settings.py
 msgid "Italian"
@@ -109,7 +109,7 @@ msgstr "Japonca"
 
 #: pretix/_base_settings.py
 msgid "Korean"
-msgstr ""
+msgstr "Korece"
 
 #: pretix/_base_settings.py
 msgid "Latvian"
@@ -117,7 +117,7 @@ msgstr "Letonca"
 
 #: pretix/_base_settings.py
 msgid "Norwegian Bokmål"
-msgstr "Norveççe"
+msgstr "Bokmål Norveççesi"
 
 #: pretix/_base_settings.py
 msgid "Polish"
@@ -153,11 +153,11 @@ msgstr "İspanyolca"
 
 #: pretix/_base_settings.py
 msgid "Spanish (Latin America)"
-msgstr "İspanyolca (Latin Amerikan)"
+msgstr "İspanyolca (Latin Amerika)"
 
 #: pretix/_base_settings.py
 msgid "Thai"
-msgstr ""
+msgstr "Tayca"
 
 #: pretix/_base_settings.py
 msgid "Turkish"
@@ -189,15 +189,15 @@ msgstr "pretixSCAN (sadece çevrimiçi, sipariş senkronizasyonu yok)"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 msgid "Application name"
-msgstr "Uygulama Adı"
+msgstr "Uygulama adı"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 msgid "Redirection URIs"
-msgstr "Yönlerdime URIs"
+msgstr "Yönlendirme URI’ları"
 
 #: pretix/api/models.py pretix/base/models/customers.py
 msgid "Allowed URIs list, space separated"
-msgstr "İzin verilen URIs listesi, boşluk ile ayrılan"
+msgstr "İzin verilen URI’lar listesi, boşluk ile ayrılmış"
 
 #: pretix/api/models.py
 #, fuzzy
@@ -209,11 +209,11 @@ msgstr "İzin verilen URIs listesi, boşluk ile ayrılan"
 #: pretix/control/forms/organizer.py pretix/control/views/organizer.py
 #: pretix/plugins/paypal2/payment.py
 msgid "Client ID"
-msgstr "Müşteri Kimliği"
+msgstr "İstemci ID"
 
 #: pretix/api/models.py pretix/control/views/organizer.py
 msgid "Client secret"
-msgstr "Müşteri sırrı"
+msgstr "İstemci Gizli Anahtarı"
 
 #: pretix/api/models.py
 msgid "Enable webhook"
