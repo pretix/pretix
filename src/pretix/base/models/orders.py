@@ -1275,6 +1275,18 @@ class Order(OrderLevelAnswerableMixin, LoggedModel):
 
         return self._is_still_available(count_waitinglist=count_waitinglist, force=force, lock=lock)
 
+    def _kept_waiting_list_voucher_ids(self, positions):
+        # Waiting list vouchers are bound to one person and keep their usage on cancellation, except in orders canceled before that
+        usages = Counter(op.voucher_id for op in positions if op.voucher_id)
+        kept = set()
+        for v in self.event.vouchers.filter(pk__in=usages.keys(), waitinglistentries__isnull=False):
+            other_usages = OrderPosition.objects.filter(voucher=v).exclude(order=self).exclude(
+                order__status=self.STATUS_CANCELED
+            ).count()
+            if v.redeemed >= other_usages + usages[v.pk]:
+                kept.add(v.pk)
+        return kept
+
     def _is_still_available(self, now_dt: datetime=None, count_waitinglist=True, lock=False, force=False,
                             check_voucher_usage=False, check_memberships=False) -> Union[bool, str]:
         from pretix.base.services.locking import lock_objects
@@ -1311,6 +1323,8 @@ class Order(OrderLevelAnswerableMixin, LoggedModel):
                     shared_lock_objects=[self.event]
                 )
 
+            kept_voucher_ids = self._kept_waiting_list_voucher_ids(positions) if check_voucher_usage else set()
+
             for i, op in enumerate(positions):
                 if op.seat:
                     if not op.seat.is_available(ignore_orderpos=op, sales_channel=self.sales_channel.identifier):
@@ -1328,7 +1342,7 @@ class Order(OrderLevelAnswerableMixin, LoggedModel):
                         ))
                     v_budget[op.voucher] -= disc
 
-                if op.voucher and check_voucher_usage:
+                if op.voucher and check_voucher_usage and op.voucher_id not in kept_voucher_ids:
                     v_usage[op.voucher.pk] += 1
                     if v_usage[op.voucher.pk] + op.voucher.redeemed > op.voucher.max_usages:
                         raise Quota.QuotaExceededException(error_messages['voucher_usages'].format(

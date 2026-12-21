@@ -41,7 +41,7 @@ from tests.testdummy.signals import FoobazSalesChannel
 from pretix.base.decimal import round_decimal
 from pretix.base.models import (
     CartPosition, Event, GiftCard, Invoice, InvoiceAddress, Item, Order,
-    OrderPosition, Organizer, SeatingPlan,
+    OrderPosition, Organizer, SeatingPlan, WaitingListEntry,
 )
 from pretix.base.models.items import SubEventItem
 from pretix.base.models.orders import OrderFee, OrderPayment, OrderRefund
@@ -773,6 +773,26 @@ def test_deny(event):
     assert o1.invoices.count() == 2
     assert len(djmail.outbox) == 1
     assert 'denied' in djmail.outbox[0].subject
+
+
+@pytest.mark.django_db
+def test_deny_with_waitinglist_voucher(event):
+    item = Item.objects.create(event=event, name='Ticket', default_price=Decimal('10.00'), admission=True)
+    v = event.vouchers.create(item=item, redeemed=1, max_usages=1, block_quota=True)
+    WaitingListEntry.objects.create(event=event, item=item, email='foo@bar.com', voucher=v)
+    o1 = Order.objects.create(
+        code='FOO', event=event, email='dummy@dummy.test',
+        status=Order.STATUS_PENDING,
+        datetime=now(), expires=now() + timedelta(days=10),
+        total=10, require_approval=True, locale='en',
+        sales_channel=event.organizer.sales_channels.get(identifier="web"),
+    )
+    OrderPosition.objects.create(order=o1, item=item, variation=None, price=Decimal('10.00'), voucher=v, positionid=1)
+    deny_order(o1, send_mail=False)
+    o1.refresh_from_db()
+    assert o1.status == Order.STATUS_CANCELED
+    v.refresh_from_db()
+    assert v.redeemed == 1
 
 
 @pytest.mark.django_db(transaction=True)
@@ -1943,6 +1963,19 @@ class OrderChangeManagerTests(BaseOrderChangeManagerTestCase, TestCase):
         assert self.op1.canceled
         assert self.op1.secret == s
         assert self.order.transactions.count() == 3
+
+    @classscope(attr='o')
+    def test_cancel_with_waitinglist_voucher(self):
+        v = self.event.vouchers.create(item=self.ticket, redeemed=1, max_usages=1, block_quota=True)
+        WaitingListEntry.objects.create(event=self.event, item=self.ticket, email='foo@bar.com', voucher=v)
+        self.op1.voucher = v
+        self.op1.save()
+        self.ocm.cancel(self.op1)
+        self.ocm.commit()
+        self.op1.refresh_from_db()
+        assert self.op1.canceled
+        v.refresh_from_db()
+        assert v.redeemed == 1
 
     @classscope(attr='o')
     def test_cancel_success_changed_secret(self):
@@ -4656,6 +4689,54 @@ class OrderReactivateTest(TestCase):
         with pytest.raises(OrderError):
             reactivate_order(self.order)
         v = self.op1.voucher
+        v.refresh_from_db()
+        assert v.redeemed == 1
+
+    @classscope(attr='o')
+    def test_reactivate_waitinglist_voucher(self):
+        v = self.event.vouchers.create(code="FOO", item=self.ticket, redeemed=1, max_usages=1, block_quota=True)
+        WaitingListEntry.objects.create(event=self.event, item=self.ticket, email='foo@bar.com', voucher=v)
+        self.op1.voucher = v
+        self.op1.save()
+        reactivate_order(self.order)
+        self.order.refresh_from_db()
+        assert self.order.status == Order.STATUS_PENDING
+        v.refresh_from_db()
+        assert v.redeemed == 1
+
+    @classscope(attr='o')
+    def test_reactivate_waitinglist_voucher_usage_released_on_cancel(self):
+        v = self.event.vouchers.create(code="FOO", item=self.ticket, redeemed=0, max_usages=1, block_quota=True)
+        WaitingListEntry.objects.create(event=self.event, item=self.ticket, email='foo@bar.com', voucher=v)
+        self.op1.voucher = v
+        self.op1.save()
+        reactivate_order(self.order)
+        self.order.refresh_from_db()
+        assert self.order.status == Order.STATUS_PENDING
+        v.refresh_from_db()
+        assert v.redeemed == 1
+
+    @classscope(attr='o')
+    def test_reactivate_waitinglist_voucher_used_in_meantime(self):
+        v = self.event.vouchers.create(code="FOO", item=self.ticket, redeemed=1, max_usages=1, block_quota=True)
+        WaitingListEntry.objects.create(event=self.event, item=self.ticket, email='foo@bar.com', voucher=v)
+        self.op1.voucher = v
+        self.op1.save()
+        o2 = Order.objects.create(
+            code='BAR', event=self.event, email='dummy@dummy.test',
+            status=Order.STATUS_PENDING, locale='en',
+            datetime=now(), expires=now() + timedelta(days=1),
+            total=Decimal('23.00'),
+            sales_channel=self.event.organizer.sales_channels.get(identifier="web"),
+        )
+        OrderPosition.objects.create(
+            order=o2, item=self.ticket, variation=None,
+            price=Decimal("23.00"), voucher=v, positionid=1
+        )
+        with pytest.raises(OrderError):
+            reactivate_order(self.order)
+        self.order.refresh_from_db()
+        assert self.order.status == Order.STATUS_CANCELED
         v.refresh_from_db()
         assert v.redeemed == 1
 

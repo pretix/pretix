@@ -27,10 +27,12 @@ from django.utils.timezone import now
 from django_scopes import scope
 
 from pretix.base.models import (
-    Event, Item, ItemVariation, Organizer, Quota, Voucher, WaitingListEntry,
+    Event, Item, ItemVariation, Order, OrderPosition, Organizer, Quota,
+    Voucher, WaitingListEntry,
 )
 from pretix.base.models.waitinglist import WaitingListException
 from pretix.base.reldate import RelativeDate, RelativeDateWrapper
+from pretix.base.services.orders import cancel_order
 from pretix.base.services.waitinglist import (
     assign_automatically, process_waitinglist,
 )
@@ -116,6 +118,34 @@ class WaitingListTestCase(TestCase):
 
         assert len(djmail.outbox) == 1
         assert djmail.outbox[0].to == [wle.email]
+
+    @classscope(attr='o')
+    def test_voucher_not_reenabled_after_cancel(self):
+        self.quota.items.add(self.item1)
+        wle = WaitingListEntry.objects.create(
+            event=self.event, item=self.item1, email='foo@bar.com'
+        )
+        wle.send_voucher()
+        wle.refresh_from_db()
+        v = wle.voucher
+        order = Order.objects.create(
+            code='FOO', event=self.event, email='dummy@dummy.test',
+            status=Order.STATUS_PENDING,
+            datetime=now(), expires=now() + timedelta(days=10),
+            total=23, locale='en',
+            sales_channel=self.o.sales_channels.get(identifier="web"),
+        )
+        OrderPosition.objects.create(
+            order=order, item=self.item1, variation=None, price=23, voucher=v, positionid=1
+        )
+        v.redeemed = 1
+        v.save()
+
+        cancel_order(order.pk)
+
+        v.refresh_from_db()
+        assert v.redeemed == 1
+        assert not v.is_active()
 
     @classscope(attr='o')
     def test_send_custom_validity(self):
