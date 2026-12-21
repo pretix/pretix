@@ -714,10 +714,6 @@ class PaypalMethod(BasePaymentProvider):
                     payment.state = OrderPayment.PAYMENT_STATE_PENDING
                 payment.save()
 
-            try:
-                ReferencedPayPalObject.objects.get_or_create(order=payment.order, payment=payment, reference=pp_captured_order.id)
-            except ReferencedPayPalObject.MultipleObjectsReturned:
-                pass
             if Decimal(pp_captured_order.purchase_units[0].amount.value) != payment.amount or \
                     pp_captured_order.purchase_units[0].amount.currency_code != self.event.currency:
                 logger.error('Value mismatch: Payment %s vs paypal trans %s' % (payment.id, str(pp_captured_order.dict())))
@@ -729,6 +725,12 @@ class PaypalMethod(BasePaymentProvider):
                 })
                 raise PaymentException(_('We were unable to process your payment. See below for details on how to '
                                          'proceed.'))
+
+            try:
+                ReferencedPayPalObject.objects.get_or_create(order=payment.order, payment=payment,
+                                                             reference=pp_captured_order.id)
+            except ReferencedPayPalObject.MultipleObjectsReturned:
+                pass
 
             if pp_captured_order.status == 'APPROVED':
                 # We are suspecting that some or even all APMs cannot be PATCHed after being approved by the buyer,
