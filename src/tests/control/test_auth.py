@@ -19,19 +19,7 @@
 # You should have received a copy of the GNU Affero General Public License along with this program.  If not, see
 # <https://www.gnu.org/licenses/>.
 #
-
-# This file is based on an earlier version of pretix which was released under the Apache License 2.0. The full text of
-# the Apache License 2.0 can be obtained at <http://www.apache.org/licenses/LICENSE-2.0>.
-#
-# This file may have since been changed and any changes are released under the terms of AGPLv3 as described above. A
-# full history of changes and contributors is available at <https://github.com/pretix/pretix>.
-#
-# This file contains Apache-licensed contributions copyrighted by: Jason Estibeiro, Lukas Bockstaller, Maico Timmerman
-#
-# Unless required by applicable law or agreed to in writing, software distributed under the Apache License 2.0 is
-# distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
-# License for the specific language governing permissions and limitations under the License.
-
+import re
 import time
 from datetime import datetime, timedelta
 
@@ -41,7 +29,7 @@ from django.contrib.auth.tokens import (
     PasswordResetTokenGenerator, default_token_generator,
 )
 from django.core import mail as djmail
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import Client, RequestFactory, TestCase, override_settings
 from django.utils.crypto import get_random_string
 from django.utils.timezone import now
 from django_otp.oath import TOTP
@@ -259,6 +247,40 @@ class LoginFormTest(TestCase):
         self.assertEqual(response.status_code, 302)
 
         assert len(djmail.outbox) == 2
+
+    def test_double_login_submit_with_rotated_csrf_token_redirects(self):
+        c = Client(enforce_csrf_checks=True)
+        r = c.get('/control/login')
+        m = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', r.content)
+        token = m.group(1).decode()
+
+        data = {
+            'email': 'dummy@dummy.dummy',
+            'password': 'dummy',
+            'csrfmiddlewaretoken': token,
+        }
+
+        first = c.post('/control/login?next=' + '/control/events/', data)
+        assert first.status_code == 302, "first login should succeed"
+        assert c.session.get('_auth_user_id') == str(self.user.pk)
+
+        second = c.post('/control/login?next=' + '/control/events/', data)
+
+        self.assertEqual(second.status_code, 302)
+        self.assertEqual(second['Location'], '/control/events/')
+
+        assert c.session.get('_auth_user_id') == str(self.user.pk)
+
+    def test_csrf_failure_on_login_still_403_for_anonymous(self):
+        c = Client(enforce_csrf_checks=True)
+        c.get('/control/login')
+        response = c.post('/control/login?next=/control/events/', {
+            'email': 'dummy@dummy.dummy',
+            'password': 'dummy',
+            'csrfmiddlewaretoken': 'invalid',
+        })
+        self.assertEqual(response.status_code, 403)
+        assert '_auth_user_id' not in c.session
 
 
 class RegistrationFormTest(TestCase):

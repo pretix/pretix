@@ -24,9 +24,11 @@ from django.http import (
     HttpResponseForbidden, HttpResponseNotFound, HttpResponseServerError,
 )
 from django.middleware.csrf import REASON_NO_CSRF_COOKIE, REASON_NO_REFERER
+from django.shortcuts import redirect, resolve_url
 from django.template import TemplateDoesNotExist, loader
 from django.template.loader import get_template
 from django.utils.functional import Promise
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 
 from pretix.base.i18n import language
@@ -35,6 +37,20 @@ from pretix.multidomain.middlewares import requires_csrf_token
 
 
 def csrf_failure(request, reason=""):
+    if (
+            request.method == "POST"
+            and request.user.is_authenticated
+            and request.path == resolve_url(settings.LOGIN_URL)
+    ):
+        next_url = request.POST.get("next") or request.GET.get("next") or ""
+        if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()},
+                require_https=request.is_secure(),
+        ):
+            return redirect(next_url)
+        return redirect('control:index')
+
     try:
         locale = get_language_from_request(request)
     except:
