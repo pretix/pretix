@@ -1073,6 +1073,7 @@ DEFAULTS = {
     },
     'payment_choice_postpone_allowed_channels': {
         'default': [],
+        'write_permission': 'event.settings.payment:write',
         'type': list,
         'form_class': forms.MultipleChoiceField,
         'form_kwargs': dict(
@@ -1087,6 +1088,7 @@ DEFAULTS = {
     'payment_choice_based_on_order_channel': {
         'default': 'True',  # overridden in Event.set_defaults
         'type': bool,
+        'write_permission': 'event.settings.payment:write',
         'form_class': forms.BooleanField,
         'form_kwargs': dict(
             label=format_html_lazy(
