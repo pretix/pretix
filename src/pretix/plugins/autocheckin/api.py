@@ -58,6 +58,7 @@ class AutoCheckinRuleSerializer(I18nAwareModelSerializer):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        self.fields["list"].queryset = self.context["event"].checkin_lists.all()
         self.fields["limit_sales_channels"].child_relation.queryset = self.context[
             "event"
         ].organizer.sales_channels.all()
