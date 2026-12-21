@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-18 13:36+0000\n"
-"Last-Translator: Yasunobu YesNo Kawaguchi <kawaguti@gmail.com>\n"
+"PO-Revision-Date: 2026-12-21 16:57+0000\n"
+"Last-Translator: Hijiri Umemoto <hijiri@umemoto.org>\n"
 "Language-Team: Japanese <https://translate.pretix.eu/projects/pretix/pretix/"
 "ja/>\n"
 "Language: ja\n"
@@ -2742,7 +2742,7 @@ msgstr "主催者"
 #: pretix/presale/templates/pretixpresale/organizers/customer_memberships.html
 #: pretix/presale/templates/pretixpresale/organizers/customer_orders.html
 msgid "TEST MODE"
-msgstr "テストモード"
+msgstr "テスト・モード"
 
 #: pretix/base/exporters/orderlist.py
 msgid "Gift card redemptions"
@@ -3444,7 +3444,7 @@ msgstr "請求書 {num}"
 #, python-brace-format
 msgctxt "invoice"
 msgid "Customer reference: {reference}"
-msgstr "お客様の参照番号：{reference}"
+msgstr "顧客リファレンス:{reference}"
 
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
@@ -3514,7 +3514,7 @@ msgstr "単価：{net_price} 税抜 / {gross_price} 税込"
 #, python-brace-format
 msgctxt "invoice"
 msgid "Single price: {price}"
-msgstr "単価: {price}"
+msgstr "単価:{price}"
 
 #: pretix/base/invoicing/pdf.py
 msgctxt "invoice"
@@ -28655,7 +28655,7 @@ msgstr ""
 
 #: pretix/control/views/orders.py pretix/presale/views/order.py
 msgid "Unknown order code or not authorized to access this order."
-msgstr "不明な注文コード、またはこの注文に対する許可されていないアクセス。"
+msgstr "不明な注文コード、またはこの注文へのアクセスが許可されていません。"
 
 #: pretix/control/views/orders.py pretix/presale/views/order.py
 msgid "Ticket download is not enabled for this product."
