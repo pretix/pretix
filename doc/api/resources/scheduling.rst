@@ -133,6 +133,7 @@ weekdays                              list of integers           The list of wee
 timezone                              string                     Timezone to execute the rule in
 starttime                             time                       The start time of day for generated availabilities
 endtime                               time                       The end time of day for generated availabilities
+reason                                string                     A human-readable comment (or ``null``)
 ===================================== ========================== =======================================================
 
 
@@ -150,6 +151,7 @@ available                             boolean                    Will the resour
 start                                 datetime                   The shift's start time
 end                                   datetime                   The shift's end time
 timezone                              string                     Timezone the shift is defined in
+reason                                string                     A human-readable comment (or ``null``)
 ===================================== ========================== =======================================================
 
 Planning resource
@@ -1502,6 +1504,7 @@ Availability rule endpoints
           {
             "id": 1,
             "available": true,
+            "reason": null,
             "start": "2026-03-01T09:00:00Z",
             "end": null,
             "weekdays": [0, 1, 2],
@@ -1537,6 +1540,7 @@ Availability rule endpoints
         "available": true,
         "start": "2026-03-01T09:00:00Z",
         "end": null,
+        "reason": null,
         "weekdays": [0, 1, 2],
         "timezone": "Europe/Berlin",
         "starttime": "09:00:00",
@@ -1557,6 +1561,7 @@ Availability rule endpoints
         "available": true,
         "start": "2026-03-01T09:00:00Z",
         "end": null,
+        "reason": null,
         "weekdays": [0, 1, 2],
         "timezone": "Europe/Berlin",
         "starttime": "09:00:00",
@@ -1597,6 +1602,7 @@ Availability rule endpoints
         "available": true,
         "start": "2026-03-01T09:00:00Z",
         "end": null,
+        "reason": null,
         "weekdays": [0, 1, 2],
         "timezone": "Europe/Berlin",
         "starttime": "09:00:00",
@@ -1644,6 +1650,7 @@ Availability rule endpoints
         "available": false,
         "start": "2026-03-01T09:00:00Z",
         "end": null,
+        "reason": null,
         "weekdays": [0, 1, 2],
         "timezone": "Europe/Berlin",
         "starttime": "09:00:00",
@@ -1722,6 +1729,7 @@ Availability shift endpoints
             "available": true,
             "start": "2026-03-01T09:00:00Z",
             "end": "2026-03-01T17:00:00Z",
+            "reason": null,
             "timezone": "Europe/Berlin"
           }
         ]
@@ -1752,6 +1760,7 @@ Availability shift endpoints
         "available": true,
         "start": "2026-03-01T09:00:00Z",
         "end": "2026-03-01T17:00:00Z",
+        "reason": null,
         "timezone": "Europe/Berlin"
       }
 
@@ -1769,6 +1778,7 @@ Availability shift endpoints
         "available": true,
         "start": "2026-03-01T09:00:00Z",
         "end": "2026-03-01T17:00:00Z",
+        "reason": null,
         "timezone": "Europe/Berlin"
       }
 
@@ -1806,6 +1816,7 @@ Availability shift endpoints
         "available": true,
         "start": "2026-03-01T09:00:00Z",
         "end": "2026-03-01T17:00:00Z",
+        "reason": null,
         "timezone": "Europe/Berlin"
       }
 
@@ -1850,6 +1861,7 @@ Availability shift endpoints
         "available": false,
         "start": "2026-03-01T09:00:00Z",
         "end": "2026-03-01T17:00:00Z",
+        "reason": null,
         "timezone": "Europe/Berlin"
       }
 
