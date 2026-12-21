@@ -36,6 +36,8 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 from django.utils.timezone import now
 from django_scopes import scopes_disabled
 from freezegun import freeze_time
@@ -452,6 +454,32 @@ def test_checkins_attendee_name_from_addon_available(client, checkin_list_with_a
     item_keys = [q.order.code + str(q.item.name) +
                  (str(q.addon_to.attendee_name) if q.addon_to is not None else str(q.attendee_name)) for q in qs]
     assert item_keys == ['A1TicketA1', 'A1WorkshopA1', 'A2TicketA2']  # A1Workshop<name> comes from addon_to position
+
+
+@pytest.mark.django_db
+def test_checkins_list_does_not_load_event_per_row(client, checkin_list_env):
+    event, user, orga, items, orders, positions, cl = checkin_list_env
+    with scopes_disabled():
+        for i in range(3):
+            order = Order.objects.create(
+                code='X{}'.format(i), event=event, email='x@dummy.test',
+                status=Order.STATUS_PAID,
+                datetime=now(), expires=now() + timedelta(days=10),
+                total=23, locale='en',
+                sales_channel=orga.sales_channels.get(identifier="web"),
+            )
+            OrderPosition.objects.create(
+                order=order, item=items[0], variation=None, price=Decimal("23"),
+                attendee_name_parts={'full_name': "X{}".format(i)},
+            )
+    client.login(email='dummy@dummy.dummy', password='dummy')
+
+    with CaptureQueriesContext(connection) as ctx:
+        response = client.get('/control/event/dummy/dummy/checkinlists/{}/'.format(cl.pk))
+
+    assert len(response.context['entries']) >= 6
+    event_queries = [q for q in ctx.captured_queries if 'FROM "pretixbase_event" WHERE' in q['sql']]
+    assert len(event_queries) <= 1
 
 
 class CheckinListFormTest(SoupTest):
