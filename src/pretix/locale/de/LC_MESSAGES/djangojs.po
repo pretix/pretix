@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 15:35+0000\n"
-"PO-Revision-Date: 2026-12-15 13:51+0000\n"
+"PO-Revision-Date: 2026-12-23 05:00+0000\n"
 "Last-Translator: Raphael Michel <michel@rami.io>\n"
 "Language-Team: German <https://translate.pretix.eu/projects/pretix/pretix-js/"
 "de/>\n"
@@ -816,10 +816,8 @@ msgid "Phone number"
 msgstr "Telefonnummer"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue
-#, fuzzy
-#| msgid "Contact information"
 msgid "Contact info settings"
-msgstr "Kontaktinformationen"
+msgstr "Einstellungen für Kontaktinformationen"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue
 msgid "Your changes could not be saved due to the following errors:"
@@ -837,11 +835,11 @@ msgstr "(Kund*innen-Name und Rechnungsadresse wird nicht abgefragt)"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Individual customer"
-msgstr ""
+msgstr "Privatkunde"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Business or institutional customer"
-msgstr ""
+msgstr "Firmenkunde oder Institution"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
 msgid "Company name"
@@ -903,8 +901,6 @@ msgstr ""
 "abhängig von Rechnungseinstellungen und Land."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue
-#, fuzzy
-#| msgid "Configure name format"
 msgid "Configure invoice address form"
 msgstr "Namensformat einstellen"
 
@@ -997,37 +993,33 @@ msgstr "Titel"
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Default questionnaire for creating personalized items via legacy API"
 msgstr ""
+"Standard-Fragebogen für die Erstellung personalisierter Produkte über "
+"veraltete Schnittstellen"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Ask during check-in"
-msgstr ""
+msgstr "Beim Check-in fragen"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Required question"
 msgid "Hidden question"
-msgstr "Antwort erforderlich"
+msgstr "Versteckte Frage"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Click and drag this button to reorder."
-msgstr ""
+msgstr "Klicken Sie und ziehen Sie diesen Button zum umsortieren."
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "New questionnaire"
 msgid "Edit questionnaire"
-msgstr "Neuer Fragebogen"
+msgstr "Fragebogen bearbeiten"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
-#, fuzzy
-#| msgid "Question from existing data field"
 msgid "Add question from existing data field"
 msgstr "Frage aus bestehendem Datenfeld"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue
 msgid "Add text block"
-msgstr ""
+msgstr "Textblock"
 
 #: pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue
 msgid "Are you sure?"
