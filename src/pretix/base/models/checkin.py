@@ -173,11 +173,11 @@ class CheckinList(LoggedModel):
         # Use the PostgreSQL-specific query using Window functions, which is a lot faster.
         # On a real-world example with ~100k tickets, of which ~17k are checked in, we observed
         # a speed-up from 29s (old) to a few hundred milliseconds (new)!
-        # Why is this so much faster? The regular query get's PostgreSQL all busy with filtering
+        # Why is this so much faster? The regular query gets PostgreSQL all busy with filtering
         # the tickets both by their belonging the event and checkin status at the same time, while
         # this query just iterates over all successful checkins on the list, and -- by the power
         # of window functions -- asks "is this an entry that is followed by no exit?". Then we
-        # dedupliate by position and count it up.
+        # deduplicate by position and count it up.
         cl = self
         base_q, base_params = (
             Checkin.all.filter(*c_q, successful=True, list=cl)

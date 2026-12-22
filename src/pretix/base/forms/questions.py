@@ -419,7 +419,7 @@ class WrappedPhoneNumberPrefixWidget(PhoneNumberPrefixWidget):
         return [None, ""]
 
     def value_from_datadict(self, data, files, name):
-        # In contrast to defualt implementation, do not silently fail if a number without
+        # In contrast to default implementation, do not silently fail if a number without
         # country prefix is entered
         values = super(PhoneNumberPrefixWidget, self).value_from_datadict(data, files, name)
         if values[1]:

@@ -206,7 +206,7 @@ class Discount(LoggedModel):
 
     @classmethod
     def validate_config(cls, data):
-        # We forbid a few combinations of settings, because we don't think they are neccessary and at the same
+        # We forbid a few combinations of settings, because we don't think they are necessary and at the same
         # time they introduce edge cases, in which it becomes almost impossible to compute the discount optimally
         # and also very hard to understand for the user what is going on.
         if data.get('condition_min_count') and data.get('condition_min_value'):

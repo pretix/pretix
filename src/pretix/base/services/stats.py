@@ -77,7 +77,7 @@ def tuplesum(tuples: Iterable[Tuple]) -> Tuple:
     """
     def mysum(it):
         # This method is identical to sum(list), except that it ignores entries of the type
-        # Dontsum. We need this because we list the payment method fees seperately but we don't
+        # Dontsum. We need this because we list the payment method fees separately but we don't
         # want a order to contribute twice to the total count of orders (once for a product
         # and once for the payment method fee).
         sit = [i for i in it if not isinstance(i, Dontsum)]

@@ -101,7 +101,7 @@ class BaseSenderView(EventPermissionRequiredMixin, FormView):
     context_parameters = ['event']
     task = None
 
-    # These parameters MUST be overriden by subclasses in a way that allows static access
+    # These parameters MUST be overridden by subclasses in a way that allows static access
 
     ACTION_TYPE = None
     TITLE = ""

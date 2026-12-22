@@ -673,7 +673,7 @@ class MetaPropertyDictField(serializers.DictField):
         super().__init__(**kwargs)
 
     def to_representation(self, value):
-        # django added unneccessary keys DELETE, ORDER through formsets, filter them here for backwards compat
+        # django added unnecessary keys DELETE, ORDER through formsets, filter them here for backwards compat
         d = {
             "key": value["key"]
         }

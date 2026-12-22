@@ -98,7 +98,7 @@ logger = logging.getLogger('pretix.plugins.stripe')
 # pretix Staff: Do not forget to enable/"On by default" newly added payment methods in
 # Stripe's managed payment methods configuration for the Stripe/pretix.eu connect platform.
 #
-# The categorization and order of payment methods is based on the list of the managed payment method configration
+# The categorization and order of payment methods is based on the list of the managed payment method configuration
 # in the Stripe Dashboard.
 
 # Cards
@@ -1150,7 +1150,7 @@ class StripeCC(StripeMethod):
     @property
     def walletqueries(self):
         # ToDo: Check against Stripe API, if ApplePay and GooglePay are even activated/available
-        # This is probably only really feasable once the Payment Methods Configuration API is out of beta
+        # This is probably only really feasible once the Payment Methods Configuration API is out of beta
         # https://stripe.com/docs/connect/payment-method-configurations
         if self.settings.get("walletdetection", True, as_type=bool):
             return [WalletQueries.APPLEPAY, WalletQueries.GOOGLEPAY]

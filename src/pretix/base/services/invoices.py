@@ -554,7 +554,7 @@ def invoice_qualified(order: Order):
 
 
 def invoice_pdf(*args, **kwargs):
-    # We call this task asynchroneously, because otherwise we run into conditions where
+    # We call this task asynchronously, because otherwise we run into conditions where
     # the task worker tries to generate the PDF even before our database transaction
     # was committed and therefore fails to find the invoice object. The invoice_pdf_task
     # will prevent this kind of race condition.

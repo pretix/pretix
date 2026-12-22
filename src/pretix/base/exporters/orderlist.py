@@ -437,7 +437,7 @@ class OrderListExporter(MultiSheetListExporter):
                             row.append(_('Yes') if o.pk in acache.get(q.pk, set()) else _('No'))
                 elif q.type == Question.TYPE_CHOICE:
                     # Join is only necessary if the question type was modified but also keeps the code simpler here
-                    # as we'd otherwise need some [0] and existance checks
+                    # as we'd otherwise need some [0] and existence checks
                     row.append(", ".join(str(o.answer) for o in options[q.pk] if o.pk in acache.get(q.pk, set())))
                 else:
                     row.append(acache.get(q.pk, ''))
@@ -864,7 +864,7 @@ class OrderListExporter(MultiSheetListExporter):
                                 row.append(_('Yes') if o.pk in acache.get(q.pk, set()) else _('No'))
                     elif q.type == Question.TYPE_CHOICE:
                         # Join is only necessary if the question type was modified but also keeps the code simpler here
-                        # as we'd otherwise need some [0] and existance checks
+                        # as we'd otherwise need some [0] and existence checks
                         row.append(", ".join(str(o.answer) for o in options[q.pk] if o.pk in acache.get(q.pk, set())))
                     else:
                         row.append(acache.get(q.pk, ''))

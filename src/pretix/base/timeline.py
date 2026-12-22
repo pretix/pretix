@@ -361,7 +361,7 @@ def timeline_for_event(event, subevent=None):
 
     pprovs = event.get_payment_providers()
     # This is a special case, depending on payment providers not overriding BasePaymentProvider by too much, but it's
-    # preferrable to having all plugins implement this spearately.
+    # preferable to having all plugins implement this separately.
     for pprov in pprovs.values():
         if not pprov.settings.get('_enabled', as_type=bool):
             continue
