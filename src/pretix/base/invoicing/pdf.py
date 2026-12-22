@@ -791,7 +791,7 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                     max_height = self.stylesheet['Normal'].leading
 
                 if h > max_height * 1.1:
-                    # quickly bring the text-length down to a managable length to then stepwise reduce
+                    # quickly bring the text-length down to a manageable length to then stepwise reduce
                     wrap_to = math.ceil(len(curr_description) * max_height * 1.1 / h)
                 else:
                     # trim to 95% length, but at most 10 chars to not have strangely short lines in the middle of a paragraph

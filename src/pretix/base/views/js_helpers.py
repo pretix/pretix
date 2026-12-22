@@ -43,7 +43,7 @@ VAT_ID_LABELS = {
     # Translators: Only translate to French (IDE) and Italien (IDI), otherwise keep the same
     "CH": pgettext_lazy("tax_id_swiss", "UID"),
 
-    # Awareness around VAT IDs differes by EU country. For example, in Germany the VAT ID is assigned
+    # Awareness around VAT IDs differs by EU country. For example, in Germany the VAT ID is assigned
     # separately to each company and only used in cross-country transactions. Therefore, it makes sense
     # to call it just "VAT ID" on the form, and people will either know their VAT ID or they don't.
     # In contrast, in Italy the EU-compatible VAT ID is not separately assigned, but is just "IT" + the national tax

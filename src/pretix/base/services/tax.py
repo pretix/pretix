@@ -215,7 +215,7 @@ def normalize_vat_id(vat_id, country_code):
     vat_id = vat_id.replace('.', '')
     vat_id = vat_id.upper()
 
-    # Clean the different shapes a number can take in Switzerland depending on purpse
+    # Clean the different shapes a number can take in Switzerland depending on purpose
     if country_code == "CH":
         vat_id = re.sub('[^A-Z0-9]', '', vat_id.replace('HR', '').replace('MWST', ''))
 

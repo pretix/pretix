@@ -84,8 +84,8 @@ class OutgoingMailQueryMixin:
 class OutgoingMailListView(OutgoingMailQueryMixin, OrganizerDetailViewMixin, OrganizerPermissionRequiredMixin, ListView):
     model = OutgoingMail
     template_name = 'pretixcontrol/organizers/outgoing_mails.html'
-    # Assume "the highest" permission level for now because emails could belog to any event, order, or customer.
-    # We plan to add a special permissoin in the future
+    # Assume "the highest" permission level for now because emails could belong to any event, order, or customer.
+    # We plan to add a special permission in the future
     permission = 'organizer.outgoingmails:read'
     context_object_name = 'mails'
     paginate_by = 100
@@ -110,7 +110,7 @@ class OutgoingMailDetailView(OrganizerDetailViewMixin, OrganizerPermissionRequir
         response = super().dispatch(request, *args, **kwargs)
         add_to_response_csp(response, {
             'frame-src': ['data:'],
-            # Unfortuantely, we can't avoid unsafe-inline for style here.
+            # Unfortunately, we can't avoid unsafe-inline for style here.
             # See outgoingmail.js for the protection measures we take.
             'style-src': ["'unsafe-inline'"],
         })

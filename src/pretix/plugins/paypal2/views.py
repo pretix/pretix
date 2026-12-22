@@ -212,7 +212,7 @@ def isu_return(request, *args, **kwargs):
     event = get_object_or_404(Event, pk=request.session['payment_paypal_isu_event'])
 
     # Cached access tokens are not updated by PayPal to include new Merchants that granted access rights since
-    # the access token was generated. Therefor we increment the cycle count and by that invalidate the cached
+    # the access token was generated. Therefore we increment the cycle count and by that invalidate the cached
     # token and pull a new one.
     try:
         cache.incr('pretix_paypal_token_hash_cycle')

@@ -108,7 +108,7 @@ class SeatingPlan(LoggedModel):
         ]
 
     def iter_all_seats(self):
-        # This returns all seats in a plan and assignes each of them a rank. The rank is used for sorting lists of
+        # This returns all seats in a plan and assigns each of them a rank. The rank is used for sorting lists of
         # seats later. The rank does not say anything about the *quality* of a seat, and is only meant as a heuristic
         # to make it easier for humas to process lists of seats. The current algorithm assumes that there are less
         # than 10'000 zones, less than 10'000 rows in every zone and less than 10'000 seats in every row.

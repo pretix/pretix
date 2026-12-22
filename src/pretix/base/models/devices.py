@@ -296,7 +296,7 @@ class Device(LoggedModel):
 class DeviceLastSeen(models.Model):
     # This is a separate model since we expect it to get A LOT of writes and PostgreSQL always
     # writes full rows and then needs to update all indexes on the row, so this is going to save a
-    # lot of write traffic on the databse
+    # lot of write traffic on the database
     device = models.OneToOneField("Device", on_delete=models.CASCADE, related_name="last_seen")
     last_seen = models.DateTimeField(auto_now=True)
 

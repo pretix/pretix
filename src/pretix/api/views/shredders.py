@@ -150,7 +150,7 @@ class ShreddersMixin:
             )
         else:
             # This can't happen for clients who follow the api spec. They would need have to constructed the url themselves
-            # from a valid shredder cached file, e.g. by modifying the URL retured by `export`.
+            # from a valid shredder cached file, e.g. by modifying the URL returned by `export`.
             raise Http404()
 
     @action(detail=False, methods=['POST'], url_name='shred', url_path='shred/(?P<asyncid>[^/]+)/(?P<cfid>[^/]+)')

@@ -242,7 +242,7 @@ def _logic_explain(rules, ev, rule_data, now_dt=None):
     # rigidness since the attendee decides how often they enter. The current time has a medium rigidness
     # since the attendee decides when they show up. The product has a high rigidness, since customers usually
     # can't change what type of ticket they have.
-    # The second component indicates the "error size". For example for a date comparision this would be the number of
+    # The second component indicates the "error size". For example for a date comparison this would be the number of
     # seconds between the two dates.
     # Additionally, we compute a text for every variable.
     var_weights = {

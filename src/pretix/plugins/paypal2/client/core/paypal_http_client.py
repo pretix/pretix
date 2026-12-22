@@ -68,7 +68,7 @@ class PayPalHttpClient(VendorPayPalHttpClient):
 
     def __call__(self, request):
         # Cached access tokens are not updated by PayPal to include new Merchants that granted access rights since
-        # the access token was generated. Therefor we increment the cycle count and by that invalidate the cached
+        # the access token was generated. Therefore we increment the cycle count and by that invalidate the cached
         # token and pull a new one.
         incr = cache.get('pretix_paypal_token_hash_cycle', default=1)
 

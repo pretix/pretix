@@ -429,7 +429,7 @@ class MembershipStep(CartMixin, TemplateFlowStep):
                 canceled=False
             ).select_related('membership_type'))
         else:
-            # Only possible to reach if you have a product that requries membership but customer accoutns have been
+            # Only possible to reach if you have a product that requires membership but customer accounts have been
             # disabled entirely
             memberships = Membership.objects.none()
 

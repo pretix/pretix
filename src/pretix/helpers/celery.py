@@ -48,7 +48,7 @@ def get_task_priority(shard, organizer_id):
         return settings.PRIORITY_CELERY_HIGH
 
     # We use redis directly instead of the Django cache API since the Django cache API does not support INCR for
-    # nonexistant keys
+    # nonexistent keys
     rc = get_redis_connection("redis")
 
     cache_key = f"pretix:task_priority:{shard}:{organizer_id}"

@@ -1556,7 +1556,7 @@ class CartManager:
                         elif not a.is_bundled and op.voucher.all_addons_included and a.price and not a.custom_price_input:
                             a.listed_price = Decimal("0.00")
                             a.price_after_voucher = Decimal("0.00")
-                            # op.positon.price will be set in recompute_final_prices_and_taxes
+                            # op.position.price will be set in recompute_final_prices_and_taxes
                             a.save(update_fields=['listed_price', 'price_after_voucher'])
 
         for p in new_cart_positions:

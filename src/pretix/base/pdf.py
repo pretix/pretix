@@ -1054,14 +1054,14 @@ class Renderer:
         }
         # lineheight display differs from browser canvas. This calc is just empirical values to get
         # reportlab render similarly to browser canvas.
-        # for backwards compatability use „uncorrected“ lineheight of 1.0 instead of 1.15
+        # for backwards compatibility use „uncorrected“ lineheight of 1.0 instead of 1.15
         lineheight = float(o['lineheight']) * 1.15 if not legacy_lineheight or 'lineheight' in o else 1.0
         style = ParagraphStyle(
             name=uuid.uuid4().hex,
             fontName=font,
             fontSize=fontsize,
             leading=lineheight * fontsize,
-            # for backwards compatability use autoLeading if no lineheight is given
+            # for backwards compatibility use autoLeading if no lineheight is given
             autoLeading='off' if not legacy_lineheight or 'lineheight' in o else 'max',
             textColor=Color(o['color'][0] / 255, o['color'][1] / 255, o['color'][2] / 255),
             alignment=align_map[o['align']],

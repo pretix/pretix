@@ -296,7 +296,7 @@ def init_organizer_exporters(
                 # the export at all.
                 # This is different from _event_list_cache[permission_name].exists() for the case of an organizer with
                 # zero events in total, or a team with zero events. In these cases, we still want people to be able
-                # to see waht exports they'll get once they have events.
+                # to see what exports they'll get once they have events.
                 if user:
                     if _team_cache is None:
                         _team_cache = list(user.teams.filter(organizer=organizer))
