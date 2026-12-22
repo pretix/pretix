@@ -704,6 +704,8 @@ class AddOnsStep(CartMixin, AsyncAction, TemplateFlowStep):
                 for v in i.available_variations:
                     try:
                         val = int(self.request.POST.get(f'cp_{form["pos"].pk}_variation_{i.pk}_{v.pk}') or '0')
+                        if val < 0:
+                            raise ValueError('negative not allowed')
                     except ValueError:
                         raise ValidationError(_('Please enter numbers only.'))
                     price = self.request.POST.get(f'cp_{form["pos"].pk}_variation_{i.pk}_{v.pk}_price') or '0'
@@ -712,6 +714,8 @@ class AddOnsStep(CartMixin, AsyncAction, TemplateFlowStep):
             else:
                 try:
                     val = int(self.request.POST.get(f'cp_{form["pos"].pk}_item_{i.pk}') or '0')
+                    if val < 0:
+                        raise ValueError('negative not allowed')
                 except ValueError:
                     raise ValidationError(_('Please enter numbers only.'))
                 price = self.request.POST.get(f'cp_{form["pos"].pk}_item_{i.pk}_price') or '0'
