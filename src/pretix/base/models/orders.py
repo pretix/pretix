@@ -3021,6 +3021,14 @@ class OrderPosition(AbstractPosition):
                     'order_code': order.code
                 })
 
+            try:
+                cartpos.item.is_allowed_medium(cartpos.use_reusable_medium)
+            except ValidationError as e:
+                raise ValueError(" ".join(e.messages))
+
+            if medium := cartpos.use_reusable_medium:
+                medium.add_or_set_orderposition(op, log_data={'by_order': order.code})
+
         # Delete afterwards. Deleting in between might cause deletion of things related to add-ons
         # due to the deletion cascade.
         for cartpos in cp:
@@ -3485,6 +3493,12 @@ class CartPosition(AbstractPosition):
     )
     requested_valid_from = models.DateTimeField(
         null=True,
+    )
+    use_reusable_medium = models.ForeignKey(
+        "ReusableMedium",
+        verbose_name=_('Use reusable medium'),
+        null=True,
+        on_delete=models.CASCADE,
     )
 
     objects = ScopedManager(organizer='event__organizer')

@@ -66,7 +66,7 @@ from django.views.generic import ListView, TemplateView, View
 from pretix.base.auth import has_event_access_permission
 from pretix.base.models import (
     CachedTicket, Checkin, GiftCard, Invoice, Order, OrderPosition, Quota,
-    TaxRule,
+    ReusableMedium, TaxRule,
 )
 from pretix.base.models.orders import (
     CachedCombinedTicket, InvoiceAddress, OrderFee, OrderPayment, OrderRefund,
@@ -306,7 +306,18 @@ class OrderDetails(EventViewMixin, OrderDetailMixin, CartMixin, TicketPageMixin,
 
     def get_context_data(self, **kwargs):
         self.context_query_set = (
-            self.order.positions.prefetch_related('issued_gift_cards', 'owned_gift_cards').select_related('tax_rule')
+            self.order.positions.prefetch_related(
+                'issued_gift_cards',
+                'owned_gift_cards',
+            ).select_related(
+                'tax_rule'
+            ).annotate(
+                has_linked_media=Exists(
+                    ReusableMedium.objects.active().filter(
+                        linked_orderpositions__pk=OuterRef('pk')
+                    )
+                )
+            )
         )
         ctx = super().get_context_data(**kwargs)
 

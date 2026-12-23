@@ -213,7 +213,9 @@ class CartMixin:
                 (not answers or (not has_attendee_data and not bool(pos.item.get_asked_questions(
                     Questionnaire.QuestionnaireType.POSITION_PURCHASE, self.request.sales_channel)))) and
                 # Never group when we have a final order and a gift card code
-                (isinstance(pos, CartPosition) or not pos.item.issue_giftcard)
+                (isinstance(pos, CartPosition) or not pos.item.issue_giftcard) and
+                # do not group if we have a reusable medium
+                (not isinstance(pos, CartPosition) or not pos.use_reusable_medium)
             )
 
             if not grouping_allowed:
@@ -445,7 +447,8 @@ def get_cart_positions(request):
                 'item__category__position', 'item__category_id', 'item__position', 'item__name', 'variation__value'
             ).select_related(
                 'item', 'variation', 'subevent', 'subevent__event', 'subevent__event__organizer',
-                'item__tax_rule', 'item__category', 'used_membership', 'used_membership__membership_type'
+                'item__tax_rule', 'item__category', 'used_membership', 'used_membership__membership_type',
+                'use_reusable_medium',
             ).select_related(
                 'addon_to'
             ).prefetch_related(
