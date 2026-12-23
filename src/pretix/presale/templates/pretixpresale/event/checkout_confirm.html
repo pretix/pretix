@@ -7,6 +7,14 @@
 {% load getitem %}
 {% block title %}{% trans "Review order" %}{% endblock %}
 {% block content %}
+    {% if event_logo and event_logo_show_title %}
+        <h1 class="h5 content-header text-muted">
+            {{ event.name }}
+            {% if request.event.settings.show_dates_on_frontpage %}
+                <small>{{ event.get_date_range_display_as_html }}</small>
+            {% endif %}
+        </h1>
+    {% endif %}
     <h2>{% trans "Review order" %}</h2>
     {% include "pretixpresale/event/fragment_checkoutflow.html" %}
     <p>{% trans "Please review the details below and confirm your order." %}</p>
