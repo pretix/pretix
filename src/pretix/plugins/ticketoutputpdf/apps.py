@@ -37,6 +37,7 @@ from django.utils.functional import cached_property
 from django.utils.translation import gettext, gettext_lazy as _
 
 from pretix import __version__ as version
+from pretix.base.plugins import PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID
 
 
 class TicketOutputPdfApp(AppConfig):
@@ -54,6 +55,7 @@ class TicketOutputPdfApp(AppConfig):
         settings_links = [
             ((_("Settings"), _("Tickets")), "control:event.settings.tickets", {}),
         ]
+        level = PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID
 
     def ready(self):
         from . import signals  # NOQA
