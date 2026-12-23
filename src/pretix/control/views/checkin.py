@@ -170,6 +170,7 @@ class CheckInListShow(EventPermissionRequiredMixin, PaginationMixin, CheckInList
             ctx['seats'] = self.request.event.seating_plan_id
         ctx['filter_form'] = self.filter_form
         for e in ctx['entries']:
+            e.order.event = self.request.event  # re-use same event object to make sure settings are cached
             if e.last_entry:
                 if isinstance(e.last_entry, str):
                     # Apparently only happens on SQLite
