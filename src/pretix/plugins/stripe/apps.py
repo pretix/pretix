@@ -24,7 +24,7 @@ from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
 from pretix import __version__ as version
-
+from pretix.base.plugins import PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID
 
 class StripeApp(AppConfig):
     name = 'pretix.plugins.stripe'
@@ -43,6 +43,7 @@ class StripeApp(AppConfig):
         settings_links = [
             ((_("Payment"), _("Stripe")), "control:event.settings.payment.provider", {"provider": "stripe_settings"}),
         ]
+        level = PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID
 
     def ready(self):
         from . import signals, tasks  # NOQA
