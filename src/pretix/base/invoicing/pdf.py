@@ -53,6 +53,7 @@ from reportlab.platypus import (
 from pretix.base.decimal import round_decimal
 from pretix.base.models import Event, Invoice, Order, OrderPayment
 from pretix.base.services.currencies import SOURCE_NAMES
+from pretix.base.services.pricing import get_final_rounding_mode
 from pretix.base.signals import register_invoice_renderers
 from pretix.base.templatetags.money import money_filter
 from pretix.helpers.reportlab import (
@@ -684,56 +685,63 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
 
         return story
 
-    def _get_story(self, doc):
-        all_lines = list(self.invoice.lines.all())
+    def _get_table_columns(self, all_lines):
+        rounding_mode = get_final_rounding_mode(self.invoice.order.tax_rounding_mode, self.invoice.invoice_to_is_business)
         has_taxes = any(il.tax_value for il in all_lines) or self.invoice.reverse_charge
-        header_dates = self._date_range_in_header()
+        if not has_taxes:
+            return [
+                ('description', pgettext('invoice', 'Description'), None),
+                ('quantity', pgettext('invoice', 'Qty'), .15),
+                ('single_gross', pgettext('invoice', 'Unit price'), .15),
+                ('total_gross', pgettext('invoice', 'Amount'), .15),
+            ]
+
+        if "by_net" in rounding_mode:
+            return [
+                ('description', pgettext('invoice', 'Description'), None),
+                ('quantity', pgettext('invoice', 'Qty'), .05),
+                ('single_net', pgettext('invoice', 'Net price'), .15),
+                ('tax_rate', pgettext('invoice', 'Tax rate'), .15),
+                ('total_net', pgettext('invoice', 'Amount'), .15),
+            ]
+
+        if "by_gross" in rounding_mode:
+            return [
+                ('description', pgettext('invoice', 'Description'), None),
+                ('quantity', pgettext('invoice', 'Qty'), .05),
+                ('single_gross', pgettext('invoice', 'Gross price'), .15),
+                ('tax_rate', pgettext('invoice', 'Tax rate'), .15),
+                ('total_gross', pgettext('invoice', 'Amount'), .15),
+            ]
+
+        return [
+            ('description', pgettext('invoice', 'Description'), None),
+            ('quantity', pgettext('invoice', 'Qty'), .05),
+            ('tax_rate', pgettext('invoice', 'Tax rate'), .15),
+            ('total_net', pgettext('invoice', 'Net'), .15),
+            ('total_gross', pgettext('invoice', 'Gross'), .15),
+        ]
+
+    def _get_column_widths(self, columns, all_lines, docwidth):
+        widths = []
+        for c in columns:
+            if c[2] is None:
+                widths.append(1 - sum(cc[2] for cc in columns if cc[2] is not None) / len([cc for cc in columns if cc[2] is None]))
+            else:
+                widths.append(c[2])
+        return [a * docwidth for a in widths]
+
+    def _prepare_lines(self, all_lines, column_set, colwidths, docheight):
         tz = self.invoice.event.timezone
+        header_dates = self._date_range_in_header()
         has_multiple_service_dates = len(set(
             (il.period_start, il.period_end) for il in all_lines
         )) > 1
         request_show_service_date = False
-
-        story = [
-            NextPageTemplate('FirstPage'),
-            PlainTextParagraph(
-                (
-                    pgettext('invoice', 'Tax Invoice') if str(self.invoice.invoice_from_country) == 'AU'
-                    else pgettext('invoice', 'Invoice')
-                ) if not self.invoice.is_cancellation else pgettext('invoice', 'Cancellation'),
-                self.stylesheet['Heading1']
-            ),
-            Spacer(1, 5 * mm),
-            NextPageTemplate('OtherPages'),
-        ]
-        story += self._get_intro()
-
+        table_lines = []
         taxvalue_map = defaultdict(Decimal)
         grossvalue_map = defaultdict(Decimal)
-
-        tstyledata = [
-            ('ALIGN', (1, 0), (-1, -1), 'RIGHT'),
-            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
-            ('FONTNAME', (0, 0), (-1, -1), self.font_regular),
-            ('FONTNAME', (0, 0), (-1, 0), self.font_bold),
-            ('FONTNAME', (0, -1), (-1, -1), self.font_bold),
-            ('LEFTPADDING', (0, 0), (0, -1), 0),
-            ('RIGHTPADDING', (-1, 0), (-1, -1), 0),
-        ]
-        if has_taxes:
-            tdata = [(
-                PlainTextParagraph(pgettext('invoice', 'Description'), self.stylesheet['Bold']),
-                PlainTextParagraph(pgettext('invoice', 'Qty'), self.stylesheet['BoldRightNoSplit']),
-                PlainTextParagraph(pgettext('invoice', 'Tax rate'), self.stylesheet['BoldRightNoSplit']),
-                PlainTextParagraph(pgettext('invoice', 'Net'), self.stylesheet['BoldRightNoSplit']),
-                PlainTextParagraph(pgettext('invoice', 'Gross'), self.stylesheet['BoldRightNoSplit']),
-            )]
-        else:
-            tdata = [(
-                PlainTextParagraph(pgettext('invoice', 'Description'), self.stylesheet['Bold']),
-                PlainTextParagraph(pgettext('invoice', 'Qty'), self.stylesheet['BoldRightNoSplit']),
-                PlainTextParagraph(pgettext('invoice', 'Amount'), self.stylesheet['BoldRightNoSplit']),
-            )]
+        total = Decimal('0.00')
 
         def _group_key(line):
             return (line.description, line.tax_rate, line.tax_name, line.net_value, line.gross_value, line.subevent,
@@ -743,12 +751,6 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
             if dt is None:
                 return None
             return dt.astimezone(tz).date()
-
-        total = Decimal('0.00')
-        if has_taxes:
-            colwidths = [a * doc.width for a in (.50, .05, .15, .15, .15)]
-        else:
-            colwidths = [a * doc.width for a in (.65, .20, .15)]
 
         for (description, tax_rate, tax_name, net_value, gross_value, subevent, period_start, period_end), lines in addon_aware_groupby(
             all_lines,
@@ -773,7 +775,7 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                     curr_description,
                     p_style
                 )
-                h = p.wrap(max_width, doc.height)[1]
+                h = p.wrap(max_width, docheight)[1]
                 if h <= max_height:
                     description_p_list.append(p)
                     if curr_description == description:
@@ -781,7 +783,7 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                     description = description[len(curr_description):].lstrip()
                     curr_description = description.split("\n", maxsplit=1)[0]
                     # use different settings for all except first line
-                    max_width = sum(colwidths[0:3 if has_taxes else 2]) - cellpadding
+                    max_width = sum(colwidths[0:-1]) - cellpadding
                     max_height = self.stylesheet['Fineprint'].leading * 8
                     p_style = self.stylesheet['Fineprint']
                     continue
@@ -857,8 +859,8 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                 ))
 
             lines = list(lines)
-            if has_taxes:
-                if len(lines) > 1:
+            if len(lines) > 1:
+                if 'total_net' in column_set and 'total_gross' in column_set and 'single_gross' not in column_set and 'single_net' not in column_set:
                     single_price_line = pgettext('invoice', 'Single price: {net_price} net / {gross_price} gross').format(
                         net_price=money_filter(net_value, self.invoice.event.currency),
                         gross_price=money_filter(gross_value, self.invoice.event.currency),
@@ -867,29 +869,15 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                         single_price_line,
                         self.stylesheet['Fineprint']
                     ))
-
-                tdata.append((
-                    description_p_list.pop(0),
-                    str(len(lines)),
-                    localize(tax_rate) + " %",
-                    PlainTextParagraph(
-                        money_filter(net_value * len(lines), self.invoice.event.currency).replace('\xa0', ' '),
-                        self.stylesheet['NormalRight']
-                    ),
-                    PlainTextParagraph(
-                        money_filter(gross_value * len(lines), self.invoice.event.currency).replace('\xa0', ' '),
-                        self.stylesheet['NormalRight']
-                    ),
-                ))
-                for p in description_p_list:
-                    tdata.append((p, "", "", "", ""))
-                    tstyledata.append((
-                        'SPAN',
-                        (0, len(tdata) - 1),
-                        (2, len(tdata) - 1),
+                elif 'total_net' in column_set and 'single_net' not in column_set:
+                    single_price_line = pgettext('invoice', 'Single price: {price}').format(
+                        price=money_filter(net_value, self.invoice.event.currency),
+                    )
+                    description_p_list.append(PlainTextParagraph(
+                        single_price_line,
+                        self.stylesheet['Fineprint']
                     ))
-            else:
-                if len(lines) > 1:
+                elif 'total_gross' in column_set and 'single_gross' not in column_set:
                     single_price_line = pgettext('invoice', 'Single price: {price}').format(
                         price=money_filter(gross_value, self.invoice.event.currency),
                     )
@@ -897,65 +885,151 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                         single_price_line,
                         self.stylesheet['Fineprint']
                     ))
-                tdata.append((
-                    description_p_list.pop(0),
-                    str(len(lines)),
-                    PlainTextParagraph(
-                        money_filter(gross_value * len(lines), self.invoice.event.currency).replace('\xa0', ' '),
-                        self.stylesheet['NormalRight']
-                    ),
+
+            table_lines.append({
+                'description': description_p_list,
+                'quantity': str(len(lines)),
+                'tax_rate': localize(tax_rate) + " %",
+                'single_net': money_filter(net_value, self.invoice.event.currency).replace('\xa0', ' '),
+                'single_gross': money_filter(gross_value, self.invoice.event.currency).replace('\xa0', ' '),
+                'total_net': money_filter(net_value * len(lines), self.invoice.event.currency).replace('\xa0', ' '),
+                'total_gross': money_filter(gross_value * len(lines), self.invoice.event.currency).replace('\xa0', ' '),
+            })
+            taxvalue_map[tax_rate, tax_name] += (gross_value - net_value) * len(lines)
+            grossvalue_map[tax_rate, tax_name] += gross_value * len(lines)
+            total += gross_value * len(lines)
+
+        return table_lines, taxvalue_map, grossvalue_map, total, request_show_service_date
+
+    def _get_story(self, doc):
+        all_lines = list(self.invoice.lines.all())
+
+        story = [
+            NextPageTemplate('FirstPage'),
+            PlainTextParagraph(
+                (
+                    pgettext('invoice', 'Tax Invoice') if str(self.invoice.invoice_from_country) == 'AU'
+                    else pgettext('invoice', 'Invoice')
+                ) if not self.invoice.is_cancellation else pgettext('invoice', 'Cancellation'),
+                self.stylesheet['Heading1']
+            ),
+            Spacer(1, 5 * mm),
+            NextPageTemplate('OtherPages'),
+        ]
+        story += self._get_intro()
+
+        tstyledata = [
+            ('ALIGN', (1, 0), (-1, -1), 'RIGHT'),
+            ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+            ('FONTNAME', (0, 0), (-1, -1), self.font_regular),
+            ('FONTNAME', (0, 0), (-1, 0), self.font_bold),
+            ('FONTNAME', (0, -1), (-1, -1), self.font_bold),
+            ('LEFTPADDING', (0, 0), (0, -1), 0),
+            ('RIGHTPADDING', (-1, 0), (-1, -1), 0),
+        ]
+
+        columns = self._get_table_columns(all_lines)
+        column_set = {c[0] for c in columns}
+        colwidths = self._get_column_widths(columns, all_lines, doc.width)
+        tdata = [[
+            PlainTextParagraph(label, self.stylesheet['Bold' if i == 0 else 'BoldRightNoSplit'])
+            for i, (name, label, width) in enumerate(columns)
+        ]]
+
+        table_lines, taxvalue_map, grossvalue_map, total, request_show_service_date = self._prepare_lines(all_lines, column_set, colwidths, doc.height)
+        for l in table_lines:
+            tdata.append([
+                l['description'].pop(0),
+                *[
+                    PlainTextParagraph(l[name], self.stylesheet['NormalRight'])
+                    for name, label, width in columns if name != 'description'
+                ]
+            ])
+            for p in l['description']:
+                tdata.append([
+                    p,
+                    *[
+                        "" for name, label, width in columns if name != 'description'
+                    ]
+                ])
+                tstyledata.append((
+                    'SPAN',
+                    (0, len(tdata) - 1),
+                    (-2, len(tdata) - 1),
                 ))
-                for p in description_p_list:
-                    tdata.append((p, "", ""))
-                    tstyledata.append((
-                        'SPAN',
-                        (0, len(tdata) - 1),
-                        (1, len(tdata) - 1),
-                    ))
 
             tstyledata += [
                 (
                     'BOTTOMPADDING',
-                    (0, len(tdata) - len(description_p_list)),
+                    (0, len(tdata) - len(l['description'])),
                     (-1, len(tdata) - 2),
                     0
                 ),
                 (
                     'TOPPADDING',
-                    (0, len(tdata) - len(description_p_list)),
+                    (0, len(tdata) - len(l['description'])),
                     (-1, len(tdata) - 1),
                     0
                 ),
             ]
-            taxvalue_map[tax_rate, tax_name] += (gross_value - net_value) * len(lines)
-            grossvalue_map[tax_rate, tax_name] += gross_value * len(lines)
-            total += gross_value * len(lines)
 
-        if has_taxes:
+        included_taxes_shown = False
+        if 'total_gross' not in column_set and 'tax_rate' in column_set and any(k[0] and v for k, v in taxvalue_map.items()):
+            included_taxes_shown = True
             tdata.append([
-                PlainTextParagraph(pgettext('invoice', 'Invoice total'), self.stylesheet['Bold']), '', '', '',
-                money_filter(total, self.invoice.event.currency)
+                PlainTextParagraph(
+                    pgettext('invoice', 'Net total'),
+                    self.stylesheet['Bold']
+                ),
+                *([' '] * (len(columns) - 2)),
+                PlainTextParagraph(
+                    money_filter(sum(v - taxvalue_map[idx] for idx, v in grossvalue_map.items()), self.invoice.event.currency),
+                    self.stylesheet['BoldRight']
+                )
             ])
-        else:
-            tdata.append([
-                PlainTextParagraph(pgettext('invoice', 'Invoice total'), self.stylesheet['Bold']), '',
-                money_filter(total, self.invoice.event.currency)
-            ])
+            tstyledata += [
+                ('FONTNAME', (0, len(tdata) - 1), (-1, len(tdata) - 1), self.font_bold),
+            ]
+            for idx, gross in grossvalue_map.items():
+                rate, name = idx
+                if rate == 0 and gross == 0:
+                    continue
+                tdata.append([
+                    PlainTextParagraph(
+                        pgettext('invoice', '{tax_rate} % {tax_name} from {net_value}').format(
+                            tax_rate=rate,
+                            tax_name=name,
+                            net_value=money_filter(gross - taxvalue_map[idx], self.invoice.event.currency)
+                        ),
+                        self.stylesheet['Normal']
+                    ),
+                    *([' '] * (len(columns) - 2)),
+                    PlainTextParagraph(
+                        money_filter(taxvalue_map[idx], self.invoice.event.currency),
+                        self.stylesheet['NormalRight']
+                    )
+                ])
+
+        tdata.append([
+            PlainTextParagraph(pgettext('invoice', 'Invoice total'), self.stylesheet['Bold']),
+            *([' '] * (len(columns) - 2)),
+            money_filter(total, self.invoice.event.currency)
+        ])
 
         if not self.invoice.is_cancellation:
             if self.invoice.event.settings.invoice_show_payments and self.invoice.order.status == Order.STATUS_PENDING:
                 pending_sum = self.invoice.order.pending_sum
                 if pending_sum != total:
-                    tdata.append(
-                        [PlainTextParagraph(pgettext('invoice', 'Received payments'), self.stylesheet['Normal'])] +
-                        (['', '', ''] if has_taxes else ['']) +
-                        [money_filter(pending_sum - total, self.invoice.event.currency)]
-                    )
-                    tdata.append(
-                        [PlainTextParagraph(pgettext('invoice', 'Outstanding payments'), self.stylesheet['Bold'])] +
-                        (['', '', ''] if has_taxes else ['']) +
-                        [money_filter(pending_sum, self.invoice.event.currency)]
-                    )
+                    tdata.append([
+                        PlainTextParagraph(pgettext('invoice', 'Received payments'), self.stylesheet['Normal']),
+                        *([' '] * (len(columns) - 2)),
+                        money_filter(pending_sum - total, self.invoice.event.currency)
+                    ])
+                    tdata.append([
+                        PlainTextParagraph(pgettext('invoice', 'Outstanding payments'), self.stylesheet['Bold']),
+                        *([' '] * (len(columns) - 2)),
+                        money_filter(pending_sum, self.invoice.event.currency)
+                    ])
                     tstyledata += [
                         ('FONTNAME', (0, len(tdata) - 3), (-1, len(tdata) - 3), self.font_bold),
                     ]
@@ -968,16 +1042,16 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
                 ).aggregate(
                     s=Sum('amount')
                 )['s'] or Decimal('0.00')
-                tdata.append(
-                    [PlainTextParagraph(pgettext('invoice', 'Paid by gift card'), self.stylesheet['Normal'])] +
-                    (['', '', ''] if has_taxes else ['']) +
-                    [money_filter(giftcard_sum, self.invoice.event.currency)]
-                )
-                tdata.append(
-                    [PlainTextParagraph(pgettext('invoice', 'Remaining amount'), self.stylesheet['Bold'])] +
-                    (['', '', ''] if has_taxes else ['']) +
-                    [money_filter(total - giftcard_sum, self.invoice.event.currency)]
-                )
+                tdata.append([
+                    PlainTextParagraph(pgettext('invoice', 'Paid by gift card'), self.stylesheet['Normal']),
+                    *([' '] * (len(columns) - 2)),
+                    money_filter(giftcard_sum, self.invoice.event.currency)
+                ])
+                tdata.append([
+                    PlainTextParagraph(pgettext('invoice', 'Remaining amount'), self.stylesheet['Bold']),
+                    *([' '] * (len(columns) - 2)),
+                    money_filter(total - giftcard_sum, self.invoice.event.currency)
+                ])
                 tstyledata += [
                     ('FONTNAME', (0, len(tdata) - 3), (-1, len(tdata) - 3), self.font_bold),
                 ]
@@ -1055,15 +1129,16 @@ class ClassicInvoiceRenderer(BaseReportlabInvoiceRenderer):
             except ValueError:
                 return localize(val) + ' ' + self.invoice.foreign_currency_display
 
-        if any(rate != 0 and gross != 0 for (rate, name), gross in grossvalue_map.items()) and has_taxes:
-            colwidths = [a * doc.width for a in (.25, .15, .15, .15, .3)]
-            table = Table(tdata, colWidths=colwidths, repeatRows=2, hAlign=TA_LEFT)
-            table.setStyle(TableStyle(tstyledata))
-            story.append(Spacer(5 * mm, 5 * mm))
-            story.append(KeepTogether([
-                PlainTextParagraph(pgettext('invoice', 'Included taxes'), self.stylesheet['FineprintHeading']),
-                table
-            ]))
+        if any(rate != 0 and gross != 0 for (rate, name), gross in grossvalue_map.items()) and any(taxvalue_map.values()):
+            if not included_taxes_shown or (self.invoice.foreign_currency_display and self.invoice.foreign_currency_rate):
+                colwidths = [a * doc.width for a in (.25, .15, .15, .15, .3)]
+                table = Table(tdata, colWidths=colwidths, repeatRows=2, hAlign=TA_LEFT)
+                table.setStyle(TableStyle(tstyledata))
+                story.append(Spacer(5 * mm, 5 * mm))
+                story.append(KeepTogether([
+                    PlainTextParagraph(pgettext('invoice', 'Included taxes'), self.stylesheet['FineprintHeading']),
+                    table
+                ]))
 
             if self.invoice.foreign_currency_display and self.invoice.foreign_currency_rate:
                 tdata = [thead]
