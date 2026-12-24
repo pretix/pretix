@@ -219,12 +219,17 @@ class QuestionnaireRenderer:
         object or a string (in case of system data fields).
         """
         question_data = []
+        seen_datafields = set()
         for qrow in self.qrows:
-            if not (qrow.user_datafield_id or qrow.system_datafield):
+            datafield_id = (qrow.user_datafield_id or qrow.system_datafield)
+            if not datafield_id:
+                continue
+            if datafield_id in seen_datafields:
                 continue
             qrow.answer = self.get_answer_object(qrow)
             if self._row_is_visible(qrow):
                 question_data.append(qrow)
+                seen_datafields.add(datafield_id)
         return question_data
 
     def __iter__(self):
