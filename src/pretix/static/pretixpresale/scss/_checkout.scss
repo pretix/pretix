@@ -124,6 +124,15 @@
     font-weight: bold;
   }
 }
+.confirmed-texts {
+  margin-bottom: 0;
+  li + li {
+    margin-top: 10px;
+  }
+  li > p:last-child {
+    margin-bottom: 0;
+  }
+}
 .form-order-change-main {
   border-bottom: 1px solid $hr-border;
   background: $panel-footer-bg;
