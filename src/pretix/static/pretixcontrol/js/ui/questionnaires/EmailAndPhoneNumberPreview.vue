@@ -6,6 +6,7 @@ import '@/pretix/static/pretixbase/js/gettextstub'
 import PhoneNumberFormField from '@/pretix/static/pretixcontrol/js/ui/questionnaires/PhoneNumberFormField.vue'
 
 const { gettext } = globalThis
+const emit = defineEmits(['previewInput'])
 
 const event_settings = inject('pretix:env:event:settings') as Record<string, any>
 const dlgEventSettings = inject('pretix:dialogs:eventsettings')
@@ -39,7 +40,7 @@ const dlgEventSettings = inject('pretix:dialogs:eventsettings')
                 <i class="label-required">{{ gettext('required') }}</i>
               </label>
               <div class="col-md-9">
-                <input type="email" class="form-control" />
+                <input type="email" class="form-control" @input="emit('previewInput')" />
                 <p v-if="event_settings.checkout_email_helptext" class="help-block">{{ localize_string(event_settings.checkout_email_helptext) }}</p>
               </div>
             </div>
@@ -49,7 +50,7 @@ const dlgEventSettings = inject('pretix:dialogs:eventsettings')
                 <i class="label-required">{{ gettext('required') }}</i>
               </label>
               <div class="col-md-9">
-                <input type="email" class="form-control" />
+                <input type="email" class="form-control" @input="emit('previewInput')" />
                 <p class="help-block">{{ gettext('Please enter the same email address again to make sure you typed it correctly.') }}</p>
               </div>
             </div>
@@ -66,7 +67,7 @@ const dlgEventSettings = inject('pretix:dialogs:eventsettings')
                 <i v-if="event_settings.order_phone_required" class="label-required">{{ gettext('required') }}</i>
               </label>
               <div class="col-md-9">
-                <PhoneNumberFormField />
+                <PhoneNumberFormField @input="emit('previewInput')" />
                 <p v-if="event_settings.checkout_phone_helptext" class="help-block">{{ localize_string(event_settings.checkout_phone_helptext) }}</p>
               </div>
             </div>

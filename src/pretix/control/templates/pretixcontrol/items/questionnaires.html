@@ -49,6 +49,7 @@
     {{ person_name_schemes|json_script:"person_name_schemes" }}
     {{ person_name_salutations|json_script:"person_name_salutations" }}
     {{ person_name_title_groups|json_script:"person_name_title_groups" }}
+    {{ is_business_heuristic|json_script:"is_business_heuristic" }}
 
     {% url "control:event.items.questions.edit" organizer=request.event.organizer.slug event=request.event.slug question=0 as datafield_edit_url %}
     {{ datafield_edit_url|json_script:"datafield_edit_url" }}

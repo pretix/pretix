@@ -285,3 +285,12 @@
   }
 
 }
+
+.preview-warning {
+  position: fixed; z-index: 1; bottom: 40px; left: 50px; right: 50px; padding: 15px;
+  background: $panel-warning-heading-bg; box-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+  text-align: center; font-size: 120%; cursor: pointer;
+}
+@media (min-width: 768px) {
+  .preview-warning { left: 400px; right: 150px; }
+}
