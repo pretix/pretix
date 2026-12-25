@@ -672,6 +672,7 @@ class StripeMethod(BasePaymentProvider):
 
     def _init_api(self):
         stripe.api_version = '2023-10-16'
+        stripe.max_network_retries = 2
         stripe.set_app_info(
             "pretix",
             partner_id="pp_partner_FSaz4PpKIur7Ox",

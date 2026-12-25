@@ -35,12 +35,14 @@
 import json
 from datetime import timedelta
 from decimal import Decimal
+from unittest.mock import patch
 
 import pytest
+import stripe
 from django.test import RequestFactory
 from django.utils.timezone import now
 from django_scopes import scope
-from stripe import error
+from stripe import _http_client, error
 
 from pretix.base.models import Event, Order, OrderRefund, Organizer
 from pretix.base.payment import PaymentException
@@ -336,3 +338,49 @@ def test_refund_unavailable(env, factory, monkeypatch):
         prov.execute_refund(refund)
     refund.refresh_from_db()
     assert refund.state != OrderRefund.REFUND_STATE_DONE
+
+
+@pytest.mark.django_db
+def test_stripe_network_retries_configured(env):
+    event, _ = env
+
+    prov = StripeCC(event)
+    prov._init_api()
+
+    assert stripe.max_network_retries == 2
+
+
+def test_stripe_retries_with_same_idempotency_key():
+    class FakeHTTPClient(_http_client.HTTPClient):
+        def __init__(self):
+            super().__init__()
+            self.request_headers = []
+            self.calls = 0
+
+        def request(self, method, url, headers, post_data=None):
+            self.calls += 1
+            self.request_headers.append(dict(headers))
+
+            if self.calls == 1:
+                raise error.APIConnectionError(
+                    "Connection lost after request",
+                    should_retry=True,
+                )
+
+            return None, 200, {}
+
+    client = FakeHTTPClient()
+    idempotency_key = "test-payment-123"
+
+    with patch.object(stripe, "max_network_retries", 2):
+        with patch.object(client, "_sleep_time_seconds", return_value=0):
+            client.request_with_retries(
+                "POST",
+                "https://api.stripe.com/v1/payment_intents",
+                {"Idempotency-Key": idempotency_key},
+                "amount=1000",
+            )
+
+    assert client.calls == 2
+    assert client.request_headers[0]["Idempotency-Key"] == idempotency_key
+    assert client.request_headers[1]["Idempotency-Key"] == idempotency_key
