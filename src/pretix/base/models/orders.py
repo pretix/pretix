@@ -714,6 +714,9 @@ class Order(OrderLevelAnswerableMixin, LoggedModel):
         ).aggregate(s=Sum('amount'))['s'] or Decimal('0.00')
         return payment_sum - refund_sum
 
+    def requires_payment_cancellation(self):
+        return any(p.requires_explicit_cancellation for p in self.payments.filter(state=OrderPayment.PAYMENT_STATE_PENDING))
+
     @property
     @scopes_disabled()
     def pending_sum(self):
@@ -2028,6 +2031,22 @@ class OrderPayment(models.Model):
         Cached access to an instance of the payment provider in use.
         """
         return self.order.event.get_payment_providers(cached=True).get(self.provider)
+
+    @property
+    def requires_explicit_cancellation(self):
+        return self.state == self.PAYMENT_STATE_PENDING and hasattr(self.payment_provider, 'cancel_pending_payment')
+
+    def cancel(self, user=None, auth=None):
+        # Providers with a pending charge must first cancel it outside the
+        # transaction. A failed cancellation must not release the payment.
+        if self.requires_explicit_cancellation:
+            self.payment_provider.cancel_pending_payment(self)
+        with transaction.atomic():
+            if self.state != self.PAYMENT_STATE_CANCELED:
+                self.payment_provider.cancel_payment(self)
+            self.order.log_action('pretix.event.order.payment.canceled', {
+                'local_id': self.local_id, 'provider': self.provider,
+            }, user=user, auth=auth)
 
     @transaction.atomic()
     def _mark_paid_inner(self, force, count_waitinglist, user, auth, ignore_date=False, overpaid=False, lock=False):

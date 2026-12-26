@@ -36,33 +36,12 @@ import datetime
 
 import pytest
 from django.utils.timezone import now
+from stripe import PaymentIntent
 
 from pretix.base.models import (
     CartPosition, Event, Item, ItemCategory, Organizer, Quota,
 )
 from pretix.testutils.sessions import add_cart_session, get_cart_session_key
-
-
-class MockedCharge:
-    status = ''
-    paid = False
-    id = 'ch_123345345'
-
-    def refresh(self):
-        pass
-
-
-class Object:
-    pass
-
-
-class MockedPaymentintent:
-    status = ''
-    id = 'pi_1EUon12Tb35ankTnZyvC3SdE'
-    latest_charge = MockedCharge()
-    charges = Object()
-    charges.data = [latest_charge]
-    last_payment_error = None
 
 
 class MockedAppleDomain:
@@ -99,14 +78,17 @@ def test_payment(env, monkeypatch):
         assert kwargs['amount'] == 1337
         assert kwargs['currency'] == 'eur'
         assert kwargs['payment_method'] == 'pm_189fTT2eZvKYlo2CvJKzEzeu'
-        c = MockedPaymentintent()
-        c.status = 'succeeded'
-        c.latest_charge.paid = True
-        setattr(paymentintent_create, 'called', True)
-        return c
+        assert not kwargs['confirm']
+        paymentintent_create.called = True
+        return PaymentIntent.construct_from({'id': 'pi_test', 'status': 'requires_confirmation', 'amount': 1337, 'currency': 'eur'}, None)
+
+    def paymentintent_confirm(intent_id, **kwargs):
+        assert intent_id == 'pi_test'
+        return PaymentIntent.construct_from({'id': intent_id, 'status': 'succeeded', 'latest_charge': {'paid': True}}, None)
 
     monkeypatch.setattr("stripe.ApplePayDomain.create", apple_domain_create)
     monkeypatch.setattr("stripe.PaymentIntent.create", paymentintent_create)
+    monkeypatch.setattr("stripe.PaymentIntent.confirm", paymentintent_confirm)
 
     client, ticket = env
     ticket.default_price = 13.37
