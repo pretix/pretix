@@ -76,11 +76,16 @@ def test_settings(client, user):
     gs.settings.flush()
     assert gs.settings.update_check_perform
     assert gs.settings.update_check_email
+    assert not client.get('/control/').context['warning_update_available']
+
+    gs.settings.update_check_result_warning = True
+    assert client.get('/control/').context['warning_update_available']
 
     client.post('/control/global/update/', {'update_check_email': '', 'update_check_perform': ''})
     gs.settings.flush()
     assert not gs.settings.update_check_perform
     assert not gs.settings.update_check_email
+    assert not client.get('/control/').context['warning_update_available']
 
 
 @pytest.mark.django_db
