@@ -2,7 +2,10 @@
 {% load eventurl %}
 {% load money %}
 {% if payment.state == "pending" %}
-    {% if payment_info.next_action.type == "multibanco_display_details" %}
+    {% if resume_card %}
+        <a href="{% eventurl event "plugins:stripe:sca" order=order.code payment=payment.pk hash=payment_hash %}"
+                class="btn btn-primary">{% trans "Confirm payment" %}</a>
+    {% elif payment_info.next_action.type == "multibanco_display_details" %}
         <p><strong>{% trans "Payment instructions" %}:</strong></p>
         <ol>
             <li>

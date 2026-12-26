@@ -88,6 +88,7 @@ from pretix.base.signals import order_modified, register_ticket_outputs
 from pretix.base.templatetags.money import money_filter
 from pretix.base.views.mixins import OrderQuestionsViewMixin
 from pretix.base.views.tasks import AsyncAction
+from pretix.helpers import LOCK_SELF_NO_KEY
 from pretix.helpers.http import redirect_to_url
 from pretix.helpers.safedownload import check_token
 from pretix.multidomain.urlreverse import eventreverse, eventreverse_absolute
@@ -106,6 +107,13 @@ logger = logging.getLogger(__name__)
 
 
 class OrderDetailMixin(NoSearchIndexViewMixin):
+    def blocking_payment(self, latest):
+        # A partial payment may be newer than an unresolved payment. Only the
+        # latest payment can be canceled by change_payment_provider().
+        pending = self.order.payments.filter(state=OrderPayment.PAYMENT_STATE_PENDING).first()
+        if pending and (pending != latest or not pending.payment_provider._payment_abort_pending_allowed(pending)):
+            return pending
+
     def _allow_anonymous_access(self):
         return not (self.request.organizer.settings.customer_accounts and
                     self.request.organizer.settings.customer_accounts_require_login_for_order_access)
@@ -335,6 +343,8 @@ class OrderDetails(EventViewMixin, OrderDetailMixin, CartMixin, TicketPageMixin,
             ctx['payment_sum_neg'] = ctx['pending_sum'] - self.order.total
 
             lp = self.order.payments.last()
+            blocking = self.blocking_payment(lp)
+            lp = blocking or lp
             ctx['can_pay'] = False
 
             for provider in self.request.event.get_payment_providers().values():
@@ -357,7 +367,7 @@ class OrderDetails(EventViewMixin, OrderDetailMixin, CartMixin, TicketPageMixin,
                 pp = lp.payment_provider
                 ctx['last_payment_info'] = pp.payment_pending_render(self.request, ctx['last_payment'])
 
-                if lp.state == OrderPayment.PAYMENT_STATE_PENDING and not pp._payment_abort_pending_allowed(lp):
+                if blocking:
                     ctx['can_pay'] = False
 
             ctx['can_pay'] = ctx['can_pay'] and self.order._can_be_paid() is True
@@ -617,12 +627,10 @@ class OrderPayChangeMethod(EventViewMixin, OrderDetailMixin, TemplateView):
             messages.error(request, _('The payment is too late to be accepted.'))
             return redirect(self.get_order_url())
 
-        if self.open_payment:
-            pp = self.open_payment.payment_provider
-            if self.open_payment.state == OrderPayment.PAYMENT_STATE_PENDING and not pp._payment_abort_pending_allowed(
-                    self.open_payment):
-                messages.error(request, _('A payment is currently pending for this order.'))
-                return redirect(self.get_order_url())
+        self.last_payment = self.order.payments.last()
+        if self.blocking_payment(self.last_payment):
+            messages.error(request, _('A payment is currently pending for this order.'))
+            return redirect(self.get_order_url())
 
         return super().dispatch(request, *args, **kwargs)
 
@@ -642,13 +650,6 @@ class OrderPayChangeMethod(EventViewMixin, OrderDetailMixin, TemplateView):
         return self.order.fees.annotate(has_p=Exists(e)).filter(
             Q(fee_type=OrderFee.FEE_TYPE_PAYMENT) & ~Q(has_p=True)
         )
-
-    @cached_property
-    def open_payment(self):
-        lp = self.order.payments.last()
-        if lp and lp.state not in (OrderPayment.PAYMENT_STATE_CONFIRMED, OrderPayment.PAYMENT_STATE_REFUNDED):
-            return lp
-        return None
 
     @cached_property
     def _position_sum(self):
@@ -688,6 +689,7 @@ class OrderPayChangeMethod(EventViewMixin, OrderDetailMixin, TemplateView):
     def provider_forms(self):
         providers = []
         pending_sum = self.order.pending_sum
+        self.pending_sum = pending_sum
         for provider in sorted(self.request.event.get_payment_providers().values(), key=lambda p: (-p.priority, str(p.public_name).title())):
             if not provider.is_enabled:
                 continue
@@ -721,14 +723,26 @@ class OrderPayChangeMethod(EventViewMixin, OrderDetailMixin, TemplateView):
         self.request = request
         for p in self.provider_forms:
             if p['provider'].identifier == request.POST.get('payment', ''):
+                try:
+                    if self.last_payment and self.last_payment.requires_explicit_cancellation:
+                        self.last_payment.cancel()
+                    with transaction.atomic():
+                        # Recheck after locking: another request may have started paying.
+                        order = Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=self.order.pk)
+                        latest = order.payments.select_for_update(**LOCK_SELF_NO_KEY).last()
+                        if (latest != self.last_payment or (latest and latest.state != self.last_payment.state)
+                                or self.blocking_payment(latest)
+                                or order.status != self.order.status or order.pending_sum != self.pending_sum):
+                            return redirect(self.get_order_url())
+                        old_fee, new_fee, fee, newpayment, new_invoice_created = change_payment_provider(
+                            self.order, p['provider'], None
+                        )
+                except PaymentException as e:
+                    messages.error(request, str(e))
+                    return redirect(self.get_order_url())
+
                 request.session['payment'] = p['provider'].identifier
                 request.session['payment_change_{}'.format(self.order.pk)] = '1'
-
-                with transaction.atomic():
-                    old_fee, new_fee, fee, newpayment, new_invoice_created = change_payment_provider(
-                        self.order, p['provider'], None
-                    )
-
                 if new_invoice_created:
                     messages.success(self.request, _('An invoice has been generated.'))
 

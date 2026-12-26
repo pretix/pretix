@@ -3511,6 +3511,10 @@ def change_payment_provider(order: Order, payment_provider, amount=None, new_pay
                 'provider': open_payment.provider,
             })
         except PaymentException as e:
+            # Do not start a replacement if cancellation failed. An incoming
+            # transfer (new_payment) has already taken place.
+            if not new_payment and open_payment.requires_explicit_cancellation:
+                raise
             order.log_action(
                 'pretix.event.order.payment.canceled.failed',
                 {

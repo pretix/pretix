@@ -872,12 +872,7 @@ class OrderPaymentCancel(OrderView):
     def post(self, *args, **kwargs):
         if self.payment.state in (OrderPayment.PAYMENT_STATE_CREATED, OrderPayment.PAYMENT_STATE_PENDING):
             try:
-                with transaction.atomic():
-                    self.payment.payment_provider.cancel_payment(self.payment)
-                    self.order.log_action('pretix.event.order.payment.canceled', {
-                        'local_id': self.payment.local_id,
-                        'provider': self.payment.provider,
-                    }, user=self.request.user if self.request.user.is_authenticated else None)
+                self.payment.cancel(user=self.request.user if self.request.user.is_authenticated else None)
             except PaymentException as e:
                 self.order.log_action(
                     'pretix.event.order.payment.canceled.failed',
@@ -1478,6 +1473,9 @@ class OrderTransition(OrderView):
         self.order = Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=self.order.pk)
 
         if self.order.status in (Order.STATUS_PENDING, Order.STATUS_EXPIRED) and to == 'p' and self.mark_paid_form.is_valid():
+            if self.order.requires_payment_cancellation():
+                messages.error(request, _('A payment is currently pending for this order.'))
+                return redirect(self.get_order_url())
             ps = self.mark_paid_form.cleaned_data['amount']
 
             if ps == Decimal('0.00') and self.order.pending_sum <= Decimal('0.00'):

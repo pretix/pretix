@@ -32,6 +32,7 @@
 # distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
 # License for the specific language governing permissions and limitations under the License.
 
+import hashlib
 import json
 import logging
 import re
@@ -698,6 +699,7 @@ class StripeMethod(BasePaymentProvider):
             'order': payment.order,
             'payment': payment,
             'payment_info': payment_info,
+            'resume_card': self.method == 'card' and payment_info and payment_info.get('status') in ('requires_confirmation', 'requires_action'),
             'payment_hash': payment.order.tagged_secret('plugins:stripe')
         }
         return template.render(ctx)
@@ -898,11 +900,25 @@ class StripeMethod(BasePaymentProvider):
     def _payment_intent_kwargs(self, request, payment):
         return {}
 
+    def _fail_stripe_request(self, payment, message):
+        info = {'error': True, 'message': message}
+        if self.method != 'card':
+            payment.fail(info=info)
+            return True
+        with transaction.atomic():
+            current = OrderPayment.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.pk)
+            # A duplicate create must not fail another request's saved intent.
+            if not payment.info_data.get('id') and (current.state != OrderPayment.PAYMENT_STATE_CREATED or current.info_data.get('id')):
+                return False
+            # Still show a card decline if its webhook arrived first.
+            return current.state == OrderPayment.PAYMENT_STATE_FAILED or payment.fail(info=info)
+
     def _handle_payment_intent(self, request, payment, intent=None):
         self._init_api()
 
         try:
-            if self.payment_is_valid_session(request):
+            resume_card = self.method == 'card' and payment.info_data.get('id')
+            if not resume_card and self.payment_is_valid_session(request):
                 payment_method_id = request.session.get('payment_stripe_{}_payment_method_id'.format(self.method), None)
                 idempotency_key_seed = payment_method_id if payment_method_id is not None else payment.full_id
 
@@ -911,19 +927,12 @@ class StripeMethod(BasePaymentProvider):
                 params.update(self.api_kwargs)
                 params.update(self._payment_intent_kwargs(request, payment))
 
-                if self.is_moto(request, payment):
-                    params.update({
-                        'payment_method_options': {
-                            'card': {
-                                'moto': True
-                            }
-                        }
-                    })
-
                 if self.method == "card":
                     params['statement_descriptor_suffix'] = self.statement_descriptor(payment)
+                    idempotency_key_seed = f'-create-{payment.pk}-{idempotency_key_seed}'
                 else:
                     params['statement_descriptor'] = self.statement_descriptor(payment)
+                    params['return_url'] = self._intent_return_url(payment)
 
                 intent = stripe.PaymentIntent.create(
                     amount=self._get_amount(payment),
@@ -931,7 +940,7 @@ class StripeMethod(BasePaymentProvider):
                     payment_method=payment_method_id,
                     payment_method_types=[self.method],
                     confirmation_method=self.confirmation_method,
-                    confirm=True,
+                    confirm=self.method != "card",
                     description='{event}-{code}'.format(
                         event=self.event.slug.upper(),
                         code=payment.order.code
@@ -941,16 +950,21 @@ class StripeMethod(BasePaymentProvider):
                         'event': self.event.id,
                         'code': payment.order.code
                     },
-                    # TODO: Is this sufficient?
                     idempotency_key=str(self.event.id) + payment.order.code + idempotency_key_seed,
-                    return_url=eventreverse_absolute(self.event, 'plugins:stripe:sca.return', kwargs={
-                        'order': payment.order.code,
-                        'payment': payment.pk,
-                        'hash': payment.order.tagged_secret('plugins:stripe'),
-                    }),
                     expand=['latest_charge'],
                     **params
                 )
+                if self.method == 'card':
+                    # Make the intent recoverable before Stripe can charge it. A competing
+                    # payment change may already have canceled this attempt.
+                    with transaction.atomic():
+                        Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.order_id)
+                        if not OrderPayment.objects.filter(pk=payment.pk, state=OrderPayment.PAYMENT_STATE_CREATED).update(
+                            state=OrderPayment.PAYMENT_STATE_PENDING, info=str(intent)
+                        ):
+                            return
+                        ReferencedStripeObject.objects.get_or_create(reference=intent.id, order=payment.order, payment=payment)
+                    payment.refresh_from_db()
             else:
                 payment_info = json.loads(payment.info)
 
@@ -964,6 +978,11 @@ class StripeMethod(BasePaymentProvider):
                 else:
                     return
 
+            if self.method == 'card' and intent.status == 'requires_confirmation':
+                intent = self._confirm_card_intent(request, payment, intent)
+                if intent is None or intent.status == 'requires_confirmation':
+                    return
+
         except stripe.error.CardError as e:
             if e.json_body:
                 err = e.json_body['error']
@@ -972,13 +991,14 @@ class StripeMethod(BasePaymentProvider):
                 err = {'message': str(e)}
                 logger.exception('Stripe error: %s' % str(e))
             logger.info('Stripe card error: %s' % str(err))
-            payment.fail(info={
-                'error': True,
-                'message': err['message'],
-            })
-            raise PaymentException(_('Stripe reported an error with your card: %s') % err['message'])
+            if self._fail_stripe_request(payment, err['message']):
+                raise PaymentException(_('Stripe reported an error with your card: %s') % err['message'])
 
         except stripe.error.StripeError as e:
+            if self.method == 'card' and payment.info_data.get('id'):
+                # A failed lookup cannot establish that the card was declined.
+                logger.exception('Unable to retrieve Stripe payment %s', payment.pk)
+                return
             if e.json_body and 'error' in e.json_body:
                 err = e.json_body['error']
                 logger.exception('Stripe error: %s' % str(err))
@@ -990,17 +1010,22 @@ class StripeMethod(BasePaymentProvider):
             else:
                 err = {'message': str(e)}
                 logger.exception('Stripe error: %s' % str(e))
-            payment.fail(info={
-                'error': True,
-                'message': err['message'],
-            })
-            raise PaymentException(_('We had trouble communicating with Stripe. Please try again and get in touch '
-                                     'with us if this problem persists.'))
+            if self._fail_stripe_request(payment, err['message']):
+                raise PaymentException(_('We had trouble communicating with Stripe. Please try again and get in touch '
+                                         'with us if this problem persists.'))
         else:
-            ReferencedStripeObject.objects.get_or_create(
-                reference=intent.id,
-                defaults={'order': payment.order, 'payment': payment}
-            )
+            if self.method == 'card':
+                if intent.status in ('processing', 'requires_action'):
+                    if self._save_pending_card(payment, intent) and intent.status == 'requires_action':
+                        return self._redirect_to_sca(request, payment)
+                    return
+                if intent.status == 'succeeded' and intent.latest_charge.paid:
+                    return self._complete_card_payment(payment, intent)
+            else:
+                ReferencedStripeObject.objects.get_or_create(
+                    reference=intent.id,
+                    defaults={'order': payment.order, 'payment': payment}
+                )
             if intent.status == 'requires_action':
                 payment.info = str(intent)
                 if intent.next_action.type == 'multibanco_display_details':
@@ -1008,12 +1033,6 @@ class StripeMethod(BasePaymentProvider):
                     payment.save()
                     return
 
-                payment.state = OrderPayment.PAYMENT_STATE_CREATED
-                payment.save()
-                return self._redirect_to_sca(request, payment)
-
-            if intent.status == 'requires_action':
-                payment.info = str(intent)
                 payment.state = OrderPayment.PAYMENT_STATE_CREATED
                 payment.save()
                 return self._redirect_to_sca(request, payment)
@@ -1038,7 +1057,11 @@ class StripeMethod(BasePaymentProvider):
                 payment.state = OrderPayment.PAYMENT_STATE_PENDING
                 payment.save()
                 return
-            elif intent.status == 'requires_payment_method':
+            elif self.method == 'card' and payment.state == OrderPayment.PAYMENT_STATE_CANCELED:
+                return
+            elif self.method == 'card' and intent.status == 'canceled' and payment.info_data.get('_pretix_cancel'):
+                self._record_cancellation(payment, intent)
+            elif intent.status in ('requires_payment_method', 'canceled'):
                 if request:
                     messages.warning(request, _('Your payment failed. Please try again.'))
                 payment.fail(info=str(intent))
@@ -1058,6 +1081,13 @@ class StripeMethod(BasePaymentProvider):
             return safelink(url, framebreak=True)
         return url
 
+    def _intent_return_url(self, payment):
+        return eventreverse_absolute(self.event, 'plugins:stripe:sca.return', kwargs={
+            'order': payment.order.code,
+            'payment': payment.pk,
+            'hash': payment.order.tagged_secret('plugins:stripe'),
+        })
+
     def _confirm_payment_intent(self, request, payment):
         self._init_api()
 
@@ -1066,11 +1096,7 @@ class StripeMethod(BasePaymentProvider):
 
             intent = stripe.PaymentIntent.confirm(
                 payment_info['id'],
-                return_url=eventreverse_absolute(self.event, 'plugins:stripe:sca.return', kwargs={
-                    'order': payment.order.code,
-                    'payment': payment.pk,
-                    'hash': payment.order.tagged_secret('plugins:stripe'),
-                }),
+                return_url=self._intent_return_url(payment),
                 expand=["latest_charge"],
                 **self.api_kwargs
             )
@@ -1146,6 +1172,129 @@ class StripeCC(StripeMethod):
     verbose_name = _('Credit card via Stripe')
     public_name = _('Credit card')
     method = 'card'
+
+    def _payment_abort_pending_allowed(self, payment):
+        info = payment.info_data
+        return info.get('status') == 'requires_action' and info.get('_pretix_confirming', 0) <= now().timestamp()
+
+    def cancel_payment(self, payment):
+        # Implicit cancellation inside another transaction must never replace
+        # an intent already reserved by checkout.
+        if not OrderPayment.objects.filter(pk=payment.pk, state=OrderPayment.PAYMENT_STATE_CREATED).update(
+            state=OrderPayment.PAYMENT_STATE_CANCELED
+        ):
+            raise PaymentException(_('A payment is currently pending for this order.'))
+        payment.state = OrderPayment.PAYMENT_STATE_CANCELED
+
+    def cancel_pending_payment(self, payment):
+        if not self._payment_abort_pending_allowed(payment):
+            raise PaymentException(_('A payment is currently pending for this order.'))
+        self._init_api()
+        # Reserve cancellation before contacting Stripe. A timeout can only
+        # retry cancellation of this intent, never start a new confirmation.
+        pending = OrderPayment.objects.filter(pk=payment.pk, state=OrderPayment.PAYMENT_STATE_PENDING)
+        previous = payment.info
+        payment.info_data = {**payment.info_data, '_pretix_cancel': True}
+        if not pending.filter(info=previous).update(info=payment.info):
+            raise PaymentException(_('A payment is currently pending for this order.'))
+        try:
+            intent_id = payment.info_data['id']
+            intent = stripe.PaymentIntent.cancel(intent_id, idempotency_key=f'pretix-cancel-{intent_id}', **self.api_kwargs)
+        except stripe.error.StripeError as e:
+            raise PaymentException(_('A payment is currently pending for this order.')) from e
+        if intent.status == 'canceled':
+            self._record_cancellation(payment, intent)
+        payment.refresh_from_db()
+        if payment.state != OrderPayment.PAYMENT_STATE_CANCELED:
+            raise PaymentException(_('A payment is currently pending for this order.'))
+
+    def _record_cancellation(self, payment, intent):
+        OrderPayment.objects.filter(
+            pk=payment.pk, state=OrderPayment.PAYMENT_STATE_PENDING, info=payment.info
+        ).update(state=OrderPayment.PAYMENT_STATE_CANCELED, info=str(intent))
+
+    def _confirm_card_intent(self, request, payment, intent):
+        # Only reserve the operation while holding the locks. Do not hold them
+        # while Stripe responds or while a webhook is trying to settle the payment.
+        with transaction.atomic():
+            order = Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.order_id)
+            current = OrderPayment.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.pk)
+            info = current.info_data
+            if (current.state not in (OrderPayment.PAYMENT_STATE_CREATED, OrderPayment.PAYMENT_STATE_PENDING)
+                    or current.info != payment.info or info.get('id') != intent.id or current.refunds.exists()
+                    or order.status not in (Order.STATUS_PENDING, Order.STATUS_EXPIRED) or order._can_be_paid() is not True):
+                return
+            cancel = (info.get('_pretix_cancel') or not self.is_enabled or current.amount > order.pending_sum or
+                      intent.amount != self._get_amount(current) or intent.currency != self.event.currency.lower())
+            # After a worker crash only a retry of the same step is allowed.
+            # Expiry never releases the payment or changes the Stripe key.
+            if info.get('_pretix_confirming', 0) > now().timestamp():
+                return
+            if cancel:
+                info['_pretix_cancel'] = True
+            else:
+                info['_pretix_confirming'] = now().timestamp() + 60
+            current.info_data = info
+            current.state = OrderPayment.PAYMENT_STATE_PENDING
+            current.save(update_fields=['state', 'info'])
+
+        if cancel:
+            payment.info = current.info
+            return stripe.PaymentIntent.cancel(intent.id, idempotency_key=f'pretix-cancel-{intent.id}', **self.api_kwargs)
+        params = self.api_kwargs
+        if self.is_moto(request, payment):
+            params['payment_method_options'] = {'card': {'moto': True}}
+        # Retries of one challenge share a key, distinct challenges do not.
+        action = json.dumps(info.get('next_action'), sort_keys=True)
+        step = hashlib.sha256(action.encode()).hexdigest()
+        try:
+            return stripe.PaymentIntent.confirm(
+                intent.id, return_url=self._intent_return_url(payment), expand=['latest_charge'],
+                idempotency_key=f'pretix-confirm-{intent.id}-{step}', **params
+            )
+        except stripe.error.CardError:
+            raise
+        except stripe.error.StripeError as exc:
+            # Never infer failure from a missing response, or replay a stale success.
+            intent = stripe.PaymentIntent.retrieve(intent.id, expand=['latest_charge'], **self.api_kwargs)
+            if (isinstance(exc, stripe.error.InvalidRequestError) and exc.param
+                    and exc.code != 'idempotency_key_in_use' and intent.status == 'requires_confirmation'):
+                # Retrying identical invalid parameters cannot progress. Only release
+                # the payment after Stripe confirms this intent can no longer charge.
+                logger.exception('Invalid confirmation parameter for Stripe payment %s', payment.pk)
+                return stripe.PaymentIntent.cancel(intent.id, **self.api_kwargs)
+            return intent
+        finally:
+            # Do not undo a webhook or a newer reservation.
+            OrderPayment.objects.filter(
+                pk=payment.pk, state=OrderPayment.PAYMENT_STATE_PENDING, info=current.info
+            ).update(info=payment.info)
+
+    def _save_pending_card(self, payment, intent):
+        # A webhook may have already confirmed the payment or cancellation started.
+        if payment.info_data.get('_pretix_cancel'):
+            return False
+        return OrderPayment.objects.filter(
+            pk=payment.pk, info=payment.info, state__in=(OrderPayment.PAYMENT_STATE_CREATED, OrderPayment.PAYMENT_STATE_PENDING)
+        ).update(state=OrderPayment.PAYMENT_STATE_PENDING, info=str(intent))
+
+    def _complete_card_payment(self, payment, intent):
+        charge = intent.latest_charge
+        with transaction.atomic():
+            Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.order_id)
+            locked = OrderPayment.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.pk)
+            if locked.state not in (OrderPayment.PAYMENT_STATE_CREATED, OrderPayment.PAYMENT_STATE_PENDING):
+                return
+            if charge.get('refunded') or charge.get('amount_refunded') or charge.get('disputed') or locked.refunds.exists():
+                self._save_pending_card(payment, intent)
+                return
+            payment.info = str(intent)
+            try:
+                return payment.confirm()
+            except Quota.QuotaExceededException as e:
+                # Keep the successful payment even when the order cannot be marked paid.
+                error = str(e)
+        raise PaymentException(error)
 
     @property
     def walletqueries(self):

@@ -410,12 +410,14 @@ class EventOrderViewSet(OrderViewSetMixin, viewsets.ModelViewSet):
                 )
 
     @action(detail=True, methods=['POST'])
+    @transaction.atomic
     def mark_paid(self, request, **kwargs):
-        order = self.get_object()
+        order = Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=self.get_object().pk)
         send_mail = request.data.get('send_email', True) if request.data else True
 
         if order.status in (Order.STATUS_PENDING, Order.STATUS_EXPIRED):
-
+            if order.requires_payment_cancellation():
+                return Response({'detail': 'A payment is currently pending for this order.'}, status=status.HTTP_400_BAD_REQUEST)
             ps = order.pending_sum
             try:
                 p = order.payments.get(
@@ -1832,12 +1834,7 @@ class PaymentViewSet(CreateModelMixin, viewsets.ReadOnlyModelViewSet):
             return Response({'detail': 'Invalid state of payment'}, status=status.HTTP_400_BAD_REQUEST)
 
         try:
-            with transaction.atomic():
-                payment.payment_provider.cancel_payment(payment)
-                payment.order.log_action('pretix.event.order.payment.canceled', {
-                    'local_id': payment.local_id,
-                    'provider': payment.provider,
-                }, user=self.request.user if self.request.user.is_authenticated else None, auth=self.request.auth)
+            payment.cancel(user=self.request.user if self.request.user.is_authenticated else None, auth=self.request.auth)
         except PaymentException as e:
             return Response({'detail': 'External error: {}'.format(str(e))},
                             status=status.HTTP_400_BAD_REQUEST)

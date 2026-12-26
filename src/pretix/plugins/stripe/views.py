@@ -270,6 +270,8 @@ def charge_webhook(untrusted_json, charge_id, rso):
     payment = rso.payment
 
     with transaction.atomic():
+        if payment.provider == 'stripe':
+            Order.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=order.pk)
         payment = OrderPayment.objects.select_for_update(**LOCK_SELF_NO_KEY).get(pk=payment.pk)
 
         if payment.provider != prov.identifier:
@@ -280,6 +282,10 @@ def charge_webhook(untrusted_json, charge_id, rso):
 
         is_refund = charge['amount_refunded'] or charge['refunds']['total_count'] or charge['dispute']
         if is_refund:
+            if payment.provider == 'stripe' and payment.state == OrderPayment.PAYMENT_STATE_PENDING and charge.get('payment_intent'):
+                # Stop offering confirmation while the external refund is reviewed.
+                payment.info = str(charge.payment_intent)
+                payment.save(update_fields=['info'])
             known_refunds = [r.info_data.get('id') for r in payment.refunds.all()]
             migrated_refund_amounts = [r.amount for r in payment.refunds.all() if not r.info_data.get('id')]
             for r in charge['refunds']['data']:
@@ -310,6 +316,8 @@ def charge_webhook(untrusted_json, charge_id, rso):
                                                                    OrderPayment.PAYMENT_STATE_CREATED,
                                                                    OrderPayment.PAYMENT_STATE_CANCELED,
                                                                    OrderPayment.PAYMENT_STATE_FAILED):
+            if payment.provider == 'stripe' and payment.refunds.exists():
+                return HttpResponse(status=200)
             try:
                 if getattr(charge, "payment_intent", None):
                     payment.info = str(charge.payment_intent)
@@ -343,6 +351,21 @@ def paymentintent_webhook(untrusted_json, paymentintent_id, rso):
             reference=paymentintent.latest_charge.id,
             defaults={'order': rso.payment.order, 'payment': rso.payment}
         )
+
+    if rso.payment and rso.payment.provider == 'stripe':
+        # Reconcile from Stripe's current state on every delivery, including retries
+        # after the reference was saved but fetching the charge failed.
+        if paymentintent.status == 'succeeded' and paymentintent.latest_charge:
+            return charge_webhook(untrusted_json, paymentintent.latest_charge.id, rso)
+        if rso.payment.state == OrderPayment.PAYMENT_STATE_CANCELED:
+            return HttpResponse(status=200)
+        if paymentintent.status == 'canceled' and rso.payment.info_data.get('_pretix_cancel'):
+            prov._record_cancellation(rso.payment, paymentintent)
+        elif paymentintent.status in ('requires_payment_method', 'canceled'):
+            rso.payment.fail(info=str(paymentintent), log_data=untrusted_json)
+        elif paymentintent.status == 'requires_action':
+            prov._save_pending_card(rso.payment, paymentintent)
+        return HttpResponse(status=200)
 
     # We consider the risk acceptable that someone who knows the payment intent ID can
     # mark a pending payment as failed, therefore we 'trust' the event type here:
@@ -424,9 +447,9 @@ class ScaView(StripeOrderView, View):
                     expand=["latest_charge"],
                     **prov.api_kwargs
                 )
-            except stripe.error.InvalidRequestError:
+            except stripe.error.StripeError:
                 logger.exception('Could not retrieve payment intent')
-                messages.error(self.request, _('Sorry, there was an error in the payment process.'))
+                messages.error(request, _('We could not check your payment with Stripe. Please try again later.'))
                 return self._redirect_to_order()
         else:
             messages.error(self.request, _('Sorry, there was an error in the payment process.'))
@@ -436,6 +459,10 @@ class ScaView(StripeOrderView, View):
             'use_stripe_sdk', 'redirect_to_url', 'alipay_handle_redirect', 'wechat_pay_display_qr_code',
             'swish_handle_redirect_or_display_qr_code', 'multibanco_display_details', 'promptpay_display_qr_code',
         ]:
+            if self.payment.provider == 'stripe' and payment_info.get('next_action') != intent.next_action:
+                # The confirmation response and webhook may both be missing.
+                if not prov._save_pending_card(self.payment, intent):
+                    return self._redirect_to_order()
             ctx = {
                 'order': self.order,
                 'stripe_settings': StripeSettingsHolder(self.order.event).settings,
@@ -460,7 +487,9 @@ class ScaView(StripeOrderView, View):
             return r
         else:
             try:
-                prov._handle_payment_intent(request, self.payment, intent)
+                redirect_url = prov._handle_payment_intent(request, self.payment, intent)
+                if redirect_url and self.payment.provider == 'stripe' and intent.status == 'requires_confirmation':
+                    return redirect_to_url(redirect_url)
             except PaymentException as e:
                 messages.error(request, str(e))
 
