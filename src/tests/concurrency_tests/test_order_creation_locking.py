@@ -30,7 +30,8 @@ from django.utils.timezone import now
 from django_scopes import scopes_disabled
 from tests.concurrency_tests.utils import post
 
-from pretix.base.models import CartPosition, OrderPosition
+from pretix.base.models import CartPosition, Order, OrderPosition
+from pretix.base.services.quotas import QuotaAvailability
 
 SessionStore = import_module(settings.SESSION_ENGINE).SessionStore
 
@@ -187,3 +188,49 @@ async def test_membership_race_condition_prevented_by_locks(live_server, session
     with scopes_disabled():
         assert await sync_to_async(OrderPosition.objects.filter(item=item).count)() == 1
         assert await sync_to_async(CartPosition.objects.filter(item=item).count)() == 1
+
+
+@pytest.mark.asyncio
+async def test_quota_order_commit_between_order_and_cart_queries(event, item, quota, monkeypatch):
+    """
+    Reproduce an order being committed after quota availability counted orders,
+    but before it counted carts. The order and its former cart position are then
+    both missing from the calculation.
+    """
+    def reproduce_race():
+        quota.size = 1
+        quota.save()
+        cart_position = CartPosition.objects.create(
+            event=event,
+            item=item,
+            datetime=now(),
+            expires=now() + timedelta(minutes=10),
+            price=item.default_price,
+            cart_id="race-cart",
+        )
+        order = Order.objects.create(
+            code="RACE",
+            event=event,
+            email="admin@localhost",
+            status=Order.STATUS_PENDING,
+            secret="race-secret",
+            locale="en",
+        )
+
+        original_compute_carts = QuotaAvailability._compute_carts
+
+        def commit_order_before_cart_count(self, quotas, q_items, q_vars, size_left, now_dt):
+            # This runs after _compute_orders() has queried the database.
+            OrderPosition.objects.create(order=order, item=item, price=item.default_price)
+            cart_position.delete()
+            return original_compute_carts(self, quotas, q_items, q_vars, size_left, now_dt)
+
+        monkeypatch.setattr(QuotaAvailability, "_compute_carts", commit_order_before_cart_count)
+        availability = QuotaAvailability(count_waitinglist=False)
+        availability.queue(quota)
+        availability.compute()
+
+        # The quota is full, but the buggy split queries report one place free.
+        assert availability.results[quota][0] == quota.AVAILABILITY_GONE
+
+    await sync_to_async(reproduce_race)()
