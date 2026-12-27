@@ -190,6 +190,7 @@ async def test_membership_race_condition_prevented_by_locks(live_server, session
         assert await sync_to_async(CartPosition.objects.filter(item=item).count)() == 1
 
 
+@pytest.mark.django_db(transaction=True)
 @pytest.mark.asyncio
 async def test_quota_order_commit_between_order_and_cart_queries(event, item, quota, monkeypatch):
     """
@@ -197,6 +198,7 @@ async def test_quota_order_commit_between_order_and_cart_queries(event, item, qu
     but before it counted carts. The order and its former cart position are then
     both missing from the calculation.
     """
+    @scopes_disabled()
     def reproduce_race():
         quota.size = 1
         quota.save()
@@ -215,6 +217,7 @@ async def test_quota_order_commit_between_order_and_cart_queries(event, item, qu
             status=Order.STATUS_PENDING,
             secret="race-secret",
             locale="en",
+            sales_channel=event.organizer.sales_channels.get(identifier="web"),
         )
 
         original_compute_carts = QuotaAvailability._compute_carts
