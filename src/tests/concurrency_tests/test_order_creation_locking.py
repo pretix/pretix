@@ -21,6 +21,7 @@
 #
 import asyncio
 from datetime import timedelta
+from decimal import Decimal
 from importlib import import_module
 
 import pytest
@@ -30,7 +31,8 @@ from django.utils.timezone import now
 from django_scopes import scopes_disabled
 from tests.concurrency_tests.utils import post
 
-from pretix.base.models import CartPosition, OrderPosition
+from pretix.base.models import CartPosition, Order, OrderPosition, Voucher
+from pretix.base.services.quotas import QuotaAvailability
 
 SessionStore = import_module(settings.SESSION_ENGINE).SessionStore
 
@@ -187,3 +189,100 @@ async def test_membership_race_condition_prevented_by_locks(live_server, session
     with scopes_disabled():
         assert await sync_to_async(OrderPosition.objects.filter(item=item).count)() == 1
         assert await sync_to_async(CartPosition.objects.filter(item=item).count)() == 1
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.asyncio
+async def test_quota_order_commit_between_order_and_cart_queries(event, item, quota, monkeypatch):
+    """
+    Reproduce an order being committed after quota availability counted orders,
+    but before it counted carts. The order and its former cart position are then
+    both missing from the calculation.
+    """
+    @scopes_disabled()
+    def reproduce_race():
+        quota.size = 1
+        quota.save()
+        cart_position = CartPosition.objects.create(
+            event=event,
+            item=item,
+            datetime=now(),
+            expires=now() + timedelta(minutes=10),
+            price=item.default_price,
+            cart_id="race-cart",
+        )
+        order = Order.objects.create(
+            code="RACE",
+            event=event,
+            email="admin@localhost",
+            status=Order.STATUS_PENDING,
+            secret="race-secret",
+            locale="en",
+            total=Decimal("0.00"),
+            sales_channel=event.organizer.sales_channels.get(identifier="web"),
+        )
+
+        original_compute_carts = QuotaAvailability._compute_carts
+
+        def commit_order_before_cart_count(self, cart_lines, size_left):
+            # This runs after _fetch_usage() has materialized its snapshot.
+            OrderPosition.objects.create(order=order, item=item, price=item.default_price)
+            cart_position.delete()
+            return original_compute_carts(self, cart_lines, size_left)
+
+        monkeypatch.setattr(QuotaAvailability, "_compute_carts", commit_order_before_cart_count)
+        availability = QuotaAvailability(count_waitinglist=False)
+        availability.queue(quota)
+        availability.compute()
+
+        # The cart was in the snapshot, so the quota must remain reserved.
+        assert availability.results[quota][0] == quota.AVAILABILITY_RESERVED
+
+    await sync_to_async(reproduce_race)()
+
+
+@pytest.mark.django_db(transaction=True)
+@pytest.mark.asyncio
+async def test_quota_usage_snapshot_counts_all_sources(event, item, quota):
+    @scopes_disabled()
+    def calculate_usage():
+        quota.size = 10
+        quota.save()
+
+        order = Order.objects.create(
+            event=event,
+            email="admin@localhost",
+            status=Order.STATUS_PAID,
+            secret="snapshot-secret",
+            locale="en",
+            total=Decimal("0.00"),
+            sales_channel=event.organizer.sales_channels.get(identifier="web"),
+        )
+        OrderPosition.objects.create(order=order, item=item, price=item.default_price)
+
+        Voucher.objects.create(
+            event=event,
+            item=item,
+            block_quota=True,
+            max_usages=2,
+            redeemed=1,
+        )
+        CartPosition.objects.create(
+            event=event,
+            item=item,
+            datetime=now(),
+            expires=now() + timedelta(minutes=10),
+            price=item.default_price,
+            cart_id="snapshot-cart",
+        )
+
+        availability = QuotaAvailability(full_results=True, count_waitinglist=False)
+        availability.queue(quota)
+        availability.compute()
+
+        assert availability.count_paid_orders[quota] == 1
+        assert availability.count_vouchers[quota] == 1
+        assert availability.count_cart[quota] == 1
+        assert availability.results[quota] == (quota.AVAILABILITY_OK, 7)
+
+    await sync_to_async(calculate_usage)()
