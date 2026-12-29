@@ -75,10 +75,11 @@ class QuotaAvailability:
                               ``ignore_closed`` to ``True``, we will ignore this completely. Default is ``False``.
 
         :param full_results: Usually, the computation is as efficient as possible, i.e. if after counting the sold
-                             orders we already see that the quota is sold out, we're not going to count the carts,
-                             since it does not matter. This also means that you will not be able to get that number from
-                             ``.count_cart``. If you want all parts to be calculated (i.e. because you want to show
-                             statistics to the user), pass ``full_results`` and we'll skip that optimization.
+                             orders we already see that the quota is sold out, we're not going to evaluate the
+                             carts or query the waiting list, since it does not matter. This also means that you will
+                             not be able to get that number from ``.count_cart``. If you want all parts to be calculated
+                             (i.e. because you want to show statistics to the user), pass ``full_results`` and we'll
+                             skip that optimization.
                              items
 
         :param early_out: Usually, if a quota is ``closed`` or if its ``size`` is ``None`` (i.e. unlimited), we will
@@ -263,21 +264,23 @@ class QuotaAvailability:
             # the parent item, so we double-check here just to be sure.
             self._item_to_quotas[m['itemvariation__item_id']].add(self._quota_objects[m['quota_id']])
 
-        self._compute_orders(quotas, q_items, q_vars, size_left)
+        order_lines, voucher_lines, cart_lines = self._fetch_usage(quotas, q_items, q_vars, now_dt)
+
+        self._compute_orders(order_lines, size_left)
 
         if not self._full_results:
             quotas = [q for q in quotas if q not in self.results]
             if not quotas:
                 return
 
-        self._compute_vouchers(quotas, q_items, q_vars, size_left, now_dt)
+        self._compute_vouchers(voucher_lines, size_left)
 
         if not self._full_results:
             quotas = [q for q in quotas if q not in self.results]
             if not quotas:
                 return
 
-        self._compute_carts(quotas, q_items, q_vars, size_left, now_dt)
+        self._compute_carts(cart_lines, size_left)
 
         if self._count_waitinglist:
             if not self._full_results:
@@ -294,7 +297,32 @@ class QuotaAvailability:
                 else:
                     raise ValueError("inconclusive quota")
 
-    def _compute_orders(self, quotas, q_items, q_vars, size_left):
+    def _fetch_usage(self, quotas, q_items, q_vars, now_dt):
+        """
+        Reads orders, vouchers, and cart positions in a single SQL statement. In READ COMMITTED mode, every statement
+        sees its own snapshot of the database. With separate statements, a position that moves from one table to another
+        in between (e.g. a cart that is turned into an order) might not be counted at all, and we'd oversell the quota.
+        """
+        orders = self._order_lookup(quotas, q_items, q_vars)
+        vouchers = self._voucher_lookup(quotas, q_items, q_vars, now_dt)
+        carts = self._cart_lookup(quotas, q_items, q_vars, now_dt)
+
+        lines = {'order': [], 'voucher': [], 'cart': []}
+        for line in orders.union(vouchers, carts, all=True):
+            lines[line['source']].append(line)
+        return lines['order'], lines['voucher'], lines['cart']
+
+    @staticmethod
+    def _usage_lines(qs, source, amount, status=Value(''), quota=Value(None, output_field=models.BigIntegerField()),
+                     is_exited=Value(0)):
+        # All parts of the UNION need to have the same columns, so the defaults fill the ones a part does not have.
+        # ``amount`` is the number of positions or, for vouchers, the number of free usages.
+        return qs.order_by().values(
+            'item_id', 'subevent_id', 'variation_id',
+            source=Value(source), line_status=status, line_quota=quota, line_exited=is_exited,
+        ).annotate(amount=amount)
+
+    def _order_lookup(self, quotas, q_items, q_vars):
         events = {q.event_id for q in quotas}
         subevents = {q.subevent_id for q in quotas}
         seq = Q(subevent_id__in=subevents)
@@ -347,30 +375,32 @@ class QuotaAvailability:
             op_lookup = op_lookup.annotate(
                 is_exited=Value(0, output_field=models.IntegerField())
             )
-        op_lookup = op_lookup.values('order__status', 'item_id', 'subevent_id', 'variation_id', 'is_exited').annotate(c=Count('*'))
-        for line in sorted(op_lookup, key=lambda li: (int(li['is_exited']), li['order__status']), reverse=True):  # p before n, exited before non-exited
+        return self._usage_lines(op_lookup, 'order', Count('*'), status=F('order__status'), is_exited=F('is_exited'))
+
+    def _compute_orders(self, order_lines, size_left):
+        for line in sorted(order_lines, key=lambda li: (int(li['line_exited']), li['line_status']), reverse=True):  # p before n, exited before non-exited
             if line['variation_id']:
                 qs = self._var_to_quotas[line['variation_id']]
             else:
                 qs = self._item_to_quotas[line['item_id']]
             for q in qs:
                 if q.subevent_id == line['subevent_id']:
-                    if line['order__status'] == Order.STATUS_PAID:
-                        self.count_paid_orders[q] += line['c']
+                    if line['line_status'] == Order.STATUS_PAID:
+                        self.count_paid_orders[q] += line['amount']
                         q.cached_availability_paid_orders = self.count_paid_orders[q]
-                    elif line['order__status'] == Order.STATUS_PENDING:
-                        self.count_pending_orders[q] += line['c']
-                    if q.release_after_exit and line['is_exited']:
-                        self.count_exited_orders[q] += line['c']
+                    elif line['line_status'] == Order.STATUS_PENDING:
+                        self.count_pending_orders[q] += line['amount']
+                    if q.release_after_exit and line['line_exited']:
+                        self.count_exited_orders[q] += line['amount']
                     else:
-                        size_left[q] -= line['c']
+                        size_left[q] -= line['amount']
                         if size_left[q] <= 0 and q not in self.results:
-                            if line['order__status'] == Order.STATUS_PAID:
+                            if line['line_status'] == Order.STATUS_PAID:
                                 self.results[q] = Quota.AVAILABILITY_GONE, 0
                             else:
                                 self.results[q] = Quota.AVAILABILITY_ORDERED, 0
 
-    def _compute_vouchers(self, quotas, q_items, q_vars, size_left, now_dt):
+    def _voucher_lookup(self, quotas, q_items, q_vars, now_dt):
         events = {q.event_id for q in quotas}
         if 'sqlite3' in settings.DATABASES['default']['ENGINE']:
             func = 'MAX'
@@ -400,24 +430,26 @@ class QuotaAvailability:
                     quota_id__in=[q.pk for q in quotas]
                 )
             )
-        ).order_by().values('subevent_id', 'item_id', 'quota_id', 'variation_id').annotate(
-            free=Sum(Func(F('max_usages') - F('redeemed'), 0, function=func))
         )
-        for line in v_lookup:
+        free = Sum(Func(F('max_usages') - F('redeemed'), 0, function=func))
+        return self._usage_lines(v_lookup, 'voucher', free, quota=F('quota_id'))
+
+    def _compute_vouchers(self, voucher_lines, size_left):
+        for line in voucher_lines:
             if line['variation_id']:
                 qs = self._var_to_quotas[line['variation_id']]
             elif line['item_id']:
                 qs = self._item_to_quotas[line['item_id']]
             else:
-                qs = [self._quota_objects[line['quota_id']]]
+                qs = [self._quota_objects[line['line_quota']]]
             for q in qs:
                 if q.subevent_id == line['subevent_id']:
-                    size_left[q] -= line['free']
-                    self.count_vouchers[q] += line['free']
+                    size_left[q] -= line['amount']
+                    self.count_vouchers[q] += line['amount']
                     if q not in self.results and size_left[q] <= 0:
                         self.results[q] = Quota.AVAILABILITY_ORDERED, 0
 
-    def _compute_carts(self, quotas, q_items, q_vars, size_left, now_dt):
+    def _cart_lookup(self, quotas, q_items, q_vars, now_dt):
         events = {q.event_id for q in quotas}
         subevents = {q.subevent_id for q in quotas}
         quota_ids = {q.pk for q in quotas}
@@ -441,16 +473,19 @@ class QuotaAvailability:
                     variation_id__in={i['itemvariation_id'] for i in q_vars if i['quota_id'] in quota_ids}
                 )
             )
-        ).order_by().values('item_id', 'subevent_id', 'variation_id').annotate(c=Count('*'))
-        for line in cart_lookup:
+        )
+        return self._usage_lines(cart_lookup, 'cart', Count('*'))
+
+    def _compute_carts(self, cart_lines, size_left):
+        for line in cart_lines:
             if line['variation_id']:
                 qs = self._var_to_quotas[line['variation_id']]
             else:
                 qs = self._item_to_quotas[line['item_id']]
             for q in qs:
                 if q.subevent_id == line['subevent_id']:
-                    size_left[q] -= line['c']
-                    self.count_cart[q] += line['c']
+                    size_left[q] -= line['amount']
+                    self.count_cart[q] += line['amount']
                     if q not in self.results and size_left[q] <= 0:
                         self.results[q] = Quota.AVAILABILITY_RESERVED, 0
 

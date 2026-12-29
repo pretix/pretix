@@ -45,6 +45,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.db import connection
 from django.test import TestCase
 from django.utils.timezone import now
 from django_scopes import scope, scopes_disabled
@@ -712,6 +713,80 @@ class QuotaTestCase(BaseQuotaTestCase):
         self.quota.size = 100
         self.quota.save()
         assert self.quota.availability() == (Quota.AVAILABILITY_ORDERED, 0)
+
+    def _availability_with_change_after_first_count(self, table, change):
+        """
+        Computes the quota while ``change`` happens between the first query on either orders or ``table`` and the next
+        query. If everything is read in a single query, there is no such gap and ``change`` does not run at all.
+        """
+        counted = changed = False
+
+        def interleave(execute, sql, params, many, context):
+            nonlocal counted, changed
+            if counted and not changed:
+                changed = True
+                change()
+            if any(f'FROM "{t}"' in sql for t in (OrderPosition._meta.db_table, table)):
+                counted = True
+            return execute(sql, params, many, context)
+
+        with connection.execute_wrapper(interleave):
+            availability = self.quota.availability()
+        assert counted
+        return availability
+
+    def _sell_one(self, **kwargs):
+        order = Order.objects.create(event=self.event, status=Order.STATUS_PAID,
+                                     expires=now() + timedelta(days=3), total=2,
+                                     sales_channel=self.o.sales_channels.get(identifier="web"))
+        OrderPosition.objects.create(order=order, item=self.item1, price=2, **kwargs)
+
+    @classscope(attr='o')
+    def test_cart_converted_to_order_during_computation(self):
+        self.quota.items.add(self.item1)
+        self._sell_one()
+        cart = CartPosition.objects.create(event=self.event, item=self.item1, price=2,
+                                           expires=now() + timedelta(days=3))
+
+        def place_order():
+            cart.delete()
+            self._sell_one()
+
+        availability = self._availability_with_change_after_first_count(
+            CartPosition._meta.db_table, place_order
+        )
+        self.assertEqual(availability, (Quota.AVAILABILITY_RESERVED, 0))
+
+    @classscope(attr='o')
+    def test_voucher_redeemed_during_computation(self):
+        self.quota.items.add(self.item1)
+        self._sell_one()
+        voucher = Voucher.objects.create(event=self.event, item=self.item1, block_quota=True)
+
+        def place_order():
+            Voucher.objects.filter(pk=voucher.pk).update(redeemed=1)
+            self._sell_one(voucher=voucher)
+
+        availability = self._availability_with_change_after_first_count(
+            Voucher._meta.db_table, place_order
+        )
+        self.assertEqual(availability, (Quota.AVAILABILITY_ORDERED, 0))
+
+    @classscope(attr='o')
+    def test_order_with_voucher_canceled_during_computation(self):
+        self.quota.items.add(self.item1)
+        self._sell_one()
+        voucher = Voucher.objects.create(event=self.event, item=self.item1, block_quota=True, redeemed=1)
+        self._sell_one(voucher=voucher)
+
+        def cancel_order():
+            Order.objects.filter(all_positions__voucher=voucher).update(status=Order.STATUS_CANCELED)
+            Voucher.objects.filter(pk=voucher.pk).update(redeemed=0)
+
+        availability = self._availability_with_change_after_first_count(
+            Voucher._meta.db_table, cancel_order
+        )
+        self.assertEqual(availability, (Quota.AVAILABILITY_GONE, 0))
 
 
 class CheckinQuotaTestCase(BaseQuotaTestCase):
