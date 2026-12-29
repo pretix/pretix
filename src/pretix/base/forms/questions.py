@@ -727,7 +727,7 @@ class BaseQuestionsForm(forms.Form):
                 widget=forms.Select,
                 to_field_name='identifier',
                 empty_label='',
-                initial=initial.options.first() if initial else None,
+                initial=initial.answer if initial else None,
             )
         elif datafield.type == Question.TYPE_CHOICE_MULTIPLE:
             field = forms.ModelMultipleChoiceField(

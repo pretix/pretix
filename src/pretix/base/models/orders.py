@@ -288,7 +288,7 @@ class AnswerableMixin:
                     pass  # keep current file
                 else:
                     for attr, value in data.items():
-                        setattr(a_obj, attr, value)
+                        setattr(a_obj, attr, value.identifier if isinstance(value, QuestionOption) else value)
                 a_obj.save()
             else:
                 if isinstance(new_value, File):
