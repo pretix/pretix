@@ -53,3 +53,16 @@ def test_custom_operation():
     logic = Logic()
     logic.add_operation('double', lambda a: a * 2)
     assert logic.apply({'double': [{'var': 'value'}]}, {'value': 3}) == 6
+
+def test_multiplication_keeps_integers():
+    """{"*": [2, 3]} should be the number 6, as {"+": [2, 3]} is the number 5."""
+    logic = Logic()
+
+    assert logic.apply({"*": [2, 3]}) == 6
+    assert isinstance(logic.apply({"*": [2, 3]}), int)
+
+    assert logic.apply({"+": [2, 3]}) == 5
+    assert isinstance(logic.apply({"+": [2, 3]}), int)
+
+    assert logic.apply({"===": [{"*": [2, 3]}, 6]}) is True
+    assert logic.apply({"===": [{"+": [2, 3]}, 5]}) is True
